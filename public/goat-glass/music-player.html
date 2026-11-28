@@ -1,0 +1,173 @@
+<!DOCTYPE html><html><head><title>Liquid glass music player</title><meta charset="utf-8"><style>
+html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:rgb(132,142,163);display:flex;align-items:center;justify-content:center;}
+canvas{display:block;}
+.ui{position:absolute;inset:0;font-family:Arial,sans-serif;color:#fff}
+.ui button{all:unset;position:absolute;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform 100ms ease-out,filter .2s}
+.ui button:focus-visible{outline:2px solid #6aa8ff;outline-offset:3px;border-radius:50%}
+.ui button:active{transform:scale(.97)}
+.ui button:hover{filter:brightness(1.12) drop-shadow(0 0 5px rgba(140,180,255,.45))}
+.ui button svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+#disc{position:absolute;left:175px;top:200px;width:150px;height:150px;border-radius:50%;
+ background:conic-gradient(from 20deg,#f59e0b,#0ea5e9,#14b8a6,#a3e635,#f59e0b);
+ box-shadow:inset 0 0 0 5px rgba(0,0,0,.55), inset 0 0 30px rgba(0,0,0,.5);
+ animation:spin 6s linear infinite;animation-play-state:paused}
+#disc::after{content:'';position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;
+ background:radial-gradient(circle at 35% 35%,#3a3f46,#121417 70%);box-shadow:0 0 0 3px rgba(255,255,255,.14)}
+@keyframes spin{to{transform:rotate(360deg)}}
+#title{position:absolute;left:360px;top:208px;font:600 24px Arial,sans-serif;letter-spacing:-.01em}
+#artist{position:absolute;left:360px;top:242px;font:400 16px Arial,sans-serif;color:rgba(255,255,255,.65)}
+#eq{position:absolute;left:596px;top:196px;width:44px;height:30px;display:flex;gap:4px;align-items:flex-end}
+#eq i{flex:1;background:#7cc4ff;border-radius:2px;transform-origin:bottom;animation:eq .9s ease-in-out infinite;animation-play-state:paused;transform:scaleY(.3)}
+#eq i:nth-child(1){height:60%}#eq i:nth-child(2){height:100%;animation-delay:.15s}#eq i:nth-child(3){height:45%;animation-delay:.3s}
+#eq i:nth-child(4){height:85%;animation-delay:.45s}#eq i:nth-child(5){height:55%;animation-delay:.6s}
+@keyframes eq{50%{transform:scaleY(1)}}
+#tcur{position:absolute;left:180px;top:406px;font:500 13px Arial,sans-serif;color:rgba(255,255,255,.75)}
+#ttot{position:absolute;left:588px;top:406px;font:500 13px Arial,sans-serif;color:rgba(255,255,255,.55)}
+#fill{position:absolute;left:180px;top:391px;height:8px;width:0;border-radius:4px;background:linear-gradient(90deg,#4a8ef7,#7cc4ff);pointer-events:none}
+#thumb{position:absolute;left:174px;top:385px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.5);pointer-events:none}
+#seek{all:unset;position:absolute;left:170px;top:377px;width:460px;height:36px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#seek:focus-visible{outline:2px solid #6aa8ff;outline-offset:2px;border-radius:8px}
+#prev{left:314px;top:420px;width:52px;height:52px;color:#eeeef0}
+#prev svg{width:22px;height:22px;stroke-width:2.2}
+#play{left:374px;top:420px;width:52px;height:52px;color:#fff}
+#play svg{width:22px;height:22px;stroke-width:2.2}
+#next{left:434px;top:420px;width:52px;height:52px;color:#eeeef0}
+#next svg{width:22px;height:22px;stroke-width:2.2}
+.light #title{color:#17191d}
+.light #artist{color:rgba(23,25,29,.6)}
+.light #tcur{color:rgba(23,25,29,.75)}
+.light #ttot{color:rgba(23,25,29,.55)}
+.light #prev,.light #next{color:#2a2c30}
+</style></head><body><div id="stage" style="position:relative;width:800px;height:600px;flex:none">
+<canvas id="c" width="800" height="600"></canvas>
+<div class="ui">
+<div id="disc"></div>
+<div id="title">Midnight Drive</div>
+<div id="artist">GOAT Waves</div>
+<div id="eq"><i></i><i></i><i></i><i></i><i></i></div>
+<div id="tcur">0:00</div>
+<div id="ttot">3:24</div>
+<div id="fill"></div>
+<div id="thumb"></div>
+<button id="seek" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="204" aria-valuenow="0"></button>
+<button id="prev" aria-label="Previous track"><svg viewBox="0 0 22 22"><path d="M6 4v14M17 4l-9 7 9 7z"/></svg></button>
+<button id="play" aria-label="Play" aria-pressed="false"><svg id="ic-play" viewBox="0 0 30 30"><path d="M9 5l15 10-15 10z"/></svg></button>
+<button id="next" aria-label="Next track"><svg viewBox="0 0 22 22"><path d="M16 4v14M5 4l9 7-9 7z"/></svg></button>
+</div>
+</div><script src="/goat-glass/glass-engine.js"></script>
+<script>
+// Glass music player v1 - glass card, spinning disc, working scrubber and transport. Own code, own art.
+const W=800,H=600;
+const cv=document.getElementById('c'), ctx=cv.getContext('2d');
+const sc=document.createElement('canvas'); sc.width=W; sc.height=H;
+const s=sc.getContext('2d');
+
+// ---------- warm vivid backdrop ----------
+const LIGHT=/[?&]light=1/.test(location.search);
+document.body.classList.toggle('light',LIGHT);
+const GT=LIGHT?[244,243,240]:[18,20,26];
+const bgc=document.createElement('canvas'); bgc.width=W; bgc.height=H;
+{
+  const b=bgc.getContext('2d');
+  // base wash: royal dark shine black, or warm leather-wheat light
+  const g=b.createLinearGradient(0,0,0,H);
+  if(LIGHT){ g.addColorStop(0,'#f4f0e8'); g.addColorStop(1,'#e7e1d4'); }
+  else { g.addColorStop(0,'#0b0e15'); g.addColorStop(1,'#05070c'); }
+  b.fillStyle=g; b.fillRect(0,0,W,H);
+  // photographic bokeh, deterministic seed, two depth planes
+  let seed=11; const rnd=()=>{ seed=(seed*16807)%2147483647; return seed/2147483647; };
+  const pal=LIGHT?['196,164,120','150,168,196','214,132,88','128,178,162','216,196,158']
+                 :['255,170,64','64,182,205','96,146,235','235,240,250','58,198,170'];
+  const plane=(n,r0,r1,a0,a1,blur)=>{
+    const t=document.createElement('canvas'); t.width=W; t.height=H;
+    const c=t.getContext('2d');
+    for(let i=0;i<n;i++){
+      const x=rnd()*W, y=rnd()*H, r=r0+rnd()*(r1-r0), col=pal[(rnd()*pal.length)|0];
+      const rg=c.createRadialGradient(x,y,r*0.3,x,y,r);
+      rg.addColorStop(0,'rgba('+col+','+(a0+rnd()*(a1-a0)).toFixed(3)+')');
+      rg.addColorStop(1,'rgba('+col+',0)');
+      c.fillStyle=rg; c.beginPath(); c.arc(x,y,r,0,7); c.fill();
+    }
+    b.filter='blur('+blur+'px)'; b.drawImage(t,0,0); b.filter='none';
+  };
+  plane(11,60,135,LIGHT?0.4:0.2,LIGHT?0.62:0.42,26);   // far plane, soft like a defocused photo
+  plane(6,26,58,LIGHT?0.55:0.38,LIGHT?0.85:0.68,7);     // near plane, crisp enough for the rim bend to show
+  // soft diagonal light band
+  b.save(); b.translate(W/2,H/2); b.rotate(-0.38);
+  const band=LIGHT?'255,255,255':'165,195,240';
+  const lb=b.createLinearGradient(-W,0,W,0);
+  lb.addColorStop(0,'rgba('+band+',0)'); lb.addColorStop(0.5,'rgba('+band+','+(LIGHT?0.3:0.075)+')'); lb.addColorStop(1,'rgba('+band+',0)');
+  b.fillStyle=lb; b.fillRect(-W,-70,W*2,140); b.restore();
+  // vignette + fine grain
+  const v=b.createRadialGradient(W/2,H/2,H*0.35,W/2,H/2,H*0.95);
+  v.addColorStop(0,'rgba(0,0,0,0)'); v.addColorStop(1,LIGHT?'rgba(95,82,60,0.16)':'rgba(0,0,0,0.45)');
+  b.fillStyle=v; b.fillRect(0,0,W,H);
+  b.fillStyle=LIGHT?'rgba(60,50,35,0.05)':'rgba(255,255,255,0.045)';
+  for(let i=0;i<1300;i++){ b.fillRect(rnd()*W,rnd()*H,1,1); }
+}
+
+// ---------- glass: card, transport circles, scrubber track ----------
+const CARD={cx:400,cy:300,hw:270,hh:180,r:30};
+const CAP={et:12,rimPow:2.1,refrRim:40,refrBase:6,fresPow:2.6,fresK:0.10,sp1K:0.9,sp2K:0.5,rimT:110,rimB:42,rimL:40,rimR:50,rimW:1.0,menK:-6,menD0:2,menD1:6,frost:2,frostMix:0.22,tint:[196,200,208],tintMix:0.08,shadowK:0.10,shadowDX:-4,shadowDY:6,shadowBlur:9};
+const STRIP=Object.assign({},CAP,{tint:[128,132,140],tintMix:0.10,refrRim:30,rimT:12,rimL:8,rimR:10,rimB:38,rimW:0.9,sp1K:0.25,sp2K:0.2,fresK:0.02,menK:-16,menD0:1,menD1:3.5,frostMix:0.05,shadowK:0});
+const RBTN=Object.assign({},CAP,{refrRim:34,et:10});
+s.drawImage(bgc,0,0);
+glass4(Object.assign({sdf:sdfRRx(CARD.cx,CARD.cy,CARD.hw,CARD.hh,CARD.r),
+  x0:CARD.cx-CARD.hw-50,y0:CARD.cy-CARD.hh-50,x1:CARD.cx+CARD.hw+50,y1:CARD.cy+CARD.hh+50},CAP));
+glass4(Object.assign({sdf:sdfCirc(340,446,26),x0:296,y0:402,x1:384,y1:490},RBTN));
+glass4(Object.assign({sdf:sdfCirc(460,446,26),x0:416,y0:402,x1:504,y1:490},RBTN));
+glass4(Object.assign({sdf:sdfCirc(400,446,26),x0:356,y0:402,x1:444,y1:490},RBTN));
+glass4(Object.assign({sdf:sdfRRx(400,395,220,7,7),x0:170,y0:375,x1:630,y1:415},STRIP));
+ctx.drawImage(sc,0,0);
+
+// ---------- working transport + scrubber ----------
+(function(){
+  var TOTAL=204, cur=0, playing=false, timer=null;
+  var fill=document.getElementById('fill'), thumb=document.getElementById('thumb'),
+      tcur=document.getElementById('tcur'), play=document.getElementById('play'),
+      disc=document.getElementById('disc'), eq=document.getElementById('eq'),
+      seek=document.getElementById('seek');
+  var bars=eq.querySelectorAll('i');
+  function fmt(t){ t=Math.floor(t); return Math.floor(t/60)+':'+('0'+(t%60)).slice(-2); }
+  function paint(){
+    var p=cur/TOTAL;
+    fill.style.width=(440*p)+'px';
+    thumb.style.left=(170+440*p)+'px';
+    tcur.textContent=fmt(cur);
+    seek.setAttribute('aria-valuenow',Math.round(cur));
+  }
+  function setPlaying(on){
+    playing=on;
+    play.setAttribute('aria-pressed',on);
+    play.setAttribute('aria-label',on?'Pause':'Play');
+    play.innerHTML=on
+      ? '<svg viewBox="0 0 30 30"><path d="M9 5v20M21 5v20" stroke-width="4"/></svg>'
+      : '<svg viewBox="0 0 30 30"><path d="M9 5l15 10-15 10z"/></svg>';
+    disc.style.animationPlayState=on?'running':'paused';
+    for(var i=0;i<bars.length;i++) bars[i].style.animationPlayState=on?'running':'paused';
+    if(on){ timer=setInterval(function(){ cur+=0.25; if(cur>=TOTAL){ cur=0; setPlaying(false); } paint(); },250); }
+    else if(timer){ clearInterval(timer); timer=null; }
+  }
+  play.onclick=function(){ setPlaying(!playing); };
+  document.getElementById('prev').onclick=function(){ cur=0; paint(); };
+  document.getElementById('next').onclick=function(){ cur=TOTAL; paint(); setPlaying(false); };
+  function seekTo(ev){
+    var r=seek.getBoundingClientRect();
+    var x=(ev.clientX-r.left)*(800/r.width);
+    var p=Math.min(1,Math.max(0,(x-10)/440));
+    cur=p*TOTAL; paint();
+  }
+  var dragging=false;
+  seek.addEventListener('pointerdown',function(e){ dragging=true; seek.setPointerCapture(e.pointerId); seekTo(e); });
+  seek.addEventListener('pointermove',function(e){ if(dragging) seekTo(e); });
+  seek.addEventListener('pointerup',function(){ dragging=false; });
+  seek.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){ cur=Math.min(TOTAL,cur+5); paint(); e.preventDefault(); }
+    if(e.key==='ArrowLeft'){ cur=Math.max(0,cur-5); paint(); e.preventDefault(); }
+  });
+  paint();
+})();
+
+window.__draw=function(t){};
+window.__ready=true;
+</script><script>const __st=document.getElementById("stage"),__fit=()=>{const k=Math.min(window.innerWidth/800,window.innerHeight/600,1);__st.style.transform="scale("+k+")";};addEventListener("resize",__fit);__fit();</script></body></html>

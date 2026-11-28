@@ -34,7 +34,7 @@ export default function RootLayout({
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var t=localStorage.getItem("goat-theme")||"leather-black";var r=document.documentElement;r.classList.add("theme-"+t);r.classList.add(t==="goat-light"||t==="glass-frost"?"light":"dark")}catch(e){}`,
+            __html: `try{var t=localStorage.getItem("goat-theme")||"goat-light";var r=document.documentElement;r.classList.add("theme-"+t);r.classList.add(t==="goat-light"||t==="glass-frost"?"light":"dark")}catch(e){}`,
           }}
         />
         <link rel="preconnect" href="https://fonts.googleapis.com" />

@@ -3,11 +3,12 @@
 import React, { useEffect,useState } from "react";
 import { componentsRegistry } from "@/lib/component-registry";
 import { 
-  ChevronRight, ArrowLeft, Terminal, Shield, Sparkles, Check, Copy,
+  ChevronRight, ChevronLeft, Terminal, Shield, Sparkles, Check, Copy,
   Eye, Code, Smartphone, Tablet, Laptop, BookOpen, AlertCircle
 } from "lucide-react";
 import Button from "@/app/components/ui/button";
 import { useRouter } from "next/navigation";
+import { REGISTRY_DEMOS } from "@/components/registry-demos";
 
 export default function ComponentDetailWrapper({ slug }: { slug: string }) {
   const router = useRouter();
@@ -62,12 +63,12 @@ export default function ComponentDetailWrapper({ slug }: { slug: string }) {
             onClick={() => router.push("/components")}
             className="inline-flex items-center gap-1 text-xs font-bold text-muted-foreground hover:text-foreground mb-4"
           >
-            <ArrowLeft className="h-3 w-3" />
-            Registry Overview
+            <ChevronLeft className="h-3 w-3" />
+            All components
           </button>
-          <div className="flex items-center gap-3">
-            <h1 className="text-4xl font-extrabold tracking-tight text-foreground">{matched.name}</h1>
-            <span className="inline-flex items-center rounded-full bg-green-500/10 px-2.5 py-0.5 text-xs font-bold text-green-500 border border-green-500/20">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <h1 className="min-w-0 max-w-full break-words text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">{matched.name}</h1>
+            <span className="inline-flex shrink-0 items-center rounded-full bg-green-500/10 px-2.5 py-0.5 text-xs font-bold text-green-500 border border-green-500/20">
               Stable
             </span>
           </div>
@@ -90,14 +91,14 @@ export default function ComponentDetailWrapper({ slug }: { slug: string }) {
           <div className="bg-secondary/15 rounded-2xl border border-border p-8 flex items-center justify-center min-h-[300px] overflow-hidden">
             <div className={`transition-all duration-300 w-full flex items-center justify-center ${viewportClasses[viewport]}`}>
               <div className="p-8 bg-card border border-border rounded-xl shadow-soft w-full flex justify-center">
-                {mounted&&<matched.component />}
+                {mounted&&(() => { const D = REGISTRY_DEMOS[matched.name] || matched.component; return <D /> })()}
               </div>
             </div>
           </div>
         </div>
 
-        {/* CLI */}
-        <div className="space-y-3">
+        {/* Installation block hidden (copy-paste only, no CLI install). Kept for reference:
+                <div className="space-y-3">
           <h3 className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Installation</h3>
           <div className="flex items-center bg-[#0A0A0A] border border-zinc-850 rounded-xl p-3 shadow-soft">
             <Terminal className="h-4 w-4 text-primary shrink-0 mr-3" />
@@ -107,6 +108,7 @@ export default function ComponentDetailWrapper({ slug }: { slug: string }) {
             </Button>
           </div>
         </div>
+        */}
 
         {/* Source Code */}
         <div className="space-y-4">

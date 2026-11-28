@@ -1,0 +1,306 @@
+/* GOAT UI · Toggles and switches. Theme-token driven, spring motion, reduced-motion aware. */
+
+.tf {
+  --tf-ink: hsl(var(--foreground));
+  --tf-mut: hsl(var(--muted-foreground));
+  --tf-line: hsl(var(--border));
+  --tf-surf: hsl(var(--card));
+  --tf-sunk: hsl(var(--muted));
+  --tf-pri: hsl(var(--primary));
+  --tf-pri-ink: hsl(var(--primary-foreground));
+  --tf-ring: hsl(var(--ring));
+  --tf-on: hsl(var(--primary));
+  --tf-emerald: hsl(160 70% 42%);
+  --tf-amber: hsl(38 92% 55%);
+  --tf-track-off: hsl(var(--muted));
+  --tf-thumb: hsl(var(--card));
+  --tf-shadow-soft: 0 1px 2px hsl(222 47% 11% / 0.08), 0 8px 24px -12px hsl(222 47% 11% / 0.25);
+  box-sizing: border-box;
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  margin-inline: auto;
+  color: var(--tf-ink);
+  font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+.dark .tf {
+  --tf-track-off: hsl(var(--muted));
+  --tf-thumb: hsl(220 15% 96%);
+  --tf-shadow-soft: 0 1px 2px hsl(0 0% 0% / 0.4), 0 8px 24px -12px hsl(0 0% 0% / 0.6);
+}
+.tf *,
+.tf *::before,
+.tf *::after {
+  box-sizing: border-box;
+}
+.tf :focus-visible {
+  outline: 2px solid var(--tf-ring);
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+:where(.tf) button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* demo row shell ------------------------------------------------------ */
+.tf-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 14px 16px;
+  background: var(--tf-surf);
+  border: 1px solid var(--tf-line);
+  border-radius: var(--radius-xl, 16px);
+  box-shadow: var(--tf-shadow-soft);
+}
+.tf-row-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.tf-row-title {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+.tf-row-sub {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--tf-mut);
+}
+@media (max-width: 480px) {
+  .tf-row { padding: 12px 14px; gap: 12px; border-radius: var(--radius-lg, 12px); }
+  .tf-row-title { font-size: 13px; }
+  .tf-row-sub { font-size: 11px; }
+}
+
+/* shared track/thumb --------------------------------------------------- */
+.tf-switch {
+  --w: 52px;
+  --h: 32px;
+  --pad: 3px;
+  position: relative;
+  flex: none;
+  width: var(--w);
+  height: var(--h);
+  border-radius: 999px;
+  background: var(--tf-track-off);
+  border: 1px solid var(--tf-line);
+  transition: background-color 180ms ease, border-color 180ms ease, box-shadow 250ms ease;
+  touch-action: manipulation;
+}
+.tf-switch[data-on="true"] {
+  background: var(--tf-on);
+  border-color: transparent;
+}
+.tf-thumb {
+  position: absolute;
+  top: var(--pad);
+  left: var(--pad);
+  width: calc(var(--h) - var(--pad) * 2 - 2px);
+  height: calc(var(--h) - var(--pad) * 2 - 2px);
+  border-radius: 999px;
+  background: var(--tf-thumb);
+  box-shadow: 0 1px 3px hsl(222 47% 11% / 0.25), 0 1px 1px hsl(222 47% 11% / 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--tf-mut);
+  will-change: transform;
+}
+.tf-switch[data-on="true"] .tf-thumb { color: var(--tf-pri); }
+.tf-switch:active .tf-thumb { transition: none; }
+
+/* IconSwitch / TickCrossSwitch icons */
+.tf-thumb .tf-ic {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* TextSwitch ------------------------------------------------------------ */
+.tf-text-track {
+  --w: 76px;
+  --h: 32px;
+  overflow: hidden;
+}
+.tf-text-track .tf-thumb { z-index: 1; }
+.tf-text-word {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: calc(var(--w) - var(--h));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  transition: color 180ms ease, opacity 180ms ease;
+  pointer-events: none;
+}
+.tf-text-word.on { left: 4px; color: var(--tf-pri-ink); }
+.tf-text-word.off { right: 4px; color: var(--tf-mut); }
+
+/* GlowSwitch ------------------------------------------------------------ */
+.tf-glow[data-on="true"] {
+  box-shadow: 0 0 0 4px hsl(var(--primary) / 0.18), 0 6px 20px -6px hsl(var(--primary) / 0.55);
+}
+
+/* SlideConfirm ---------------------------------------------------------- */
+.tf-slide {
+  --h: 44px;
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  height: var(--h);
+  border-radius: 999px;
+  background: var(--tf-sunk);
+  border: 1px solid var(--tf-line);
+  overflow: hidden;
+  touch-action: none;
+}
+.tf-slide-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--tf-pri);
+  transform-origin: left center;
+  border-radius: inherit;
+}
+.tf-slide-label {
+  z-index: 1;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--tf-ink);
+  pointer-events: none;
+  transition: color 160ms ease;
+}
+.tf-slide[data-done="true"] .tf-slide-label { color: var(--tf-pri-ink); }
+.tf-slide-thumb {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: calc(var(--h) - 8px);
+  height: calc(var(--h) - 8px);
+  border-radius: 999px;
+  background: var(--tf-thumb);
+  box-shadow: 0 1px 4px hsl(222 47% 11% / 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--tf-pri);
+  will-change: transform;
+  z-index: 2;
+}
+.tf-slide[data-done="true"] .tf-slide-thumb { color: var(--tf-pri-ink); background: transparent; box-shadow: none; }
+
+/* TriStateSegment -------------------------------------------------------- */
+.tf-tri {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: 100%;
+  max-width: 300px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--tf-sunk);
+  border: 1px solid var(--tf-line);
+}
+.tf-tri-ind {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc((100% - 6px) / 3);
+  border-radius: 999px;
+  background: var(--tf-surf);
+  box-shadow: var(--tf-shadow-soft);
+  will-change: transform;
+}
+.tf-tri[data-active="2"] .tf-tri-ind { background: var(--tf-pri); }
+.tf-tri-opt {
+  position: relative;
+  z-index: 1;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--tf-mut);
+  border-radius: 999px;
+  transition: color 160ms ease;
+}
+.tf-tri-opt[data-active="true"] { color: var(--tf-ink); }
+.tf-tri[data-active="2"] .tf-tri-opt[data-active="true"] { color: var(--tf-pri-ink); }
+
+/* StatusSwitch ----------------------------------------------------------- */
+.tf-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--tf-mut);
+  flex: none;
+  transition: background-color 180ms ease, box-shadow 250ms ease;
+}
+.tf-status[data-on="true"] .tf-status-dot {
+  background: var(--tf-emerald);
+  box-shadow: 0 0 0 3px hsl(160 70% 42% / 0.2);
+}
+
+/* FavStar particles ------------------------------------------------------ */
+.tf-spark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--tf-amber);
+  pointer-events: none;
+}
+
+/* icon wrapper ----------------------------------------------------------- */
+.tf-ic-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* lab gallery ------------------------------------------------------------ */
+.tfl { padding: 32px 24px 48px; max-width: 1280px; margin: 0 auto; background: hsl(var(--background)); min-height: 100vh; }
+.tfl-head h1 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; color: hsl(var(--foreground)); }
+.tfl-head p { margin-top: 6px; font-size: 13px; color: hsl(var(--muted-foreground)); }
+.tfl-head code { font-size: 12px; background: hsl(var(--muted)); padding: 1px 6px; border-radius: 6px; }
+.tfl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 24px; margin-top: 24px; }
+.tfl-cell { display: flex; flex-direction: column; gap: 10px; }
+.tfl-name { font-size: 12px; color: hsl(var(--muted-foreground)); }
+.tfl-name b { color: hsl(var(--foreground)); font-variant-numeric: tabular-nums; margin-right: 6px; }
+.tfl-stage { min-height: 120px; display: flex; align-items: center; justify-content: center; padding: 20px; border: 1px solid hsl(var(--border)); border-radius: var(--radius-xl, 16px); background: hsl(var(--background)); }
+.tfl-only { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; background: hsl(var(--background)); }
+.tfl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+@media (max-width: 480px) {
+  .tfl { padding: 20px 14px 32px; }
+  .tfl-grid { gap: 16px; margin-top: 16px; }
+  .tfl-stage { padding: 14px; min-height: 100px; }
+}

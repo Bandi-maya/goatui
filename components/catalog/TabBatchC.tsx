@@ -30,7 +30,7 @@ export function KanbanStudy(){
  const picked=tasks.find(t=>t.id===sel);
  const timeline=<div className="kb-gantt"><div className="kb-gantt-days">{kbDays.map(d=><span key={d}>{d}</span>)}</div><div className="kb-gantt-body"><i className="kb-today" style={{left:'38%'}}><b>Today</b></i>{tasks.filter(vis).map(t=><button key={t.id} className="kb-bar" data-c={t.col} data-sel={sel===t.id} style={{left:`${t.start/7*100}%`,width:`${t.len/7*100}%`}} onClick={()=>setSel(t.id)} aria-pressed={sel===t.id}><span>{t.id}</span>{t.title}</button>)}</div>{picked&&<p className="kb-gantt-detail"><b>{picked.id}</b> {picked.title} · Owner {picked.who} · {kbDays[picked.start]}–{kbDays[Math.min(6,picked.start+picked.len-1)]}</p>}</div>;
  return <section className="tbc-study tbc-kanban" aria-label="Kanban project tabs study">
-  <div className="kb-top"><b className="kb-logo"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="#4772bd" strokeWidth="2.2"/><path d="M8 1.4 A6.6 6.6 0 0 1 14.6 8 L8 8 Z" fill="#4772bd"/></svg>Cadence</b><span className="kb-search">⌕ Search tasks</span><span className="tbc-av" data-p="JL">JL</span></div>
+  <div className="kb-top"><b className="kb-logo"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="#4774bd" strokeWidth="2.2"/><path d="M8 1.4 A6.6 6.6 0 0 1 14.6 8 L8 8 Z" fill="#4774bd"/></svg>Cadence</b><span className="kb-search">⌕ Search tasks</span><span className="tbc-av" data-p="JL">JL</span></div>
   <div className="kb-head"><div><h2>Mobile board <span>Sprint 12</span></h2><p>Nov 16 – Nov 27 · 6 tasks · 3 people</p></div><button className="kb-filter" aria-pressed={mine} onClick={()=>setMine(v=>!v)}>{mine?'✓ Assigned to me':'Assigned to me'}</button></div>
   <PremiumTabs label="Sprint views" items={[{id:'board',label:'Board',content:board},{id:'list',label:'List',content:list},{id:'timeline',label:'Timeline',content:timeline}]}/>
  </section>;
@@ -59,7 +59,7 @@ export function AnalyticsStudy(){
  const events=<div className="an-events"><button className="an-sort" onClick={()=>setSort(v=>v?0:1)}>Sort: {sort?'name':'count'} ⇅</button>{evs.map(([name,count])=><div className="an-ev" key={name as string}><span className="an-ev-name">{(name as string).replace('_',' ')}</span><span className="an-ev-track"><i style={{width:`${(count as number)/maxEv*100}%`}}/></span><b>{fmt(count as number)}</b></div>)}</div>;
  const fun=<div className="an-funnel">{d.fun.map(([label,v],i)=>{const pct=Math.round((v as number)/(d.fun[0][1] as number)*100);const prev=i?Math.round((v as number)/(d.fun[i-1][1] as number)*100):100;return <button className="an-step" data-on={step===i} key={label as string} onClick={()=>setStep(i)} aria-pressed={step===i}><span className="an-step-fill" style={{width:`${pct}%`}}/><span className="an-step-row"><b>{label}</b><span>{fmt(v as number)} · {i?`${prev}% of previous`:'100%'}</span></span></button>;})}</div>;
  return <section className="tbc-study tbc-analytics" aria-label="Analytics dashboard tabs study">
-  <div className="an-top"><b className="an-logo"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.8" fill="none" stroke="#31599f" strokeWidth="2"/><path d="M8 8 L8 1.2 A6.8 6.8 0 0 1 14.8 8 Z" fill="#d4713a"/></svg>Lantern</b><button className="an-site" onClick={()=>setSite(v=>v?0:1)}>{['northstudio.shop','fableandfirn.com'][site]} ⌄</button><div className="an-ranges" role="group" aria-label="Date range">{anRanges.map((r,i)=><button key={r} aria-pressed={range===i} onClick={()=>setRange(i)}>{r}</button>)}</div></div>
+  <div className="an-top"><b className="an-logo"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.8" fill="none" stroke="#315b9f" strokeWidth="2"/><path d="M8 8 L8 1.2 A6.8 6.8 0 0 1 14.8 8 Z" fill="#d4713a"/></svg>Lantern</b><button className="an-site" onClick={()=>setSite(v=>v?0:1)}>{['northstudio.shop','fableandfirn.com'][site]} ⌄</button><div className="an-ranges" role="group" aria-label="Date range">{anRanges.map((r,i)=><button key={r} aria-pressed={range===i} onClick={()=>setRange(i)}>{r}</button>)}</div></div>
   <div className="an-kpis">{kpis.map(([k,v],i)=><div className="an-kpi" key={k}><span>{k}</span><b>{v}</b><i data-up={!d.d[i].startsWith('−')}>{d.d[i]}</i></div>)}</div>
   <div className="an-card"><PremiumTabs label="Analytics reports" items={[{id:'visitors',label:'Visitors',content:visitors},{id:'events',label:'Events',content:events},{id:'conversions',label:'Conversions',content:fun}]}/></div>
  </section>;
@@ -129,7 +129,7 @@ export function DeliveryStudy(){
 }
 
 /* ---------- 6. Onboarding (Juniper) ---------- */
-const obColors=['#7a5c3e','#3e6b5a','#45608f','#8a4a52'];
+const obColors=['#7a5c3e','#3e6b5a','#4e6386','#8a4a52'];
 export function OnboardingStudy(){
  const[name,setName]=useState('');
  const[role,setRole]=useState('Designer');

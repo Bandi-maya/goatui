@@ -43,7 +43,7 @@ const AnalyticsCard = React.forwardRef<HTMLDivElement, AnalyticsCardProps>((
               content={({ active, payload }) => {
                 if (active && payload && payload.length) {
                   return (
-                    <div className="rounded-lg border border-[var(--border)] bg-[var(--popover)] p-1.5 shadow-md text-[10px] font-bold text-[var(--foreground)]">
+                    <div className="rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--popover))] p-1.5 shadow-md text-[10px] font-bold text-[hsl(var(--foreground))]">
                       {payload[0].value}
                     </div>
                   );
@@ -65,7 +65,7 @@ const AnalyticsCard = React.forwardRef<HTMLDivElement, AnalyticsCardProps>((
               content={({ active, payload }) => {
                 if (active && payload && payload.length) {
                   return (
-                    <div className="rounded-lg border border-[var(--border)] bg-[var(--popover)] p-1.5 shadow-md text-[10px] font-bold text-[var(--foreground)]">
+                    <div className="rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--popover))] p-1.5 shadow-md text-[10px] font-bold text-[hsl(var(--foreground))]">
                       {payload[0].value}
                     </div>
                   );
@@ -100,7 +100,7 @@ const AnalyticsCard = React.forwardRef<HTMLDivElement, AnalyticsCardProps>((
             content={({ active, payload }) => {
               if (active && payload && payload.length) {
                 return (
-                  <div className="rounded-lg border border-[var(--border)] bg-[var(--popover)] p-1.5 shadow-md text-[10px] font-bold text-[var(--foreground)]">
+                  <div className="rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--popover))] p-1.5 shadow-md text-[10px] font-bold text-[hsl(var(--foreground))]">
                     {payload[0].value}
                   </div>
                 );
@@ -125,7 +125,7 @@ const AnalyticsCard = React.forwardRef<HTMLDivElement, AnalyticsCardProps>((
     <div
       ref={ref}
       className={clsx(
-        "rounded-2xl border border-[var(--border)] bg-[var(--popover)] p-5 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between h-[180px] w-full text-left overflow-hidden",
+        "rounded-2xl border border-[hsl(var(--border))] bg-[hsl(var(--popover))] p-5 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between h-[180px] w-full text-left overflow-hidden",
         className
       )}
       style={{
@@ -155,7 +155,7 @@ const AnalyticsCard = React.forwardRef<HTMLDivElement, AnalyticsCardProps>((
         </div>
 
         <div className="mt-2 flex items-baseline gap-2">
-          <span className="text-2xl font-bold tracking-tight text-[var(--foreground)]">
+          <span className="text-2xl font-bold tracking-tight text-[hsl(var(--foreground))]">
             {value}
           </span>
           {description && (
@@ -176,4 +176,9 @@ const AnalyticsCard = React.forwardRef<HTMLDivElement, AnalyticsCardProps>((
 AnalyticsCard.displayName = "AnalyticsCard"
 
 export { AnalyticsCard }
-export default AnalyticsCard
+
+const DEMO_SERIES = [{ value: 12 }, { value: 18 }, { value: 15 }, { value: 24 }, { value: 21 }, { value: 30 }, { value: 36 }]
+function AnalyticsCardDemo(props: any) {
+  return <AnalyticsCard className="w-full max-w-sm" title="Revenue" value="$48,200" trend="+12.4%" trendType="positive" description="vs last month" chartData={DEMO_SERIES} chartType="area" {...props} />
+}
+export default AnalyticsCardDemo

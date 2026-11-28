@@ -367,7 +367,7 @@ export function NavFlowV01() {
               <motion.span
                 className="nf-v01-disc"
                 animate={k === i ? { scale: [1, 1.14, 1] } : { scale: 1 }}
-                transition={instant ?? bouncy}
+                transition={instant ?? { duration: 0.28, ease: [0.23, 1, 0.32, 1] }}
                 key={k === i ? `on-${i}` : `off-${k}`}
               >
                 {k < i ? I.check : <b>{k + 1}</b>}
@@ -1549,7 +1549,7 @@ export function NavFlowV20() {
                 aria-current={k === at ? "page" : undefined}
                 onClick={() => setAt(k)}
                 animate={k === at && !instant ? { y: [0, -7, 0] } : { y: 0 }}
-                transition={k === at && !instant ? { ...bouncy, delay: 0.1 } : gentle}
+                transition={k === at && !instant ? { duration: 0.32, ease: [0.23, 1, 0.32, 1], delay: 0.1 } : gentle}
                 key={`s${k}-${k === at}`}
               >
                 <span className="nf-v20-pin">{t.icon}</span>

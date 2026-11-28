@@ -102,7 +102,7 @@ const Sheet = ({
             exit="exit"
             transition={{ type: "spring", stiffness: 380, damping: 30 }}
             className={clsx(
-              "fixed z-50 flex flex-col gap-4 bg-[var(--popover)] p-6 shadow-2xl border-[var(--border)] focus:outline-none overflow-y-auto text-left",
+              "fixed z-50 flex flex-col gap-4 bg-[hsl(var(--popover))] p-6 shadow-2xl border-[hsl(var(--border))] focus:outline-none overflow-y-auto text-left",
               positionClasses[side] || positionClasses.right,
               className
             )}
@@ -137,7 +137,7 @@ const Sheet = ({
             {(title || description) && (
               <div className="flex flex-col gap-1 pr-6 select-none">
                 {title && (
-                  <h2 id="sheet-title" className="text-lg font-semibold tracking-tight text-[var(--foreground)]">
+                  <h2 id="sheet-title" className="text-lg font-semibold tracking-tight text-[hsl(var(--foreground))]">
                     {title}
                   </h2>
                 )}

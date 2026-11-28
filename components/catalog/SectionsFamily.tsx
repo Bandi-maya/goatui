@@ -155,7 +155,7 @@ export function MagneticHero() {
 /* v02 — Orbit ring with drag inertia */
 const ORBIT = [
   ["Ada", "Design Eng", "#f97316"], ["Linus", "Platform", "#22d3ee"], ["Grace", "Compilers", "#a3e635"], ["Dan", "Motion", "#60a5fa"],
-  ["Mae", "Research", "#facc15"], ["Ken", "Infra", "#84adf5"], ["Ivy", "Brand", "#34d399"], ["Raj", "Growth", "#fb7185"],
+  ["Mae", "Research", "#facc15"], ["Ken", "Infra", "#81aff8"], ["Ivy", "Brand", "#34d399"], ["Raj", "Growth", "#fb7185"],
 ];
 export function OrbitHero() {
   const ok = useMotionOK();
@@ -177,6 +177,7 @@ export function OrbitHero() {
       rot.set(rot.get() + vel.current * dt);
     }
   });
+  const [joined, setJoined] = React.useState(false);
   const step = (d: number) => {
     if (!ok) rot.set(rot.get() + d * 45); else vel.current += d * 0.35;
   };
@@ -187,7 +188,7 @@ export function OrbitHero() {
           <p className="gs-eyebrow"><Users size={14} aria-hidden="true" /> 12,480 teams</p>
           <h2 className="gs-h">A crew that never stops orbiting your product.</h2>
           <p className="gs-sub">Drag the ring, flick it, let it coast. Focus it and use the arrow keys.</p>
-          <div className="gs-row"><Btn>Join the orbit <ArrowRight size={16} aria-hidden="true" /></Btn></div>
+          <div className="gs-row"><Btn onClick={() => { setJoined(true); step(4) }}>{joined ? "You are in the orbit" : "Join the orbit"} <ArrowRight size={16} aria-hidden="true" /></Btn></div>
         </div>
         <div
           ref={ringRef}
@@ -362,7 +363,7 @@ export function CommandHero() {
 /* v06 — Draggable stickers */
 const STICKERS = [
   ["Ship it", 6, 8, -8, "#facc15"], ["Spring", 72, 8, 6, "#60a5fa"], ["No lock-in", 4, 80, 5, "#34d399"],
-  ["Tiny", 78, 78, -6, "#60a5fa"], ["A11y", 32, 86, 4, "#fb923c"], ["Free", 56, 88, -4, "#b9d0f9"], ["Copy me", 40, 2, 3, "#f87171"],
+  ["Tiny", 78, 78, -6, "#60a5fa"], ["A11y", 32, 86, 4, "#fb923c"], ["Free", 56, 88, -4, "#b5d1fd"], ["Copy me", 40, 2, 3, "#f87171"],
 ] as const;
 function Sticker({ label, left, top, rot, color }: { label: string; left: number; top: number; rot: number; color: string }) {
   const x = useMotionValue(0), y = useMotionValue(0);
@@ -557,7 +558,7 @@ export function RippleHero() {
           const d = Math.hypot((cx - o.x) * 2, cy - o.y);
           return (
             <i key={k}>
-              <motion.b key={o.n} initial={false}
+              <motion.b key={o.n} initial={{ scale: 1, opacity: 0.3 }}
                 animate={ok && o.n ? { scale: [1, 2.6, 1], opacity: [0.3, 1, 0.3] } : { scale: 1, opacity: 0.3 }}
                 transition={{ duration: 0.9, delay: d * 0.38, ease: "easeOut" }} />
             </i>
@@ -814,7 +815,7 @@ export function UsagePricing() {
 function LitCard({ p }: { p: (typeof PLANS)[number] }) {
   const mx = useMotionValue(-200), my = useMotionValue(-200);
   const bg = useMotionTemplate`radial-gradient(180px circle at ${mx}px ${my}px, var(--ac), transparent 70%)`;
-  const fill = useMotionTemplate`radial-gradient(240px circle at ${mx}px ${my}px, rgba(244,114,182,.16), transparent 70%)`;
+  const fill = useMotionTemplate`radial-gradient(240px circle at ${mx}px ${my}px, rgba(114, 164, 244,.16), transparent 70%)`;
   const hot = "hot" in p;
   return (
     <motion.article className="gs-lit" style={{ background: bg }}

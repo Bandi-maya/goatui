@@ -1,0 +1,70 @@
+/* GlassCodeFamily - canvas glass4 conversion: the engine paints the backdrop, cap
+   panels and the capSel active-result lens; the DOM overlay holds the content.
+   Responsive from the start: tighter padding/gaps and scaled type under 480px.
+   Theme variables only. */
+.gcx-stage-code{width:440px;max-width:100%}
+.gcx-stage-results{width:420px;max-width:100%}
+.gcx-stage-empty{width:380px;max-width:100%}
+
+.gcx-code{position:absolute;inset:6px;display:flex;flex-direction:column}
+.gcx-code-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 14px;border-bottom:1px solid hsl(var(--border)/.6)}
+.gcx-code-file{font-weight:600;font-size:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  color:hsl(var(--muted-foreground))}
+.gcx-copy{display:inline-flex;align-items:center;gap:6px;margin:0;padding:5px 11px;border-radius:999px;
+  border:1px solid hsl(var(--foreground)/.14);background:hsl(var(--muted)/.5);
+  font:inherit;font-weight:600;font-size:11.5px;cursor:pointer;
+  color:hsl(var(--muted-foreground));
+  transition:transform 100ms ease-out,color .15s ease-out,background .15s ease-out}
+.gcx-copy:hover{color:hsl(var(--foreground));background:hsl(var(--muted)/.8)}
+.gcx-copy:active{transform:scale(.95)}
+.gcx-copy:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:2px}
+.gcx-copy svg{width:11px;height:11px;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.gcx-code pre{margin:0;padding:16px;overflow-x:auto;flex:1}
+.gcx-code code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.65;
+  color:hsl(var(--foreground))}
+
+.gcx-results{position:absolute;inset:6px;display:flex;flex-direction:column;gap:4px;padding:8px}
+.gcx-query{display:flex;align-items:center;gap:9px;padding:10px 12px;margin-bottom:4px;
+  font-size:13.5px;color:hsl(var(--foreground));
+  border-bottom:1px solid hsl(var(--border)/.6)}
+.gcx-query svg{width:14px;height:14px;stroke:hsl(var(--muted-foreground));stroke-width:1.8;stroke-linecap:round}
+.gcx-result{display:flex;flex-direction:column;gap:2px;margin:0;padding:10px 12px;border-radius:12px;text-align:left;cursor:pointer;
+  background:none;border:0;font:inherit;
+  transition:background .12s ease-out}
+.gcx-result:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:-2px}
+.gcx-result strong{font-weight:600;font-size:13.5px;color:hsl(var(--foreground))}
+.gcx-result-meta{font-size:12px;color:hsl(var(--muted-foreground));
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gcx-result-meta code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px}
+
+.gcx-empty{position:absolute;inset:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  padding:24px;text-align:center}
+.gcx-empty-ic{width:52px;height:52px;border-radius:18px;display:grid;place-items:center;
+  color:hsl(var(--primary));background:hsl(var(--primary)/.1);border:1px solid hsl(var(--primary)/.25)}
+.gcx-empty-ic svg{width:24px;height:24px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.gcx-empty strong{font-weight:700;font-size:15px;color:hsl(var(--foreground))}
+.gcx-empty p{margin:0;font-size:13px;line-height:1.55;color:hsl(var(--muted-foreground))}
+.gcx-empty-btn{margin:6px 0 0;padding:10px 20px;border-radius:12px;border:0;font:inherit;font-weight:700;font-size:13px;cursor:pointer;
+  color:hsl(var(--primary-foreground));background:hsl(var(--primary));
+  transition:transform 100ms ease-out,filter .15s ease-out}
+.gcx-empty-btn:hover{filter:brightness(1.08)}
+.gcx-empty-btn:active{transform:scale(.97)}
+.gcx-empty-btn:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:2px}
+
+@media (max-width:479px){
+  .gcx-code-bar{padding:8px 12px}
+  .gcx-code pre{padding:12px}
+  .gcx-code code{font-size:11.5px}
+  .gcx-results{padding:6px;gap:3px}
+  .gcx-query{padding:8px 10px;font-size:12.5px}
+  .gcx-result{padding:8px 10px}
+  .gcx-result strong{font-size:12.5px}
+  .gcx-result-meta{font-size:11px}
+  .gcx-empty{padding:16px;gap:6px}
+  .gcx-empty-ic{width:44px;height:44px;border-radius:14px}
+  .gcx-empty-ic svg{width:20px;height:20px}
+  .gcx-empty strong{font-size:14px}
+  .gcx-empty p{font-size:12px}
+  .gcx-empty-btn{padding:9px 16px;font-size:12.5px}
+}

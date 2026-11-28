@@ -29,7 +29,9 @@ export function WhenVisible({ children, className, style }: { children: React.Re
   useEffect(() => {
     const el = ref.current
     if (!el) return
-    const io = new IntersectionObserver((e) => { if (e[0].isIntersecting) { setOn(true); io.disconnect() } }, { rootMargin: "300px" })
+    if (typeof IntersectionObserver === "undefined") { setOn(true); return }
+    // Mount once and keep it mounted: unmounting on scroll-away emptied the stage and dropped demo state.
+    const io = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { setOn(true); io.disconnect() } }, { rootMargin: "500px" })
     io.observe(el)
     return () => io.disconnect()
   }, [])

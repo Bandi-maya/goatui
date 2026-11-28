@@ -9,8 +9,8 @@ export interface TooltipProps extends Omit<React.HTMLAttributes<HTMLDivElement>,
 }
 
 function Tooltip({
-  content,
-  children,
+  content = "Helpful hint",
+  children = <button type="button" className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] px-4 py-2 text-sm font-semibold text-[hsl(var(--foreground))] transition-transform duration-150 ease-out active:scale-[0.97]">Hover or focus me</button>,
   side = "top",
   className,
   ...props

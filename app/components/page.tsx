@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useEffect, useMemo, useState } from "react"
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import Link from "next/link"
 import { Search, Sun, Moon, Menu, X } from "lucide-react"
 import { componentsRegistry } from "@/lib/component-registry"
@@ -27,20 +27,47 @@ const blockFiles = ["404-1","banner-1","billing-page-1","blog-cards-1","checkout
 const pretty = (s: string) => s.replace(/([a-z0-9])([A-Z])/g, "$1 $2").replace(/-/g, " ").replace(/\b1$/, "").trim().replace(/^\w/, (c) => c.toUpperCase())
 // Families whose pieces are big get a smaller scale in grid thumbnails.
 // Stages follow the theme: card surface and foreground ink from the active theme. Button designs keep their warm paper stage in light mode.
-const STAGE_BG: Record<string, string> = { ButtonFamily: "var(--stage-btn)", NavbarFamily: "var(--stage-nav)" }
+const STAGE_BG: Record<string, string> = { ButtonFamily: "hsl(var(--muted))", NavbarFamily: "var(--stage-nav)" }
 const FULL = new Set(["SectionsFamily", "ModalFamily", "NavbarFamily", "NavFlowFamily", "TableFamily", "TabBatchA", "TabBatchB", "TabBatchC", "TabBatchD", "AccordionFamily"])
 const BIG = new Set(["SectionsFamily", "NavbarFamily", "TableFamily", "ChartFamily", "CardFamily", "NavFlowFamily", "DataDisplayFamily"])
 const UP: Record<string, number> = { ModalFamily: 1.15, ButtonFamily: 1.1, FormsFamily: 0.9, MenuFamily: 1, InputFamily: 0.9, AccordionFamily: 0.9 }
 
+const EXT = process.env.NODE_ENV === "production" ? "" : ".html" // prod serves extensionless; dev needs the suffix
 const bsrc = (it: Item) => (String(it.ref).startsWith("/") ? it.ref : `/goat-blocks/${it.ref}`)
 const bw = (it: Item) => (it.category === EXTRA ? (/inline-edit|rolling-countdown/.test(String(it.ref)) ? 400 : 640) : 1280)
 const bh = (it: Item) => (it.category === EXTRA ? 260 : 800)
+
+const CardGrid = React.memo(function CardGrid({ list, open }: { list: Item[]; open: (i: Item) => void }) {
+  return (
+    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+      {list.map((it) => (
+            <div key={it.key} role="button" tabIndex={0} onClick={() => open(it)} onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); open(it) } }} className="group flex cursor-pointer flex-col overflow-hidden rounded-xl border border-border bg-card text-left transition-all duration-300 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10">
+              <div className={`relative w-full overflow-hidden border-b border-border bg-muted/30 ${it.family === "ModalFamily" ? "h-56" : "h-44"}`}>
+                <Thumb it={it} />
+                <div className="absolute inset-0 flex items-end bg-gradient-to-t from-background/80 via-transparent to-transparent p-3 opacity-0 transition-opacity duration-200 group-hover:opacity-100"><span className="rounded-md bg-foreground px-3 py-1.5 text-xs font-semibold text-background">Open</span></div>
+              </div>
+              <div className="flex w-full items-center gap-3 p-4">
+                <div className="min-w-0"><h3 className="truncate font-semibold leading-tight">{((it as any).title || pretty(it.name))}</h3><p className="truncate text-xs text-muted-foreground">{it.blurb}</p></div>
+                <span className="ml-auto shrink-0 rounded-full bg-muted px-2 py-0.5 text-[10px] font-medium text-muted-foreground">{it.category}</span>
+              </div>
+            </div>
+      ))}
+    </div>
+  )
+})
+
+function SearchBox({ value, onChange, placeholder }: { value: string; onChange: (v: string) => void; placeholder: string }) {
+  const [v, setV] = useState(value)
+  useEffect(() => { if (value === "" ) setV("") }, [value])
+  useEffect(() => { const t = window.setTimeout(() => onChange(v), 150); return () => window.clearTimeout(t) }, [v, onChange])
+  return <input value={v} onChange={(e) => setV(e.target.value)} placeholder={placeholder} className="w-full rounded-lg border border-border bg-background py-2 pl-10 pr-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50" />
+}
 
 function Thumb({ it }: { it: Item }) {
   if (it.kind === "prim") {
     return <div className="flex h-full items-center justify-center p-4 pointer-events-none select-none">{renderComponentDemo(it.ref.component, it.name, "default")}</div>
   }
-  if (it.kind === "glass") return <ScaledFrame src={`/goat-glass/${it.ref.id}`} title={it.name} w={800} h={600} interactive={false} lazy />
+  if (it.kind === "glass") return <ScaledFrame src={`/goat-glass/${it.ref.id}${EXT}`} title={it.name} w={800} h={600} interactive={false} lazy />
   if (it.kind === "block" && it.category === EXTRA) return <WhenVisible className="flex h-full w-full items-center bg-white"><div className="w-full"><ScaledFrame src={bsrc(it)} title={it.name} w={bw(it)} h={bh(it)} interactive={false} maxScale={1} /></div></WhenVisible>
   if (it.kind === "block") return <WhenVisible className="h-full"><ScaledFrame src={bsrc(it)} title={it.name} w={bw(it)} h={bh(it)} interactive={false} maxScale={it.category === EXTRA ? 1 : 0.3} /></WhenVisible>
   if (it.family === "ModalFamily") return <WhenVisible className="h-full overflow-hidden"><ModalThumb it={it} /></WhenVisible>
@@ -145,7 +172,7 @@ function FitStage({ it, base }: { it: Item; base: number }) {
   }, [base])
   const d = useCenterShift(outer, inner, `${k}|${w}`)
   return (
-    <div ref={outer} style={{ background: STAGE_BG[it.family!] || "hsl(var(--card))", color: STAGE_BG[it.family!] ? "var(--stage-fg)" : "hsl(var(--foreground))" }} className="pointer-events-none relative h-full select-none overflow-hidden">
+    <div ref={outer} style={{ background: STAGE_BG[it.family!] || "hsl(var(--card))", color: it.family === "NavbarFamily" ? "var(--stage-fg)" : "hsl(var(--foreground))" }} className="pointer-events-none relative h-full select-none overflow-hidden">
       <div style={{ position: "absolute", inset: 0, transform: `translate(${d.x}px,${d.y}px)` }}>
         <div ref={inner} style={{ position: "absolute", left: "50%", top: "50%", width: w || `${100 / base}%`, transform: `translate(-50%,-50%) scale(${k})`, transformOrigin: "center" }} className="flex justify-center [contain:layout]">
           <div className={`flex w-full justify-center ${FULL.has(it.family!) ? "[&>*]:w-full" : ""}`}><LiveFamily family={it.family!} name={it.name} /></div>
@@ -187,7 +214,7 @@ function useSource(it: Item | null) {
         })
         .catch(() => done([{ name: "source.tsx", code: "// source unavailable" }]))
     } else if (it.kind === "glass") {
-      Promise.all([`/goat-glass/${it.ref.id}`, "/goat-glass/glass-engine.js"].map((u) => fetch(u).then((r) => r.text())))
+      Promise.all([`/goat-glass/${it.ref.id}${EXT}`, "/goat-glass/glass-engine.js"].map((u) => fetch(u).then((r) => r.text())))
         .then(([h, e]) => done([htmlToReact(String(it.ref.id), h.replace(/<script src="\/goat-glass\/glass-engine\.js"><\/script>/, () => "<script>" + e + "<\/script>"), 800, 600)]))
         .catch(() => {})
     } else {
@@ -199,19 +226,30 @@ function useSource(it: Item | null) {
 }
 
 export default function ComponentsExplorer() {
-  const { theme, setTheme } = useTheme()
+  const { theme, toggleTheme } = useTheme()
   const isLight = theme === "goat-light" || theme === "glass-frost"
   const [sidebarOpen, setSidebarOpen] = useState(false)
+  const [narrow, setNarrow] = useState(false)
+  useEffect(() => { const mq = window.matchMedia("(max-width: 1023px)"); const f = () => setNarrow(mq.matches); f(); mq.addEventListener("change", f); return () => mq.removeEventListener("change", f) }, [])
   const [q, setQ] = useState("")
+  const dq = q
   const [cat, setCat] = useState("All")
   const [sel, setSel] = useState<Item | null>(null)
   const [shown, setShown] = useState(60)
+  const moreRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const el = moreRef.current
+    if (!el || typeof IntersectionObserver === "undefined") return
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) setShown((n) => n + 60) }, { rootMargin: "800px 0px" })
+    io.observe(el)
+    return () => io.disconnect()
+  })
 
   const items = useMemo<Item[]>(() => {
     const prim: Item[] = componentsRegistry.map((c: any) => ({ key: `prim.${c.name}`, kind: "prim", name: c.name, category: PRIM, blurb: entryFor(c.name).blurb, ref: c }))
-    const cats: Item[] = catalogItems.map((c) => ({ key: c.id, kind: "cat", name: c.name, category: c.category, family: c.family, blurb: pretty(c.name) + " · " + c.category }))
+    const cats: Item[] = catalogItems.map((c) => ({ key: c.id, kind: "cat", name: c.name, title: (c as any).label, category: c.category, family: c.family, blurb: (c as any).label ? `${(c as any).label} · ${(c as any).kind}` : pretty(c.name) + " · " + c.category }))
     const gl: Item[] = glassItems.map((g) => ({ key: `glass.${g.id}`, kind: "glass", name: g.name, category: GLASS, blurb: g.blurb, ref: g }))
-    const bl: Item[] = blockFiles.map((f) => ({ key: `block.${f}`, kind: "block", name: pretty(f.replace(/\.html$/, "")), category: BLOCKS, blurb: "Full page block", ref: `${f}` }))
+    const bl: Item[] = blockFiles.map((f) => ({ key: `block.${f}`, kind: "block", name: pretty(f.replace(/\.html$/, "")), category: BLOCKS, blurb: "Full page block", ref: `${f}${EXT}` }))
     const ex: Item[] = [["inline-edit", "Inline edit", "Click to edit text, Enter saves, Esc cancels."], ["rolling-countdown", "Rolling countdown", "Digits roll like a counter, with pause and resume."], ["scrolling-strip", "Scrolling strip", "Endless marquee strip."], ["overlay-scrollbar", "Overlay scrollbar", "Scroll area with a thin overlay scrollbar."], ["floating-panel", "Floating panel", "Draggable, resizable panel with minimize and close."]].map(([f, n, b]) => ({ key: `extra.${f}`, kind: "block", name: n, category: EXTRA, blurb: b, ref: `/goat-extras/${f}` }))
     return [...gl, ...ex, ...cats, ...prim, ...bl]
   }, [])
@@ -223,11 +261,12 @@ export default function ComponentsExplorer() {
   }, [items])
 
   const filtered = useMemo(() => {
-    const s = q.toLowerCase()
-    return items.filter((i) => (cat === "All" || i.category === cat) && (!s || i.name.toLowerCase().includes(s) || pretty(i.name).toLowerCase().includes(s) || i.category.toLowerCase().includes(s)))
-  }, [items, q, cat])
+    const s = dq.trim().toLowerCase()
+    return items.filter((i) => (cat === "All" || s || i.category === cat) && (!s || i.name.toLowerCase().includes(s) || pretty(i.name).toLowerCase().includes(s) || i.category.toLowerCase().includes(s)))
+  }, [items, dq, cat])
 
-  useEffect(() => setShown(60), [q, cat])
+  const visible = useMemo(() => (cat === GLASS ? filtered : filtered.slice(0, shown)), [filtered, shown, cat])
+  useEffect(() => setShown(60), [dq, cat])
   useEffect(() => {
     const sync = () => {
       const h = decodeURIComponent(window.location.hash.replace("#", ""))
@@ -253,6 +292,9 @@ export default function ComponentsExplorer() {
     }
     window.scrollTo?.(0, 0)
   }
+  const openRef = useRef(open)
+  openRef.current = open
+  const openStable = useCallback((i: Item) => openRef.current(i), [])
   const files = useSource(sel)
   const [variant, setVariant] = useState("default")
   useEffect(() => setVariant("default"), [sel])
@@ -273,14 +315,14 @@ export default function ComponentsExplorer() {
   const preview = (it: Item): { node: React.ReactNode; fill?: boolean } => {
     if (it.kind === "prim") return { node: renderComponentDemo(it.ref.component, it.name, variant) }
     if (it.kind === "cat") return { node: <DetailStage it={it} /> }
-    if (it.kind === "glass") return { node: <div className="mx-auto w-full max-w-[800px] overflow-hidden rounded-xl border border-border"><ScaledFrame src={`/goat-glass/${it.ref.id}`} title={it.name} w={800} h={600} /></div>, fill: true }
+    if (it.kind === "glass") return { node: <div className="mx-auto w-full max-w-[800px] overflow-hidden rounded-xl border border-border"><ScaledFrame src={`/goat-glass/${it.ref.id}${EXT}`} title={it.name} w={800} h={600} /></div>, fill: true }
     return it.category === EXTRA ? { node: <div className="w-full overflow-hidden rounded-xl border border-border bg-white"><ScaledFrame src={bsrc(it)} title={it.name} w={bw(it)} h={300} maxScale={1.6} /></div>, fill: true } : { node: <ScaledFrame src={bsrc(it)} title={it.name} w={1280} h={800} />, fill: true }
   }
 
   return (
     <div className="flex h-[100dvh] overflow-hidden bg-background text-foreground">
       <div onClick={() => setSidebarOpen(false)} className={`liq-backdrop fixed inset-0 z-40 bg-black/60 lg:hidden ${sidebarOpen ? "is-open" : "pointer-events-none"}`} />
-      <aside className={`liq-drawer fixed inset-y-0 left-0 z-50 flex w-[280px] max-w-[85vw] flex-col border-r border-border bg-card lg:static lg:z-auto lg:translate-x-0 ${sidebarOpen ? "is-open" : ""}`}>
+      <aside aria-hidden={narrow && !sidebarOpen ? true : undefined} {...(narrow && !sidebarOpen ? { inert: true } : {})} className={`liq-drawer fixed inset-y-0 left-0 z-50 flex w-[280px] max-w-[85vw] flex-col border-r border-border bg-card lg:static lg:z-auto lg:translate-x-0 ${sidebarOpen ? "is-open" : ""}`}>
         <div className="relative border-b border-border p-6">
           <Link href="/" className="flex items-center gap-3" aria-label="Back to home">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-neutral-950"><img src="/goat-red/assets/goat-logo.png" alt="" className="h-6 w-6 object-contain" /></div>
@@ -291,7 +333,7 @@ export default function ComponentsExplorer() {
         <div className="p-4">
           <div className="relative">
             <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Search ${items.length} components...`} className="w-full rounded-lg border border-border bg-background py-2 pl-10 pr-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50" />
+            <SearchBox value={q} onChange={setQ} placeholder={`Search ${items.length} components...`} />
           </div>
         </div>
         <div className="flex-1 overflow-y-auto px-4 pb-4">
@@ -306,7 +348,7 @@ export default function ComponentsExplorer() {
           })}
         </div>
         <div className="space-y-2 border-t border-border p-4">
-          <button onClick={() => setTheme(isLight ? "leather-black" : "goat-light")} className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-muted">
+          <button onClick={toggleTheme} className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-muted">
             {!isLight ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             <span>{!isLight ? "Light Mode" : "Dark Mode"}</span>
           </button>
@@ -326,34 +368,21 @@ export default function ComponentsExplorer() {
                 <h2 className="mb-2 text-2xl font-bold sm:text-3xl">Components</h2>
                 <p className="text-muted-foreground">{items.length} components and blocks. Every card is a live render, open one to use it and copy the code.</p>
               </div>
-              <div className="mb-4 text-xs text-muted-foreground">{cat === "All" ? "All components" : cat} · {filtered.length} results</div>
+              <div className="mb-4 text-xs text-muted-foreground">{cat === "All" || q ? (q ? "Search across all categories" : "All components") : cat} · {cat === GLASS ? filtered.length : Math.min(shown, filtered.length)} of {filtered.length} shown</div>
               {filtered.length === 0 ? <p className="py-12 text-center text-muted-foreground">Nothing matches your search.</p> : (
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
-                  {filtered.slice(0, shown).map((it) => (
-                    <button key={it.key} onClick={() => open(it)} className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card text-left transition-all duration-300 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10">
-                      <div className={`relative w-full overflow-hidden border-b border-border bg-muted/30 ${it.family === "ModalFamily" ? "h-56" : "h-44"}`}>
-                        <Thumb it={it} />
-                        <div className="absolute inset-0 flex items-end bg-gradient-to-t from-background/80 via-transparent to-transparent p-3 opacity-0 transition-opacity duration-200 group-hover:opacity-100"><span className="rounded-md bg-foreground px-3 py-1.5 text-xs font-semibold text-background">Open</span></div>
-                      </div>
-                      <div className="flex w-full items-center gap-3 p-4">
-                        <div className="min-w-0"><h3 className="truncate font-semibold leading-tight">{pretty(it.name)}</h3><p className="truncate text-xs text-muted-foreground">{it.blurb}</p></div>
-                        <span className="ml-auto shrink-0 rounded-full bg-muted px-2 py-0.5 text-[10px] font-medium text-muted-foreground">{it.category}</span>
-                      </div>
-                    </button>
-                  ))}
-                </div>
+                <CardGrid list={visible} open={openStable} />
               )}
-              {filtered.length > shown && (
-                <div className="mt-8 flex justify-center"><button onClick={() => setShown((n) => n + 60)} className="rounded-lg border border-border px-5 py-2 text-sm font-medium hover:bg-muted">Show more ({filtered.length - shown} left)</button></div>
+              {cat !== GLASS && filtered.length > shown && (
+                <div ref={moreRef} className="mt-8 flex justify-center"><button onClick={() => setShown((n) => n + 60)} className="rounded-lg border border-border px-5 py-2 text-sm font-medium hover:bg-muted">Show more ({filtered.length - shown} left)</button></div>
               )}
             </div>
           </div>
         ) : (
           <div className="p-4 sm:p-8">
             <DetailView
-              title={pretty(sel.name)}
+              title={((sel as any).title || pretty(sel.name))}
               category={sel.category}
-              description={sel.kind === "cat" ? `${pretty(sel.name)} from the ${sel.category} set. Live and interactive, copy the code below.` : sel.blurb}
+              description={sel.kind === "cat" ? `${((sel as any).title || pretty(sel.name))} from the ${sel.category} set. Live and interactive, copy the code below.` : sel.blurb}
               status={sel.kind === "prim" ? "stable" : undefined}
               preview={preview(sel).node}
               fillPreview={preview(sel).fill}
@@ -397,7 +426,7 @@ function DetailStage({ it }: { it: Item }) {
   const d0 = useCenterShift(f, c, `${it.name}|${k}`)
   const d = (it.family === "MenuFamily" || it.family === "ModalFamily" || it.family === "NavbarFamily" || it.family === "NavFlowFamily" || it.family === "TableFamily" || it.family === "AccordionFamily" || it.family === "SectionsFamily" || /Marquee|AvatarV04/.test(it.name) || /^TabBatch/.test(it.family || "")) ? { x: 0, y: 0 } : d0
   return (
-    <div ref={f} style={{ background: STAGE_BG[it.family!] || "hsl(var(--card))", color: STAGE_BG[it.family!] ? "var(--stage-fg)" : "hsl(var(--foreground))" }} className={`flex w-full min-w-0 items-center justify-center overflow-hidden rounded-lg p-3 sm:p-6 ${OVERLAY_FAMILIES.has(it.family!) ? "min-h-[620px]" : it.family === "NavFlowFamily" ? "min-h-[440px]" : /^MegaMenu/.test(it.name) ? "min-h-[580px] items-start" : "min-h-[320px]"}`}>
+    <div ref={f} style={{ background: STAGE_BG[it.family!] || "hsl(var(--card))", color: it.family === "NavbarFamily" ? "var(--stage-fg)" : "hsl(var(--foreground))" }} className={`flex w-full min-w-0 items-center justify-center overflow-hidden rounded-lg p-3 sm:p-6 ${OVERLAY_FAMILIES.has(it.family!) ? "min-h-[620px]" : it.family === "NavFlowFamily" ? "min-h-[440px]" : /^MegaMenu/.test(it.name) ? "min-h-[580px] items-start" : "min-h-[320px]"}`}>
       <div style={{ minHeight: hh, width: "100%" }} className="flex items-start justify-center">
         <div ref={c} style={{ transform: `translate(${d.x}px,${d.y}px) scale(${k})`, transformOrigin: "center" }} className={`flex w-full flex-none justify-center ${FULL.has(it.family!) ? "[&>*]:w-full" : ""}`}><LiveFamily family={it.family!} name={it.name} /></div>
       </div>

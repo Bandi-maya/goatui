@@ -1,0 +1,140 @@
+<!DOCTYPE html><html><head><title>Liquid glass buttons</title><meta charset="utf-8"><style>
+html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:rgb(132,142,163);display:flex;align-items:center;justify-content:center;}
+canvas{display:block;}
+.ui{position:absolute;inset:0;font-family:Arial,sans-serif}
+.ui button{all:unset;position:absolute;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform 100ms ease-out,filter .2s}
+.ui button:focus-visible{outline:2px solid #6aa8ff;outline-offset:3px;border-radius:40px}
+.ui button:active{transform:scale(.97)}
+.ui button:hover{filter:brightness(1.12)}
+#b1{left:115px;top:167px;width:280px;height:76px;color:#fff;font:600 25px Arial,sans-serif;letter-spacing:-.01em}
+#b2{left:150px;top:288px;width:210px;height:64px;color:#f2f2f4;font:500 21px Arial,sans-serif}
+#b3{left:534px;top:212px;width:92px;height:92px;border-radius:50%;color:#fff}
+#b3 svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#sw{left:197px;top:415px;width:116px;height:60px;border-radius:30px}
+#st{position:absolute;left:40px;top:548px;font:500 14px Arial,sans-serif;color:rgba(255,255,255,.8);opacity:0;transition:opacity .2s}
+#st.show{opacity:1}
+.light #b1,.light #b2{color:#17191d}
+.light #b3{color:#17191d}
+.light #st{color:rgba(23,25,29,.75)}
+</style></head><body><div id="stage" style="position:relative;width:800px;height:600px;flex:none">
+<canvas id="c" width="800" height="600"></canvas>
+<div class="ui">
+<button id="b1">Get started</button>
+<button id="b2">Sign up</button>
+<button id="b3" aria-label="Continue"><svg viewBox="0 0 38 38"><path d="M7 19h22M20 8l11 11-11 11"/></svg></button>
+<button id="sw" role="switch" aria-checked="false" aria-label="Enable notifications"></button>
+<div id="st" role="status"></div>
+</div>
+</div><script src="/goat-glass/glass-engine.js"></script>
+<script>
+// Glass buttons v1 - primary pill, ghost pill, icon circle and a working glass switch. Own code, own art.
+const W=800,H=600;
+const cv=document.getElementById('c'), ctx=cv.getContext('2d');
+const sc=document.createElement('canvas'); sc.width=W; sc.height=H;
+const s=sc.getContext('2d');
+
+// ---------- vivid high-contrast backdrop (grid + shapes) so the refraction shows ----------
+const LIGHT=/[?&]light=1/.test(location.search);
+document.body.classList.toggle('light',LIGHT);
+const GT=LIGHT?[244,243,240]:[18,20,26];
+const bgc=document.createElement('canvas'); bgc.width=W; bgc.height=H;
+{
+  const b=bgc.getContext('2d');
+  // base wash: royal dark shine black, or warm leather-wheat light
+  const g=b.createLinearGradient(0,0,0,H);
+  if(LIGHT){ g.addColorStop(0,'#f4f0e8'); g.addColorStop(1,'#e7e1d4'); }
+  else { g.addColorStop(0,'#0b0e15'); g.addColorStop(1,'#05070c'); }
+  b.fillStyle=g; b.fillRect(0,0,W,H);
+  // photographic bokeh, deterministic seed, two depth planes
+  let seed=11; const rnd=()=>{ seed=(seed*16807)%2147483647; return seed/2147483647; };
+  const pal=LIGHT?['196,164,120','150,168,196','214,132,88','128,178,162','216,196,158']
+                 :['255,170,64','64,182,205','96,146,235','235,240,250','58,198,170'];
+  const plane=(n,r0,r1,a0,a1,blur)=>{
+    const t=document.createElement('canvas'); t.width=W; t.height=H;
+    const c=t.getContext('2d');
+    for(let i=0;i<n;i++){
+      const x=rnd()*W, y=rnd()*H, r=r0+rnd()*(r1-r0), col=pal[(rnd()*pal.length)|0];
+      const rg=c.createRadialGradient(x,y,r*0.3,x,y,r);
+      rg.addColorStop(0,'rgba('+col+','+(a0+rnd()*(a1-a0)).toFixed(3)+')');
+      rg.addColorStop(1,'rgba('+col+',0)');
+      c.fillStyle=rg; c.beginPath(); c.arc(x,y,r,0,7); c.fill();
+    }
+    b.filter='blur('+blur+'px)'; b.drawImage(t,0,0); b.filter='none';
+  };
+  plane(11,60,135,LIGHT?0.4:0.2,LIGHT?0.62:0.42,26);   // far plane, soft like a defocused photo
+  plane(6,26,58,LIGHT?0.55:0.38,LIGHT?0.85:0.68,7);     // near plane, crisp enough for the rim bend to show
+  // soft diagonal light band
+  b.save(); b.translate(W/2,H/2); b.rotate(-0.38);
+  const band=LIGHT?'255,255,255':'165,195,240';
+  const lb=b.createLinearGradient(-W,0,W,0);
+  lb.addColorStop(0,'rgba('+band+',0)'); lb.addColorStop(0.5,'rgba('+band+','+(LIGHT?0.3:0.075)+')'); lb.addColorStop(1,'rgba('+band+',0)');
+  b.fillStyle=lb; b.fillRect(-W,-70,W*2,140); b.restore();
+  // vignette + fine grain
+  const v=b.createRadialGradient(W/2,H/2,H*0.35,W/2,H/2,H*0.95);
+  v.addColorStop(0,'rgba(0,0,0,0)'); v.addColorStop(1,LIGHT?'rgba(95,82,60,0.16)':'rgba(0,0,0,0.45)');
+  b.fillStyle=v; b.fillRect(0,0,W,H);
+  b.fillStyle=LIGHT?'rgba(60,50,35,0.05)':'rgba(255,255,255,0.045)';
+  for(let i=0;i<1300;i++){ b.fillRect(rnd()*W,rnd()*H,1,1); }
+}
+
+// ---------- glass shapes ----------
+const PRIMARY={cx:255,cy:205,hw:140,hh:38,r:38};
+const GHOST={cx:255,cy:320,hw:105,hh:32,r:32};
+const CIRCLE={cx:580,cy:258,r:46};
+const TRACK={cx:255,cy:445,hw:58,hh:30,r:30};
+const KNOB={r:21,travel:33};
+
+const CAP={et:12,rimPow:2.1,refrRim:40,refrBase:6,fresPow:2.6,fresK:0.10,sp1K:0.9,sp2K:0.5,rimT:110,rimB:42,rimL:40,rimR:50,rimW:1.0,menK:-6,menD0:2,menD1:6,frost:2,frostMix:0.22,tint:[196,200,208],tintMix:0.08,shadowK:0.10,shadowDX:-4,shadowDY:6,shadowBlur:9};
+const STRIP=Object.assign({},CAP,{tint:[128,132,140],tintMix:0.10,refrRim:30,rimT:12,rimL:8,rimR:10,rimB:38,rimW:0.9,sp1K:0.25,sp2K:0.2,fresK:0.02,menK:-16,menD0:1,menD1:3.5,frostMix:0.05,shadowK:0});
+const PILL=Object.assign({},CAP,{tint:[150,155,165],tintMix:0.28,frostMix:0.12,refrRim:45,rimT:150,rimB:56,rimL:11,rimR:11,rimW:1.4,sp1K:1.1,sp2K:0,fresK:0,shadowK:0});
+const RBTN=Object.assign({},CAP,{refrRim:34,et:10});
+
+function lerp(a,b,k){ return a+(b-a)*k; }
+
+function renderScene(swk){
+  s.drawImage(bgc,0,0);
+  glass4(Object.assign({sdf:sdfRRx(PRIMARY.cx,PRIMARY.cy,PRIMARY.hw,PRIMARY.hh,PRIMARY.r),
+    x0:PRIMARY.cx-PRIMARY.hw-46,y0:PRIMARY.cy-PRIMARY.hh-46,x1:PRIMARY.cx+PRIMARY.hw+46,y1:PRIMARY.cy+PRIMARY.hh+46},CAP));
+  glass4(Object.assign({sdf:sdfRRx(GHOST.cx,GHOST.cy,GHOST.hw,GHOST.hh,GHOST.r),
+    x0:GHOST.cx-GHOST.hw-46,y0:GHOST.cy-GHOST.hh-46,x1:GHOST.cx+GHOST.hw+46,y1:GHOST.cy+GHOST.hh+46},CAP));
+  glass4(Object.assign({sdf:sdfCirc(CIRCLE.cx,CIRCLE.cy,CIRCLE.r),
+    x0:CIRCLE.cx-CIRCLE.r-46,y0:CIRCLE.cy-CIRCLE.r-46,x1:CIRCLE.cx+CIRCLE.r+46,y1:CIRCLE.cy+CIRCLE.r+46},RBTN));
+  const tr=[Math.round(lerp(128,96,swk)),Math.round(lerp(132,146,swk)),Math.round(lerp(140,235,swk))];
+  glass4(Object.assign({sdf:sdfRRx(TRACK.cx,TRACK.cy,TRACK.hw,TRACK.hh,TRACK.r),
+    x0:TRACK.cx-TRACK.hw-40,y0:TRACK.cy-TRACK.hh-40,x1:TRACK.cx+TRACK.hw+40,y1:TRACK.cy+TRACK.hh+40},
+    Object.assign({},STRIP,{tint:tr,tintMix:lerp(0.10,0.28,swk)})));
+  const kx=TRACK.cx-33+66*swk;
+  glass4(Object.assign({sdf:sdfCirc(kx,TRACK.cy,KNOB.r),
+    x0:kx-KNOB.r-30,y0:TRACK.cy-KNOB.r-30,x1:kx+KNOB.r+30,y1:TRACK.cy+KNOB.r+30},PILL));
+  ctx.drawImage(sc,0,0);
+}
+
+function easeCB(x){ return x<0?0:x>1?1:1-Math.pow(1-x,3); }
+
+renderScene(0);
+
+// ---------- interactions ----------
+(function(){
+  var st=document.getElementById('st');
+  function say(t){ st.textContent=t; st.classList.toggle('show',!!t); }
+  document.getElementById('b1').onclick=function(){ say('Get started pressed'); };
+  document.getElementById('b2').onclick=function(){ say('Sign up pressed'); };
+  document.getElementById('b3').onclick=function(){ say('Continue'); };
+  var sw=document.getElementById('sw'), on=false, anim=null;
+  sw.onclick=function(){
+    on=!on; sw.setAttribute('aria-checked',on);
+    say(on?'Switch on':'Switch off');
+    if(anim) cancelAnimationFrame(anim);
+    var from=on?0:1, to=on?1:0, t0=performance.now(), dur=240;
+    function step(now){
+      var p=Math.min(1,(now-t0)/dur);
+      renderScene(lerp(from,to,easeCB(p)));
+      if(p<1) anim=requestAnimationFrame(step); else anim=null;
+    }
+    anim=requestAnimationFrame(step);
+  };
+})();
+
+window.__draw=function(t){};
+window.__ready=true;
+</script><script>const __st=document.getElementById("stage"),__fit=()=>{const k=Math.min(window.innerWidth/800,window.innerHeight/600,1);__st.style.transform="scale("+k+")";};addEventListener("resize",__fit);__fit();</script></body></html>

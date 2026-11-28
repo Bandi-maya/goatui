@@ -131,10 +131,10 @@ const OTPInput = React.forwardRef<HTMLDivElement, OTPInputProps>((
           onKeyDown={(e) => handleKeyDown(e, index)}
           onPaste={handlePaste}
           className={clsx(
-            "h-12 w-10 text-center text-lg font-bold rounded-xl border bg-transparent outline-none transition-all focus:ring-4 focus:ring-[var(--ring)]/25 text-[var(--foreground)]",
+            "h-12 w-10 text-center text-lg font-bold rounded-xl border bg-transparent outline-none transition-all focus:ring-4 focus:ring-[hsl(var(--ring))]/25 text-[hsl(var(--foreground))]",
             error 
               ? "border-red-500 focus:border-red-500" 
-              : "border-[var(--border)] focus:border-[var(--primary)]",
+              : "border-[hsl(var(--border))] focus:border-[hsl(var(--primary))]",
             disabled && "opacity-50 cursor-not-allowed"
           )}
         />

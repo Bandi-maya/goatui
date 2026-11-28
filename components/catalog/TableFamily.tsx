@@ -34,7 +34,7 @@ const statusChip = (s: string) => {
     Paid: { bg: "#e7f6ec", fg: "#16a34a" },
     Away: { bg: "#fdf1e3", fg: "#d97706" },
     Pending: { bg: "#fdf1e3", fg: "#d97706" },
-    Offline: { bg: "#f4f4f6", fg: "#8a8a94" },
+    Offline: { bg: "#f4f5f6", fg: "#8a8e94" },
     Overdue: { bg: "#fdeaea", fg: "#dc2626" },
   };
   const c = map[s] ?? map.Offline;
@@ -171,8 +171,8 @@ const KANBAN_INIT: KanbanTask[] = [
   { id: 5, title: "Ship Buttons 30", tag: "Release", col: 2 },
 ];
 const KANBAN_COLS = [
-  { name: "Backlog", color: "#8a8a94" },
-  { name: "In progress", color: "#4680e5" },
+  { name: "Backlog", color: "#8a8e94" },
+  { name: "In progress", color: "#4683e5" },
   { name: "Done", color: "#16a34a" },
 ];
 
@@ -364,7 +364,7 @@ export function FloatingCardRowsTable() {
 /* ------------------------------------------------------------------ */
 
 const ACTIVITY = [
-  { date: "Nov 24", rows: [["09:12", "Asha pushed Buttons v3", "Release"], ["10:48", "Rohan opened PR #212", "Code"], ["12:05", "Meera approved Cards spec", "Review"]] },
+  { date: "Nov 24", rows: [["09:12", "Asha pushed Buttons v3", "Release"], ["10:48", "Rohan opened PR #111822", "Code"], ["12:05", "Meera approved Cards spec", "Review"]] },
   { date: "Nov 23", rows: [["16:22", "Dev fixed focus rings", "A11y"], ["18:40", "Sana exported token JSON", "Tokens"]] },
 ];
 
@@ -914,7 +914,7 @@ const FILE_ICONS: Record<string, { icon: React.ReactNode; bg: string; fg: string
   },
   code: {
     icon: <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden><path d="M6 4.5L2.5 8 6 11.5M10 4.5L13.5 8 10 11.5" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" /></svg>,
-    bg: "#eef4fe", fg: "#4680e5",
+    bg: "#eef4fe", fg: "#4683e5",
   },
   doc: {
     icon: <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden><path d="M4 1.5h4.5L12.5 5.5v9H4v-13z" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" /><path d="M6 7h4M6 9.5h4" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" /></svg>,
@@ -977,7 +977,7 @@ export function FileManagerTable() {
 /* v22 DirectoryRosterTable - avatars, presence, role chips            */
 /* ------------------------------------------------------------------ */
 
-const AVA_COLORS = ["#4680e5", "#0891b2", "#be185d", "#15803d", "#b45309"];
+const AVA_COLORS = ["#4683e5", "#0891b2", "#1858be", "#15803d", "#b45309"];
 
 export function DirectoryRosterTable() {
   return (
@@ -1028,12 +1028,12 @@ export function LogStreamTable() {
         <tbody>
           {LOGS.map(([t, lvl, msg]) => (
             <tr key={t + msg}>
-              <td className="tf-num" style={{ color: "#6b6b7c", width: 90 }}>{t}</td>
+              <td className="tf-num" style={{ color: "#6b727c", width: 90 }}>{t}</td>
               <td style={{ width: 80 }}><span className={"tfv23-lvl " + lvl}>{lvl}</span></td>
               <td>{msg}</td>
             </tr>
           ))}
-          <tr><td colSpan={3} style={{ borderTop: "1px solid #17171f", color: "#4ade80" }}>$ <span className="tfv23-caret" /></td></tr>
+          <tr><td colSpan={3} style={{ borderTop: "1px solid #171a1f", color: "#4ade80" }}>$ <span className="tfv23-caret" /></td></tr>
         </tbody>
       </table>
     </div>
@@ -1082,7 +1082,7 @@ export function KpiDigestTable() {
 const MAILS = [
   { from: "Vercel", subject: "Deployment goatui@main succeeded", time: "9:04", unread: true, starred: true },
   { from: "Figma", subject: "Meera commented on Table family v2", time: "8:41", unread: true, starred: false },
-  { from: "GitHub", subject: "[goatui] PR #212: spring presets", time: "8:12", unread: false, starred: false },
+  { from: "GitHub", subject: "[goatui] PR #111822: spring presets", time: "8:12", unread: false, starred: false },
   { from: "Linear", subject: "GOAT-88 assigned to you", time: "Yesterday", unread: false, starred: true },
   { from: "Stripe", subject: "Payout of ₹42,800 initiated", time: "Yesterday", unread: false, starred: false },
 ];

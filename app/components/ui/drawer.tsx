@@ -153,7 +153,7 @@ const DrawerContent = React.forwardRef<HTMLDivElement, DrawerContentProps>((
               exit={{ x: "100%" }}
               transition={{ type: "spring", stiffness: 300, damping: 30 }}
               className={clsx(
-                "relative z-50 w-full max-w-md h-full bg-[var(--card)] border-l border-[var(--border)] p-6 shadow-2xl flex flex-col justify-between overflow-y-auto text-left",
+                "relative z-50 w-full max-w-md h-full bg-[hsl(var(--card))] border-l border-[hsl(var(--border))] p-6 shadow-2xl flex flex-col justify-between overflow-y-auto text-left",
                 className
               )}
               {...(props as any)}
@@ -199,7 +199,7 @@ const DrawerHeader = ({ className, ...props }: DrawerHeaderProps) => (
 DrawerHeader.displayName = "DrawerHeader"
 
 const DrawerFooter = ({ className, ...props }: DrawerFooterProps) => (
-  <div className={clsx("flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2 border-t border-[var(--border)]/15 pt-4 mt-6", className)} {...props} />
+  <div className={clsx("flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2 border-t border-[hsl(var(--border))]/15 pt-4 mt-6", className)} {...props} />
 )
 DrawerFooter.displayName = "DrawerFooter"
 
@@ -211,7 +211,7 @@ const DrawerTitle = React.forwardRef<HTMLDivElement, DrawerTitleProps>((
 ) => (
   <h2
     ref={ref}
-    className={clsx("text-lg font-bold leading-none tracking-tight text-[var(--foreground)]", className)}
+    className={clsx("text-lg font-bold leading-none tracking-tight text-[hsl(var(--foreground))]", className)}
     {...props}
   >
     {children}
@@ -227,7 +227,7 @@ const DrawerDescription = React.forwardRef<HTMLDivElement, DrawerDescriptionProp
 ) => (
   <p
     ref={ref}
-    className={clsx("text-sm text-[var(--muted-foreground)] font-medium mt-1.5", className)}
+    className={clsx("text-sm text-[hsl(var(--muted-foreground))] font-medium mt-1.5", className)}
     {...props}
   >
     {children}

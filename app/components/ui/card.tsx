@@ -52,10 +52,10 @@ const Card = React.forwardRef<HTMLDivElement, CardProps>((
   const [spotlightOpacity, setSpotlightOpacity] = React.useState(0);
 
   const states: Record<string, string> = {
-    default: "border-[var(--border)]",
-    success: "border-[var(--success)] shadow-[var(--success)]/10 shadow-md",
-    warning: "border-[var(--warning)] shadow-[var(--warning)]/10 shadow-md",
-    error: "border-[var(--destructive)] shadow-[var(--destructive)]/10 shadow-md",
+    default: "border-[hsl(var(--border))]",
+    success: "border-[hsl(var(--success))] shadow-[hsl(var(--success))]/10 shadow-md",
+    warning: "border-[hsl(var(--warning))] shadow-[hsl(var(--warning))]/10 shadow-md",
+    error: "border-[hsl(var(--destructive))] shadow-[hsl(var(--destructive))]/10 shadow-md",
   };
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -81,11 +81,11 @@ const Card = React.forwardRef<HTMLDivElement, CardProps>((
         onMouseLeave={handleMouseLeave}
         className={clsx(
           "rounded-2xl border transition-all duration-300 relative overflow-hidden optiflow-outline-parent z-10",
-          variant === "default" && "bg-[var(--card)] text-[var(--card-foreground)]",
-          variant === "glass" && "bg-[var(--card)]/60 backdrop-blur-md text-[var(--card-foreground)]",
-          variant === "secondary" && "bg-[var(--secondary)] text-[var(--secondary-foreground)]",
+          variant === "default" && "bg-[hsl(var(--card))] text-[hsl(var(--card-foreground))]",
+          variant === "glass" && "bg-[hsl(var(--card))]/60 backdrop-blur-md text-[hsl(var(--card-foreground))]",
+          variant === "secondary" && "bg-[hsl(var(--secondary))] text-[hsl(var(--secondary-foreground))]",
           states[state] || states.default,
-          hoverable && "hover:-translate-y-1 hover:shadow-lg hover:border-[var(--ring)]/40",
+          hoverable && "hover:-translate-y-1 hover:shadow-lg hover:border-[hsl(var(--ring))]/40",
           disabled && "opacity-50 pointer-events-none",
           fullWidth ? "w-full" : "w-auto",
           className
@@ -109,8 +109,8 @@ const Card = React.forwardRef<HTMLDivElement, CardProps>((
         )}
 
         {loading && (
-          <div className="absolute inset-0 bg-[var(--background)]/40 backdrop-blur-xs z-10 flex items-center justify-center animate-fade-in">
-            <svg className="h-6 w-6 animate-spin text-[var(--primary)]" viewBox="0 0 24 24">
+          <div className="absolute inset-0 bg-[hsl(var(--background))]/40 backdrop-blur-xs z-10 flex items-center justify-center animate-fade-in">
+            <svg className="h-6 w-6 animate-spin text-[hsl(var(--primary))]" viewBox="0 0 24 24">
               <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" strokeWidth="4" className="opacity-25" />
               <path fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" className="opacity-75" />
             </svg>
@@ -154,7 +154,7 @@ const CardTitle = React.forwardRef<HTMLDivElement, CardTitleProps>((
 ) => (
   <h3
     ref={ref}
-    className={clsx("font-bold text-lg leading-tight tracking-tight text-[var(--foreground)]", className)}
+    className={clsx("font-bold text-lg leading-tight tracking-tight text-[hsl(var(--foreground))]", className)}
     {...props}
   >
     {children}
@@ -170,7 +170,7 @@ const CardDescription = React.forwardRef<HTMLDivElement, CardDescriptionProps>((
 ) => (
   <p
     ref={ref}
-    className={clsx("text-sm text-[var(--muted-foreground)] font-medium", className)}
+    className={clsx("text-sm text-[hsl(var(--muted-foreground))] font-medium", className)}
     {...props}
   >
     {children}
@@ -214,7 +214,7 @@ const CardFooter = React.forwardRef<HTMLDivElement, CardFooterProps>((
     <div
       ref={ref}
       className={clsx(
-        "flex items-center border-t border-[var(--border)]/15 pt-4 relative z-10",
+        "flex items-center border-t border-[hsl(var(--border))]/15 pt-4 relative z-10",
         paddings[size] || paddings.default,
         className
       )}

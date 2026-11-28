@@ -13,7 +13,7 @@ export interface TimePickerProps extends React.HTMLAttributes<HTMLDivElement> {
 const TimePicker = React.forwardRef<HTMLDivElement, TimePickerProps>((
   {
     className,
-    value = "", // Format: "HH:MM AM" or "HH:MM PM" or "HH:MM"
+    value,
     onValueChange,
     defaultValue = "12:00 AM",
     disabled = false,
@@ -125,7 +125,7 @@ const TimePicker = React.forwardRef<HTMLDivElement, TimePickerProps>((
     <div
       ref={ref}
       className={clsx(
-        "inline-flex items-center gap-1.5 rounded-xl border border-[var(--border)] p-2 bg-transparent select-none transition-all",
+        "inline-flex items-center gap-1.5 rounded-xl border border-[hsl(var(--border))] p-2 bg-transparent select-none transition-all",
         disabled && "opacity-50 cursor-not-allowed",
         className
       )}
@@ -149,7 +149,8 @@ const TimePicker = React.forwardRef<HTMLDivElement, TimePickerProps>((
           disabled={disabled}
           value={hour.padStart(2, "0")}
           onChange={handleHourChange}
-          className="w-9 text-center text-sm font-semibold border-none bg-transparent p-0 focus:ring-0 text-[var(--foreground)]"
+          onFocus={(e) => e.target.select()}
+          className="w-9 text-center text-sm font-semibold border-none bg-transparent p-0 focus:ring-0 text-[hsl(var(--foreground))]"
         />
         <button
           type="button"
@@ -183,7 +184,8 @@ const TimePicker = React.forwardRef<HTMLDivElement, TimePickerProps>((
           disabled={disabled}
           value={minute.padStart(2, "0")}
           onChange={handleMinuteChange}
-          className="w-9 text-center text-sm font-semibold border-none bg-transparent p-0 focus:ring-0 text-[var(--foreground)]"
+          onFocus={(e) => e.target.select()}
+          className="w-9 text-center text-sm font-semibold border-none bg-transparent p-0 focus:ring-0 text-[hsl(var(--foreground))]"
         />
         <button
           type="button"
@@ -204,7 +206,7 @@ const TimePicker = React.forwardRef<HTMLDivElement, TimePickerProps>((
           disabled={disabled}
           onClick={togglePeriod}
           className={clsx(
-            "ml-1 flex h-8 px-2.5 items-center justify-center rounded-lg text-xs font-bold border border-[var(--border)] transition-all active:scale-95 text-[var(--foreground)]",
+            "ml-1 flex h-8 px-2.5 items-center justify-center rounded-lg text-xs font-bold border border-[hsl(var(--border))] transition-all active:scale-95 text-[hsl(var(--foreground))]",
             disabled ? "cursor-not-allowed" : "hover:bg-slate-50 dark:hover:bg-slate-800"
           )}
         >

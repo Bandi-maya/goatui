@@ -433,7 +433,7 @@ html[data-theme=light] footer{--ink:#f2f4f8;--muted:#98a2b6;--line:rgba(242,244,
   </a>
   <nav class="links" aria-label="Primary">
     <a class="on" href="#top">Home</a>
-    <a href="#explore">Explore</a>
+    <a href="#features">Explore</a>
     <a href="#features">Features</a>
     <a href="#gallery">Gallery</a>
     <a href="#about">About</a>
@@ -453,7 +453,7 @@ html[data-theme=light] footer{--ink:#f2f4f8;--muted:#98a2b6;--line:rgba(242,244,
   <nav class="mpanel" aria-label="Mobile">
     <div class="mhead"><span class="mbrand"><img src="/goat-red/assets/goat-logo.png" alt="">GOAT UI</span><button class="mclose" id="mclose" aria-label="Close menu"><svg viewBox="0 0 14 14" fill="none"><path d="M2 2l10 10M12 2 2 12"/></svg></button></div>
     <a class="mlink" href="#top">Home <svg viewBox="0 0 16 16"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
-    <a class="mlink" href="#explore">Explore <svg viewBox="0 0 16 16"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
+    <a class="mlink" href="#features">Explore <svg viewBox="0 0 16 16"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
     <a class="mlink" href="#features">Features <svg viewBox="0 0 16 16"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
     <a class="mlink" href="#gallery">Gallery <svg viewBox="0 0 16 16"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
     <a class="mlink" href="#about">About <svg viewBox="0 0 16 16"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
@@ -499,7 +499,7 @@ html[data-theme=light] footer{--ink:#f2f4f8;--muted:#98a2b6;--line:rgba(242,244,
     </h1>
     <p class="hero-sub">Experience a new dimension of digital design with GOAT UI — where creativity meets infinite possibilities.</p>
     <div class="hero-cta">
-    <a class="watch" href="#explore">
+    <a class="watch" href="#features">
       <span class="play"><svg viewBox="0 0 16 16" fill="none"><path d="M4 2.8v10.4L13 8Z" fill="#fff"/></svg></span>
       Watch Experience
     </a>
@@ -520,7 +520,7 @@ html[data-theme=light] footer{--ink:#f2f4f8;--muted:#98a2b6;--line:rgba(242,244,
   </div>
   <nav class="dots" aria-label="Sections">
     <a class="on" href="#top"><span>Welcome</span><i></i></a>
-    <a href="#explore"><span>Explore</span><i></i></a>
+    <a href="#features"><span>Explore</span><i></i></a>
     <a href="#features"><span>Features</span><i></i></a>
     <a href="#gallery"><span>Gallery</span><i></i></a>
     <a href="#about"><span>About</span><i></i></a>
@@ -573,7 +573,7 @@ html[data-theme=light] footer{--ink:#f2f4f8;--muted:#98a2b6;--line:rgba(242,244,
       <p class="sec-eyebrow">Explore Our Work</p>
       <h2 class="h2">Visual Journey <em style="font-style:normal;color:var(--red)">of Innovation</em></h2>
       <p class="sec-note" style="margin:22px 0 30px">Discover a collection of stunning screens and immersive designs.</p>
-      <a class="btn-ghost" href="#about">View Gallery
+      <a class="btn-ghost" href="#gallery">View Gallery
         <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="#e8232a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
       <div class="flow-ctl">
@@ -594,7 +594,7 @@ html[data-theme=light] footer{--ink:#f2f4f8;--muted:#98a2b6;--line:rgba(242,244,
   </div>
 </section>
 
-<section class="sec" id="explore">
+<section class="sec" id="stories">
   <div data-rv>
     <p class="sec-eyebrow">What Our Users Say</p>
     <h2 class="h2">Trusted by <em style="font-style:normal;color:var(--red)">Creators Worldwide</em></h2>
@@ -651,7 +651,7 @@ html[data-theme=light] footer{--ink:#f2f4f8;--muted:#98a2b6;--line:rgba(242,244,
     </div>
     <div>
       <h5>Quick Links</h5>
-      <ul><li><a href="#top">Home</a></li><li><a href="#gallery">Explore</a></li><li><a href="#features">Features</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#about">About</a></li></ul>
+      <ul><li><a href="#top">Home</a></li><li><a href="#features">Explore</a></li><li><a href="#features">Features</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#about">About</a></li></ul>
     </div>
     <div>
       <h5>Resources</h5>
@@ -664,7 +664,7 @@ html[data-theme=light] footer{--ink:#f2f4f8;--muted:#98a2b6;--line:rgba(242,244,
     <div class="newsl">
       <h5>Subscribe to our newsletter</h5>
       <p>Get the latest updates and design insights.</p>
-      <div class="row"><input type="email" placeholder="Enter your email" aria-label="Email"><button aria-label="Subscribe"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></button></div>
+      <form class="row" id="nlf" novalidate><input type="email" placeholder="Enter your email" aria-label="Email"><button type="submit" aria-label="Subscribe"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></button></form><p id="nlm" role="status" aria-live="polite" style="margin:8px 0 0;font-size:13px;min-height:18px"></p>
     </div>
   </div>
   <div class="footbase"><span>&copy; 2026 GOAT UI. All rights reserved.</span><span>Designed with <em>&#10084;</em> for creators</span></div>
@@ -813,8 +813,8 @@ html[data-theme=light] footer{--ink:#f2f4f8;--muted:#98a2b6;--line:rgba(242,244,
 @media (min-width:901px){
   .strip{display:none}
   /* FEATURES */
-  #features{position:relative;padding:0;height:25.4vw;background:url(assets/features-mock-dark.png) 0 0/100% 100% no-repeat}
-  html[data-theme=light] #features{height:23.83vw;background-image:url(assets/light/features-mock-light.png)}
+  #features{position:relative;padding:0;height:25.4vw;background:url(/goat-red/assets/features-mock-dark.png) 0 0/100% 100% no-repeat}
+  html[data-theme=light] #features{height:23.83vw;background-image:url(/goat-red/assets/light/features-mock-light.png)}
   #features .split{position:absolute;inset:0;display:block;max-width:none;margin:0;padding:0}
   #features .split>div[data-rv]:not(.fcards){position:absolute;left:6.05%;top:3.2%;max-width:27.7vw;margin:0}
   html[data-theme=light] #features .split>div[data-rv]:not(.fcards){left:7.03%;top:7.4%}
@@ -828,8 +828,8 @@ html[data-theme=light] footer{--ink:#f2f4f8;--muted:#98a2b6;--line:rgba(242,244,
   #features .fcard p{font-size:1.11vw;line-height:1.45}
   #features .split-art{display:none}
   /* GALLERY */
-  #gallery{position:relative;padding:0;height:21.88vw;background:url(assets/gallery-mock-dark.png) 0 0/100% 100% no-repeat}
-  html[data-theme=light] #gallery{height:21.09vw;background-image:url(assets/light/gallery-mock-light.png)}
+  #gallery{position:relative;padding:0;height:21.88vw;background:url(/goat-red/assets/gallery-mock-dark.png) 0 0/100% 100% no-repeat}
+  html[data-theme=light] #gallery{height:21.09vw;background-image:url(/goat-red/assets/light/gallery-mock-light.png)}
   #gallery .flow{position:absolute;inset:0;display:block;max-width:none;margin:0;padding:0}
   #gallery .flow>div[data-rv]:not(.flow-stage){position:absolute;left:6.05%;top:4.6%;max-width:24vw;margin:0;z-index:3}
   html[data-theme=light] #gallery .flow>div[data-rv]:not(.flow-stage){left:7.03%}
@@ -846,8 +846,8 @@ html[data-theme=light] footer{--ink:#f2f4f8;--muted:#98a2b6;--line:rgba(242,244,
   html[data-theme=light] #gallery .flow-ctl{left:56.25%;top:88.9%}
   #gallery .flow-ctl .arrow{display:none}
   /* TESTIMONIALS */
-  #explore{position:relative;padding:0;height:23.08vw;background:url(assets/testi-mock-dark.png) 0 0/100% 100% no-repeat}
-  html[data-theme=light] #explore{height:17.09vw;background-image:url(assets/light/testi-mock-light.png)}
+  #explore{position:relative;padding:0;height:23.08vw;background:url(/goat-red/assets/testi-mock-dark.png) 0 0/100% 100% no-repeat}
+  html[data-theme=light] #explore{height:17.09vw;background-image:url(/goat-red/assets/light/testi-mock-light.png)}
   #explore>div[data-rv]{position:absolute;left:4.54%;top:15.3%;max-width:26vw;margin:0;z-index:3}
   html[data-theme=light] #explore>div[data-rv]{left:7.03%;top:5.7%}
   #explore .tests{position:absolute;inset:0;display:block;margin:0;max-width:none}
@@ -866,8 +866,8 @@ html[data-theme=light] footer{--ink:#f2f4f8;--muted:#98a2b6;--line:rgba(242,244,
   #explore .thead span{font-size:1.05vw}
   #explore .stars svg{width:1.41vw;height:1.41vw}
   /* CTA */
-  .ctaband{position:relative;padding:0;height:12.4vw;background:url(assets/cta-mock-dark.png) 0 0/100% 100% no-repeat;overflow:hidden}
-  html[data-theme=light] .ctaband{height:14.36vw;background-image:url(assets/light/cta-mock-light.png)}
+  .ctaband{position:relative;padding:0;height:12.4vw;background:url(/goat-red/assets/cta-mock-dark.png) 0 0/100% 100% no-repeat;overflow:hidden}
+  html[data-theme=light] .ctaband{height:14.36vw;background-image:url(/goat-red/assets/light/cta-mock-light.png)}
   .ctaband::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 90% at 50% 50%,rgba(4,4,12,.42),rgba(4,4,12,.05) 75%)}
   html[data-theme=light] .ctaband::before{background:radial-gradient(ellipse 60% 90% at 50% 50%,rgba(255,255,255,.35),rgba(255,255,255,0) 75%)}
   .ctaband .cl,.ctaband .cr{display:none}
@@ -922,5 +922,5 @@ html[data-theme=light] footer{--ink:#f2f4f8;--muted:#98a2b6;--line:rgba(242,244,
   #gallery .flow-ctl{top:19.2vw}
   html[data-theme=light] #gallery .flow-ctl{top:17.8vw}
 </style>
-</body>
+<script>(function(){var f=document.getElementById("nlf");if(!f)return;var m=document.getElementById("nlm"),i=f.querySelector("input");f.addEventListener("submit",function(e){e.preventDefault();var v=i.value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){m.textContent="Enter a valid email address.";i.setAttribute("aria-invalid","true");return}i.removeAttribute("aria-invalid");m.textContent="Thanks, you are on the list.";i.value=""});i.addEventListener("input",function(){m.textContent=""})})();</script></body>
 </html>

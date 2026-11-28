@@ -1,0 +1,58 @@
+/* HIG Action batch: magnetic, lens, hold, split-morph. Theme tokens only, GPU-only motion. */
+
+.hac-stage{display:flex;justify-content:center;padding:8px 0;min-width:0}
+.hac-ic{width:18px;height:18px;flex:none}
+.hac-stage button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.hac-stage button:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:2px}
+
+/* ---------- 1. MagneticDetentButton ---------- */
+
+.hac-magnet{position:relative;min-height:44px;border-radius:10px;background:hsl(var(--foreground));color:hsl(var(--background));transform:translate(var(--mx,0),var(--my,0));transition:transform .5s cubic-bezier(.23,1,.32,1);overflow:hidden;box-shadow:0 10px 24px -12px #17233559}
+.hac-magnet:active{transform:translate(var(--mx,0),var(--my,0)) scale(.97)}
+.hac-magnet-sheen{position:absolute;inset:0;background:linear-gradient(105deg,transparent 42%,#ffffff2e 50%,transparent 58%);transform:translateX(-120%);animation:hac-sheen 4.6s cubic-bezier(.23,1,.32,1) infinite;pointer-events:none}
+@keyframes hac-sheen{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.hac-magnet-body{position:relative;display:flex;align-items:center;gap:8px;padding:11px 20px;font-weight:600;font-size:14px;letter-spacing:-.01em}
+.hac-magnet-ic{display:grid;place-items:center;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.hac-magnet:hover .hac-magnet-ic{transform:translateX(3px)}
+.hac-magnet.is-done{background:hsl(var(--success));color:#fff}
+
+/* ---------- 2. RefractiveLensPill ---------- */
+
+.hac-lens{position:relative;display:flex;align-items:center;gap:8px;min-height:44px;padding:11px 22px;border-radius:999px;font-weight:600;font-size:14px;letter-spacing:-.01em;color:hsl(var(--foreground));background:hsl(var(--card));border:1px solid hsl(var(--border));box-shadow:inset 0 1px 0 #ffffff90,0 8px 20px -12px #1723354d;transform:translate(var(--mx,0),var(--my,0));transition:transform .5s cubic-bezier(.23,1,.32,1),box-shadow .3s;overflow:hidden}
+.hac-lens:active{transform:translate(var(--mx,0),var(--my,0)) scale(.97)}
+.dark .hac-lens{box-shadow:inset 0 1px 0 #ffffff14,0 8px 20px -12px #00000080}
+.hac-lens-rim{position:absolute;inset:3px;border-radius:999px;border:1px solid hsl(var(--border));pointer-events:none}
+.hac-lens-sweep{position:absolute;top:0;bottom:0;width:46%;left:0;background:linear-gradient(100deg,transparent,#ffffff52 50%,transparent);transform:translateX(-130%) skewX(-12deg);animation:hac-sheen 5.4s cubic-bezier(.23,1,.32,1) infinite;pointer-events:none}
+.dark .hac-lens-sweep{background:linear-gradient(100deg,transparent,#ffffff0f 50%,transparent)}
+.hac-lens:hover{border-color:hsl(var(--primary))}
+
+/* ---------- 3. HoldToConfirmTrigger ---------- */
+
+.hac-hold{position:relative;display:grid;justify-items:center;gap:8px;padding:6px 12px;border-radius:10px;min-width:120px;min-height:44px;color:hsl(var(--foreground));user-select:none;-webkit-user-select:none}
+.hac-hold-ring{width:64px;height:64px;transform:rotate(-90deg)}
+.hac-hold-track{fill:none;stroke:hsl(var(--border));stroke-width:3}
+.hac-hold-fill{fill:none;stroke:hsl(var(--primary));stroke-width:3;stroke-linecap:round;transition:stroke .2s}
+.hac-hold.is-done .hac-hold-fill{stroke:hsl(var(--success))}
+.hac-hold-core{position:absolute;top:29px;left:50%;transform:translateX(-50%);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:hsl(var(--card));border:1px solid hsl(var(--border));color:hsl(var(--foreground));transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .25s,color .25s}
+.hac-hold:active .hac-hold-core{transform:translateX(-50%) scale(.92)}
+.hac-hold.is-done .hac-hold-core{background:hsl(var(--success));border-color:transparent;color:#fff;transform:translateX(-50%) scale(1.06)}
+.hac-hold-label{font-size:12.5px;font-weight:600;color:hsl(var(--muted-foreground))}
+.hac-hold.is-done .hac-hold-label{color:hsl(var(--success))}
+
+/* ---------- 4. SplitMorphAction ---------- */
+
+.hac-split{display:flex;min-height:44px;border-radius:10px;background:hsl(var(--foreground));color:hsl(var(--background));font-weight:600;font-size:14px;overflow:hidden;box-shadow:0 10px 24px -12px #17233559;transition:transform .18s cubic-bezier(.23,1,.32,1)}
+.hac-split:active{transform:scale(.97)}
+.hac-split-half{display:flex;align-items:center;justify-content:center;padding:11px 16px;transition:padding .4s cubic-bezier(.23,1,.32,1)}
+.hac-split-left{min-width:96px}
+.hac-split-right{border-left:1px solid color-mix(in srgb,currentColor 18%,transparent);transition:transform .4s cubic-bezier(.23,1,.32,1),border-color .3s}
+.hac-split:hover .hac-split-right{transform:translateX(2px)}
+.hac-split.is-busy .hac-split-right,.hac-split.is-done .hac-split-right{transform:none}
+.hac-split.is-done{background:hsl(var(--success));color:#fff}
+.hac-split-spin{width:16px;height:16px;border-radius:50%;border:2px solid #ffffff4d;border-top-color:#fff;animation:hac-spin .7s linear infinite}
+@keyframes hac-spin{to{transform:rotate(1turn)}}
+
+@media(prefers-reduced-motion:reduce){
+ .hac-stage *,.hac-stage{animation:none!important;transition:none!important}
+ .hac-magnet,.hac-lens{transform:none!important}
+}

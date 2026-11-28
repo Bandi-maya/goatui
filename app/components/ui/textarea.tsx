@@ -116,9 +116,9 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>((
       {label && (
         <label
           htmlFor={inputId}
-          className="text-xs font-semibold text-[var(--muted-foreground)]"
+          className="text-xs font-semibold text-[hsl(var(--muted-foreground))]"
         >
-          {label} {required && <span className="text-[var(--destructive)]">*</span>}
+          {label} {required && <span className="text-[hsl(var(--destructive))]">*</span>}
         </label>
       )}
       <div className="relative">
@@ -142,7 +142,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>((
             "flex w-full rounded-xl border outline-none transition-all duration-300 z-10 relative bg-transparent",
             
             disabled || isReadOnly
-              ? "cursor-not-allowed opacity-50 bg-[var(--secondary)]"
+              ? "cursor-not-allowed opacity-50 bg-[hsl(var(--secondary))]"
               : "",
 
             variant === "glass" ? "backdrop-blur-md" : "",
@@ -165,7 +165,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>((
         {loading && (
           <div className="absolute right-3 top-3 flex items-center justify-center z-20">
             <svg
-              className="h-4 w-4 animate-spin text-[var(--muted-foreground)]"
+              className="h-4 w-4 animate-spin text-[hsl(var(--muted-foreground))]"
               viewBox="0 0 24 24"
             >
               <circle
@@ -189,7 +189,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>((
       <div className="flex justify-between px-1 text-xs">
         <div>
           {errorText ? (
-            <span className="font-semibold text-[var(--destructive)] flex items-center gap-1.5 animate-slide-up">
+            <span className="font-semibold text-[hsl(var(--destructive))] flex items-center gap-1.5 animate-slide-up">
               <svg className="h-3.5 w-3.5 stroke-[2.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                 <circle cx="12" cy="12" r="10" />
                 <line x1="12" y1="8" x2="12" y2="12" />
@@ -198,7 +198,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>((
               {errorText}
             </span>
           ) : activeState === "warning" ? (
-            <span className="font-semibold text-[var(--warning)] flex items-center gap-1.5 animate-slide-up">
+            <span className="font-semibold text-[hsl(var(--warning))] flex items-center gap-1.5 animate-slide-up">
               <svg className="h-3.5 w-3.5 stroke-[2.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                 <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
                 <line x1="12" y1="9" x2="12" y2="13" />
@@ -207,18 +207,18 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>((
               Warning state
             </span>
           ) : activeState === "success" ? (
-            <span className="font-semibold text-[var(--success)] flex items-center gap-1.5 animate-slide-up">
+            <span className="font-semibold text-[hsl(var(--success))] flex items-center gap-1.5 animate-slide-up">
               <svg className="h-3.5 w-3.5 stroke-[3]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                 <polyline points="20 6 9 17 4 12" className="optiflow-checkbox-draw" />
               </svg>
               Success state
             </span>
           ) : (
-            helperText && <span className="text-[var(--muted-foreground)]">{helperText}</span>
+            helperText && <span className="text-[hsl(var(--muted-foreground))]">{helperText}</span>
           )}
         </div>
         {showCounter && maxLength && (
-          <span className={clsx(charCount >= maxLength ? "text-[var(--destructive)] font-bold" : "text-[var(--muted-foreground)]")}>
+          <span className={clsx(charCount >= maxLength ? "text-[hsl(var(--destructive))] font-bold" : "text-[hsl(var(--muted-foreground))]")}>
             {charCount} / {maxLength}
           </span>
         )}

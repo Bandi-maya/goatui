@@ -106,7 +106,7 @@ const FileUpload = React.forwardRef<HTMLInputElement, FileUploadProps>((
         onClick={triggerSelect}
         className={clsx(
           "flex flex-col items-center justify-center p-8 border-2 border-dashed rounded-2xl cursor-pointer transition-all duration-200 bg-slate-50/20 dark:bg-slate-950/10 hover:bg-slate-50/50 dark:hover:bg-slate-950/20",
-          isDragOver ? "border-[var(--primary)] bg-sky-500/5" : "border-[var(--border)]",
+          isDragOver ? "border-[hsl(var(--primary))] bg-sky-500/5" : "border-[hsl(var(--border))]",
         )}
         {...(props as any)}
       >
@@ -139,14 +139,14 @@ const FileUpload = React.forwardRef<HTMLInputElement, FileUploadProps>((
       </div>
 
       {isUploading && (
-        <div className="space-y-1.5 p-4 border border-[var(--border)] rounded-xl bg-[var(--card)]">
+        <div className="space-y-1.5 p-4 border border-[hsl(var(--border))] rounded-xl bg-[hsl(var(--card))]">
           <div className="flex justify-between text-xs font-semibold text-slate-600 dark:text-slate-400">
             <span>Uploading...</span>
             <span>{uploadProgress}%</span>
           </div>
           <div className="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
             <div
-              className="h-full bg-[var(--primary)] transition-all duration-150"
+              className="h-full bg-[hsl(var(--primary))] transition-all duration-150"
               style={{ width: `${uploadProgress}%` }}
             />
           </div>
@@ -160,7 +160,7 @@ const FileUpload = React.forwardRef<HTMLInputElement, FileUploadProps>((
             {selectedFiles.map((file, idx) => (
               <div
                 key={file.name + idx}
-                className="flex items-center justify-between p-3 border border-[var(--border)] rounded-xl bg-[var(--card)] text-sm shadow-sm"
+                className="flex items-center justify-between p-3 border border-[hsl(var(--border))] rounded-xl bg-[hsl(var(--card))] text-sm shadow-sm"
               >
                 <div className="flex items-center gap-2.5 truncate">
                   <svg

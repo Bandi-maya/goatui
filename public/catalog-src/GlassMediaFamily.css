@@ -1,0 +1,35 @@
+/* GlassMediaFamily - HTML overlay over the canvas glass. The glass material
+   itself is painted by the glass4 engine (liquid-glass.tsx); only text,
+   icons and interaction states live here. */
+.gm2-card{margin:0}
+.gm2-ink{color:#17191d}
+.dark .gm2-ink{color:#f2f2f4}
+.gm2-card-bar{position:absolute;left:50%;transform:translateX(-50%);width:min(calc(100% - 48px),432px);bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.gm2-card-text{display:grid;gap:2px}
+.gm2-card-text strong{font:600 14px/1.3 Arial,sans-serif;color:#17191d}
+.gm2-card-text span{font:400 12px/1.3 Arial,sans-serif;color:rgba(23,25,29,.7)}
+.dark .gm2-card-text strong{color:#f2f2f4}
+.dark .gm2-card-text span{color:rgba(242,242,244,.7)}
+.gm2-like{all:unset;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform 100ms ease-out,opacity .15s;opacity:.8}
+.gm2-like:active{transform:scale(.97)}
+.gm2-like:focus-visible{outline:2px solid hsl(var(--primary));outline-offset:3px}
+.gm2-like svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.gm2-like.on{color:#17191d;opacity:1}
+.dark .gm2-like.on{color:#f2f2f4}
+.gm2-play{all:unset;position:absolute;left:46px;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform 100ms ease-out}
+.gm2-play:active{transform:translate(-50%,-50%) scale(.97)}
+.gm2-play:focus-visible{outline:2px solid hsl(var(--primary));outline-offset:3px}
+.gm2-play svg{width:16px;height:16px}
+.gm2-track{position:absolute;left:86px;right:70px;top:50%;transform:translateY(-50%);display:grid;gap:6px;min-width:0}
+.gm2-track strong{font:600 13px/1.2 Arial,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gm2-bars{display:flex;align-items:flex-end;gap:3px;height:20px}
+.gm2-bar{width:3px;border-radius:2px;background:currentColor;opacity:.55}
+.gm2-bar.play{animation:gm2eq .7s ease-in-out infinite alternate}
+@keyframes gm2eq{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+.gm2-time{position:absolute;right:20px;top:50%;transform:translateY(-50%);font:500 12px/1 Arial,sans-serif;opacity:.8}
+.gm2-zone{all:unset;position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:4px;cursor:pointer;-webkit-tap-highlight-color:transparent;text-align:center}
+.gm2-zone:focus-visible{outline:2px solid hsl(var(--primary));outline-offset:-4px;border-radius:16px}
+.gm2-zone svg{width:24px;height:24px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
+.gm2-zone strong{font:600 14px/1.3 Arial,sans-serif}
+.gm2-zone span{font:400 12px/1.3 Arial,sans-serif;opacity:.7}
+.gm2-hidden{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}

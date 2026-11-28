@@ -1,0 +1,83 @@
+/* GlassOver2Family - canvas glass4 conversion: the engine paints the panels,
+   the active-option capSel lens, the button capPair lens and the menu panel;
+   the DOM overlay holds the content. Responsive from the start: tighter
+   padding and type under 480px. Theme variables only. */
+.go2-stage-pal{width:400px;max-width:100%}
+.go2-pal{position:absolute;inset:5px;box-sizing:border-box}
+.go2-pal-input{display:flex;align-items:center;gap:10px;padding:13px 16px;
+  border-bottom:1px solid hsl(var(--border))}
+.go2-pal-input svg{width:15px;height:15px;stroke:hsl(var(--muted-foreground));stroke-width:1.7;stroke-linecap:round;flex:none}
+.go2-pal-input input{flex:1;min-width:0;background:transparent;border:none;outline:none;
+  font:inherit;font-size:14px;color:hsl(var(--foreground))}
+.go2-pal-input input::placeholder{color:hsl(var(--muted-foreground))}
+.go2-pal kbd,.go2-ctx kbd{padding:2px 7px;border-radius:6px;
+  font-family:inherit;font-weight:600;font-size:10.5px;color:hsl(var(--muted-foreground));
+  background:hsl(var(--muted)/.6);border:1px solid hsl(var(--border))}
+.go2-pal-list{margin:0;padding:6px;list-style:none}
+.go2-pal-list li{display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:9px 11px;border-radius:10px;cursor:pointer;
+  font-weight:500;font-size:13px;color:hsl(var(--foreground));
+  transition:color .12s ease-out}
+.go2-pal-list li.on{color:hsl(var(--foreground));font-weight:600}
+.go2-pal-list li.on kbd{color:hsl(var(--primary));border-color:hsl(var(--primary)/.3)}
+.go2-pal-empty{justify-content:center !important;color:hsl(var(--muted-foreground)) !important;cursor:default}
+
+.go2-stage-notif{width:340px;max-width:100%}
+.go2-notif{position:absolute;inset:5px;box-sizing:border-box;padding:14px}
+/* measure rule: MUST come after the overlay rule (specificity tie). */
+.go2-notif.go2-measure, .go2-measure{position:absolute;inset:5px;inset-block:auto;height:auto;visibility:hidden;pointer-events:none}
+.go2-notif-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.go2-notif-head strong{font-weight:700;font-size:14px;color:hsl(var(--foreground))}
+.go2-text-btn{margin:0;padding:4px 8px;border-radius:8px;cursor:pointer;
+  font:inherit;font-weight:600;font-size:12px;color:hsl(var(--primary));background:transparent;border:none;
+  transition:background .15s ease-out}
+.go2-text-btn:hover{background:hsl(var(--primary)/.1)}
+.go2-text-btn:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:2px}
+.go2-notif ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.go2-notif-row{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border-radius:14px;
+  background:hsl(var(--muted)/.35);border:1px solid hsl(var(--border))}
+.go2-notif-dot{width:8px;height:8px;border-radius:50%;margin-top:5px;flex:none;background:hsl(var(--primary))}
+.go2-notif-row > div{flex:1;min-width:0}
+.go2-notif-title{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.go2-notif-title strong{font-weight:600;font-size:13px;color:hsl(var(--foreground))}
+.go2-notif-title time{font-size:11px;color:hsl(var(--muted-foreground));flex:none}
+.go2-notif-row p{margin:3px 0 0;font-size:12.5px;line-height:1.45;color:hsl(var(--muted-foreground))}
+.go2-x{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;flex:none;cursor:pointer;
+  color:hsl(var(--muted-foreground));background:transparent;border:none;margin:0;padding:0;
+  transition:background .15s ease-out,color .15s ease-out}
+.go2-x:hover{background:hsl(var(--muted)/.7);color:hsl(var(--foreground))}
+.go2-x:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:2px}
+.go2-x svg{width:10px;height:10px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.go2-notif-empty{margin:6px 0 2px;text-align:center;font-size:12.5px;color:hsl(var(--muted-foreground))}
+
+.go2-stage-ctx{width:340px;max-width:100%}
+.go2-ctx-demo{position:absolute;inset:0;padding:10px}
+.go2-btn{margin:0;padding:9px 18px;border-radius:11px;cursor:pointer;border:0;background:none;
+  font:inherit;font-weight:600;font-size:13px;color:hsl(var(--foreground));
+  transition:transform 100ms ease-out}
+.go2-btn:active{transform:scale(.97)}
+.go2-btn:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:2px}
+/* the demo fills the stage, so the menu anchors to a fixed offset below the
+   button (padding 10 + button ~37 + 8 gap), not 100% of the demo height */
+.go2-ctx{position:absolute;top:55px;left:10px;z-index:5;margin:0;padding:6px;list-style:none;
+  min-width:190px;box-sizing:border-box;max-width:calc(100% - 20px);
+  animation:go2-pop .18s cubic-bezier(.22,.9,.3,1)}
+@keyframes go2-pop{from{transform:scale(.96) translateY(-3px);opacity:0}to{transform:none;opacity:1}}
+.go2-ctx li{display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:8px 11px;border-radius:9px;cursor:pointer;
+  font-weight:500;font-size:13px;color:hsl(var(--foreground));
+  transition:background .12s ease-out}
+.go2-ctx li:hover,.go2-ctx li:focus-visible{background:hsl(var(--primary)/.12);color:hsl(var(--primary));outline:none}
+.go2-ctx li.danger:hover,.go2-ctx li.danger:focus-visible{background:hsl(var(--destructive,.0_72%_51%)/.12);color:hsl(var(--destructive,var(--primary)))}
+.go2-ctx-sep{height:1px;margin:5px 8px;padding:0 !important;background:hsl(var(--border));cursor:default}
+.go2-ctx-sep:hover{background:hsl(var(--border)) !important}
+
+@media (max-width:479px){
+  .go2-pal-input{padding:11px 12px}
+  .go2-pal-input input{font-size:13px}
+  .go2-pal-list li{padding:8px 9px;font-size:12px}
+  .go2-notif{padding:10px}
+  .go2-notif-row{padding:9px 10px}
+  .go2-notif-row p{font-size:11.5px}
+  .go2-ctx{min-width:160px}
+}

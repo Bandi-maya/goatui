@@ -280,17 +280,31 @@ export function PlayPauseMorphButton({
 }
 
 /* ---------- B6 - skip with directional nudge ---------- */
-export function SkipNudgeButton({ dir, onSkip }: { dir: "prev" | "next"; onSkip?: () => void }) {
-  return (
+const hasPlayerParent = false;
+export function SkipNudgeButton({ dir = "next", onSkip, standalone }: { dir?: "prev" | "next"; onSkip?: () => void; standalone?: boolean }) {
+  const [track, setTrack] = useState(3);
+  const solo = standalone ?? (onSkip === undefined && !hasPlayerParent);
+  const click = () => {
+    if (solo) setTrack((t) => Math.max(1, Math.min(9, t + (dir === "prev" ? -1 : 1))));
+    onSkip?.();
+  };
+  const btn = (
     <button
       type="button"
       className="bf-skip"
       data-dir={dir}
       aria-label={dir === "prev" ? "Previous track" : "Next track"}
-      onClick={onSkip}
+      onClick={click}
     >
       {dir === "prev" ? I.prev : I.next}
     </button>
+  );
+  if (!solo) return btn;
+  return (
+    <span style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>
+      {btn}
+      <span aria-live="polite" style={{ fontSize: 13, fontVariantNumeric: "tabular-nums", color: "hsl(var(--muted-foreground))" }}>Track {track} of 9</span>
+    </span>
   );
 }
 
@@ -391,13 +405,13 @@ export function SendSplitButton() {
 
 /* ---------- B9 - toolbar icon buttons ---------- */
 export function ToolbarIconButton({
-  icon = "star",
-  tip = "Star thread",
+  icon,
+  tip,
   pressed,
   onToggle,
 }: {
-  icon?: "archive" | "snooze" | "star";
-  tip?: string;
+  icon: "archive" | "snooze" | "star";
+  tip: string;
   pressed?: boolean;
   onToggle?: () => void;
 }) {
@@ -750,9 +764,10 @@ export function BrutalistShadowButton({ label = "Read the manifesto" }: { label?
 
 /* ---------- B20 - frosted glass over photo ---------- */
 export function FrostedGlassButton({ label = "View the set" }: { label?: string }) {
+  const [on, setOn] = useState(false);
   return (
-    <button type="button" className="bf-frost">
-      {label}
+    <button type="button" className="bf-frost" aria-pressed={on} onClick={() => setOn((v) => !v)}>
+      {on ? "Showing the set" : label}
     </button>
   );
 }
@@ -1055,9 +1070,9 @@ function PlayerSurface() {
         </div>
         <div className="bf-player-controls">
           <ShuffleToggleButton />
-          <SkipNudgeButton dir="prev" />
+          <SkipNudgeButton dir="prev" standalone={false} />
           <PlayPauseMorphButton playing={playing} onToggle={setPlaying} label="Sundown" progress={progress} />
-          <SkipNudgeButton dir="next" />
+          <SkipNudgeButton dir="next" standalone={false} />
         </div>
       </div>
     </section>
@@ -1252,7 +1267,7 @@ function InviteSurface() {
         <h3>Bring someone into round two</h3>
         <p>Everyone in this workspace can see the shared folder, the settings sheet and the after-hours shelf.</p>
         <div className="bf-invite-members" aria-label="Current members: Ava, Miles, Rin, Jamie">
-          <span style={{ background: "#7d6a8f" }}>AL</span>
+          <span style={{ background: "hsl(var(--muted-foreground))" }}>AL</span>
           <span style={{ background: "#3e6d8e" }}>MC</span>
           <span style={{ background: "#b3554a" }}>RM</span>
           <span style={{ background: "#40543a" }}>JL</span>

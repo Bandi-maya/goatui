@@ -1,0 +1,76 @@
+/* ================================================================
+   DataBatchC - data-display components, batch 3.
+   Namespace .dd3-*. Theme variables only.
+   ================================================================ */
+
+.dd3-stage{--ease-out:cubic-bezier(0.23,1,0.32,1);display:flex;align-items:center;justify-content:center;min-height:100%;width:100%;padding:22px 14px}
+.dd3-card{width:min(400px,100%);background:hsl(var(--card));color:hsl(var(--card-foreground));border:1px solid hsl(var(--border));border-radius:var(--radius-lg,12px);box-shadow:0 18px 40px -30px rgb(15 23 42 / .35);font-family:ui-sans-serif,system-ui,sans-serif;padding:16px;display:flex;flex-direction:column;gap:12px}
+.dd3-card h3{margin:0;font-size:15px;font-weight:700;letter-spacing:-.01em}
+.dd3-card header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dd3-card ul{list-style:none;margin:0;padding:0}
+.dd3-muted{color:hsl(var(--muted-foreground));font-size:12px}
+.dd3-readout{margin:0;font-size:12px;color:hsl(var(--muted-foreground));min-height:16px}
+.dd3-face{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:hsl(var(--h,217) 55% 88%);color:hsl(var(--h,217) 45% 32%);border:2px solid hsl(var(--card));font-size:11px;font-weight:800;flex:none}
+.dark .dd3-face,.theme-leather-black .dd3-face{background:hsl(var(--h,217) 45% 25%);color:hsl(var(--h,217) 70% 85%)}
+.dd3-face.sm{width:26px;height:26px;font-size:9.5px}
+.dd3-face.more{background:hsl(var(--secondary));color:hsl(var(--foreground));border-color:hsl(var(--card))}
+.dd3-primary{flex:1;border:0;border-radius:10px;background:hsl(var(--primary));color:hsl(var(--primary-foreground));font-weight:700;font-size:13px;padding:10px 14px;cursor:pointer;transition:filter .15s var(--ease-out),transform .12s}
+.dd3-primary:hover{filter:brightness(1.06)}
+.dd3-primary:active{transform:scale(.97)}
+.dd3-primary:disabled{opacity:.5;cursor:not-allowed}
+.dd3-ghost{border:1px solid hsl(var(--border));background:transparent;color:hsl(var(--foreground));font-size:12px;font-weight:600;border-radius:10px;padding:9px 14px;cursor:pointer;transition:background .15s var(--ease-out)}
+.dd3-ghost:hover:not(:disabled){background:hsl(var(--secondary))}
+.dd3-ghost:disabled{opacity:.45;cursor:not-allowed}
+
+/* 01 avatar group */
+.dd3-avgwrap{position:relative}
+.dd3-avg{display:inline-flex;cursor:pointer;padding:4px;border-radius:999px;transition:background .15s var(--ease-out)}
+.dd3-avg:hover{background:hsl(var(--secondary))}
+.dd3-avg .dd3-face{margin-left:-9px}
+.dd3-avg .dd3-face:first-child{margin-left:0}
+.dd3-avgpop{position:absolute;top:calc(100% + 8px);left:0;z-index:5;min-width:190px;background:hsl(var(--popover));border:1px solid hsl(var(--border));border-radius:12px;box-shadow:0 16px 36px -18px rgb(15 23 42 / .4);padding:6px;animation:dd3pop .18s var(--ease-out)}
+@keyframes dd3pop{from{opacity:0;transform:translateY(-5px) scale(.97)}to{opacity:1;transform:none}}
+.dd3-avgpop li{display:flex;align-items:center;gap:9px;padding:7px 9px;font-size:13px;font-weight:600;border-radius:8px}
+.dd3-avgpop li:hover{background:hsl(var(--secondary))}
+
+/* 02 comment thread */
+.dd3-thread{display:flex;flex-direction:column;gap:12px}
+.dd3-cmt ul{margin:10px 0 0 0!important;padding-left:16px!important;border-left:2px solid hsl(var(--border));display:flex;flex-direction:column;gap:12px}
+.dd3-cmt-head{display:flex;align-items:center;gap:8px}
+.dd3-cmt-head strong{font-size:13px}
+.dd3-cmt-head time{font-size:11px;color:hsl(var(--muted-foreground));flex:1}
+.dd3-cmt p{margin:6px 0 4px 34px;font-size:13px;line-height:1.5}
+.dd3-cmt-actions{margin-left:34px}
+.dd3-mini{display:inline-flex;align-items:center;gap:4px;border:0;background:transparent;color:hsl(var(--primary));font-size:11.5px;font-weight:700;padding:3px 6px;border-radius:6px;cursor:pointer;transition:background .15s var(--ease-out)}
+.dd3-mini:hover{background:hsl(var(--secondary))}
+.dd3-replybox{display:flex;gap:6px;margin:8px 0 0 34px}
+.dd3-replybox input{flex:1;min-width:0;border:1px solid hsl(var(--border));border-radius:999px;background:hsl(var(--background));color:hsl(var(--foreground));font-size:12.5px;padding:7px 12px;outline:none}
+.dd3-replybox input:focus{border-color:hsl(var(--ring))}
+.dd3-send{flex:none;width:30px;height:30px;border-radius:50%;border:0;background:hsl(var(--primary));color:hsl(var(--primary-foreground));display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.dd3-send:disabled{opacity:.45;cursor:not-allowed}
+
+/* 03 tree view */
+.dd3-tree{display:flex;flex-direction:column}
+.dd3-tree ul{display:flex;flex-direction:column}
+.dd3-treerow{display:flex;align-items:center;gap:4px;padding:4px 2px;border-radius:7px}
+.dd3-treerow:hover{background:hsl(var(--secondary))}
+.dd3-treetoggle{width:24px;height:24px;border:0;background:transparent;color:hsl(var(--muted-foreground));cursor:pointer;display:inline-flex;align-items:center;justify-content:center;border-radius:6px}
+.dd3-treespacer{width:24px;flex:none}
+.dd3-treerow label{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;cursor:pointer;padding:3px 6px 3px 0}
+.dd3-treerow input[type=checkbox]{width:16px;height:16px;accent-color:hsl(var(--primary));cursor:pointer}
+.dd3-treecta{display:flex;gap:8px;border-top:1px solid hsl(var(--border));padding-top:10px}
+
+/* Responsive */
+@media (max-width: 520px){
+  .dd3-stage{padding:14px 10px}
+  .dd3-card{padding:12px;gap:10px;border-radius:10px}
+  .dd3-card h3{font-size:14px}
+  .dd3-face{width:30px;height:30px;font-size:10px}
+  .dd3-face.sm{width:23px;height:23px;font-size:8.5px}
+  .dd3-cmt p{margin-left:30px;font-size:12px}
+  .dd3-cmt-actions,.dd3-replybox{margin-left:30px}
+}
+
+@media (prefers-reduced-motion: reduce){
+  .dd3-stage *{animation:none!important;transition:none!important}
+}

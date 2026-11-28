@@ -10,6 +10,7 @@ export interface BreadcrumbItemProps extends React.HTMLAttributes<any> {
 }
 
 export interface BreadcrumbLinkProps extends React.HTMLAttributes<any> {
+  href?: string;
   asChild?: any;
 }
 
@@ -38,7 +39,7 @@ const BreadcrumbList = React.forwardRef<HTMLOListElement, BreadcrumbListProps>((
   <ol
     ref={ref}
     className={clsx(
-      "flex flex-wrap items-center gap-1.5 break-words text-sm text-[var(--muted-foreground)] font-medium",
+      "flex flex-wrap items-center gap-1.5 break-words text-sm text-[hsl(var(--muted-foreground))] font-medium",
       className
     )}
     {...props}
@@ -70,7 +71,7 @@ const BreadcrumbLink = React.forwardRef<HTMLAnchorElement, BreadcrumbLinkProps>(
   return (
     <Comp
       ref={ref}
-      className={clsx("transition-colors hover:text-[var(--foreground)] cursor-pointer", className)}
+      className={clsx("transition-colors hover:text-[hsl(var(--foreground))] cursor-pointer", className)}
       {...props}
     />
   )
@@ -88,7 +89,7 @@ const BreadcrumbPage = React.forwardRef<HTMLSpanElement, BreadcrumbPageProps>((
     role="link"
     aria-disabled="true"
     aria-current="page"
-    className={clsx("font-semibold text-[var(--foreground)]", className)}
+    className={clsx("font-semibold text-[hsl(var(--foreground))]", className)}
     {...props}
   />
 ))
@@ -157,4 +158,19 @@ export {
   BreadcrumbSeparator,
   BreadcrumbEllipsis,
 }
-export default Breadcrumb
+
+function BreadcrumbDemo(props: any) {
+  if (props.children) return <Breadcrumb {...props} />
+  return (
+    <Breadcrumb>
+      <BreadcrumbList>
+        <BreadcrumbItem><BreadcrumbLink href="#">Home</BreadcrumbLink></BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem><BreadcrumbLink href="#">Components</BreadcrumbLink></BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem><BreadcrumbPage>Breadcrumb</BreadcrumbPage></BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  )
+}
+export default BreadcrumbDemo

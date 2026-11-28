@@ -1,0 +1,21 @@
+/* GOAT UI - Gallery Family styles. Theme tokens only. */
+
+.gf-noscroll,
+.cf-noscroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.gf-noscroll::-webkit-scrollbar,
+.cf-noscroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Masonry images keep their natural height inside columns. */
+@media (prefers-reduced-motion: reduce) {
+  .group img {
+    transition: none;
+  }
+}
+
+/* v16 diamond clip */
+.gf-diamond { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }

@@ -1,0 +1,62 @@
+/* GlassSoc2Family - glass4 canvas timeline, profile card, filter chips. Theme variables only. */
+
+/* --- timeline: canvas glass panel behind positioned DOM list --- */
+.gs2-timeline-wrap{position:relative;width:100%;max-width:320px;box-sizing:border-box}
+.gs2-timeline{position:relative;list-style:none;margin:0;padding:20px 18px 6px}
+.gs2-timeline::before{content:"";position:absolute;left:25px;top:28px;bottom:14px;width:2px;border-radius:2px;
+  background:hsl(var(--foreground)/.12)}
+.gs2-timeline li{position:relative;display:flex;gap:14px;padding:0 0 20px 24px}
+.gs2-timeline li:last-child{padding-bottom:4px}
+.gs2-tl-dot{position:absolute;left:0;top:5px;width:16px;height:16px;border-radius:50%;box-sizing:border-box;
+  background:hsl(var(--background));border:2px solid hsl(var(--foreground)/.25)}
+.gs2-timeline li.first .gs2-tl-dot{border-color:hsl(var(--primary));
+  box-shadow:0 0 0 4px hsl(var(--primary)/.15)}
+.gs2-tl-what{margin:0;font-weight:500;font-size:13.5px;color:hsl(var(--foreground))}
+.gs2-timeline time{font-size:12px;color:hsl(var(--muted-foreground))}
+
+/* --- profile card: canvas glass stage behind positioned content --- */
+.gs2-profile-wrap{position:relative;width:100%;max-width:280px;box-sizing:border-box}
+.gs2-profile{position:relative;padding:20px}
+.gs2-profile-top{display:flex;align-items:center;gap:13px;margin-bottom:16px}
+.gs2-profile-avatar{display:flex;align-items:center;justify-content:center;flex:none;
+  width:48px;height:48px;border-radius:50%;
+  font-weight:700;font-size:16px;color:hsl(var(--primary-foreground));
+  background:hsl(var(--primary))}
+.gs2-profile-top strong{display:block;font-weight:600;font-size:15px;color:hsl(var(--foreground))}
+.gs2-profile-top p{margin:2px 0 0;font-size:12.5px;color:hsl(var(--muted-foreground))}
+.gs2-profile-stats{display:flex;gap:8px;margin:0 0 16px}
+.gs2-profile-stats div{flex:1;padding:9px 6px;border-radius:12px;text-align:center;
+  background:hsl(var(--muted)/.6)}
+.gs2-profile-stats dt{font-size:10.5px;color:hsl(var(--muted-foreground))}
+.gs2-profile-stats dd{margin:2px 0 0;font-weight:700;font-size:15px;
+  font-variant-numeric:tabular-nums;color:hsl(var(--foreground))}
+.gs2-follow{width:100%;padding:10px;border-radius:12px;cursor:pointer;border:none;
+  font-weight:600;font-size:13.5px;color:hsl(var(--primary-foreground));
+  background:hsl(var(--primary));
+  transition:transform 100ms ease-out,filter .15s ease-out,background .15s ease-out}
+.gs2-follow:hover{filter:brightness(1.06)}
+.gs2-follow:active{transform:scale(.97)}
+.gs2-follow:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:2px}
+.gs2-follow.on{color:hsl(var(--foreground));
+  background:hsl(var(--muted)/.6);border:1px solid hsl(var(--foreground)/.16)}
+
+/* --- filter chips: canvas glass bar, DOM chips --- */
+.gs2-chips-wrap{position:relative;width:fit-content;max-width:100%;box-sizing:border-box}
+.gs2-chips{position:relative;display:flex;gap:8px;flex-wrap:wrap;padding:12px 14px}
+.gs2-chip{padding:7px 15px;border-radius:99px;cursor:pointer;
+  font-weight:500;font-size:12.5px;color:hsl(var(--muted-foreground));
+  background:hsl(var(--muted)/.5);border:1px solid hsl(var(--foreground)/.12);
+  transition:background .15s ease-out,color .15s ease-out,border-color .15s ease-out,transform 100ms ease-out}
+.gs2-chip:hover{color:hsl(var(--foreground));border-color:hsl(var(--foreground)/.25)}
+.gs2-chip:active{transform:scale(.95)}
+.gs2-chip:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:2px}
+.gs2-chip.now{color:hsl(var(--primary-foreground));background:hsl(var(--primary));border-color:hsl(var(--primary))}
+
+/* mobile: tighter padding, scaled type */
+@media (max-width:479px){
+  .gs2-timeline{padding:14px 13px 4px}
+  .gs2-timeline::before{left:20px}
+  .gs2-profile{padding:15px}
+  .gs2-chips{padding:10px 11px;gap:6px}
+  .gs2-chip{padding:6px 12px;font-size:12px}
+}

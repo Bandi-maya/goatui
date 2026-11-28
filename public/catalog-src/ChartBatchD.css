@@ -1,0 +1,62 @@
+/* ================================================================
+   ChartBatchD - chart components, batch 4.
+   Namespace .ch4-*. Theme variables only.
+   ================================================================ */
+
+.ch4-stage{--ease-out:cubic-bezier(0.23,1,0.32,1);display:flex;align-items:center;justify-content:center;min-height:100%;width:100%;padding:22px 14px}
+.ch4-card{width:min(420px,100%);background:hsl(var(--card));color:hsl(var(--card-foreground));border:1px solid hsl(var(--border));border-radius:var(--radius-lg,12px);box-shadow:0 18px 40px -30px rgb(15 23 42 / .35);font-family:ui-sans-serif,system-ui,sans-serif;padding:16px;display:flex;flex-direction:column;gap:12px}
+.ch4-card h3{margin:0;font-size:15px;font-weight:700;letter-spacing:-.01em}
+.ch4-card header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ch4-muted{color:hsl(var(--muted-foreground));font-size:12px}
+.ch4-readout{margin:0;font-size:12px;color:hsl(var(--muted-foreground));min-height:16px;font-variant-numeric:tabular-nums}
+
+/* 01 dot plot */
+.ch4-dotplot{display:grid;grid-template-columns:64px repeat(4,1fr);gap:6px;align-items:center}
+.ch4-dp-corner{display:block}
+.ch4-dp-colhead{font-size:11px;font-weight:700;color:hsl(var(--muted-foreground));text-align:center}
+.ch4-dp-rowhead{font-size:12px;font-weight:600;color:hsl(var(--foreground));text-align:right;padding-right:4px}
+.ch4-dot{display:flex;align-items:center;justify-content:center;height:34px;border:0;background:transparent;cursor:pointer;border-radius:8px;transition:background .15s var(--ease-out)}
+.ch4-dot:hover{background:hsl(var(--secondary))}
+.ch4-dot span{display:block;width:calc(var(--s) * 28px);height:calc(var(--s) * 28px);border-radius:50%;background:hsl(var(--primary) / .55);transition:background .15s,transform .15s var(--ease-out)}
+.ch4-dot:hover span{background:hsl(var(--primary) / .8)}
+.ch4-dot.on span{background:hsl(var(--primary));transform:scale(1.15)}
+
+/* 02 range area */
+.ch4-rangechart{display:flex;flex-direction:column;gap:4px}
+.ch4-rangechart svg{width:100%;height:120px;display:block}
+.ch4-band{fill:hsl(var(--primary) / .16);stroke:none}
+.ch4-edge{fill:none;stroke:hsl(var(--primary));stroke-width:1.8;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.ch4-edge.lo{stroke:hsl(var(--primary) / .55)}
+.ch4-hitrow{display:flex}
+.ch4-hitrow button{flex:1;border:0;background:transparent;cursor:pointer;padding:4px 0;border-radius:6px;transition:background .15s}
+.ch4-hitrow button:hover,.ch4-hitrow button[aria-pressed=true]{background:hsl(var(--secondary))}
+.ch4-hitlabel{font-size:10.5px;font-weight:600;color:hsl(var(--muted-foreground))}
+
+/* 03 scatter quadrant */
+.ch4-quad{position:relative;height:220px;border:1px solid hsl(var(--border));border-radius:12px;background:
+  linear-gradient(hsl(var(--border)) 0 0) 50% 0/1px 100% no-repeat,
+  linear-gradient(hsl(var(--border)) 0 0) 0 50%/100% 1px no-repeat,
+  hsl(var(--secondary) / .35)}
+.ch4-quad-lbl{position:absolute;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:hsl(var(--muted-foreground));opacity:.75}
+.ch4-quad-lbl.tl{top:8px;left:10px}
+.ch4-quad-lbl.tr{top:8px;right:10px}
+.ch4-quad-lbl.bl{bottom:8px;left:10px}
+.ch4-quad-lbl.br{bottom:8px;right:10px}
+.ch4-qp{position:absolute;translate:-50% 50%;width:14px;height:14px;border-radius:50%;border:2px solid hsl(var(--card));background:hsl(var(--primary) / .65);cursor:pointer;padding:0;transition:transform .15s var(--ease-out),background .15s;box-shadow:0 1px 4px rgb(15 23 42 / .25)}
+.ch4-qp:hover{transform:scale(1.25)}
+.ch4-qp.on{background:hsl(var(--primary));transform:scale(1.4)}
+
+/* Responsive */
+@media (max-width: 520px){
+  .ch4-stage{padding:14px 10px}
+  .ch4-card{padding:12px;gap:10px;border-radius:10px}
+  .ch4-card h3{font-size:14px}
+  .ch4-dotplot{grid-template-columns:52px repeat(4,1fr);gap:4px}
+  .ch4-dot{height:30px}
+  .ch4-rangechart svg{height:96px}
+  .ch4-quad{height:180px}
+}
+
+@media (prefers-reduced-motion: reduce){
+  .ch4-stage *{animation:none!important;transition:none!important}
+}

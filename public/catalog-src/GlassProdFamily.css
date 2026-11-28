@@ -1,0 +1,77 @@
+/* GlassProdFamily - glass4 canvas onboarding checklist, stats row, auth card. Theme variables only. */
+
+/* --- checklist: canvas glass stage behind positioned DOM content --- */
+.gpd-check-wrap{position:relative;width:100%;max-width:340px;box-sizing:border-box}
+.gpd-check{position:relative;padding:20px 22px}
+.gpd-check-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.gpd-check-head strong{font-weight:600;font-size:15px;color:hsl(var(--foreground))}
+.gpd-check-head span{font-weight:600;font-size:13px;color:hsl(var(--primary))}
+.gpd-check-bar{height:6px;border-radius:99px;overflow:hidden;margin-bottom:14px;
+  background:hsl(var(--muted)/.7)}
+.gpd-check-bar span{display:block;height:100%;border-radius:99px;
+  background:hsl(var(--primary));
+  transition:width .3s cubic-bezier(.22,.9,.3,1)}
+.gpd-check ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.gpd-check-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+  padding:9px 12px;border-radius:11px;cursor:pointer;
+  font-weight:500;font-size:13.5px;color:hsl(var(--foreground));
+  background:transparent;border:1px solid transparent;
+  transition:background .15s ease-out,transform 100ms ease-out}
+.gpd-check-row:hover{background:hsl(var(--muted)/.6)}
+.gpd-check-row:active{transform:scale(.98)}
+.gpd-check-row:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:2px}
+.gpd-check-row.done{color:hsl(var(--muted-foreground))}
+.gpd-check-box{display:inline-flex;align-items:center;justify-content:center;flex:none;
+  width:18px;height:18px;border-radius:6px;
+  border:1.5px solid hsl(var(--foreground)/.25);
+  transition:background .15s ease-out,border-color .15s ease-out}
+.gpd-check-row.done .gpd-check-box{background:hsl(var(--primary));border-color:hsl(var(--primary))}
+.gpd-check-box svg{width:11px;height:11px;stroke:hsl(var(--primary-foreground));stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* --- stats row: one canvas glass lens per card --- */
+.gpd-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0;width:100%;max-width:640px}
+.gpd-stat{position:relative;border-radius:18px}
+.gpd-stat-body{position:relative;padding:18px 16px;text-align:center}
+.gpd-stat dt{font-weight:500;font-size:12px;color:hsl(var(--muted-foreground));margin-bottom:6px}
+.gpd-stat dd{margin:0;font-weight:700;font-size:24px;line-height:1.1;
+  font-variant-numeric:tabular-nums;color:hsl(var(--foreground))}
+@media (max-width:520px){.gpd-stats{grid-template-columns:repeat(2,1fr)}}
+
+/* --- auth card: canvas glass stage behind positioned form --- */
+.gpd-auth-wrap{position:relative;width:100%;max-width:320px;box-sizing:border-box}
+.gpd-auth{position:relative;padding:26px 24px}
+.gpd-auth-head{text-align:center;margin-bottom:18px}
+.gpd-auth-logo{display:block;width:38px;height:auto;margin-bottom:12px;filter:invert(1) brightness(.14)}
+.dark .gpd-auth-logo{filter:none}
+.gpd-auth-head strong{display:block;font-weight:600;font-size:16px;color:hsl(var(--foreground))}
+.gpd-auth-head p{margin:4px 0 0;font-size:13px;color:hsl(var(--muted-foreground))}
+.gpd-auth-form{display:grid;gap:10px;text-align:left}
+.gpd-auth-form label{font-weight:500;font-size:12.5px;color:hsl(var(--muted-foreground))}
+.gpd-auth-form input{width:100%;padding:10px 13px;border-radius:11px;box-sizing:border-box;
+  font-weight:500;font-size:14px;color:hsl(var(--foreground));
+  background:hsl(var(--muted)/.5);border:1px solid hsl(var(--foreground)/.16);
+  transition:border-color .15s ease-out,box-shadow .15s ease-out}
+.gpd-auth-form input::placeholder{color:hsl(var(--muted-foreground)/.6)}
+.gpd-auth-form input:focus{outline:none;border-color:hsl(var(--ring));
+  box-shadow:0 0 0 3px hsl(var(--ring)/.18)}
+.gpd-auth-btn{padding:11px 14px;border-radius:11px;cursor:pointer;border:none;
+  font-weight:600;font-size:14px;color:hsl(var(--primary-foreground));
+  background:hsl(var(--primary));
+  transition:transform 100ms ease-out,opacity .15s ease-out,filter .15s ease-out}
+.gpd-auth-btn:hover:not(:disabled){filter:brightness(1.06)}
+.gpd-auth-btn:active:not(:disabled){transform:scale(.97)}
+.gpd-auth-btn:disabled{opacity:.45;cursor:not-allowed}
+.gpd-auth-btn:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:2px}
+.gpd-auth-sent{display:flex;align-items:center;gap:9px;padding:13px 15px;border-radius:12px;
+  font-weight:500;font-size:13.5px;color:hsl(var(--foreground));
+  background:hsl(var(--primary)/.12);border:1px solid hsl(var(--primary)/.3)}
+.gpd-auth-sent svg{width:18px;height:18px;flex:none;stroke:hsl(var(--primary));stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* mobile: tighter padding/gaps, scaled type */
+@media (max-width:479px){
+  .gpd-check{padding:14px 15px}
+  .gpd-check-row{padding:8px 10px;font-size:13px}
+  .gpd-stat-body{padding:14px 12px}
+  .gpd-stat dd{font-size:20px}
+  .gpd-auth{padding:20px 16px}
+}

@@ -1,0 +1,26 @@
+/* HIG Card batch: interactive bento card. */
+
+.hca-card{position:relative;width:100%;max-width:340px;margin:0 auto;border:1px solid hsl(var(--border));border-radius:10px;background:hsl(var(--card));padding:16px;overflow:hidden;min-width:0;transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .45s cubic-bezier(.23,1,.32,1),box-shadow .3s;box-shadow:0 14px 32px -18px #17233533;will-change:transform}
+.hca-card.is-tilt{transition:transform .08s linear;box-shadow:0 22px 44px -18px #1723354d}
+.hca-glow{position:absolute;inset:0;background:radial-gradient(220px circle at var(--mx,50%) var(--my,-20%),hsl(var(--primary) / .12),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
+.hca-card.is-tilt .hca-glow{opacity:1}
+.hca-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.hca-title{display:grid;gap:2px;min-width:0}
+.hca-title b{font-size:13.5px;font-weight:600;color:hsl(var(--foreground));letter-spacing:-.01em}
+.hca-title span{font-size:11.5px;color:hsl(var(--muted-foreground))}
+.hca-badge{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:hsl(var(--success));background:hsl(var(--success) / .1);border-radius:999px;padding:3px 8px;flex:none}
+.hca-badge i{width:5px;height:5px;border-radius:50%;background:hsl(var(--success));animation:hca-pulse 2.2s ease-in-out infinite}
+@keyframes hca-pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.55}}
+.hca-stat{display:flex;align-items:baseline;gap:8px;margin-top:10px}
+.hca-stat b{font-size:30px;font-weight:650;letter-spacing:-.03em;color:hsl(var(--foreground));font-variant-numeric:tabular-nums}
+.hca-delta{font-size:11.5px;font-weight:600;color:hsl(var(--success))}
+.hca-chart{width:100%;height:72px;margin-top:8px;display:block}
+.hca-line{stroke-dasharray:640;stroke-dashoffset:640;animation:hca-draw 3.2s cubic-bezier(.23,1,.32,1) infinite}
+@keyframes hca-draw{0%{stroke-dashoffset:640}55%,82%{stroke-dashoffset:0}100%{stroke-dashoffset:-640}}
+.hca-foot{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-size:10.5px;color:hsl(var(--muted-foreground))}
+.hca-mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+
+@media(prefers-reduced-motion:reduce){
+ .hca-card,.hca-card *{animation:none!important;transition:none!important;transform:none!important}
+ .hca-line{stroke-dashoffset:0}
+}

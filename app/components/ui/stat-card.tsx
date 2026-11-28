@@ -73,4 +73,8 @@ function StatCard({
 }
 
 export { StatCard }
-export default StatCard
+
+function StatCardDemo(props: any) {
+  return <StatCard className="w-full max-w-xs" title="Active users" value="2,481" trend="+8.2%" trendType="positive" description="in the last 7 days" {...props} />
+}
+export default StatCardDemo

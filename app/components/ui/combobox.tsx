@@ -19,7 +19,7 @@ const Combobox = React.forwardRef<HTMLButtonElement, ComboboxProps>((
   {
     className,
   options = [],
-  value = "",
+  value,
   onValueChange,
   defaultValue = "",
   placeholder = "Select item...",
@@ -100,8 +100,8 @@ const Combobox = React.forwardRef<HTMLButtonElement, ComboboxProps>((
         disabled={disabled}
         onClick={() => setOpen(!open)}
         className={clsx(
-          "flex h-11 w-full items-center justify-between rounded-xl border border-[var(--border)] bg-transparent px-4 py-2 text-sm font-medium transition-all focus:outline-none focus:ring-4 focus:ring-[var(--ring)]/20 disabled:cursor-not-allowed disabled:opacity-50 text-[var(--foreground)]",
-          open ? "border-[var(--primary)]" : "hover:border-[var(--border)]"
+          "flex h-11 w-full items-center justify-between rounded-xl border border-[hsl(var(--border))] bg-transparent px-4 py-2 text-sm font-medium transition-all focus:outline-none focus:ring-4 focus:ring-[hsl(var(--ring))]/20 disabled:cursor-not-allowed disabled:opacity-50 text-[hsl(var(--foreground))]",
+          open ? "border-[hsl(var(--primary))]" : "hover:border-[hsl(var(--border))]"
         )}
         {...props}
       >
@@ -123,14 +123,14 @@ const Combobox = React.forwardRef<HTMLButtonElement, ComboboxProps>((
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 4, scale: 0.98 }}
             transition={{ duration: 0.15, ease: "easeOut" }}
-            className="absolute z-50 mt-1.5 w-full rounded-xl border border-[var(--border)] bg-[var(--popover)] p-1.5 shadow-xl outline-none flex flex-col gap-1.5"
+            className="absolute z-50 mt-1.5 w-full rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--popover))] p-1.5 shadow-xl outline-none flex flex-col gap-1.5"
             style={{
               backgroundColor: "var(--popover-bg, var(--bg-surface, #ffffff))",
               borderColor: "var(--border)",
             }}
           >
             {/* Search Input inside popover */}
-            <div className="relative flex items-center border-b border-[var(--border)] pb-1 px-1">
+            <div className="relative flex items-center border-b border-[hsl(var(--border))] pb-1 px-1">
               <span className="text-slate-400 absolute left-2.5">
                 <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                   <circle cx="11" cy="11" r="8"></circle>
@@ -143,7 +143,7 @@ const Combobox = React.forwardRef<HTMLButtonElement, ComboboxProps>((
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder={searchPlaceholder}
-                className="w-full bg-transparent pl-8 pr-2 py-1 text-xs font-semibold text-[var(--foreground)] placeholder:text-slate-400 focus:outline-none border-none focus:ring-0"
+                className="w-full bg-transparent pl-8 pr-2 py-1 text-xs font-semibold text-[hsl(var(--foreground))] placeholder:text-slate-400 focus:outline-none border-none focus:ring-0"
               />
             </div>
 
@@ -165,13 +165,13 @@ const Combobox = React.forwardRef<HTMLButtonElement, ComboboxProps>((
                       className={clsx(
                         "flex items-center justify-between rounded-lg px-2.5 py-2 text-xs font-semibold cursor-pointer select-none transition-colors",
                         isSelected 
-                          ? "bg-[var(--primary)]/10 text-[var(--primary)]" 
-                          : "text-[var(--foreground)] hover:bg-slate-50 dark:hover:bg-slate-800"
+                          ? "bg-[hsl(var(--primary))]/10 text-[hsl(var(--primary))]" 
+                          : "text-[hsl(var(--foreground))] hover:bg-slate-50 dark:hover:bg-slate-800"
                       )}
                     >
                       <span>{option.label}</span>
                       {isSelected && (
-                        <span className="text-[var(--primary)]">
+                        <span className="text-[hsl(var(--primary))]">
                           <svg className="h-3.5 w-3.5 stroke-[3.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                             <polyline points="20 6 9 17 4 12" />
                           </svg>
@@ -191,4 +191,9 @@ const Combobox = React.forwardRef<HTMLButtonElement, ComboboxProps>((
 Combobox.displayName = "Combobox"
 
 export { Combobox }
-export default Combobox
+
+const DEMO_CB = [{ label: "Next.js", value: "next" }, { label: "Remix", value: "remix" }, { label: "Astro", value: "astro" }, { label: "Nuxt", value: "nuxt" }]
+function ComboboxDemo(props: any) {
+  return <Combobox options={DEMO_CB} placeholder="Select framework..." {...props} value={props.value} />
+}
+export default ComboboxDemo

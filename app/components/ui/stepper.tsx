@@ -43,9 +43,9 @@ const Stepper = React.forwardRef<HTMLDivElement, StepperProps>((
               <span
                 className={clsx(
                   "flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 font-bold text-xs transition-all",
-                  isActive && "bg-[var(--primary)] border-[var(--primary)] text-white shadow-lg shadow-[var(--primary)]/20 scale-105",
+                  isActive && "bg-[hsl(var(--primary))] border-[hsl(var(--primary))] text-white shadow-lg shadow-[hsl(var(--primary))]/20 scale-105",
                   isCompleted && "bg-emerald-500 border-emerald-500 text-white",
-                  isPending && "bg-transparent border-[var(--border)] text-slate-400 dark:text-slate-600"
+                  isPending && "bg-transparent border-[hsl(var(--border))] text-slate-400 dark:text-slate-600"
                 )}
               >
                 {isCompleted ? (
@@ -61,7 +61,7 @@ const Stepper = React.forwardRef<HTMLDivElement, StepperProps>((
               <div className="flex flex-col">
                 <span className={clsx(
                   "text-xs font-semibold tracking-tight leading-tight",
-                  isActive && "text-[var(--foreground)]",
+                  isActive && "text-[hsl(var(--foreground))]",
                   isCompleted && "text-slate-500",
                   isPending && "text-slate-400 dark:text-slate-600"
                 )}>
@@ -80,7 +80,7 @@ const Stepper = React.forwardRef<HTMLDivElement, StepperProps>((
               <div
                 className={clsx(
                   "h-[2px] flex-1 rounded-full transition-colors",
-                  index < currentStep ? "bg-emerald-500" : "bg-[var(--border)]"
+                  index < currentStep ? "bg-emerald-500" : "bg-[hsl(var(--border))]"
                 )}
               />
             )}

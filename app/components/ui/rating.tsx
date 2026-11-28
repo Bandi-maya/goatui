@@ -104,7 +104,7 @@ const Rating = React.forwardRef<HTMLDivElement, RatingProps>((
             onClick={() => handleSelect(index)}
             onMouseEnter={() => handleMouseEnter(index)}
             className={clsx(
-              "p-0.5 rounded focus:outline-none focus:ring-2 focus:ring-[var(--ring)]/40 transition-all",
+              "p-0.5 rounded focus:outline-none focus:ring-2 focus:ring-[hsl(var(--ring))]/40 transition-all",
               !disabled && !readOnly && "cursor-pointer active:scale-90 hover:scale-110"
             )}
           >

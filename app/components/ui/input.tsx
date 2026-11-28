@@ -131,11 +131,11 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>((
       return (
         <div className={clsx("space-y-2 animate-pulse", fullWidth ? "w-full" : "w-auto")}>
           {label && (
-            <div className="h-4 w-24 rounded-md bg-[var(--secondary)]" />
+            <div className="h-4 w-24 rounded-md bg-[hsl(var(--secondary))]" />
           )}
-          <div className="h-12 w-full rounded-xl bg-[var(--secondary)]" />
+          <div className="h-12 w-full rounded-xl bg-[hsl(var(--secondary))]" />
           {helperText && (
-            <div className="h-3 w-48 rounded-md bg-[var(--secondary)]" />
+            <div className="h-3 w-48 rounded-md bg-[hsl(var(--secondary))]" />
           )}
         </div>
       );
@@ -269,7 +269,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>((
                 : "placeholder:opacity-60",
 
               disabled || isReadOnly
-                ? "cursor-not-allowed opacity-50 bg-[var(--secondary)]"
+                ? "cursor-not-allowed opacity-50 bg-[hsl(var(--secondary))]"
                 : "",
 
               variant === "glass"

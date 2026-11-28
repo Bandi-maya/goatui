@@ -151,7 +151,7 @@ const CommandMenu = ({
             transition={{ duration: 0.15 }}
             onKeyDown={handleKeyDown}
             className={clsx(
-              "relative w-full max-w-lg rounded-2xl border border-[var(--border)] bg-[var(--popover)] shadow-2xl overflow-hidden flex flex-col focus:outline-none max-h-[50vh]",
+              "relative w-full max-w-lg rounded-2xl border border-[hsl(var(--border))] bg-[hsl(var(--popover))] shadow-2xl overflow-hidden flex flex-col focus:outline-none max-h-[50vh]",
               className
             )}
             style={{
@@ -165,7 +165,7 @@ const CommandMenu = ({
             {...(props as any)}
           >
             {/* Search Header */}
-            <div className="flex items-center gap-3 border-b border-[var(--border)] px-4 py-3 shrink-0">
+            <div className="flex items-center gap-3 border-b border-[hsl(var(--border))] px-4 py-3 shrink-0">
               <span className="text-slate-400">
                 <svg className="h-4.5 w-4.5 stroke-[2.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                   <circle cx="11" cy="11" r="8"></circle>
@@ -181,11 +181,11 @@ const CommandMenu = ({
                   setActiveItemIndex(0);
                 }}
                 placeholder={placeholder}
-                className="w-full bg-transparent border-none p-0 text-sm font-semibold text-[var(--foreground)] placeholder:text-slate-400 focus:outline-none focus:ring-0 outline-none"
+                className="w-full bg-transparent border-none p-0 text-sm font-semibold text-[hsl(var(--foreground))] placeholder:text-slate-400 focus:outline-none focus:ring-0 outline-none"
               />
               <button
                 onClick={onClose}
-                className="rounded px-1.5 py-0.5 border border-[var(--border)] text-[9px] font-bold text-slate-400 select-none hover:bg-slate-50 dark:hover:bg-slate-800"
+                className="rounded px-1.5 py-0.5 border border-[hsl(var(--border))] text-[9px] font-bold text-slate-400 select-none hover:bg-slate-50 dark:hover:bg-slate-800"
               >
                 ESC
               </button>
@@ -233,8 +233,8 @@ const CommandMenu = ({
                       className={clsx(
                         "flex items-center justify-between rounded-lg px-2.5 py-2 text-xs font-semibold cursor-pointer select-none transition-colors",
                         isCurrentActive
-                          ? "bg-[var(--primary)] text-white"
-                          : "text-[var(--foreground)] hover:bg-slate-50 dark:hover:bg-slate-800"
+                          ? "bg-[hsl(var(--primary))] text-white"
+                          : "text-[hsl(var(--foreground))] hover:bg-slate-50 dark:hover:bg-slate-800"
                       )}
                     >
                       <div className="flex items-center gap-2.5">
@@ -242,7 +242,7 @@ const CommandMenu = ({
                         <span>{item.label}</span>
                       </div>
                       {item.shortcut && (
-                        <span className={clsx("text-[9px] font-bold tracking-widest px-1.5 py-0.5 rounded border select-none", isCurrentActive ? "border-white/30 text-white" : "border-[var(--border)] text-slate-400")}>
+                        <span className={clsx("text-[9px] font-bold tracking-widest px-1.5 py-0.5 rounded border select-none", isCurrentActive ? "border-white/30 text-white" : "border-[hsl(var(--border))] text-slate-400")}>
                           {item.shortcut}
                         </span>
                       )}
@@ -260,4 +260,19 @@ const CommandMenu = ({
 };
 
 export { CommandMenu }
-export default CommandMenu
+
+const DEMO_GROUPS = [
+  { label: "Suggestions", items: [{ id: "new", label: "New file", shortcut: "N" }, { id: "open", label: "Open project", shortcut: "O" }] },
+  { label: "Settings", items: [{ id: "theme", label: "Toggle theme", shortcut: "T" }, { id: "keys", label: "Keyboard shortcuts" }] },
+]
+function CommandMenuDemo(props: any) {
+  const [open, setOpen] = React.useState(false)
+  if (props.groups) return <CommandMenu {...props} />
+  return (
+    <div>
+      <button type="button" onClick={() => setOpen(true)} className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] px-4 py-2 text-sm font-semibold text-[hsl(var(--foreground))]">Open command menu</button>
+      <CommandMenu isOpen={open} onClose={() => setOpen(false)} groups={DEMO_GROUPS} />
+    </div>
+  )
+}
+export default CommandMenuDemo

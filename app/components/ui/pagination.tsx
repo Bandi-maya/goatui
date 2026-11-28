@@ -148,5 +148,21 @@ export {
   PaginationNext,
   PaginationPrevious,
 }
-export default Pagination
 
+function PaginationDemo(props: any) {
+  const [page, setPage] = React.useState(3)
+  if (props.children) return <Pagination {...props} />
+  const pages = [1, 2, 3, 4, 5]
+  return (
+    <Pagination>
+      <PaginationContent>
+        <PaginationItem><PaginationPrevious onClick={() => setPage((p) => Math.max(1, p - 1))} /></PaginationItem>
+        {pages.map((p) => (
+          <PaginationItem key={p}><PaginationLink isActive={p === page} onClick={() => setPage(p)}>{p}</PaginationLink></PaginationItem>
+        ))}
+        <PaginationItem><PaginationNext onClick={() => setPage((p) => Math.min(5, p + 1))} /></PaginationItem>
+      </PaginationContent>
+    </Pagination>
+  )
+}
+export default PaginationDemo

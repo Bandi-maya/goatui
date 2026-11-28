@@ -1,0 +1,98 @@
+/* GlassFlowFamily - glass4 canvas kanban column, tag input, avatar group.
+   The engine paints the glass (cap recipe, unmodified); the DOM overlay holds
+   content. Cards/chips/buttons over the glass stay DOM-translucent. Theme
+   variables only. Panel heights come from hidden measure nodes; the measure
+   rule must stay AFTER the overlay rule. */
+
+/* --- kanban column --- */
+.gfl-kanban-wrap{width:100%;max-width:300px}
+/* overlay */
+.gfl-kanban{position:absolute;inset:0;padding:14px;box-sizing:border-box;border-radius:20px}
+/* measure (must follow the overlay rule) */
+.gfl-kanban.gfl-measure{inset:auto;top:0;left:0;right:0;bottom:auto;height:auto;visibility:hidden;pointer-events:none}
+.gfl-kanban-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding:0 4px}
+.gfl-kanban-head strong{font-weight:600;font-size:14px;color:hsl(var(--foreground))}
+.gfl-kanban-count{font-weight:600;font-size:12px;padding:2px 8px;border-radius:99px;
+  color:hsl(var(--muted-foreground));background:hsl(var(--muted)/.7)}
+.gfl-kanban-list{display:grid;gap:8px}
+.gfl-card{position:relative;padding:12px 40px 12px 14px;border-radius:13px;
+  background:hsl(var(--card)/.55);border:1px solid hsl(var(--foreground)/.12);
+  transition:transform 100ms ease-out,opacity .2s ease-out,border-color .2s ease-out}
+.gfl-card:hover{border-color:hsl(var(--foreground)/.24)}
+.gfl-card.done{opacity:.55}
+.gfl-card.done p{text-decoration:line-through}
+.gfl-card-tag{display:inline-block;font-weight:600;font-size:10.5px;letter-spacing:.02em;
+  padding:2px 8px;border-radius:99px;margin-bottom:7px;
+  color:hsl(var(--primary));background:hsl(var(--primary)/.12)}
+.gfl-card p{margin:0;font-weight:500;font-size:13.5px;color:hsl(var(--foreground))}
+.gfl-card-done{position:absolute;top:10px;right:10px;display:flex;align-items:center;justify-content:center;
+  width:22px;height:22px;border-radius:7px;cursor:pointer;background:none;
+  border:1.5px solid hsl(var(--foreground)/.22);
+  transition:background .15s ease-out,border-color .15s ease-out,transform 100ms ease-out}
+.gfl-card-done svg{width:12px;height:12px;stroke:hsl(var(--primary-foreground));stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none;opacity:0}
+.gfl-card-done[aria-pressed="true"]{background:hsl(var(--primary));border-color:hsl(var(--primary))}
+.gfl-card-done[aria-pressed="true"] svg{opacity:1}
+.gfl-card-done:active{transform:scale(.92)}
+.gfl-card-done:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:2px}
+.gfl-kanban-add{width:100%;margin-top:10px;padding:9px;border-radius:11px;cursor:pointer;
+  font:inherit;font-weight:500;font-size:13px;color:hsl(var(--muted-foreground));background:none;
+  border:1px dashed hsl(var(--foreground)/.25);
+  transition:background .15s ease-out,color .15s ease-out,transform 100ms ease-out}
+.gfl-kanban-add:hover{background:hsl(var(--muted)/.5);color:hsl(var(--foreground))}
+.gfl-kanban-add:active{transform:scale(.98)}
+.gfl-kanban-add:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:2px}
+
+/* --- tag input --- */
+.gfl-tags{width:100%;max-width:340px;display:grid;gap:7px}
+.gfl-tags>label{font-weight:500;font-size:12.5px;color:hsl(var(--muted-foreground))}
+.gfl-tags-stage{width:100%}
+/* overlay */
+.gfl-tags-box{position:absolute;inset:0;display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;box-sizing:border-box;
+  border-radius:13px;cursor:text;align-content:flex-start;
+  transition:box-shadow .15s ease-out}
+/* measure (must follow the overlay rule) */
+.gfl-tags-box.gfl-measure{inset:auto;top:0;left:0;right:0;bottom:auto;height:auto;visibility:hidden;pointer-events:none}
+.gfl-tags-box:focus-within{box-shadow:0 0 0 3px hsl(var(--ring)/.18)}
+.gfl-tag{display:inline-flex;align-items:center;gap:5px;padding:4px 6px 4px 10px;border-radius:99px;
+  font-weight:500;font-size:12.5px;color:hsl(var(--primary));
+  background:hsl(var(--primary)/.12);border:1px solid hsl(var(--primary)/.25)}
+.gfl-tag button{display:flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:99px;cursor:pointer;
+  border:0;background:none;padding:0;color:hsl(var(--primary));
+  transition:background .15s ease-out,transform 100ms ease-out}
+.gfl-tag button:hover{background:hsl(var(--primary)/.18)}
+.gfl-tag button:active{transform:scale(.9)}
+.gfl-tag button:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:1px}
+.gfl-tag svg{width:9px;height:9px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;fill:none}
+.gfl-tags-box input{flex:1;min-width:110px;padding:4px 2px;font:inherit;
+  font-weight:500;font-size:13.5px;color:hsl(var(--foreground));background:transparent;border:0}
+.gfl-tags-box input:focus{outline:none}
+.gfl-tags-box input::placeholder{color:hsl(var(--muted-foreground)/.6)}
+.gfl-tags-hint{margin:0;font-size:12px;color:hsl(var(--muted-foreground)/.8)}
+
+/* --- avatar group (natural width: a static hidden copy sizes the wrap) --- */
+.gfl-avatars-wrap{position:relative;width:max-content;max-width:100%}
+.gfl-avatars{display:flex;align-items:center;padding:9px 13px;box-sizing:border-box}
+.gfl-avatars-size{visibility:hidden;pointer-events:none}
+.gfl-avatar{position:relative;display:inline-flex;align-items:center;justify-content:center;
+  width:38px;height:38px;border-radius:50%;margin-left:-10px;flex:none;
+  font-weight:600;font-size:13px;color:hsl(var(--primary-foreground));
+  background:hsl(var(--primary));
+  border:2.5px solid hsl(var(--background)/.9);
+  transition:transform .18s cubic-bezier(.22,.9,.3,1)}
+.gfl-avatar:first-child{margin-left:0}
+.gfl-avatar:nth-child(2){background:hsl(var(--primary)/.75)}
+.gfl-avatar:nth-child(3){background:hsl(var(--muted-foreground)/.6)}
+.gfl-avatar:hover{transform:translateY(-3px);z-index:2}
+.gfl-presence{position:absolute;bottom:0;right:0;width:10px;height:10px;border-radius:50%;
+  background:hsl(var(--muted-foreground)/.5);
+  border:2px solid hsl(var(--background)/.9)}
+.gfl-avatar.online .gfl-presence{background:hsl(142 71% 45%)}
+.gfl-avatar-more{color:hsl(var(--muted-foreground));
+  background:hsl(var(--muted)/.85)}
+
+@media (max-width:480px){
+  .gfl-kanban{padding:12px}
+  .gfl-card{padding:10px 36px 10px 12px}
+  .gfl-tags-box{padding:7px 9px;gap:5px}
+  .gfl-avatars{padding:8px 11px}
+}

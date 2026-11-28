@@ -34,22 +34,22 @@ export const buttonVariants = ({
 } = {}) => {
   const variants: Record<string, string> = {
     default:
-      "bg-[var(--primary)] text-[var(--primary-foreground)] shadow-lg shadow-[var(--primary)]/20 hover:bg-[var(--accent-hover)]",
+      "bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))] shadow-lg shadow-[hsl(var(--primary))]/20 hover:bg-[var(--accent-hover)]",
 
     secondary:
-      "bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:bg-[var(--muted)]",
+      "bg-[hsl(var(--secondary))] text-[hsl(var(--secondary-foreground))] border border-[hsl(var(--border))] hover:bg-[hsl(var(--muted))]",
 
     outline:
-      "border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:bg-[var(--secondary)]",
+      "border border-[hsl(var(--border))] bg-[hsl(var(--background))] text-[hsl(var(--foreground))] hover:bg-[hsl(var(--secondary))]",
 
     ghost:
-      "bg-transparent text-[var(--foreground)] hover:bg-[var(--secondary)]",
+      "bg-transparent text-[hsl(var(--foreground))] hover:bg-[hsl(var(--secondary))]",
 
     destructive:
-      "bg-[var(--destructive)] text-[var(--destructive-foreground)] shadow-lg shadow-[var(--destructive)]/20 hover:opacity-90",
+      "bg-[hsl(var(--destructive))] text-[hsl(var(--destructive-foreground))] shadow-lg shadow-[hsl(var(--destructive))]/20 hover:opacity-90",
 
     success:
-      "bg-[var(--success)] text-[var(--success-foreground)] shadow-lg shadow-[var(--success)]/20 hover:opacity-90",
+      "bg-[hsl(var(--success))] text-[var(--success-foreground)] shadow-lg shadow-[hsl(var(--success))]/20 hover:opacity-90",
   };
 
   const sizes: Record<string, string> = {
@@ -62,9 +62,9 @@ export const buttonVariants = ({
 
   const states: Record<string, string> = {
     default: "",
-    success: "ring-2 ring-[var(--success)]/50 border-[var(--success)]",
-    warning: "ring-2 ring-[var(--warning)]/50 border-[var(--warning)]",
-    error: "ring-2 ring-[var(--destructive)]/50 border-[var(--destructive)]",
+    success: "ring-2 ring-[hsl(var(--success))]/50 border-[hsl(var(--success))]",
+    warning: "ring-2 ring-[hsl(var(--warning))]/50 border-[hsl(var(--warning))]",
+    error: "ring-2 ring-[hsl(var(--destructive))]/50 border-[hsl(var(--destructive))]",
   };
 
   return `
@@ -82,7 +82,7 @@ export const buttonVariants = ({
     disabled:opacity-50
     focus:outline-none
     focus:ring-2
-    focus:ring-[var(--ring)]/50
+    focus:ring-[hsl(var(--ring))]/50
     ${fullWidth ? "w-full" : ""}
     ${variants[variant] || variants.default}
     ${sizes[size] || sizes.default}

@@ -75,8 +75,8 @@ const TreeNode = ({ node, activeId, onNodeSelect, depth }: TreeNodeProps) => {
         className={clsx(
           "flex items-center gap-2 rounded-lg px-2 py-1.5 text-xs font-semibold cursor-pointer select-none transition-colors w-full",
           isSelected 
-            ? "bg-[var(--primary)]/10 text-[var(--primary)]" 
-            : "text-[var(--foreground)] hover:bg-slate-50 dark:hover:bg-slate-800"
+            ? "bg-[hsl(var(--primary))]/10 text-[hsl(var(--primary))]" 
+            : "text-[hsl(var(--foreground))] hover:bg-slate-50 dark:hover:bg-slate-800"
         )}
         style={{ paddingLeft: `${depth * 16 + 8}px` }}
       >
@@ -151,4 +151,19 @@ const TreeNode = ({ node, activeId, onNodeSelect, depth }: TreeNodeProps) => {
 
 
 export { TreeView }
-export default TreeView
+
+const DEMO_TREE = [
+  { id: "app", label: "app", children: [
+    { id: "layout", label: "layout.tsx" },
+    { id: "page", label: "page.tsx" },
+    { id: "components", label: "components", children: [{ id: "button", label: "button.tsx" }, { id: "card", label: "card.tsx" }] },
+  ] },
+  { id: "public", label: "public", children: [{ id: "logo", label: "logo.svg" }] },
+  { id: "pkg", label: "package.json" },
+]
+function TreeViewDemo(props: any) {
+  const [active, setActive] = React.useState("page")
+  if (props.data) return <TreeView {...props} />
+  return <TreeView className="w-full max-w-xs" data={DEMO_TREE} activeId={active} onNodeSelect={(n: any) => setActive(n.id)} />
+}
+export default TreeViewDemo

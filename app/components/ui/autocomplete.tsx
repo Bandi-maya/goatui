@@ -12,13 +12,15 @@ export interface AutocompleteProps extends Omit<React.HTMLAttributes<HTMLDivElem
   id?: string;
 }
 
+const DEMO_OPTIONS: Array<{ label: string; value?: string }> = [{ label: "Apple" }, { label: "Apricot" }, { label: "Avocado" }, { label: "Banana" }, { label: "Blueberry" }, { label: "Cherry" }, { label: "Grape" }, { label: "Mango" }]
+
 const clsx = (...classes: any[]) => classes.filter(Boolean).join(" ");
 
 const Autocomplete = React.forwardRef<HTMLInputElement, AutocompleteProps>((
   {
     className,
-    options = [],
-    value = "",
+    options = DEMO_OPTIONS,
+    value,
     onValueChange,
     defaultValue = "",
     placeholder = "Search items...",
@@ -149,8 +151,8 @@ const Autocomplete = React.forwardRef<HTMLInputElement, AutocompleteProps>((
           onFocus={() => !disabled && setOpen(true)}
           placeholder={placeholder}
           className={clsx(
-            "flex h-11 w-full rounded-xl border border-[var(--border)] bg-transparent px-4 py-2 text-sm transition-all focus:outline-none focus:ring-4 focus:ring-[var(--ring)]/20 disabled:cursor-not-allowed disabled:opacity-50 pr-10 font-medium text-[var(--foreground)] placeholder:text-slate-400",
-            open ? "border-[var(--primary)]" : "hover:border-[var(--border)]"
+            "flex h-11 w-full rounded-xl border border-[hsl(var(--border))] bg-transparent px-4 py-2 text-sm transition-all focus:outline-none focus:ring-4 focus:ring-[hsl(var(--ring))]/20 disabled:cursor-not-allowed disabled:opacity-50 pr-10 font-medium text-[hsl(var(--foreground))] placeholder:text-slate-400",
+            open ? "border-[hsl(var(--primary))]" : "hover:border-[hsl(var(--border))]"
           )}
         />
 
@@ -189,11 +191,9 @@ const Autocomplete = React.forwardRef<HTMLInputElement, AutocompleteProps>((
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 4, scale: 0.98 }}
             transition={{ duration: 0.15, ease: "easeOut" }}
-            className="absolute z-50 mt-1.5 max-h-60 w-full overflow-y-auto rounded-xl border border-[var(--border)] bg-[var(--popover)] p-1.5 shadow-xl outline-none"
-            style={{
-              backgroundColor: "var(--popover-bg, var(--bg-surface, #ffffff))",
-              borderColor: "var(--border)",
-            }}
+            className="absolute z-50 mt-1.5 max-h-60 w-full overflow-y-auto rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--popover))] p-1.5 shadow-xl outline-none"
+            role="listbox"
+            id={inputId + "-listbox"}
           >
             {filteredOptions.map((option, index) => {
               const isActive = index === activeSuggestion;
@@ -209,13 +209,13 @@ const Autocomplete = React.forwardRef<HTMLInputElement, AutocompleteProps>((
                   className={clsx(
                     "flex items-center justify-between rounded-lg px-2.5 py-2 text-xs font-semibold cursor-pointer select-none transition-colors",
                     isActive || isSelected
-                      ? "bg-[var(--primary)] text-white"
-                      : "text-[var(--foreground)] hover:bg-slate-50 dark:hover:bg-slate-800"
+                      ? "bg-[hsl(var(--primary))] text-white"
+                      : "text-[hsl(var(--foreground))] hover:bg-slate-50 dark:hover:bg-slate-800"
                   )}
                 >
                   <span>{option.label}</span>
                   {isSelected && (
-                    <span className={clsx(isActive ? "text-white" : "text-[var(--primary)]")}>
+                    <span className={clsx(isActive ? "text-white" : "text-[hsl(var(--primary))]")}>
                       <svg className="h-3.5 w-3.5 stroke-[3.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                         <polyline points="20 6 9 17 4 12" />
                       </svg>

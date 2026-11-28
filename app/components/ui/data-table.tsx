@@ -15,10 +15,25 @@ export interface DataTableProps {
   [key: string]: any;
 }
 
+const DEMO_COLUMNS = [
+  { accessorKey: "name", header: "Name", sortable: true },
+  { accessorKey: "role", header: "Role", sortable: true },
+  { accessorKey: "status", header: "Status", sortable: true },
+  { accessorKey: "seats", header: "Seats", sortable: true },
+]
+const DEMO_DATA = [
+  { id: 1, name: "Ava Morgan", role: "Designer", status: "Active", seats: 4 },
+  { id: 2, name: "Noah Patel", role: "Engineer", status: "Active", seats: 12 },
+  { id: 3, name: "Mia Chen", role: "Product", status: "Invited", seats: 2 },
+  { id: 4, name: "Leo Garcia", role: "Support", status: "Active", seats: 6 },
+  { id: 5, name: "Zoe Kim", role: "Marketing", status: "Paused", seats: 3 },
+  { id: 6, name: "Ivan Petrov", role: "Engineer", status: "Active", seats: 9 },
+]
+
 function DataTable({
-  columns = [],
-  data = [],
-  searchKey = "",
+  columns = DEMO_COLUMNS,
+  data = DEMO_DATA,
+  searchKey = "name",
   placeholder = "Search...",
   pageSize = 5,
   className,

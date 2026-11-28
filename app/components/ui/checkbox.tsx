@@ -63,8 +63,8 @@ const Checkbox = React.forwardRef<HTMLDivElement, CheckboxProps>((
         onClick={handleToggle}
         id={inputId}
         className={clsx(
-          "flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-[var(--border)] transition-all duration-200 cursor-pointer focus:outline-none focus:ring-4 focus:ring-[var(--ring)]/20 relative overflow-hidden",
-          internalChecked ? "bg-[var(--primary)] border-[var(--primary)] text-white" : "bg-transparent",
+          "flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-[hsl(var(--border))] transition-all duration-200 cursor-pointer focus:outline-none focus:ring-4 focus:ring-[hsl(var(--ring))]/20 relative overflow-hidden",
+          internalChecked ? "bg-[hsl(var(--primary))] border-[hsl(var(--primary))] text-white" : "bg-transparent",
           disabled && "opacity-50 cursor-not-allowed",
           className
         )}
@@ -88,7 +88,7 @@ const Checkbox = React.forwardRef<HTMLDivElement, CheckboxProps>((
           htmlFor={inputId}
           onClick={handleToggle}
           className={clsx(
-            "text-sm font-semibold text-[var(--foreground)] cursor-pointer",
+            "text-sm font-semibold text-[hsl(var(--foreground))] cursor-pointer",
             disabled && "opacity-50 cursor-not-allowed"
           )}
         >

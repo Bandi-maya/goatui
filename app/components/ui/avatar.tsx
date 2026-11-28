@@ -28,7 +28,7 @@ const Avatar = React.forwardRef<HTMLDivElement, AvatarProps>((
     <div
       ref={ref}
       className={clsx(
-        "relative flex shrink-0 overflow-hidden rounded-full border border-[var(--border)]",
+        "relative flex shrink-0 overflow-hidden rounded-full border border-[hsl(var(--border))]",
         size === "sm" && "h-8 w-8 text-xs",
         size === "default" && "h-10 w-10 text-sm",
         size === "lg" && "h-12 w-12 text-base",
@@ -74,7 +74,7 @@ const AvatarFallback = React.forwardRef<HTMLDivElement, AvatarFallbackProps>((
     <div
       ref={ref}
       className={clsx(
-        "flex h-full w-full items-center justify-center rounded-full bg-[var(--muted)] text-[var(--muted-foreground)] font-bold select-none uppercase",
+        "flex h-full w-full items-center justify-center rounded-full bg-[hsl(var(--muted))] text-[hsl(var(--muted-foreground))] font-bold select-none uppercase",
         className
       )}
       {...props}
@@ -104,4 +104,15 @@ const AvatarGroup = React.forwardRef<HTMLDivElement, AvatarGroupProps>((
 AvatarGroup.displayName = "AvatarGroup"
 
 export { Avatar, AvatarImage, AvatarFallback, AvatarGroup }
-export default Avatar
+
+function AvatarDemo(props: any) {
+  if (props.children) return <Avatar {...props} />
+  return (
+    <div className="flex items-center gap-3">
+      <Avatar size="sm"><AvatarFallback>AK</AvatarFallback></Avatar>
+      <Avatar><AvatarFallback>MJ</AvatarFallback></Avatar>
+      <Avatar size="lg"><AvatarFallback>RS</AvatarFallback></Avatar>
+    </div>
+  )
+}
+export default AvatarDemo

@@ -73,7 +73,7 @@ const Accordion = React.forwardRef<HTMLDivElement, AccordionProps>((
     <AccordionContext.Provider value={{ activeItems, toggleItem }}>
       <div
         ref={ref}
-        className={clsx("flex flex-col gap-1.5 border-b border-[var(--border)]", className)}
+        className={clsx("flex flex-col gap-1.5 border-b border-[hsl(var(--border))]", className)}
         {...props}
       >
         {children}
@@ -95,7 +95,7 @@ const AccordionItem = React.forwardRef<HTMLDivElement, AccordionItemProps>((
   return (
     <div
       ref={ref}
-      className={clsx("border-t border-[var(--border)] py-1.5 first:border-t-0", className)}
+      className={clsx("border-t border-[hsl(var(--border))] py-1.5 first:border-t-0", className)}
       {...props}
     >
       {React.Children.map(children, child => {
@@ -134,7 +134,7 @@ const AccordionTrigger = React.forwardRef<HTMLButtonElement, AccordionTriggerPro
       onClick={handleClick}
       aria-expanded={isOpen}
       className={clsx(
-        "flex w-full items-center justify-between py-3 text-sm font-semibold transition-all hover:underline text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--ring)]/25 rounded-lg px-2",
+        "flex w-full items-center justify-between py-3 text-sm font-semibold transition-all hover:underline text-[hsl(var(--foreground))] focus:outline-none focus:ring-2 focus:ring-[hsl(var(--ring))]/25 rounded-lg px-2",
         className
       )}
       {...props}
@@ -194,4 +194,15 @@ const AccordionContent = React.forwardRef<HTMLDivElement, AccordionContentProps>
 AccordionContent.displayName = "AccordionContent"
 
 export { Accordion, AccordionItem, AccordionTrigger, AccordionContent }
-export default Accordion
+
+function AccordionDemo(props: any) {
+  if (props.children) return <Accordion {...props} />
+  return (
+    <Accordion type="single" defaultValue="a" className="w-full max-w-md">
+      <AccordionItem value="a"><AccordionTrigger value="a">Is it free to use?</AccordionTrigger><AccordionContent value="a">Yes. Copy the code and paste it into your project.</AccordionContent></AccordionItem>
+      <AccordionItem value="b"><AccordionTrigger value="b">Does it support dark mode?</AccordionTrigger><AccordionContent value="b">Every colour comes from theme variables, so light and dark both work.</AccordionContent></AccordionItem>
+      <AccordionItem value="c"><AccordionTrigger value="c">Can I restyle it?</AccordionTrigger><AccordionContent value="c">Change the class names or the theme tokens.</AccordionContent></AccordionItem>
+    </Accordion>
+  )
+}
+export default AccordionDemo

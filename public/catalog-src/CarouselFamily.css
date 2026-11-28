@@ -1,0 +1,58 @@
+/* GOAT UI - Carousel Family styles. Theme tokens only. */
+
+/* Hide scrollbars on snap tracks while keeping scroll. */
+.cf-noscroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.cf-noscroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Soft fade on both edges of free-drag tracks (theme background). */
+.cf-edges {
+  --cf-fade: 28px;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black var(--cf-fade),
+    black calc(100% - var(--cf-fade)),
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black var(--cf-fade),
+    black calc(100% - var(--cf-fade)),
+    transparent
+  );
+}
+
+@media (max-width: 640px) {
+  .cf-edges {
+    --cf-fade: 16px;
+  }
+}
+
+/* Respect reduced motion for anything CSS-driven. */
+@media (prefers-reduced-motion: reduce) {
+  .cf-noscroll {
+    scroll-behavior: auto;
+  }
+}
+
+/* 3D stages: RingCarousel, CubeCarousel, FlipCarousel. */
+.cf-ringstage {
+  perspective: 950px;
+}
+.cf-cubestage {
+  perspective: 1000px;
+}
+.cf-flipstage {
+  perspective: 1100px;
+}
+
+/* v15/v16 stages */
+.cf-depthstage { perspective: 1000px; }
+.cf-wheelstage { perspective: 800px; }
+.cf-wheelcard { transform-style: preserve-3d; backface-visibility: hidden; }

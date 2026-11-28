@@ -1,0 +1,58 @@
+/* GlassFormFamily - canvas glass4 conversion: the engine paints the backdrop and cap
+   lenses; the DOM overlay holds label, control and hint. Theme variables only. */
+.gx-stage{width:340px;max-width:100%}
+.gx-field{position:absolute;inset:0;padding:14px;display:flex;flex-direction:column;gap:7px}
+.gx-label{font-weight:600;font-size:13px;line-height:16px;color:hsl(var(--foreground))}
+.gx-input,.gx-select{margin:0;padding:11px 14px;border-radius:12px;font:inherit;font-size:13.5px;
+  color:hsl(var(--foreground));background:transparent;border:1px solid hsl(var(--foreground)/.16);
+  outline:none;width:100%;box-sizing:border-box;
+  transition:border-color .15s ease-out,box-shadow .15s ease-out}
+.gx-input::placeholder{color:hsl(var(--muted-foreground))}
+.gx-input:focus-visible,.gx-select:focus-visible{border-color:hsl(var(--ring));box-shadow:0 0 0 3px hsl(var(--ring)/.2)}
+.gx-input.bad{border-color:hsl(var(--destructive))}
+.gx-input.bad:focus-visible{box-shadow:0 0 0 3px hsl(var(--destructive)/.2)}
+.gx-hint{font-size:12px;line-height:14px;color:hsl(var(--muted-foreground))}
+.gx-err{font-size:12px;line-height:14px;font-weight:500;color:hsl(var(--destructive))}
+.gx-select-wrap{position:relative}
+.gx-select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:36px}
+.gx-select-chev{position:absolute;right:13px;top:50%;transform:translateY(-50%);width:12px;height:12px;
+  stroke:hsl(var(--muted-foreground));stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+
+.gx-choices{position:absolute;inset:0;padding:16px;display:flex;flex-direction:column;gap:14px}
+.gx-set{margin:0;padding:0;border:0;display:flex;flex-direction:column;gap:9px}
+.gx-set legend{padding:0;margin-bottom:4px;font-weight:600;font-size:12px;line-height:16px;letter-spacing:.06em;text-transform:uppercase;
+  color:hsl(var(--muted-foreground))}
+.gx-check{position:relative;display:flex;align-items:center;gap:10px;font-size:13.5px;line-height:20px;color:hsl(var(--foreground));cursor:pointer}
+.gx-check input{position:absolute;opacity:0;width:1px;height:1px}
+.gx-box{width:19px;height:19px;border-radius:6px;flex:none;display:grid;place-items:center;box-sizing:border-box;
+  background:hsl(var(--muted)/.5);border:1px solid hsl(var(--foreground)/.2);
+  transition:background .15s ease-out,border-color .15s ease-out}
+.gx-box svg{width:11px;height:11px;stroke:hsl(var(--primary-foreground));stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+  opacity:0;transform:scale(.6);transition:opacity .15s ease-out,transform .15s ease-out}
+.gx-check input:checked + .gx-box{background:hsl(var(--primary));border-color:transparent}
+.gx-check input:checked + .gx-box svg{opacity:1;transform:scale(1)}
+.gx-check input:focus-visible + .gx-box{outline:2px solid hsl(var(--ring));outline-offset:2px}
+.gx-radio{width:19px;height:19px;border-radius:50%;flex:none;position:relative;box-sizing:border-box;
+  background:hsl(var(--muted)/.5);border:1px solid hsl(var(--foreground)/.2);
+  transition:border-color .15s ease-out}
+.gx-radio::after{content:"";position:absolute;inset:4px;border-radius:50%;background:hsl(var(--primary));
+  opacity:0;transform:scale(.5);transition:opacity .15s ease-out,transform .15s ease-out}
+.gx-check input:checked + .gx-radio{border-color:hsl(var(--primary))}
+.gx-check input:checked + .gx-radio::after{opacity:1;transform:scale(1)}
+.gx-check input:focus-visible + .gx-radio{outline:2px solid hsl(var(--ring));outline-offset:2px}
+.gx-switch-row{display:flex;align-items:center;gap:10px;font-weight:500;font-size:13.5px;line-height:23px;color:hsl(var(--foreground));cursor:pointer}
+.gx-switch{position:relative;width:40px;height:23px;border-radius:999px;flex:none;cursor:pointer;
+  margin:0;padding:0;font:inherit;
+  background:hsl(var(--muted));border:1px solid hsl(var(--foreground)/.16);
+  transition:background .2s ease-out,border-color .2s ease-out}
+.gx-switch.on{background:hsl(var(--primary));border-color:transparent}
+.gx-switch:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:2px}
+.gx-switch-knob{position:absolute;top:2px;left:2px;width:17px;height:17px;border-radius:50%;
+  background:hsl(var(--card));box-shadow:0 1px 4px hsl(var(--foreground)/.25);
+  transition:left .2s cubic-bezier(.22,.9,.3,1)}
+.gx-switch.on .gx-switch-knob{left:19px}
+
+@media (max-width:480px){
+.gx-choices{padding:12px;gap:10px}
+.gx-set{gap:7px}
+}

@@ -3,6 +3,7 @@
 import * as React from "react"
 import Navbar from "./Navbar"
 import Link from "next/link"
+import GoatMark from "@/components/GoatMark"
 import {  MessageSquare, Heart } from "lucide-react"
 
 interface LayoutProps {
@@ -25,9 +26,7 @@ export default function Layout({ children }: LayoutProps) {
             {/* Brand column */}
             <div className="space-y-4 text-left">
               <Link href="/" className="flex items-center gap-2">
-                <div className="h-6 w-6 rounded bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white">
-                  <span className="font-extrabold text-[10px]">G</span>
-                </div>
+                <GoatMark className="size-6" />
                 <span className="font-extrabold text-xs tracking-tight text-foreground">
                   GOATUI
                 </span>

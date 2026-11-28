@@ -6,20 +6,20 @@ import { usePathname } from "next/navigation"
 import { useTheme } from "@/components/theme-provider"
 import { Search, Sun, Moon, Laptop, Menu, X, Sparkles,  } from "lucide-react"
 import Button from "../app/components/ui/button"
+import GoatMark from "@/components/GoatMark"
 
 export default function Navbar() {
   const pathname = usePathname()
-  const { theme, setTheme } = useTheme()
+  const { toggleTheme } = useTheme()
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false)
 
   const navLinks = [
     { name: "Docs", href: "/docs" },
     { name: "Components", href: "/components" },
-    // disabled routes (page files renamed to page.tsx.off, restore to re-enable)
-    // { name: "Blocks", href: "/blocks" },
-    // { name: "Templates", href: "/templates" },
-    // { name: "Pricing", href: "/pricing" },
-    // { name: "Changelog", href: "/changelog" },
+    { name: "Blocks", href: "/blocks" },
+    { name: "Templates", href: "/templates" },
+    { name: "Pricing", href: "/pricing" },
+    { name: "Changelog", href: "/changelog" },
   ]
 
   const triggerSearch = () => {
@@ -33,16 +33,14 @@ export default function Navbar() {
         {/* Logo */}
         <div className="flex items-center gap-6">
           <Link href="/" className="flex items-center gap-2.5 group">
-            <div className="h-8 w-8 rounded-lg bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-blue-500/20 group-hover:scale-105 transition-transform">
-              <span className="font-extrabold text-sm">G</span>
-            </div>
-            <span className="font-extrabold text-sm tracking-tight text-foreground bg-gradient-to-r from-foreground via-foreground to-foreground/80 bg-clip-text">
+            <GoatMark className="size-8" />
+            <span className="font-extrabold text-sm tracking-tight text-foreground">
               GOATUI
             </span>
           </Link>
 
           {/* Desktop Nav Links */}
-          <nav className="hidden md:flex items-center gap-1">
+          <nav className="hidden lg:flex items-center gap-1">
             {navLinks.map((link) => {
               const active = pathname?.startsWith(link.href)
               return (
@@ -79,7 +77,7 @@ export default function Navbar() {
 
           {/* Theme Switcher */}
           <button
-            onClick={() => setTheme(theme === "goat-light" || theme === "glass-frost" ? "leather-black" : "goat-light")}
+            onClick={toggleTheme}
             className="p-2 rounded-lg border border-border bg-card/40 text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-all cursor-pointer"
             aria-label="Toggle Theme"
           >
@@ -98,7 +96,7 @@ export default function Navbar() {
           </a>
 
           {/* Get Started button */}
-          <Link href="/components" className="hidden md:inline-block">
+          <Link href="/components" className="hidden lg:inline-block">
             <Button variant="primary" className="h-9 px-4 text-xs font-semibold shadow-md shadow-blue-500/10">
               Get Started
             </Button>
@@ -107,7 +105,7 @@ export default function Navbar() {
           {/* Mobile menu trigger */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 rounded-lg border border-border bg-card/40 text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-all cursor-pointer"
+            className="lg:hidden p-2 rounded-lg border border-border bg-card/40 text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-all cursor-pointer"
           >
             {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -117,7 +115,7 @@ export default function Navbar() {
 
       {/* Mobile Menu Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-border/80 bg-background/95 backdrop-blur-md px-6 py-6 space-y-4 animate-slideDown absolute top-16 left-0 w-full shadow-lg">
+        <div className="lg:hidden border-t border-border/80 bg-background/95 backdrop-blur-md px-6 py-6 space-y-4 animate-slideDown absolute top-16 left-0 w-full shadow-lg">
           
           {/* Mobile search bar */}
           <button

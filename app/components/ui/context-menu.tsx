@@ -126,7 +126,7 @@ const ContextMenuContent = React.forwardRef<HTMLDivElement, ContextMenuContentPr
           exit={{ opacity: 0, scale: 0.95 }}
           transition={{ duration: 0.12 }}
           className={clsx(
-            "fixed z-50 w-56 rounded-xl border border-[var(--border)] bg-[var(--popover)] p-1.5 shadow-xl outline-none flex flex-col gap-0.5 select-none",
+            "fixed z-50 w-56 rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--popover))] p-1.5 shadow-xl outline-none flex flex-col gap-0.5 select-none",
             className
           )}
           style={{
@@ -192,7 +192,7 @@ const ContextMenuItem = React.forwardRef<HTMLDivElement, ContextMenuItemProps>((
         if (onClick) onClick(e);
       }}
       className={clsx(
-        "flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-xs font-semibold select-none cursor-pointer outline-none transition-colors text-[var(--foreground)]",
+        "flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-xs font-semibold select-none cursor-pointer outline-none transition-colors text-[hsl(var(--foreground))]",
         disabled ? "opacity-50 cursor-not-allowed" : "hover:bg-slate-50 dark:hover:bg-slate-800 focus:bg-slate-50 dark:focus:bg-slate-800",
         className
       )}
@@ -210,7 +210,7 @@ const ContextMenuItem = React.forwardRef<HTMLDivElement, ContextMenuItemProps>((
 ContextMenuItem.displayName = "ContextMenuItem";
 
 const ContextMenuSeparator = () => (
-  <div className="h-[1px] bg-[var(--border)] my-1" />
+  <div className="h-[1px] bg-[hsl(var(--border))] my-1" />
 );
 
 export interface ContextMenuLabelProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -233,4 +233,23 @@ export {
   ContextMenuSeparator,
   ContextMenuLabel
 }
-export default ContextMenu
+
+function ContextMenuDemo(props: any) {
+  const [last, setLast] = React.useState("none yet")
+  if (props.children) return <ContextMenu {...props} />
+  return (
+    <ContextMenu>
+      <ContextMenuTrigger className="flex h-32 w-72 items-center justify-center rounded-xl border border-dashed border-[hsl(var(--border))] text-sm text-[hsl(var(--muted-foreground))]">
+        Right-click here (last: {last})
+      </ContextMenuTrigger>
+      <ContextMenuContent>
+        <ContextMenuLabel>Actions</ContextMenuLabel>
+        <ContextMenuItem onClick={() => setLast("copy")} shortcut="C">Copy</ContextMenuItem>
+        <ContextMenuItem onClick={() => setLast("paste")} shortcut="V">Paste</ContextMenuItem>
+        <ContextMenuSeparator />
+        <ContextMenuItem onClick={() => setLast("delete")}>Delete</ContextMenuItem>
+      </ContextMenuContent>
+    </ContextMenu>
+  )
+}
+export default ContextMenuDemo

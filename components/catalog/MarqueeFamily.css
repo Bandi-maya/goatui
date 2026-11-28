@@ -1,0 +1,91 @@
+/* GOAT UI - Marquee Family styles. Theme tokens only. */
+
+/* The moving half of a duplicated loop. */
+@keyframes mf-scroll-x {
+  to {
+    transform: translateX(-100%);
+  }
+}
+@keyframes mf-scroll-y {
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+/* .mf-run drives the loop; .mf-rev runs it backwards. */
+.mf-run .mf-track,
+.mf-run .mf-track-x > .mf-track {
+  animation: mf-scroll-x var(--mf-dur, 30s) linear infinite;
+}
+.mf-rev .mf-track {
+  animation: mf-scroll-x var(--mf-dur, 30s) linear infinite reverse;
+}
+.mf-run .mf-track-y {
+  animation: mf-scroll-y var(--mf-dur, 30s) linear infinite;
+}
+.mf-rev .mf-track-y {
+  animation: mf-scroll-y var(--mf-dur, 30s) linear infinite reverse;
+}
+
+/* Pause the whole loop when the pointer is inside. */
+.mf-pause:hover .mf-track,
+.mf-pause:hover .mf-track-y {
+  animation-play-state: paused;
+}
+
+/* Edge fades, both axes, right-only for tickers. */
+.mf-fade {
+  --mf-e: 32px;
+  mask-image: linear-gradient(to right, transparent, black var(--mf-e), black calc(100% - var(--mf-e)), transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black var(--mf-e), black calc(100% - var(--mf-e)), transparent);
+}
+.mf-fade-r {
+  --mf-e: 24px;
+  mask-image: linear-gradient(to right, transparent, black var(--mf-e));
+  -webkit-mask-image: linear-gradient(to right, transparent, black var(--mf-e));
+}
+.mf-fade-y {
+  --mf-e: 28px;
+  mask-image: linear-gradient(to bottom, transparent, black var(--mf-e), black calc(100% - var(--mf-e)), transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black var(--mf-e), black calc(100% - var(--mf-e)), transparent);
+}
+
+@media (max-width: 640px) {
+  .mf-fade { --mf-e: 18px; }
+  .mf-fade-y { --mf-e: 16px; }
+}
+
+/* Reduced motion: stop the loops, content stays reachable by overflow. */
+@media (prefers-reduced-motion: reduce) {
+  .mf-run .mf-track,
+  .mf-rev .mf-track,
+  .mf-run .mf-track-y,
+  .mf-rev .mf-track-y {
+    animation: none;
+  }
+}
+
+/* SpeedMarquee: held state keeps the loop parked. */
+.mf-hold .mf-track {
+  animation-play-state: paused;
+}
+
+/* PerspectiveMarquee: rows lean back in 3D. */
+.mf-lean {
+  perspective: 700px;
+}
+.mf-lean-inner {
+  transform: rotateX(24deg) scale(1.08);
+  transform-style: preserve-3d;
+}
+
+/* OutlineTextMarquee: hollow type from the muted token. */
+.mf-outline {
+  -webkit-text-stroke: 1.5px hsl(var(--muted-foreground) / 0.55);
+  color: transparent;
+}
+
+/* v14 circular badge */
+.mf-circ-spin { animation: mf-circ-rot 14s linear infinite; transform-origin: 50% 50%; }
+.mf-circ:hover .mf-circ-spin { animation-play-state: paused; }
+@keyframes mf-circ-rot { to { transform: rotate(360deg); } }

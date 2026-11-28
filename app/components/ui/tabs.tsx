@@ -117,7 +117,7 @@ const TabsList = React.forwardRef<HTMLDivElement, TabsListProps>((
     <div
       ref={ref}
       className={clsx(
-        "inline-flex items-center justify-center bg-[var(--secondary)] text-[var(--muted-foreground)]",
+        "inline-flex items-center justify-center bg-[hsl(var(--secondary))] text-[hsl(var(--muted-foreground))]",
         (context?.size && sizeClasses[context.size]) || sizeClasses.default,
         context?.fullWidth ? "w-full flex" : "",
         className
@@ -147,10 +147,10 @@ const TabsTrigger = React.forwardRef<HTMLButtonElement, TabsTriggerProps>((
   };
 
   const activeStates: Record<string, string> = {
-    default: "text-[var(--foreground)]",
-    success: "text-[var(--success)]",
-    warning: "text-[var(--warning)]",
-    error: "text-[var(--destructive)]",
+    default: "text-[hsl(var(--foreground))]",
+    success: "text-[hsl(var(--success))]",
+    warning: "text-[hsl(var(--warning))]",
+    error: "text-[hsl(var(--destructive))]",
   };
 
   const activeText = activeStates[state] || activeStates.default;
@@ -165,7 +165,7 @@ const TabsTrigger = React.forwardRef<HTMLButtonElement, TabsTriggerProps>((
         "relative inline-flex items-center justify-center whitespace-nowrap font-semibold uppercase tracking-wider transition-all focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 select-none z-10",
         fullWidth ? "flex-1" : "",
         sizeClasses[size] || sizeClasses.default,
-        isActive ? clsx("font-bold", activeText) : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]",
+        isActive ? clsx("font-bold", activeText) : "text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))]",
         className
       )}
       {...(props as any)}
@@ -173,7 +173,7 @@ const TabsTrigger = React.forwardRef<HTMLButtonElement, TabsTriggerProps>((
       {isActive && (
         <motion.span
           layoutId="active-tab-indicator"
-          className="absolute inset-0 bg-[var(--card)] rounded-lg shadow-sm -z-10 border border-[var(--border)]"
+          className="absolute inset-0 bg-[hsl(var(--card))] rounded-lg shadow-sm -z-10 border border-[hsl(var(--border))]"
           transition={{ type: "spring", stiffness: 380, damping: 30 }}
         />
       )}
@@ -222,5 +222,20 @@ const TabsContent = React.forwardRef<HTMLDivElement, TabsContentProps>((
 TabsContent.displayName = "TabsContent"
 
 export { Tabs, TabsList, TabsTrigger, TabsContent }
-export default Tabs
 
+function TabsDemo(props: any) {
+  if (props.children) return <Tabs {...props} />
+  return (
+    <Tabs defaultValue="overview" className="w-full max-w-md">
+      <TabsList>
+        <TabsTrigger value="overview">Overview</TabsTrigger>
+        <TabsTrigger value="activity">Activity</TabsTrigger>
+        <TabsTrigger value="settings">Settings</TabsTrigger>
+      </TabsList>
+      <TabsContent value="overview"><p className="text-sm text-[hsl(var(--muted-foreground))]">A summary of the project, its owners and the latest release.</p></TabsContent>
+      <TabsContent value="activity"><p className="text-sm text-[hsl(var(--muted-foreground))]">Twelve commits and three reviews this week.</p></TabsContent>
+      <TabsContent value="settings"><p className="text-sm text-[hsl(var(--muted-foreground))]">Notifications, access and billing preferences.</p></TabsContent>
+    </Tabs>
+  )
+}
+export default TabsDemo

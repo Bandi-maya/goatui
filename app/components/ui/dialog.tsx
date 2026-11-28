@@ -153,7 +153,7 @@ const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps>((
               exit={{ opacity: 0, scale: 0.9, y: 24 }}
               transition={{ type: "spring", stiffness: 420, damping: 26 }}
               className={clsx(
-                "relative z-50 w-full max-w-lg rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 shadow-2xl transition-colors duration-200 outline-none text-left",
+                "relative z-50 w-full max-w-lg rounded-2xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-6 shadow-2xl transition-colors duration-200 outline-none text-left",
                 className
               )}
               {...(props as any)}
@@ -197,7 +197,7 @@ const DialogHeader = ({ className, ...props }: DialogHeaderProps) => (
 DialogHeader.displayName = "DialogHeader"
 
 const DialogFooter = ({ className, ...props }: DialogFooterProps) => (
-  <div className={clsx("flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2 border-t border-[var(--border)]/15 pt-4 mt-6", className)} {...props} />
+  <div className={clsx("flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2 border-t border-[hsl(var(--border))]/15 pt-4 mt-6", className)} {...props} />
 )
 DialogFooter.displayName = "DialogFooter"
 
@@ -209,7 +209,7 @@ const DialogTitle = React.forwardRef<HTMLDivElement, DialogTitleProps>((
 ) => (
   <h2
     ref={ref}
-    className={clsx("text-lg font-bold leading-none tracking-tight text-[var(--foreground)]", className)}
+    className={clsx("text-lg font-bold leading-none tracking-tight text-[hsl(var(--foreground))]", className)}
     {...props}
   >
     {children}
@@ -225,7 +225,7 @@ const DialogDescription = React.forwardRef<HTMLDivElement, DialogDescriptionProp
 ) => (
   <p
     ref={ref}
-    className={clsx("text-sm text-[var(--muted-foreground)] font-medium mt-1.5", className)}
+    className={clsx("text-sm text-[hsl(var(--muted-foreground))] font-medium mt-1.5", className)}
     {...props}
   >
     {children}

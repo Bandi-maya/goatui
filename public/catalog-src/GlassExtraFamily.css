@@ -1,0 +1,53 @@
+/* GlassExtraFamily - canvas glass4 conversion: the engine paints the strip,
+   chip capSel lenses, the rating panel and the dropzone panel; the DOM
+   overlay holds the content. Responsive from the start: chips wrap and type
+   tightens under 480px. Theme variables only. */
+.gxf-stage-bar{width:420px;max-width:100%}
+.gxf-bar{position:absolute;inset:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px;box-sizing:border-box}
+.gxf-chip{margin:0;padding:7px 15px;border-radius:999px;cursor:pointer;border:0;background:none;
+  font:inherit;font-weight:600;font-size:12.5px;color:hsl(var(--muted-foreground));
+  transition:color .15s ease-out,transform 100ms ease-out}
+.gxf-chip:hover{color:hsl(var(--foreground))}
+.gxf-chip:active{transform:scale(.95)}
+.gxf-chip.on{color:hsl(var(--foreground))}
+.gxf-chip:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:2px}
+/* measure rule: MUST come after the overlay rule (specificity tie). */
+.gxf-bar.gxf-measure{position:absolute;inset:0;inset-block:auto;height:auto;visibility:hidden;pointer-events:none}
+
+.gxf-stage-rate{max-width:100%}
+.gxf-rate{position:absolute;inset:0;display:flex;align-items:center;gap:4px;padding:0 16px;box-sizing:border-box;width:max-content;min-width:100%}
+.gxf-star{width:30px;height:30px;display:grid;place-items:center;cursor:pointer;
+  background:transparent;border:none;margin:0;padding:0;color:hsl(var(--muted-foreground)/.45);
+  transition:color .15s ease-out,transform 100ms ease-out}
+.gxf-star:hover{transform:scale(1.12)}
+.gxf-star:active{transform:scale(.95)}
+.gxf-star.on{color:hsl(var(--primary))}
+.gxf-star:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:2px;border-radius:8px}
+.gxf-star svg{width:22px;height:22px;fill:currentColor;stroke:none}
+.gxf-rate-val{margin-left:8px;font-weight:600;font-size:12.5px;color:hsl(var(--muted-foreground));white-space:nowrap}
+
+.gxf-stage-drop{width:400px;max-width:100%}
+.gxf-drop{position:absolute;inset:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  box-sizing:border-box;padding:24px;text-align:center;cursor:pointer;
+  border-radius:16px;border:1.5px dashed hsl(var(--foreground)/.25);
+  transition:border-color .2s ease-out,background .2s ease-out,transform 100ms ease-out}
+.gxf-drop:hover,.gxf-drop.over{border-color:hsl(var(--primary));background:hsl(var(--primary)/.07)}
+.gxf-drop.over{transform:scale(1.01)}
+.gxf-drop:focus-within{outline:2px solid hsl(var(--ring));outline-offset:2px}
+.gxf-drop svg{width:30px;height:30px;stroke:hsl(var(--primary));stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gxf-drop strong{font-weight:600;font-size:13.5px;color:hsl(var(--foreground))}
+.gxf-drop > span{font-size:12px;color:hsl(var(--muted-foreground))}
+.gxf-drop-input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.gxf-drop-files{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px;width:100%}
+.gxf-drop-files li{padding:7px 12px;border-radius:10px;text-align:left;
+  font-weight:500;font-size:12.5px;color:hsl(var(--foreground));
+  background:hsl(var(--muted)/.5);border:1px solid hsl(var(--border))}
+
+@media (max-width:479px){
+  .gxf-bar{gap:5px;padding:6px}
+  .gxf-chip{flex:1 1 27%;min-width:0;padding:7px 6px;font-size:11.5px;text-align:center}
+  .gxf-rate{padding:0 12px}
+  .gxf-star{width:26px;height:26px}
+  .gxf-drop{padding:16px}
+  .gxf-drop strong{font-size:12.5px}
+}

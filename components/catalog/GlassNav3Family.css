@@ -1,0 +1,97 @@
+/* GlassNav3Family - glass4 canvas search-with-results, pricing tier card,
+   steps wizard. The engine paints the glass (cap recipe, unmodified); the DOM
+   overlay holds content and is always POSITIONED so it paints above the
+   absolute canvas. Theme variables only. Panel heights come from hidden
+   measure nodes; the measure rule must stay AFTER the overlay rule. */
+
+/* --- search with results --- */
+.gn3-search{width:100%;max-width:340px}
+/* overlay */
+.gn3-search-inner{position:absolute;inset:0;display:flex;flex-direction:column;padding:6px;box-sizing:border-box;border-radius:13px}
+/* measure (must follow the overlay rule) */
+.gn3-search-inner.gn3-measure{inset:auto;top:0;left:0;right:0;bottom:auto;height:auto;visibility:hidden;pointer-events:none}
+.gn3-search-bar{display:flex;align-items:center;gap:9px;padding:8px 10px;flex:none;border-radius:8px;
+  transition:box-shadow .15s ease-out}
+.gn3-search-bar:focus-within{box-shadow:0 0 0 3px hsl(var(--ring)/.18)}
+.gn3-search-bar svg{width:14px;height:14px;flex:none;stroke:hsl(var(--muted-foreground));stroke-width:1.8;stroke-linecap:round;fill:none}
+.gn3-search-bar input{flex:1;min-width:0;font:inherit;font-weight:500;font-size:13.5px;
+  color:hsl(var(--foreground));background:transparent;border:0}
+.gn3-search-bar input:focus{outline:none}
+.gn3-search-bar input::placeholder{color:hsl(var(--muted-foreground)/.6)}
+.gn3-clear{font-size:16px;line-height:1;color:hsl(var(--muted-foreground));cursor:pointer;padding:0 2px;border:0;background:none;
+  transition:color .15s ease-out}
+.gn3-clear:hover{color:hsl(var(--foreground))}
+.gn3-clear:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:1px;border-radius:4px}
+.gn3-results{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:2px;overflow:hidden auto;
+  border-top:1px solid hsl(var(--foreground)/.09);padding-top:6px}
+.gn3-none{padding:10px;font-size:12.5px;color:hsl(var(--muted-foreground))}
+.gn3-result{display:flex;justify-content:space-between;align-items:baseline;width:100%;
+  padding:8px 10px;border-radius:9px;cursor:pointer;text-align:left;border:0;background:none;margin:0;font:inherit;
+  transition:background .12s ease-out}
+.gn3-result:hover{background:hsl(var(--primary)/.1)}
+.gn3-result:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:-2px}
+.gn3-result strong{font-weight:600;font-size:13px;color:hsl(var(--foreground))}
+.gn3-result span{font-size:11.5px;color:hsl(var(--muted-foreground))}
+
+/* --- pricing tier card --- */
+.gn3-tier-wrap{position:relative;width:100%;max-width:260px;margin-top:11px}
+.gn3-tier-badge{position:absolute;top:0;right:18px;transform:translateY(-50%);z-index:2;padding:3px 10px;border-radius:99px;
+  font-weight:600;font-size:10.5px;letter-spacing:.03em;text-transform:uppercase;
+  color:hsl(var(--primary-foreground));background:hsl(var(--primary))}
+/* overlay */
+.gn3-tier{position:absolute;inset:0;padding:24px 22px;box-sizing:border-box;border-radius:22px}
+/* measure (must follow the overlay rule) */
+.gn3-tier.gn3-measure{inset:auto;top:0;left:0;right:0;bottom:auto;height:auto;visibility:hidden;pointer-events:none}
+.gn3-tier h3{margin:0;font-weight:600;font-size:15px;color:hsl(var(--foreground))}
+.gn3-tier-price{display:flex;align-items:baseline;gap:6px;margin:10px 0 16px}
+.gn3-tier-price strong{font-weight:700;font-size:30px;line-height:1;
+  font-variant-numeric:tabular-nums;color:hsl(var(--foreground))}
+.gn3-tier-price span{font-size:12.5px;color:hsl(var(--muted-foreground))}
+.gn3-tier ul{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:8px}
+.gn3-tier li{display:flex;align-items:center;gap:8px;font-size:13px;color:hsl(var(--foreground))}
+.gn3-tier li svg{width:13px;height:13px;flex:none;stroke:hsl(var(--primary));stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.gn3-tier-btn{display:flex;align-items:center;justify-content:center;width:100%;padding:11px;border-radius:12px;cursor:pointer;border:0;
+  font:inherit;font-weight:600;font-size:13.5px;color:hsl(var(--primary-foreground));
+  background:hsl(var(--primary));
+  transition:transform 100ms ease-out,filter .15s ease-out}
+.gn3-tier-btn:hover{filter:brightness(1.06)}
+.gn3-tier-btn:active{transform:scale(.97)}
+.gn3-tier-btn:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:2px}
+
+/* --- steps wizard --- */
+.gn3-wizard-wrap{width:100%;max-width:420px}
+/* overlay */
+.gn3-wizard{position:absolute;inset:0;padding:20px 22px;box-sizing:border-box;border-radius:20px}
+/* measure (must follow the overlay rule) */
+.gn3-wizard.gn3-measure{inset:auto;top:0;left:0;right:0;bottom:auto;height:auto;visibility:hidden;pointer-events:none}
+.gn3-steps{list-style:none;margin:0 0 14px;padding:0;display:flex;gap:4px}
+.gn3-steps li{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;
+  font-weight:500;font-size:11.5px;color:hsl(var(--muted-foreground));text-align:center}
+.gn3-step-dot{display:flex;align-items:center;justify-content:center;
+  width:26px;height:26px;border-radius:50%;
+  font-weight:600;font-size:12px;
+  background:hsl(var(--muted)/.7);border:1.5px solid hsl(var(--foreground)/.18);
+  transition:background .2s ease-out,border-color .2s ease-out,color .2s ease-out}
+.gn3-step-dot svg{width:11px;height:11px;stroke:hsl(var(--primary-foreground));stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.gn3-steps li.now{color:hsl(var(--foreground))}
+.gn3-steps li.now .gn3-step-dot{border-color:hsl(var(--primary));color:hsl(var(--primary));
+  box-shadow:0 0 0 4px hsl(var(--primary)/.15)}
+.gn3-steps li.done .gn3-step-dot{background:hsl(var(--primary));border-color:hsl(var(--primary))}
+.gn3-wizard-note{margin:0 0 16px;font-size:13px;color:hsl(var(--muted-foreground))}
+.gn3-wizard-btns{display:flex;justify-content:flex-end;gap:8px}
+.gn3-btn{padding:9px 18px;border-radius:11px;cursor:pointer;border:0;
+  font:inherit;font-weight:600;font-size:13px;color:hsl(var(--primary-foreground));
+  background:hsl(var(--primary));
+  transition:transform 100ms ease-out,filter .15s ease-out,opacity .15s ease-out}
+.gn3-btn:hover:not(:disabled){filter:brightness(1.06)}
+.gn3-btn:active:not(:disabled){transform:scale(.97)}
+.gn3-btn:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:2px}
+.gn3-btn.ghost{color:hsl(var(--foreground));
+  background:hsl(var(--muted)/.55);border:1px solid hsl(var(--foreground)/.16)}
+.gn3-btn:disabled{opacity:.4;cursor:not-allowed}
+
+@media (max-width:480px){
+  .gn3-wizard{padding:16px}
+  .gn3-tier{padding:20px 18px}
+  .gn3-wizard-note{font-size:12.5px}
+}

@@ -7,6 +7,8 @@ export const renderComponentDemo = (Component: React.ComponentType<any>, name: s
     const nameLower = name.toLowerCase();
     const ov = renderOverlayPrimitive(nameLower, Component, {})
     if (ov) return ov
+    const SELF_DEMO = ['select','tabs','timeline','treeview','breadcrumb','commandmenu','analyticscard','statcard','metriccard','avatar','avatargroup','pagination','contextmenu','dropdownmenu','radiogroup','accordion','multiselect','combobox','responsivetabs','notification','table','timepicker','autocomplete','tooltip']
+    if (SELF_DEMO.includes(nameLower)) return <Component />
     
     if (nameLower === 'accordion') {
       return (

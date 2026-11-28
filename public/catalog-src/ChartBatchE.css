@@ -1,0 +1,51 @@
+/* ================================================================
+   ChartBatchE - chart components, batch 5.
+   Namespace .ch5-*. Theme variables only.
+   ================================================================ */
+
+.ch5-stage{--ease-out:cubic-bezier(0.23,1,0.32,1);display:flex;align-items:center;justify-content:center;min-height:100%;width:100%;padding:22px 14px}
+.ch5-card{width:min(420px,100%);min-width:250px;background:hsl(var(--card));color:hsl(var(--card-foreground));border:1px solid hsl(var(--border));border-radius:var(--radius-lg,12px);box-shadow:0 18px 40px -30px rgb(15 23 42 / .35);font-family:ui-sans-serif,system-ui,sans-serif;padding:16px;display:flex;flex-direction:column;gap:12px}
+.ch5-card h3{margin:0;font-size:15px;font-weight:700;letter-spacing:-.01em}
+.ch5-card header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ch5-muted{color:hsl(var(--muted-foreground));font-size:12px}
+.ch5-readout{margin:0;font-size:12px;color:hsl(var(--muted-foreground));min-height:16px;font-variant-numeric:tabular-nums}
+
+/* 01 treemap */
+.ch5-treemap{display:flex;flex-wrap:wrap;gap:5px}
+.ch5-tile{flex-basis:calc(33% - 4px);min-height:64px;border:0;border-radius:10px;background:hsl(var(--h) 60% 88%);color:hsl(var(--h) 45% 26%);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;padding:10px 12px;cursor:pointer;text-align:left;transition:transform .15s var(--ease-out),box-shadow .15s}
+.ch5-tile strong{font-size:13px}
+.ch5-tile span{font-size:11px;font-variant-numeric:tabular-nums;opacity:.8}
+.ch5-tile:hover{transform:scale(1.03)}
+.ch5-tile.on{box-shadow:0 0 0 2px hsl(var(--primary));transform:scale(1.03)}
+.dark .ch5-tile,.theme-leather-black .ch5-tile{background:hsl(var(--h) 40% 26%);color:hsl(var(--h) 60% 88%)}
+
+/* 02 box plot */
+.ch5-boxplot{display:flex;gap:10px;height:170px;align-items:stretch}
+.ch5-box{flex:1;position:relative;border:0;background:hsl(var(--secondary) / .4);border-radius:10px;cursor:pointer;transition:background .15s}
+.ch5-box:hover,.ch5-box[aria-pressed=true]{background:hsl(var(--secondary))}
+.ch5-whisker{position:absolute;left:50%;translate:-50% 0;width:2px;background:hsl(var(--muted-foreground))}
+.ch5-cap{position:absolute;left:50%;translate:-50% 0;width:34%;height:2px;background:hsl(var(--muted-foreground))}
+.ch5-boxbody{position:absolute;left:18%;right:18%;background:hsl(var(--primary) / .25);border:1.5px solid hsl(var(--primary));border-radius:5px}
+.ch5-med{position:absolute;left:0;right:0;height:2.5px;background:hsl(var(--primary))}
+.ch5-boxlbl{position:absolute;left:0;right:0;bottom:-20px;font-size:11px;font-weight:700;color:hsl(var(--muted-foreground));text-align:center}
+.ch5-boxplot{margin-bottom:22px}
+
+/* 03 rose */
+.ch5-rose{width:min(240px,80%);height:auto;margin:0 auto;display:block}
+.ch5-petal{fill:hsl(var(--primary) / .3);stroke:hsl(var(--card));stroke-width:2;cursor:pointer;transition:fill .15s var(--ease-out)}
+.ch5-petal:hover{fill:hsl(var(--primary) / .5)}
+.ch5-petal.on{fill:hsl(var(--primary))}
+
+/* Responsive */
+@media (max-width: 520px){
+  .ch5-stage{padding:14px 10px}
+  .ch5-card{padding:12px;gap:10px;border-radius:10px}
+  .ch5-card h3{font-size:14px}
+  .ch5-tile{flex-basis:calc(50% - 3px);min-height:56px;padding:8px 10px}
+  .ch5-boxplot{height:140px;gap:6px;margin-bottom:20px}
+  .ch5-rose{width:min(200px,85%)}
+}
+
+@media (prefers-reduced-motion: reduce){
+  .ch5-stage *{animation:none!important;transition:none!important}
+}

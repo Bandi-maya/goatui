@@ -365,8 +365,10 @@ export function MagneticCountBadge() {
 export function AvatarStackFan() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<number | null>(null);
+  const [picked, setPicked] = useState<number | null>(null);
   const t = useTrans();
   const list = PEOPLE.slice(0, 5);
+  const shown = active ?? picked;
   return (
     <Stage label="Fanning avatar stack">
       <div
@@ -384,12 +386,14 @@ export function AvatarStackFan() {
             type="button"
             className="gb-fan-item"
             aria-label={`${p.name}, ${p.role}`}
+            aria-pressed={picked === i}
+            onClick={() => setPicked((v) => (v === i ? null : i))}
             style={{ zIndex: active === i ? 10 : list.length - i }}
             animate={{
               marginLeft: i === 0 ? 0 : open ? 6 : -14,
               rotate: open ? (i - 2) * 3 : 0,
-              y: active === i ? -8 : open ? Math.abs(i - 2) * 2 : 0,
-              scale: active === i ? 1.14 : 1,
+              y: active === i || picked === i ? -8 : open ? Math.abs(i - 2) * 2 : 0,
+              scale: active === i || picked === i ? 1.14 : 1,
             }}
             transition={t}
             onPointerEnter={() => setActive(i)}
@@ -402,13 +406,13 @@ export function AvatarStackFan() {
       <div className="gb-fan-cap" aria-live="polite">
         <AnimatePresence mode="wait" initial={false}>
           <motion.span
-            key={active ?? -1}
+            key={shown ?? -1}
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ ...t, duration: t === INSTANT ? 0 : 0.14 }}
           >
-            {active === null ? `${list.length} members` : `${list[active].name} · ${list[active].role}`}
+            {shown === null ? `${list.length} members` : `${list[shown].name} · ${list[shown].role}`}
           </motion.span>
         </AnimatePresence>
       </div>
@@ -441,8 +445,8 @@ export function StoryRingAvatar() {
           <defs>
             <linearGradient id={gid} x1="0" y1="0" x2="1" y2="1">
               <stop offset="0" stopColor="#ff7a3d" />
-              <stop offset=".55" stopColor="#e5307a" />
-              <stop offset="1" stopColor="#4282f0" />
+              <stop offset=".55" stopColor="#3075e5" />
+              <stop offset="1" stopColor="#3d84f5" />
             </linearGradient>
           </defs>
           <g className={reduce ? "" : "gb-story-spin"}>
@@ -1478,6 +1482,7 @@ export function BellCountBadge() {
 /* v30 */
 export function AvatarMarqueeRail() {
   const [paused, setPaused] = useState(false);
+  const [picked, setPicked] = useState<string | null>(null);
   const row = PEOPLE;
   return (
     <Stage label="Avatar marquee rail">
@@ -1487,7 +1492,7 @@ export function AvatarMarqueeRail() {
             <ul key={copy} className="gb-rail-set" aria-hidden={copy === 1 ? true : undefined}>
               {row.map((p) => (
                 <li key={p.name}>
-                  <motion.button type="button" tabIndex={copy === 1 ? -1 : 0} className="gb-rail-item" whileHover={{ y: -8, scale: 1.12 }} whileFocus={{ y: -8, scale: 1.12 }} whileTap={{ scale: 0.92 }} transition={SPRING} aria-label={`${p.name}, ${p.role}`}>
+                  <motion.button type="button" tabIndex={copy === 1 ? -1 : 0} className="gb-rail-item" aria-pressed={picked === p.name} onClick={() => setPicked((v) => (v === p.name ? null : p.name))} whileHover={{ y: -8, scale: 1.12 }} whileFocus={{ y: -8, scale: 1.12 }} whileTap={{ scale: 0.92 }} transition={SPRING} aria-label={`${p.name}, ${p.role}`}>
                     <Face p={p} size={48} label={false} />
                     <span>{p.name.split(" ")[0]}</span>
                   </motion.button>
@@ -1497,6 +1502,7 @@ export function AvatarMarqueeRail() {
           ))}
         </div>
       </div>
+      <div className="gb-fan-cap" aria-live="polite">{picked ? `Selected: ${picked}` : "Pick a person"}</div>
       <button type="button" className="gb-btn gb-btn-icon" aria-pressed={paused} aria-label={paused ? "Resume scrolling" : "Pause scrolling"} onClick={() => setPaused((v) => !v)}>
         {paused ? <Play size={14} aria-hidden="true" /> : <Pause size={14} aria-hidden="true" />}
       </button>

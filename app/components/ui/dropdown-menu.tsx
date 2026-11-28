@@ -125,7 +125,7 @@ const DropdownMenuContent = React.forwardRef<HTMLDivElement, DropdownMenuContent
           exit={{ opacity: 0, scale: 0.95, y: 5 }}
           transition={{ duration: 0.15, ease: "easeOut" }}
           className={clsx(
-            "absolute z-50 w-56 rounded-xl border border-[var(--border)] bg-[var(--popover)] p-1.5 shadow-xl focus:outline-none flex flex-col gap-0.5",
+            "absolute z-50 w-56 rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--popover))] p-1.5 shadow-xl focus:outline-none flex flex-col gap-0.5",
             alignClasses[align] || alignClasses.right,
             className
           )}
@@ -189,7 +189,7 @@ const DropdownMenuItem = React.forwardRef<HTMLDivElement, DropdownMenuItemProps>
         if (onClick) onClick(e);
       }}
       className={clsx(
-        "flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-xs font-semibold select-none cursor-pointer outline-none transition-colors text-[var(--foreground)]",
+        "flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-xs font-semibold select-none cursor-pointer outline-none transition-colors text-[hsl(var(--foreground))]",
         disabled ? "opacity-50 cursor-not-allowed" : "hover:bg-slate-50 dark:hover:bg-slate-800 focus:bg-slate-50 dark:focus:bg-slate-800",
         className
       )}
@@ -207,7 +207,7 @@ const DropdownMenuItem = React.forwardRef<HTMLDivElement, DropdownMenuItemProps>
 DropdownMenuItem.displayName = "DropdownMenuItem";
 
 const DropdownMenuSeparator = () => (
-  <div className="h-[1px] bg-[var(--border)] my-1" />
+  <div className="h-[1px] bg-[hsl(var(--border))] my-1" />
 );
 
 export interface DropdownMenuLabelProps extends React.HTMLAttributes<HTMLDivElement> {}
@@ -229,4 +229,21 @@ export {
   DropdownMenuSeparator,
   DropdownMenuLabel
 }
-export default DropdownMenu
+
+function DropdownMenuDemo(props: any) {
+  const [last, setLast] = React.useState("Open menu")
+  if (props.children) return <DropdownMenu {...props} />
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger>{last}</DropdownMenuTrigger>
+      <DropdownMenuContent>
+        <DropdownMenuLabel>My account</DropdownMenuLabel>
+        <DropdownMenuItem onClick={() => setLast("Profile")}>Profile</DropdownMenuItem>
+        <DropdownMenuItem onClick={() => setLast("Billing")} shortcut="B">Billing</DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem onClick={() => setLast("Signed out")}>Sign out</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+}
+export default DropdownMenuDemo

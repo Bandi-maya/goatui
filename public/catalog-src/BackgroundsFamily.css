@@ -1,0 +1,498 @@
+/* GOAT UI · Backgrounds — theme-variable colours only, pure CSS motion */
+
+.gu-bg-stage {
+  position: relative;
+  width: 100%;
+  min-height: 240px;
+  border-radius: var(--radius-lg, 12px);
+  overflow: hidden;
+  background: hsl(var(--background));
+  border: 1px solid hsl(var(--border));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+}
+
+.gu-bg-sample {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 24px 20px;
+  max-width: 34rem;
+}
+.gu-bg-sample-title {
+  margin: 0 0 8px;
+  font-size: clamp(1.15rem, 2.6vw, 1.5rem);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: hsl(var(--foreground));
+}
+.gu-bg-sample-sub {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: hsl(var(--muted-foreground));
+}
+
+/* dark stages: keep readable regardless of surrounding theme */
+.gu-bg-ink {
+  background: hsl(222 47% 8%);
+  border-color: hsl(217 30% 18%);
+}
+.gu-bg-ink .gu-bg-sample-title { color: hsl(210 40% 96%); }
+.gu-bg-ink .gu-bg-sample-sub { color: hsl(215 20% 65%); }
+
+/* ---------------- v01 Aurora ---------------- */
+
+.gu-bg-aurora {
+  position: absolute;
+  inset: -30%;
+  z-index: 1;
+  filter: blur(56px);
+  opacity: 0.85;
+}
+.gu-bg-aurora-blob {
+  position: absolute;
+  width: 46%;
+  height: 46%;
+  border-radius: 9999px;
+}
+.gu-bg-aurora-a {
+  left: 6%;
+  top: 10%;
+  background: hsl(var(--primary) / 0.5);
+  animation: gu-bg-aurora-a 14s ease-in-out infinite alternate;
+}
+.gu-bg-aurora-b {
+  right: 8%;
+  top: 22%;
+  background: hsl(199 89% 60% / 0.45);
+  animation: gu-bg-aurora-b 17s ease-in-out infinite alternate;
+}
+.gu-bg-aurora-c {
+  left: 30%;
+  bottom: 4%;
+  background: hsl(160 84% 45% / 0.35);
+  animation: gu-bg-aurora-c 20s ease-in-out infinite alternate;
+}
+@keyframes gu-bg-aurora-a {
+  to { transform: translate(24%, 18%) scale(1.15); }
+}
+@keyframes gu-bg-aurora-b {
+  to { transform: translate(-20%, 26%) scale(0.9); }
+}
+@keyframes gu-bg-aurora-c {
+  to { transform: translate(14%, -22%) scale(1.2); }
+}
+
+/* ---------------- v02 Grid lines ---------------- */
+
+.gu-bg-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image:
+    linear-gradient(to right, hsl(var(--foreground) / 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, hsl(var(--foreground) / 0.08) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 45%, transparent 30%, black 75%);
+  mask-image: radial-gradient(ellipse 70% 70% at 50% 45%, transparent 30%, black 75%);
+}
+
+/* ---------------- v03 Dot field ---------------- */
+
+.gu-bg-dots {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image: radial-gradient(hsl(var(--foreground) / 0.18) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse 65% 65% at 50% 50%, black 35%, transparent 80%);
+  mask-image: radial-gradient(ellipse 65% 65% at 50% 50%, black 35%, transparent 80%);
+}
+
+/* ---------------- v04 Beams ---------------- */
+
+.gu-bg-beams {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+}
+.gu-bg-beam {
+  position: absolute;
+  top: -40%;
+  height: 180%;
+  width: 90px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    hsl(var(--primary) / 0.22) 35%,
+    hsl(199 89% 65% / 0.3) 50%,
+    hsl(var(--primary) / 0.22) 65%,
+    transparent
+  );
+  transform: rotate(18deg) translateX(-40vw);
+  filter: blur(6px);
+  animation: gu-bg-beam-slide 9s linear infinite;
+}
+.gu-bg-beam-1 { left: 12%; }
+.gu-bg-beam-2 { left: 46%; width: 130px; animation-delay: -3s; animation-duration: 12s; }
+.gu-bg-beam-3 { left: 76%; animation-delay: -6s; }
+@keyframes gu-bg-beam-slide {
+  0% { transform: rotate(18deg) translateX(-24vw); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: rotate(18deg) translateX(46vw); opacity: 0; }
+}
+
+/* ---------------- v05 Starfield ---------------- */
+
+.gu-bg-stars {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.gu-bg-star {
+  position: absolute;
+  border-radius: 9999px;
+  background: hsl(210 40% 96%);
+  animation: gu-bg-twinkle 3s ease-in-out infinite;
+}
+@keyframes gu-bg-twinkle {
+  0%, 100% { opacity: 0.15; transform: scale(0.8); }
+  50% { opacity: 0.9; transform: scale(1.15); }
+}
+
+/* ---------------- v06 Waves ---------------- */
+
+.gu-bg-stage-end .gu-bg-sample { padding-bottom: 88px; }
+.gu-bg-waves {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.gu-bg-wave {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 200%;
+  height: 96px;
+  animation: gu-bg-wave-drift 11s linear infinite;
+}
+.gu-bg-wave path { fill: hsl(var(--primary) / 0.16); }
+.gu-bg-wave-b {
+  height: 72px;
+  opacity: 0.8;
+  animation-duration: 17s;
+  animation-direction: reverse;
+}
+.gu-bg-wave-b path { fill: hsl(199 89% 60% / 0.14); }
+@keyframes gu-bg-wave-drift {
+  to { transform: translateX(-50%); }
+}
+
+/* ---------------- v07 Mesh gradient ---------------- */
+
+.gu-bg-mesh {
+  position: absolute;
+  inset: -45%;
+  z-index: 1;
+  background: conic-gradient(
+    from 0deg,
+    hsl(var(--primary) / 0.35),
+    hsl(199 89% 62% / 0.3),
+    hsl(160 84% 45% / 0.28),
+    hsl(38 92% 55% / 0.2),
+    hsl(var(--primary) / 0.35)
+  );
+  filter: blur(64px);
+  animation: gu-bg-mesh-spin 26s linear infinite;
+}
+@keyframes gu-bg-mesh-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------------- v08 Spotlight sweep ---------------- */
+
+.gu-bg-sweep {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    transparent 0deg,
+    hsl(var(--primary) / 0.28) 24deg,
+    hsl(199 89% 65% / 0.16) 44deg,
+    transparent 70deg
+  );
+  animation: gu-bg-sweep-spin 8s linear infinite;
+}
+@keyframes gu-bg-sweep-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------------- reduced motion ---------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .gu-bg-aurora-blob,
+  .gu-bg-beam,
+  .gu-bg-star,
+  .gu-bg-wave,
+  .gu-bg-mesh,
+  .gu-bg-sweep {
+    animation: none;
+  }
+}
+
+/* ---------------- v09 Constellation ---------------- */
+
+.gu-bg-const {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+.gu-bg-const-line {
+  stroke: hsl(199 89% 65% / 0.28);
+  stroke-width: 0.18;
+}
+.gu-bg-const-node {
+  fill: hsl(210 40% 96%);
+  animation: gu-bg-const-pulse 3.2s ease-in-out infinite;
+}
+@keyframes gu-bg-const-pulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+/* ---------------- v10 Topography ---------------- */
+
+.gu-bg-topo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+.gu-bg-topo-line {
+  fill: none;
+  stroke: hsl(var(--foreground) / 0.12);
+  stroke-width: 1;
+  stroke-dasharray: 6 4;
+}
+
+/* ---------------- v11 Sunrise ---------------- */
+
+.gu-bg-sunrise {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+}
+.gu-bg-sun {
+  position: absolute;
+  left: 50%;
+  bottom: -34%;
+  width: 70%;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    hsl(38 92% 60% / 0.5),
+    hsl(25 90% 58% / 0.22) 45%,
+    transparent 70%
+  );
+  filter: blur(12px);
+  animation: gu-bg-sunrise-breathe 7s ease-in-out infinite alternate;
+}
+@keyframes gu-bg-sunrise-breathe {
+  to { transform: translateX(-50%) translateY(-12%) scale(1.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gu-bg-const-node, .gu-bg-sun { animation: none; }
+}
+
+/* ---------------- v12 Rainfall ---------------- */
+
+.gu-bg-rain {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+}
+.gu-bg-raindrop {
+  position: absolute;
+  top: -60px;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, hsl(199 89% 70% / 0.55));
+  animation: gu-bg-rain-fall 1.4s linear infinite;
+}
+@keyframes gu-bg-rain-fall {
+  to { transform: translateY(340px); }
+}
+
+/* ---------------- v13 Horizon lines ---------------- */
+
+.gu-bg-horizon {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image:
+    repeating-linear-gradient(to right, hsl(var(--foreground) / 0.1) 0 1px, transparent 1px 56px),
+    repeating-linear-gradient(to bottom, hsl(var(--foreground) / 0.1) 0 1px, transparent 1px 34px);
+  transform: perspective(340px) rotateX(48deg) scale(1.6);
+  transform-origin: 50% 100%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 6%, black 60%);
+  mask-image: linear-gradient(to bottom, transparent 6%, black 60%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gu-bg-raindrop { animation: none; }
+}
+
+/* ---------------- small screens ---------------- */
+
+@media (max-width: 480px) {
+  .gu-bg-stage { min-height: 200px; }
+  .gu-bg-sample { padding: 16px 16px; }
+  .gu-bg-stage-end .gu-bg-sample { padding-bottom: 72px; }
+}
+
+/* ---------------- v14 Circuit ---------------- */
+
+.gu-bg-circuit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+.gu-bg-circuit-trace {
+  fill: none;
+  stroke: hsl(var(--primary) / 0.3);
+  stroke-width: 1.4;
+}
+.gu-bg-circuit-pad {
+  fill: hsl(var(--background));
+  stroke: hsl(var(--primary) / 0.55);
+  stroke-width: 1.4;
+  animation: gu-bg-circuit-pulse 3.4s ease-in-out infinite;
+}
+@keyframes gu-bg-circuit-pulse {
+  0%, 100% { stroke-opacity: 0.4; }
+  50% { stroke-opacity: 1; }
+}
+
+/* ---------------- v15 Snowfall ---------------- */
+
+.gu-bg-snow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+}
+.gu-bg-flake {
+  position: absolute;
+  top: -12px;
+  border-radius: 9999px;
+  background: hsl(210 40% 96% / 0.85);
+  animation: gu-bg-snow-fall 8s linear infinite;
+}
+@keyframes gu-bg-snow-fall {
+  0% { transform: translate(0, -12px); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translate(var(--drift, 0), 300px); opacity: 0.6; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gu-bg-circuit-pad, .gu-bg-flake { animation: none; }
+}
+
+.goat-pulse-rings { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.goat-pulse-ring { position: absolute; width: 24px; height: 24px; border: 2.5px solid; border-radius: 999px; translate: -50% -50%; animation: goat-pulse-ring-grow linear infinite; }
+@keyframes goat-pulse-ring-grow { from { scale: 0.4; opacity: inherit; } to { scale: 14; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .goat-pulse-ring { animation: none; opacity: 0.15; } }
+
+.goat-bokeh { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.goat-bokeh-orb { position: absolute; border-radius: 999px; animation: goat-bokeh-drift ease-in-out infinite alternate; }
+@keyframes goat-bokeh-drift { from { translate: calc(var(--goat-bokeh-drift, 40px) * -1) 0; } to { translate: var(--goat-bokeh-drift, 40px) calc(var(--goat-bokeh-drift, 40px) * -1); } }
+@media (prefers-reduced-motion: reduce) { .goat-bokeh-orb { animation: none; } }
+
+.goat-crosshatch { position: absolute; inset: 0; pointer-events: none; }
+
+/* NoiseTextureBackground — SVG turbulence grain, blend works on light + dark */
+.gu-bg-noise {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  opacity: 0.35;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+/* DiagonalStripesBackground */
+.gu-bg-stripes {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    hsl(var(--foreground) / 0.05) 0px,
+    hsl(var(--foreground) / 0.05) 1px,
+    transparent 1px,
+    transparent 10px
+  );
+  -webkit-mask-image: radial-gradient(120% 95% at 50% 50%, transparent 28%, #000 100%);
+  mask-image: radial-gradient(120% 95% at 50% 50%, transparent 28%, #000 100%);
+  pointer-events: none;
+}
+
+/* CornerBracketsBackground */
+.gu-bg-brackets {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.gu-bg-bracket {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 0 solid hsl(var(--foreground) / 0.22);
+}
+.gu-bg-bracket-tl { top: 14px; left: 14px; border-top-width: 1.5px; border-left-width: 1.5px; }
+.gu-bg-bracket-tr { top: 14px; right: 14px; border-top-width: 1.5px; border-right-width: 1.5px; }
+.gu-bg-bracket-bl { bottom: 14px; left: 14px; border-bottom-width: 1.5px; border-left-width: 1.5px; }
+.gu-bg-bracket-br { bottom: 14px; right: 14px; border-bottom-width: 1.5px; border-right-width: 1.5px; }
+
+/* PlusGridBackground — mask cutout so the plus signs follow theme tokens */
+.gu-bg-plusgrid {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: hsl(var(--foreground) / 0.14);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M12 9.5v5M9.5 12h5' stroke='%23000' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M12 9.5v5M9.5 12h5' stroke='%23000' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E");
+  -webkit-mask-size: 24px 24px;
+  mask-size: 24px 24px;
+  pointer-events: none;
+}
+
+/* IsometricGridBackground — 30/150 degree diagonals plus verticals, token tinted */
+.gu-bg-isogrid {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(30deg, hsl(var(--foreground) / 0.09) 0 1px, transparent 1px 28px),
+    repeating-linear-gradient(150deg, hsl(var(--foreground) / 0.09) 0 1px, transparent 1px 28px),
+    repeating-linear-gradient(90deg, hsl(var(--foreground) / 0.05) 0 1px, transparent 1px 28px);
+}

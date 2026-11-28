@@ -1,0 +1,126 @@
+<!DOCTYPE html><html><head><title>Liquid glass dock</title><meta charset="utf-8"><style>
+html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:rgb(132,142,163);display:flex;align-items:center;justify-content:center;}
+canvas{display:block;}
+.ui{position:absolute;inset:0;font-family:Arial,sans-serif;color:#fff}
+#dock{position:absolute;left:70px;top:434px;width:660px;height:92px}
+.app{all:unset;position:absolute;top:14px;width:64px;height:64px;cursor:pointer;border-radius:16px;display:grid;place-items:center;
+ -webkit-tap-highlight-color:transparent;transform-origin:50% 100%;transition:transform .08s linear}
+.app:focus-visible{outline:2px solid #6aa8ff;outline-offset:3px}
+.app svg{width:64px;height:64px}
+.tag{position:absolute;left:50%;top:-34px;transform:translateX(-50%);padding:4px 10px;border-radius:8px;
+ background:rgba(12,14,18,.9);color:#fff;font:500 13px Arial,sans-serif;white-space:nowrap;opacity:0;transition:opacity .15s;pointer-events:none}
+.app:hover .tag,.app:focus-visible .tag{opacity:1}
+.dot{position:absolute;left:50%;top:76px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:rgba(255,255,255,.85)}
+@keyframes bounce{0%{transform:translateY(0) scale(var(--sc,1))}35%{transform:translateY(-26px) scale(var(--sc,1))}70%{transform:translateY(4px) scale(var(--sc,1))}100%{transform:translateY(0) scale(var(--sc,1))}}
+.app.bounce{animation:bounce .55s cubic-bezier(.28,.84,.42,1)}
+#st{position:absolute;left:40px;top:548px;font:500 14px Arial,sans-serif;color:rgba(255,255,255,.8);opacity:0;transition:opacity .2s}
+#st.show{opacity:1}
+.light .tag{background:rgba(255,255,255,.94);color:#17191d}
+.light .dot{background:rgba(23,25,29,.7)}
+.light #st{color:rgba(23,25,29,.75)}
+</style></head><body><div id="stage" style="position:relative;width:800px;height:600px;flex:none">
+<canvas id="c" width="800" height="600"></canvas>
+<div class="ui">
+<div id="dock"></div>
+<div id="st" role="status"></div>
+</div>
+</div><script src="/goat-glass/glass-engine.js"></script>
+<script>
+// Glass dock v1 - macOS-style magnification dock on a refractive glass bar. Own code, own icons, own art.
+const W=800,H=600;
+const cv=document.getElementById('c'), ctx=cv.getContext('2d');
+const sc=document.createElement('canvas'); sc.width=W; sc.height=H;
+const s=sc.getContext('2d');
+
+// ---------- cool vivid backdrop ----------
+const LIGHT=/[?&]light=1/.test(location.search);
+document.body.classList.toggle('light',LIGHT);
+const GT=LIGHT?[244,243,240]:[18,20,26];
+const bgc=document.createElement('canvas'); bgc.width=W; bgc.height=H;
+{
+  const b=bgc.getContext('2d');
+  // base wash: royal dark shine black, or warm leather-wheat light
+  const g=b.createLinearGradient(0,0,0,H);
+  if(LIGHT){ g.addColorStop(0,'#f4f0e8'); g.addColorStop(1,'#e7e1d4'); }
+  else { g.addColorStop(0,'#0b0e15'); g.addColorStop(1,'#05070c'); }
+  b.fillStyle=g; b.fillRect(0,0,W,H);
+  // photographic bokeh, deterministic seed, two depth planes
+  let seed=11; const rnd=()=>{ seed=(seed*16807)%2147483647; return seed/2147483647; };
+  const pal=LIGHT?['196,164,120','150,168,196','214,132,88','128,178,162','216,196,158']
+                 :['255,170,64','64,182,205','96,146,235','235,240,250','58,198,170'];
+  const plane=(n,r0,r1,a0,a1,blur)=>{
+    const t=document.createElement('canvas'); t.width=W; t.height=H;
+    const c=t.getContext('2d');
+    for(let i=0;i<n;i++){
+      const x=rnd()*W, y=rnd()*H, r=r0+rnd()*(r1-r0), col=pal[(rnd()*pal.length)|0];
+      const rg=c.createRadialGradient(x,y,r*0.3,x,y,r);
+      rg.addColorStop(0,'rgba('+col+','+(a0+rnd()*(a1-a0)).toFixed(3)+')');
+      rg.addColorStop(1,'rgba('+col+',0)');
+      c.fillStyle=rg; c.beginPath(); c.arc(x,y,r,0,7); c.fill();
+    }
+    b.filter='blur('+blur+'px)'; b.drawImage(t,0,0); b.filter='none';
+  };
+  plane(11,60,135,LIGHT?0.4:0.2,LIGHT?0.62:0.42,26);   // far plane, soft like a defocused photo
+  plane(6,26,58,LIGHT?0.55:0.38,LIGHT?0.85:0.68,7);     // near plane, crisp enough for the rim bend to show
+  // soft diagonal light band
+  b.save(); b.translate(W/2,H/2); b.rotate(-0.38);
+  const band=LIGHT?'255,255,255':'165,195,240';
+  const lb=b.createLinearGradient(-W,0,W,0);
+  lb.addColorStop(0,'rgba('+band+',0)'); lb.addColorStop(0.5,'rgba('+band+','+(LIGHT?0.3:0.075)+')'); lb.addColorStop(1,'rgba('+band+',0)');
+  b.fillStyle=lb; b.fillRect(-W,-70,W*2,140); b.restore();
+  // vignette + fine grain
+  const v=b.createRadialGradient(W/2,H/2,H*0.35,W/2,H/2,H*0.95);
+  v.addColorStop(0,'rgba(0,0,0,0)'); v.addColorStop(1,LIGHT?'rgba(95,82,60,0.16)':'rgba(0,0,0,0.45)');
+  b.fillStyle=v; b.fillRect(0,0,W,H);
+  b.fillStyle=LIGHT?'rgba(60,50,35,0.05)':'rgba(255,255,255,0.045)';
+  for(let i=0;i<1300;i++){ b.fillRect(rnd()*W,rnd()*H,1,1); }
+}
+
+// ---------- the glass bar ----------
+const CAP={et:12,rimPow:2.1,refrRim:40,refrBase:6,fresPow:2.6,fresK:0.10,sp1K:0.9,sp2K:0.5,rimT:110,rimB:42,rimL:40,rimR:50,rimW:1.0,menK:-6,menD0:2,menD1:6,frost:2,frostMix:0.22,tint:[196,200,208],tintMix:0.08,shadowK:0.10,shadowDX:-4,shadowDY:6,shadowBlur:9};
+const STRIP=Object.assign({},CAP,{tint:[128,132,140],tintMix:0.10,refrRim:30,rimT:12,rimL:8,rimR:10,rimB:38,rimW:0.9,sp1K:0.25,sp2K:0.2,fresK:0.02,menK:-16,menD0:1,menD1:3.5,frostMix:0.05,shadowK:0});
+s.drawImage(bgc,0,0);
+glass4(Object.assign({sdf:sdfRRx(400,480,330,46,46),x0:56,y0:420,x1:744,y1:540},STRIP));
+ctx.drawImage(sc,0,0);
+
+// ---------- dock icons (own art) + magnification ----------
+(function(){
+  var apps=[
+    {n:'Files', c1:'#4a8ef7', c2:'#2b5cb8', svg:'<path d="M14 18h26l4 8H18z" fill="rgba(255,255,255,.35)"/><path d="M12 24h40v26H12z" fill="rgba(255,255,255,.9)" rx="4"/><path d="M12 24h40v8H12z" fill="rgba(255,255,255,.55)"/>'},
+    {n:'Photos', c1:'#f59e0b', c2:'#b45309', svg:'<circle cx="24" cy="24" r="7" fill="rgba(255,255,255,.9)"/><path d="M10 50l14-16 10 11 8-8 12 13z" fill="rgba(255,255,255,.75)"/>'},
+    {n:'Music', c1:'#14b8a6', c2:'#0f766e', svg:'<path d="M26 44V18l18-5v24" stroke="rgba(255,255,255,.92)" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="22" cy="44" r="6" fill="rgba(255,255,255,.92)"/><circle cx="40" cy="37" r="6" fill="rgba(255,255,255,.92)"/>'},
+    {n:'Chat', c1:'#a3e635', c2:'#4d7c0f', svg:'<path d="M12 14h40v26H30l-10 9v-9h-8z" fill="rgba(255,255,255,.92)"/><circle cx="24" cy="27" r="3" fill="'+ '#4d7c0f' +'"/><circle cx="32" cy="27" r="3" fill="'+ '#4d7c0f' +'"/><circle cx="40" cy="27" r="3" fill="'+ '#4d7c0f' +'"/>'},
+    {n:'Tuner', c1:'#38bdf8', c2:'#0369a1', svg:'<path d="M18 16v32M32 16v32M46 16v32" stroke="rgba(255,255,255,.85)" stroke-width="4" stroke-linecap="round"/><circle cx="18" cy="26" r="6" fill="rgba(255,255,255,.95)"/><circle cx="32" cy="38" r="6" fill="rgba(255,255,255,.95)"/><circle cx="46" cy="22" r="6" fill="rgba(255,255,255,.95)"/>'},
+    {n:'Terminal', c1:'#475569', c2:'#1e293b', svg:'<path d="M16 20l12 12-12 12" stroke="rgba(255,255,255,.95)" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 44h14" stroke="#a3e635" stroke-width="5" stroke-linecap="round"/>'}
+  ];
+  var dock=document.getElementById('dock'), st=document.getElementById('st');
+  var els=[];
+  apps.forEach(function(a,i){
+    var b=document.createElement('button');
+    b.className='app'; b.style.left=(16+i*104)+'px';
+    b.setAttribute('aria-label',a.n);
+    b.innerHTML='<svg viewBox="0 0 64 64"><defs><linearGradient id="g'+i+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+a.c1+'"/><stop offset="1" stop-color="'+a.c2+'"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#g'+i+')"/>'+a.svg+'</svg><span class="tag">'+a.n+'</span>';
+    if(i===1||i===3){ var d=document.createElement('span'); d.className='dot'; b.appendChild(d); }
+    b.onclick=function(){
+      b.classList.remove('bounce'); void b.offsetWidth; b.classList.add('bounce');
+      st.textContent='Opening '+a.n+'...'; st.classList.add('show');
+      clearTimeout(st._t); st._t=setTimeout(function(){ st.classList.remove('show'); },1400);
+    };
+    dock.appendChild(b); els.push(b);
+  });
+  function magnify(mx){
+    els.forEach(function(b,i){
+      var cx=16+i*104+32;
+      if(mx==null){ b.style.transform=''; b.style.setProperty('--sc',1); return; }
+      var d=Math.abs(mx-cx);
+      var sc2=1+0.55*Math.exp(-(d*d)/(2*80*80));
+      b.style.setProperty('--sc',sc2);
+      b.style.transform='translateY('+(-(sc2-1)*30)+'px) scale('+sc2+')';
+    });
+  }
+  dock.addEventListener('mousemove',function(e){ var r=dock.getBoundingClientRect(); magnify((e.clientX-r.left)*(660/r.width)); });
+  dock.addEventListener('mouseleave',function(){ magnify(null); });
+})();
+window.__draw=function(t){};
+window.__ready=true;
+</script><script>const __st=document.getElementById("stage"),__fit=()=>{const k=Math.min(window.innerWidth/800,window.innerHeight/600,1);__st.style.transform="scale("+k+")";};addEventListener("resize",__fit);__fit();</script></body></html>

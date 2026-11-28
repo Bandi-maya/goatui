@@ -1,0 +1,57 @@
+/* GlassTableFamily - canvas glass4 conversion: the engine paints the backdrop,
+   cap/strip panels and the capSel selected-page lens; the DOM overlay holds the
+   table, page buttons and rows. Theme variables only. */
+.gt-stage{width:560px;max-width:100%}
+.gt-stage-pages{max-width:100%}
+.gt-stage-list{width:420px}
+
+.gt-table-wrap{position:absolute;inset:6px;overflow-x:auto}
+.gt-table{width:100%;min-width:440px;border-collapse:collapse;font-size:13.5px}
+.gt-table th{padding:13px 16px;text-align:left;font-weight:600;font-size:11.5px;letter-spacing:.06em;
+  text-transform:uppercase;color:hsl(var(--muted-foreground));
+  border-bottom:1px solid hsl(var(--border))}
+.gt-table td{padding:13px 16px;color:hsl(var(--foreground));border-bottom:1px solid hsl(var(--border)/.6)}
+.gt-table tbody tr:last-child td{border-bottom:0}
+.gt-table tbody tr{transition:background .15s ease-out}
+.gt-table tbody tr:hover{background:hsl(var(--muted)/.35)}
+.gt-table .num{text-align:right}
+.gt-name{font-weight:600;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
+.gt-dim{color:hsl(var(--muted-foreground))}
+.gt-pill{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:600;font-size:11px}
+.gt-pill.live{color:hsl(var(--primary));background:hsl(var(--primary)/.12);border:1px solid hsl(var(--primary)/.3)}
+.gt-pill.draft{color:hsl(var(--muted-foreground));background:hsl(var(--muted)/.6);border:1px solid hsl(var(--border))}
+
+.gt-pages{position:absolute;inset:0;display:flex;align-items:center;gap:6px;padding:8px 12px}
+.gt-page-btn{min-width:32px;height:32px;padding:0 8px;border-radius:999px;display:grid;place-items:center;
+  margin:0;background:none;border:0;font:inherit;
+  font-weight:600;font-size:13px;cursor:pointer;color:hsl(var(--muted-foreground));
+  transition:transform 100ms ease-out,color .15s ease-out}
+.gt-page-btn:hover:not(:disabled):not(.on){color:hsl(var(--foreground))}
+.gt-page-btn:active:not(:disabled){transform:scale(.95)}
+.gt-page-btn.on{color:hsl(var(--foreground));font-weight:700}
+.gt-page-btn:disabled{opacity:.35;cursor:not-allowed}
+.gt-page-btn:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:2px}
+.gt-page-btn svg{width:12px;height:12px;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.gt-list{position:absolute;inset:6px;display:flex;flex-direction:column;justify-content:center}
+.gt-row{display:flex;align-items:center;gap:14px;padding:14px 18px}
+.gt-row + .gt-row{border-top:1px solid hsl(var(--border)/.6)}
+.gt-row-copy{flex:1;min-width:0}
+.gt-row-copy strong{display:block;font-weight:600;font-size:13.5px;color:hsl(var(--foreground))}
+.gt-row-copy span{font-size:12px;color:hsl(var(--muted-foreground))}
+.gt-switch{position:relative;width:40px;height:23px;border-radius:999px;flex:none;cursor:pointer;
+  margin:0;padding:0;font:inherit;
+  background:hsl(var(--muted));border:1px solid hsl(var(--foreground)/.16);
+  transition:background .2s ease-out,border-color .2s ease-out}
+.gt-switch.on{background:hsl(var(--primary));border-color:transparent}
+.gt-switch:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:2px}
+.gt-switch-knob{position:absolute;top:2px;left:2px;width:17px;height:17px;border-radius:50%;
+  background:hsl(var(--card));box-shadow:0 1px 4px hsl(var(--foreground)/.25);
+  transition:left .2s cubic-bezier(.22,.9,.3,1)}
+.gt-switch.on .gt-switch-knob{left:19px}
+
+@media (max-width:480px){
+.gt-table th{padding:10px 8px;font-size:10px;letter-spacing:.03em}
+.gt-table td{padding:10px 8px;font-size:12px}
+.gt-pill{padding:2px 7px;font-size:10px}
+}

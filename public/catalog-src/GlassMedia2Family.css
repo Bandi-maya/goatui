@@ -1,0 +1,70 @@
+/* GlassMedia2Family - glass4 canvas compare slider, audio row, stat delta
+   cards. The engine paints the glass (cap recipe, unmodified); the DOM
+   overlay holds content and is always POSITIONED so it paints above the
+   absolute canvas. Theme variables only. Panel heights come from hidden
+   measure nodes; the measure rule must stay AFTER the overlay rule. */
+
+/* --- image compare slider (flat DOM pane vs REAL glass pane) --- */
+.gm2-compare{position:relative;width:100%;max-width:400px;aspect-ratio:16/8;border-radius:18px;overflow:hidden;
+  border:1px solid hsl(var(--foreground)/.12)}
+.gm2-pane{position:absolute;inset:0}
+.gm2-pane span{position:absolute;top:50%;transform:translateY(-50%);font-weight:700;font-size:15px;letter-spacing:.04em}
+.gm2-pane.gm2-after span{right:16px;color:hsl(var(--primary))}
+.gm2-pane.gm2-before{
+  background:hsl(var(--muted)/.92);
+  border-right:2px solid hsl(var(--card));
+  overflow:hidden}
+.gm2-pane.gm2-before span{left:16px;color:hsl(var(--muted-foreground))}
+.gm2-handle{position:absolute;top:50%;width:30px;height:30px;border-radius:50%;transform:translate(-50%,-50%);
+  background:hsl(var(--card));border:1px solid hsl(var(--foreground)/.2);
+  box-shadow:0 4px 14px hsl(var(--foreground)/.25);pointer-events:none;z-index:2}
+.gm2-handle::before{content:"";position:absolute;inset:0;margin:auto;width:12px;height:8px;
+  border-left:2px solid hsl(var(--muted-foreground));border-right:2px solid hsl(var(--muted-foreground))}
+.gm2-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:3}
+.gm2-range:focus-visible + .gm2-handle,.gm2-compare:focus-within .gm2-handle{outline:2px solid hsl(var(--ring));outline-offset:2px}
+
+/* --- audio player row --- */
+.gm2-audio-wrap{width:100%;max-width:380px}
+/* overlay */
+.gm2-audio{position:absolute;inset:0;display:flex;align-items:center;gap:13px;padding:11px 14px;box-sizing:border-box;border-radius:15px}
+/* measure (must follow the overlay rule) */
+.gm2-audio.gm2-measure{inset:auto;top:0;left:0;right:0;bottom:auto;height:auto;visibility:hidden;pointer-events:none}
+.gm2-audio-play{display:flex;align-items:center;justify-content:center;width:38px;height:38px;flex:none;border-radius:50%;cursor:pointer;border:0;padding:0;
+  color:hsl(var(--primary-foreground));background:hsl(var(--primary));
+  transition:filter .15s ease-out,transform 100ms ease-out}
+.gm2-audio-play:hover{filter:brightness(1.08)}
+.gm2-audio-play:active{transform:scale(.94)}
+.gm2-audio-play:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:2px}
+.gm2-audio-play svg{width:15px;height:15px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.gm2-audio-mid{flex:1;min-width:0;display:grid;gap:7px}
+.gm2-audio-mid strong{font-weight:600;font-size:12.5px;color:hsl(var(--foreground));
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gm2-bars{display:flex;align-items:center;gap:3px;height:18px}
+.gm2-bars span{width:3px;border-radius:2px;background:hsl(var(--primary)/.55)}
+.gm2-bars.live span{animation:gm2-bounce .9s ease-in-out infinite alternate}
+@keyframes gm2-bounce{from{transform:scaleY(.45)}to{transform:scaleY(1.1)}}
+@media (prefers-reduced-motion:reduce){.gm2-bars.live span{animation:none}}
+.gm2-audio-time{flex:none;font-size:11.5px;font-weight:600;font-variant-numeric:tabular-nums;color:hsl(var(--muted-foreground))}
+
+/* --- stat delta cards --- */
+.gm2-stats{margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:420px}
+/* overlay */
+.gm2-stat{position:absolute;inset:0;padding:14px 15px;box-sizing:border-box;border-radius:16px;display:grid;gap:4px;align-content:start}
+/* measure (must follow the overlay rule) */
+.gm2-stat.gm2-measure{inset:auto;top:0;left:0;right:0;bottom:auto;height:auto;visibility:hidden;pointer-events:none}
+.gm2-stat dt{font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:hsl(var(--muted-foreground))}
+.gm2-stat dd{margin:0}
+.gm2-stat-value{font-weight:700;font-size:23px;letter-spacing:-.02em;color:hsl(var(--foreground));font-variant-numeric:tabular-nums}
+.gm2-stat-delta{display:flex;align-items:center;gap:4px;
+  font-size:11.5px;font-weight:600;color:hsl(var(--primary))}
+.gm2-stat-delta svg{width:9px;height:9px;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+
+@media (max-width:480px){
+  .gm2-audio{padding:10px 12px;gap:11px}
+  .gm2-stat{padding:12px 13px}
+  .gm2-stat-value{font-size:20px}
+}
+@media (max-width:420px){
+  .gm2-stats{grid-template-columns:1fr 1fr}
+  .gm2-stats>*:last-child{grid-column:1/-1}
+}

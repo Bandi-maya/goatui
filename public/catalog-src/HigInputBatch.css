@@ -1,0 +1,96 @@
+/* HIG Input batch: validated input, OTP, toggle, slider, dropzone. */
+
+.hin-label{display:block;font-size:12.5px;font-weight:600;color:hsl(var(--foreground));letter-spacing:.01em;margin-bottom:6px}
+.hin-field,.hin-otp,.hin-slider,.hin-drop-wrap{min-width:0;width:100%;max-width:340px;margin:0 auto;text-align:left}
+.hin-field button,.hin-drop-wrap button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.hin-field input:focus-visible,.hin-otp input:focus-visible,.hin-slider [role=slider]:focus-visible,.hin-toggle:focus-visible,.hin-drop:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:2px}
+
+/* ---------- 5. PrecisionValidatedInput ---------- */
+
+.hin-inputwrap{display:flex;align-items:center;gap:4px;border:1px solid hsl(var(--border));border-radius:10px;background:hsl(var(--card));padding:4px;transition:border-color .2s,box-shadow .2s}
+.hin-inputwrap:focus-within{border-color:hsl(var(--primary));box-shadow:0 0 0 3px hsl(var(--primary) / .14)}
+.hin-inputwrap.is-valid{border-color:hsl(var(--success))}
+.hin-inputwrap.is-invalid{border-color:hsl(var(--destructive))}
+.hin-input{flex:1;min-width:0;border:0;background:transparent;padding:8px 10px;font-size:14px;color:hsl(var(--foreground));outline:none}
+.hin-input::placeholder{color:hsl(var(--muted-foreground))}
+.hin-go{display:grid;place-items:center;min-width:36px;min-height:36px;border-radius:6px;background:hsl(var(--secondary));color:hsl(var(--foreground));transition:transform .18s cubic-bezier(.23,1,.32,1),background .2s,color .2s}
+.hin-go:active{transform:scale(.94)}
+.is-valid .hin-go{background:hsl(var(--success));color:#fff}
+.hin-shake{animation:hin-shake .45s cubic-bezier(.23,1,.32,1)}
+@keyframes hin-shake{0%,100%{transform:translateX(0)}18%{transform:translateX(-7px)}38%{transform:translateX(6px)}58%{transform:translateX(-4px)}78%{transform:translateX(2px)}}
+.hin-rules{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}
+.hin-rules li{display:flex;align-items:center;gap:7px;font-size:12px;color:hsl(var(--muted-foreground));transition:color .2s}
+.hin-rules li.is-pass{color:hsl(var(--success))}
+.hin-rules li.is-fail{color:hsl(var(--destructive))}
+.hin-rule-dot{display:grid;place-items:center;width:15px;height:15px;border-radius:50%;border:1px solid currentColor;flex:none;transition:background .25s,color .25s,border-color .25s}
+.hin-rules li.is-pass .hin-rule-dot{background:hsl(var(--success));border-color:hsl(var(--success));color:#fff}
+.hin-msg{margin:8px 0 0;font-size:12.5px;color:hsl(var(--destructive))}
+.hin-msg.is-ok{color:hsl(var(--success))}
+
+/* ---------- 6. SegmentedOtpMatrix ---------- */
+
+.hin-otp{text-align:center}
+.hin-otp-cells{display:flex;gap:8px;justify-content:center}
+.hin-otp-cell{width:44px;height:52px;border:1px solid hsl(var(--border));border-radius:10px;background:hsl(var(--card));text-align:center;font-size:20px;font-weight:600;color:hsl(var(--foreground));caret-color:hsl(var(--primary));transition:border-color .2s,box-shadow .2s,transform .35s cubic-bezier(.34,1.56,.64,1),background .25s,color .25s}
+.hin-otp-cell:focus{border-color:hsl(var(--primary));box-shadow:0 0 0 3px hsl(var(--primary) / .14)}
+.hin-otp.is-done .hin-otp-cell{background:hsl(var(--success));border-color:hsl(var(--success));color:#fff;transform:translateY(-4px)}
+.hin-otp-hint{margin:10px 0 0;font-size:12px;color:hsl(var(--muted-foreground))}
+.hin-otp.is-done .hin-otp-hint{color:hsl(var(--success));font-weight:600}
+
+/* ---------- 7. MechanicalDetentToggle ---------- */
+
+.hin-toggle{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:6px 12px 6px 6px;border:1px solid hsl(var(--border));border-radius:999px;background:hsl(var(--card));cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none}
+.hin-toggle-groove{position:relative;width:56px;height:32px;border-radius:999px;background:hsl(var(--secondary));box-shadow:inset 0 1px 3px #17233524;flex:none;transition:background .25s}
+.hin-toggle.is-on .hin-toggle-groove{background:hsl(var(--primary))}
+.hin-toggle-tick{position:absolute;top:50%;width:2px;height:8px;border-radius:1px;background:hsl(var(--muted-foreground));opacity:.5;transform:translateY(-50%)}
+.hin-toggle-tick:first-child{left:12px}
+.hin-toggle-tick:nth-child(2){right:12px}
+.hin-toggle.is-on .hin-toggle-tick{background:#ffffff80}
+.hin-toggle-knob{position:absolute;left:3px;top:3px;z-index:1;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:hsl(var(--card));border:1px solid hsl(var(--border));box-shadow:0 2px 6px #17233533;transition:transform .38s cubic-bezier(.34,1.4,.64,1)}
+.hin-toggle-knob.is-drag{transition:none}
+.hin-toggle-ridge{width:10px;height:2px;border-radius:1px;background:hsl(var(--muted-foreground));box-shadow:0 4px 0 hsl(var(--muted-foreground)),0 -4px 0 hsl(var(--muted-foreground))}
+.hin-toggle-label{font-size:13px;font-weight:600;color:hsl(var(--foreground))}
+.hin-toggle-state{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:hsl(var(--muted-foreground));min-width:24px}
+.hin-toggle.is-on .hin-toggle-state{color:hsl(var(--primary))}
+
+/* ---------- 8. MomentumRangeSlider ---------- */
+
+.hin-slider-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px}
+.hin-slider-head .hin-label{margin:0}
+.hin-slider-out{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;font-weight:600;color:hsl(var(--primary));font-variant-numeric:tabular-nums}
+.hin-slider-track{position:relative;height:44px;border-radius:10px;cursor:pointer;touch-action:none}
+.hin-slider-track::before{content:"";position:absolute;left:0;right:0;top:50%;height:6px;transform:translateY(-50%);border-radius:3px;background:hsl(var(--secondary));box-shadow:inset 0 1px 2px #1723351f}
+.hin-slider-ticks i{position:absolute;top:50%;width:2px;height:2px;border-radius:1px;background:hsl(var(--muted-foreground));transform:translateY(-50%);opacity:.55}
+.hin-slider-fill{position:absolute;left:0;top:50%;height:6px;width:100%;border-radius:3px;background:hsl(var(--primary));transform-origin:left center;transform:translateY(-50%) scaleX(0)}
+.hin-slider-thumb{position:absolute;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;background:hsl(var(--card));border:2px solid hsl(var(--primary));box-shadow:0 2px 6px #17233538;transition:scale .25s cubic-bezier(.34,1.56,.64,1)}
+.hin-slider.is-active .hin-slider-thumb{scale:1.25}
+
+/* ---------- 9. KineticFileDropzone ---------- */
+
+.hin-drop{position:relative;display:grid;place-items:center;min-height:132px;border-radius:10px;background:hsl(var(--card));cursor:pointer;transition:background .25s,transform .3s cubic-bezier(.23,1,.32,1)}
+.hin-drop:active{transform:scale(.98)}
+.hin-drop.is-over{background:hsl(var(--secondary));transform:scale(1.01)}
+.hin-drop-frame{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hin-drop-frame rect{width:calc(100% - 3px);height:calc(100% - 3px);fill:none;stroke:hsl(var(--border));stroke-width:1.5;stroke-dasharray:7 6;animation:hin-march 22s linear infinite;transition:stroke .25s}
+.hin-drop.is-over .hin-drop-frame rect{stroke:hsl(var(--primary));animation-duration:7s}
+@keyframes hin-march{to{stroke-dashoffset:-520}}
+.hin-drop-inner{position:relative;display:grid;justify-items:center;gap:4px;padding:18px 16px;text-align:center}
+.hin-drop-inner b{font-size:13.5px;color:hsl(var(--foreground))}
+.hin-drop-inner small{font-size:11.5px;color:hsl(var(--muted-foreground))}
+.hin-drop-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:hsl(var(--secondary));color:hsl(var(--muted-foreground));margin-bottom:4px;transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .25s,color .25s}
+.hin-drop-ic.is-over{transform:translateY(-3px) scale(1.08);background:hsl(var(--primary));color:#fff}
+.hin-files{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.hin-files li{display:grid;grid-template-columns:18px minmax(0,1fr) 64px auto;align-items:center;gap:8px;padding:8px 10px;border:1px solid hsl(var(--border));border-radius:10px;background:hsl(var(--card));font-size:12px;color:hsl(var(--muted-foreground));animation:hin-file-in .4s cubic-bezier(.23,1,.32,1) both}
+@keyframes hin-file-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hin-files li>svg{color:hsl(var(--muted-foreground))}
+.hin-files li.is-done>svg{color:hsl(var(--success))}
+.hin-file-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:hsl(var(--foreground));font-weight:500}
+.hin-file-bar{height:4px;border-radius:2px;background:hsl(var(--secondary));overflow:hidden}
+.hin-file-bar i{display:block;height:100%;width:100%;border-radius:2px;background:hsl(var(--primary));transform-origin:left center;transform:scaleX(0)}
+.is-done .hin-file-bar i{background:hsl(var(--success))}
+.hin-file-meta{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;text-align:right}
+.is-done .hin-file-meta{color:hsl(var(--success));font-weight:600}
+
+@media(prefers-reduced-motion:reduce){
+ .hin-field *,.hin-otp *,.hin-slider *,.hin-drop-wrap *,.hin-toggle *{animation:none!important;transition:none!important}
+}

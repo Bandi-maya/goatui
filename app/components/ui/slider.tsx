@@ -161,7 +161,7 @@ const Slider = React.forwardRef<HTMLDivElement, SliderProps>((
         <div className="h-2 w-full rounded-full bg-slate-100 dark:bg-slate-800 transition-colors">
           {/* Active fill path */}
           <div
-            className="h-full rounded-full bg-[var(--primary)]"
+            className="h-full rounded-full bg-[hsl(var(--primary))]"
             style={{ width: `${percentage}%` }}
           />
         </div>
@@ -177,7 +177,7 @@ const Slider = React.forwardRef<HTMLDivElement, SliderProps>((
           onMouseEnter={() => setShowTooltip(true)}
           onMouseLeave={() => !isDragging && setShowTooltip(false)}
           className={clsx(
-            "absolute h-5 w-5 -ml-2.5 rounded-full border-2 border-[var(--primary)] bg-white shadow-md transition-shadow focus:outline-none focus:ring-4 focus:ring-[var(--ring)]/30 cursor-grab active:cursor-grabbing",
+            "absolute h-5 w-5 -ml-2.5 rounded-full border-2 border-[hsl(var(--primary))] bg-white shadow-md transition-shadow focus:outline-none focus:ring-4 focus:ring-[hsl(var(--ring))]/30 cursor-grab active:cursor-grabbing",
             isDragging && "shadow-lg scale-110"
           )}
           style={{ left: `${percentage}%` }}

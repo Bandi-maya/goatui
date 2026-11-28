@@ -1,0 +1,178 @@
+<!DOCTYPE html><html><head><title>Liquid glass notifications</title><meta charset="utf-8"><style>
+html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:rgb(132,142,163);display:flex;align-items:center;justify-content:center;}
+canvas{display:block;}
+.ui{position:absolute;inset:0;font-family:Arial,sans-serif;color:#fff}
+.ui button{all:unset;position:absolute;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform 100ms ease-out,filter .2s}
+.ui button:focus-visible{outline:2px solid #6aa8ff;outline-offset:3px;border-radius:26px}
+.ui button:active{transform:scale(.97)}
+.ui .ncard{position:absolute;left:180px;width:440px;height:76px;border-radius:22px;
+ background-image:var(--card);background-size:520px 180px;background-position:center;
+ box-shadow:0 8px 24px rgba(0,0,0,.35);
+ transition:top .25s ease-out,opacity .22s ease-out,transform .25s ease-out}
+.ui .ncard:hover{filter:brightness(1.08)}
+.ui .ndot{position:absolute;left:14px;top:21px;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;
+ font:700 16px Arial,sans-serif;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.ui .ntxt{position:absolute;left:60px;top:14px;width:290px}
+.ui .nt{font:600 15px Arial,sans-serif;letter-spacing:-.01em}
+.ui .nb{font:400 13px Arial,sans-serif;color:rgba(255,255,255,.72);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ui .ntm{position:absolute;right:44px;top:16px;font:400 12px Arial,sans-serif;color:rgba(255,255,255,.55);font-variant-numeric:tabular-nums}
+.ui .nx{position:absolute;right:12px;top:12px;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.14)}
+.ui .nx svg{width:10px;height:10px;stroke:#fff;stroke-width:2.2;stroke-linecap:round}
+.ui .nx:hover{background:rgba(255,255,255,.3)}
+.ui .pillbtn{position:absolute;top:516px;width:160px;height:52px;border-radius:26px;
+ background-image:var(--pill);background-size:220px 120px;background-position:center;
+ font:600 15px Arial,sans-serif;color:#fff;letter-spacing:-.01em}
+.ui .pillbtn:hover{filter:brightness(1.14)}
+#st{position:absolute;left:40px;top:548px;font:500 14px Arial,sans-serif;color:rgba(255,255,255,.8);opacity:0;transition:opacity .2s}
+#st.show{opacity:1}
+.light .ui .ncard{box-shadow:0 8px 22px rgba(95,82,60,.28)}
+.light .ui .nt{color:#17191d}
+.light .ui .nb{color:rgba(23,25,29,.68)}
+.light .ui .ntm{color:rgba(23,25,29,.5)}
+.light .ui .nx{background:rgba(23,25,29,.1)}
+.light .ui .nx svg{stroke:#17191d}
+.light .ui .nx:hover{background:rgba(23,25,29,.22)}
+.light .ui .pillbtn{color:#17191d}
+.light #st{color:rgba(23,25,29,.75)}
+</style></head><body><div id="stage" style="position:relative;width:800px;height:600px;flex:none">
+<canvas id="c" width="800" height="600"></canvas>
+<div class="ui">
+<div id="stack" aria-live="polite"></div>
+<div id="st" role="status"></div>
+</div>
+</div><script src="/goat-glass/glass-engine.js"></script>
+<script>
+// Glass notification stack v1 - glass cards stack, dismiss and clear; glass sprite rendered once. Own code, own art.
+const W=800,H=600;
+const cv=document.getElementById('c'), ctx=cv.getContext('2d');
+const sc=document.createElement('canvas'); sc.width=W; sc.height=H;
+const s=sc.getContext('2d');
+const LIGHT=/[?&]light=1/.test(location.search);
+document.body.classList.toggle('light',LIGHT);
+const GT=LIGHT?[244,243,240]:[18,20,26];
+const bgc=document.createElement('canvas'); bgc.width=W; bgc.height=H;
+{
+  const b=bgc.getContext('2d');
+  // base wash: royal dark shine black, or warm leather-wheat light
+  const g=b.createLinearGradient(0,0,0,H);
+  if(LIGHT){ g.addColorStop(0,'#f4f0e8'); g.addColorStop(1,'#e7e1d4'); }
+  else { g.addColorStop(0,'#0b0e15'); g.addColorStop(1,'#05070c'); }
+  b.fillStyle=g; b.fillRect(0,0,W,H);
+  // photographic bokeh, deterministic seed, two depth planes
+  let seed=11; const rnd=()=>{ seed=(seed*16807)%2147483647; return seed/2147483647; };
+  const pal=LIGHT?['196,164,120','150,168,196','214,132,88','128,178,162','216,196,158']
+                 :['255,170,64','64,182,205','96,146,235','235,240,250','58,198,170'];
+  const plane=(n,r0,r1,a0,a1,blur)=>{
+    const t=document.createElement('canvas'); t.width=W; t.height=H;
+    const c=t.getContext('2d');
+    for(let i=0;i<n;i++){
+      const x=rnd()*W, y=rnd()*H, r=r0+rnd()*(r1-r0), col=pal[(rnd()*pal.length)|0];
+      const rg=c.createRadialGradient(x,y,r*0.3,x,y,r);
+      rg.addColorStop(0,'rgba('+col+','+(a0+rnd()*(a1-a0)).toFixed(3)+')');
+      rg.addColorStop(1,'rgba('+col+',0)');
+      c.fillStyle=rg; c.beginPath(); c.arc(x,y,r,0,7); c.fill();
+    }
+    b.filter='blur('+blur+'px)'; b.drawImage(t,0,0); b.filter='none';
+  };
+  plane(11,60,135,LIGHT?0.4:0.2,LIGHT?0.62:0.42,26);   // far plane, soft like a defocused photo
+  plane(6,26,58,LIGHT?0.55:0.38,LIGHT?0.85:0.68,7);     // near plane, crisp enough for the rim bend to show
+  // soft diagonal light band
+  b.save(); b.translate(W/2,H/2); b.rotate(-0.38);
+  const band=LIGHT?'255,255,255':'165,195,240';
+  const lb=b.createLinearGradient(-W,0,W,0);
+  lb.addColorStop(0,'rgba('+band+',0)'); lb.addColorStop(0.5,'rgba('+band+','+(LIGHT?0.3:0.075)+')'); lb.addColorStop(1,'rgba('+band+',0)');
+  b.fillStyle=lb; b.fillRect(-W,-70,W*2,140); b.restore();
+  // vignette + fine grain
+  const v=b.createRadialGradient(W/2,H/2,H*0.35,W/2,H/2,H*0.95);
+  v.addColorStop(0,'rgba(0,0,0,0)'); v.addColorStop(1,LIGHT?'rgba(95,82,60,0.16)':'rgba(0,0,0,0.45)');
+  b.fillStyle=v; b.fillRect(0,0,W,H);
+  b.fillStyle=LIGHT?'rgba(60,50,35,0.05)':'rgba(255,255,255,0.045)';
+  for(let i=0;i<1300;i++){ b.fillRect(rnd()*W,rnd()*H,1,1); }
+}
+
+
+const CAP={et:12,rimPow:2.1,refrRim:40,refrBase:6,fresPow:2.6,fresK:0.10,sp1K:0.9,sp2K:0.5,rimT:110,rimB:42,rimL:40,rimR:50,rimW:1.0,menK:-6,menD0:2,menD1:6,frost:2,frostMix:0.22,tint:[196,200,208],tintMix:0.08,shadowK:0.10,shadowDX:-4,shadowDY:6,shadowBlur:9};
+const PILL=Object.assign({},CAP,{tint:[150,155,165],tintMix:0.28,frostMix:0.12,refrRim:45,rimT:150,rimB:56,rimL:11,rimR:11,rimW:1.4,sp1K:1.1,sp2K:0,fresK:0,shadowK:0});
+
+// render a glass shape over the backdrop, crop it out as a sprite
+function sprite(sdf,x0,y0,x1,y1,params,cw,ch){
+  s.drawImage(bgc,0,0);
+  glass4(Object.assign({sdf:sdf,x0:x0,y0:y0,x1:x1,y1:y1},params));
+  const t=document.createElement('canvas'); t.width=cw; t.height=ch;
+  t.getContext('2d').drawImage(sc,(x0+x1-cw)/2,(y0+y1-ch)/2,cw,ch,0,0,cw,ch);
+  return t.toDataURL();
+}
+const cardURL=sprite(sdfRRx(400,300,220,38,22),150,220,650,380,CAP,520,180);
+const pillURL=sprite(sdfRRx(400,300,80,26,26),290,240,510,360,PILL,220,120);
+// visible canvas: pure backdrop
+s.drawImage(bgc,0,0); ctx.drawImage(sc,0,0);
+document.querySelector('.ui').style.setProperty('--card','url('+cardURL+')');
+document.querySelector('.ui').style.setProperty('--pill','url('+pillURL+')');
+
+// ---------- stack ----------
+(function(){
+  const ui=document.querySelector('.ui'), stack=document.getElementById('stack'), st=document.getElementById('st');
+  function say(t){ st.textContent=t; st.classList.toggle('show',!!t); clearTimeout(st._t); st._t=setTimeout(function(){st.classList.remove('show')},1600); }
+  const POOL=[
+    {app:'Messages',c:[52,199,89],t:'Sam: lunch at 1? The place near the park.',tm:'now'},
+    {app:'Mail',c:[74,142,247],t:'Design review notes from Priya.',tm:'2m'},
+    {app:'Calendar',c:[234,88,12],t:'Standup in 15 minutes.',tm:'9m'},
+    {app:'Music',c:[20,184,166],t:'Your mix GOAT Waves is ready.',tm:'18m'},
+    {app:'Photos',c:[245,158,11],t:'New memory: Coastline drive.',tm:'1h'},
+    {app:'Reminders',c:[6,182,212],t:'Pick up filters for the camera.',tm:'2h'}
+  ];
+  let cards=[], seq=0;
+  const BASE=64, STEP=88;
+  function layout(){
+    cards.forEach(function(cd,i){ cd.el.style.top=(BASE+i*STEP)+'px'; });
+  }
+  function add(data){
+    const el=document.createElement('div'); el.className='ncard';
+    el.style.top=(BASE-30)+'px'; el.style.opacity='0'; el.style.transform='translateY(-26px)';
+    el.innerHTML='<div class="ndot" style="background:rgb('+data.c.join(',')+')">'+data.app[0]+'</div>'+
+      '<div class="ntxt"><div class="nt">'+data.app+'</div><div class="nb">'+data.t+'</div></div>'+
+      '<div class="ntm">'+data.tm+'</div>'+
+      '<button class="nx" aria-label="Dismiss '+data.app+'"><svg viewBox="0 0 10 10" fill="none"><path d="M1 1l8 8M9 1l-8 8"/></svg></button>';
+    el.querySelector('.nx').addEventListener('click',function(e){ e.stopPropagation(); dismiss(cd); });
+    stack.appendChild(el);
+    const cd={el:el,data:data};
+    cards.unshift(cd);
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){
+      el.style.opacity='1'; el.style.transform='translateY(0)'; layout();
+    });});
+    say(data.app+' notification');
+    if(cards.length>4){ dismiss(cards[cards.length-1],true); }
+  }
+  function dismiss(cd,quiet){
+    const i=cards.indexOf(cd); if(i<0)return;
+    cards.splice(i,1);
+    cd.el.style.opacity='0'; cd.el.style.transform='translateY(-14px)';
+    setTimeout(function(){ cd.el.remove(); },240);
+    layout();
+    if(!quiet) say('Dismissed '+cd.data.app);
+  }
+  function clearAll(){
+    if(!cards.length){ say('Nothing to clear'); return; }
+    cards.forEach(function(cd,i){
+      setTimeout(function(){
+        cd.el.style.opacity='0'; cd.el.style.transform='translateY(-14px)';
+        setTimeout(function(){ cd.el.remove(); },240);
+      },i*60);
+    });
+    say('Cleared '+cards.length+' notifications');
+    cards=[];
+  }
+  // buttons
+  const addB=document.createElement('button'); addB.className='pillbtn'; addB.style.left='250px'; addB.textContent='+ Notify';
+  addB.onclick=function(){ add(POOL[seq++%POOL.length]); };
+  const clrB=document.createElement('button'); clrB.className='pillbtn'; clrB.style.left='430px'; clrB.textContent='Clear all';
+  clrB.onclick=clearAll;
+  ui.appendChild(addB); ui.appendChild(clrB);
+  // staggered arrival
+  setTimeout(function(){add(POOL[seq++%POOL.length])},700);
+  setTimeout(function(){add(POOL[seq++%POOL.length])},1500);
+  setTimeout(function(){add(POOL[seq++%POOL.length])},2300);
+})();
+window.__draw=function(t){};
+window.__ready=true;
+</script><script>const __st=document.getElementById("stage"),__fit=()=>{const k=Math.min(window.innerWidth/800,window.innerHeight/600,1);__st.style.transform="scale("+k+")";};addEventListener("resize",__fit);__fit();</script></body></html>

@@ -1,0 +1,20 @@
+/* GOAT UI - Bento Family styles. Theme tokens only. */
+
+/* Tiles keep their natural size; grids reflow by breakpoint, never stretch. */
+@media (prefers-reduced-motion: reduce) {
+  .group {
+    transition: none;
+  }
+}
+
+/* MagnifiedBento chip wall scroll */
+@keyframes bf-chipwall-scroll {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
+}
+.bf-chipwall {
+  animation: bf-chipwall-scroll 18s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bf-chipwall { animation: none; }
+}

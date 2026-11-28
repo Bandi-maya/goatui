@@ -1,0 +1,37 @@
+/* GlassToolbarFamily - HTML overlay over the canvas glass. The glass material
+   itself is painted by the glass4 engine (liquid-glass.tsx); only text,
+   icons and interaction states live here. */
+.gtb-wrap{display:grid;gap:10px}
+.gtb-sample{margin:0;font:400 14px/1.5 Arial,sans-serif;color:hsl(var(--muted-foreground))}
+.gtb-sample mark{background:hsl(var(--primary)/.18);color:hsl(var(--foreground));border-radius:4px;padding:0 3px}
+.gtb-ink{color:#17191d}
+.dark .gtb-ink{color:#f2f2f4}
+.gtb-btn,.gtb-play,.gtb-cycle{all:unset;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform 100ms ease-out,opacity .15s}
+.gtb-btn:active,.gtb-play:active,.gtb-cycle:active{transform:translate(-50%,-50%) scale(.97)}
+.gtb-btn:focus-visible,.gtb-play:focus-visible,.gtb-cycle:focus-visible{outline:2px solid hsl(var(--primary));outline-offset:3px;border-radius:40px}
+.gtb-btn{width:40px;height:40px;border-radius:50%}
+.gtb-btn.on{opacity:1;color:#17191d}
+.gtb-btn{opacity:.85}
+.gtb-btn svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.gtb-sep{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin-left:22px;width:1px;height:22px;background:rgba(23,25,29,.25)}
+.dark .gtb-sep{background:rgba(255,255,255,.22)}
+.gtb-done{color:#9fe6a0}
+.gtb-video{margin:0;display:grid;gap:8px}
+.gtb-play{width:56px;height:56px;border-radius:50%}
+.gtb-play svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gtb-duration{position:absolute;right:max(24px,calc(50% - 226px));bottom:14px;font:500 12px/1 Arial,sans-serif;opacity:.85}
+.gtb-video-meta{display:grid;gap:2px}
+.gtb-video-meta strong{font:600 14px/1.3 Arial,sans-serif;color:hsl(var(--foreground))}
+.gtb-video-meta span{font:400 12px/1.4 Arial,sans-serif;color:hsl(var(--muted-foreground))}
+.gtb-cycle{top:26px;width:124px;height:38px;font:600 13px/1 Arial,sans-serif;opacity:.75}
+.gtb-cycle.on{opacity:1}
+.gtb-card{position:absolute;left:50%;top:152px;transform:translate(-50%,-50%);width:min(84%,380px);display:grid;justify-items:center;gap:3px;text-align:center}
+.gtb-tier-name{font:600 13px/1 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.gtb-tier-price{font:700 30px/1.1 Arial,sans-serif;letter-spacing:-.02em}
+.gtb-tier-note{font:400 12px/1.3 Arial,sans-serif;opacity:.75}
+.gtb-tier-feats{margin:6px 0 2px;padding:0;list-style:none;display:grid;gap:2px;font:400 12px/1.4 Arial,sans-serif;opacity:.85}
+.gtb-tier-cta{margin-top:6px;font:600 13px/1 Arial,sans-serif;padding:8px 18px;border-radius:20px;background:rgba(23,25,29,.10);color:inherit;cursor:pointer;transition:background .15s,transform 100ms ease-out}
+.dark .gtb-tier-cta{background:rgba(255,255,255,.14)}
+.gtb-tier-cta:hover{background:rgba(23,25,29,.18)}
+.dark .gtb-tier-cta:hover{background:rgba(255,255,255,.22)}
+.gtb-tier-cta:active{transform:scale(.97)}

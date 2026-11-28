@@ -17,7 +17,7 @@ const MultiSelect = React.forwardRef<HTMLDivElement, MultiSelectProps>((
   {
     className,
     options = [],
-    value = [],
+    value,
     onValueChange,
     defaultValue = [],
     placeholder = "Select options...",
@@ -121,9 +121,9 @@ const MultiSelect = React.forwardRef<HTMLDivElement, MultiSelectProps>((
       <div
         onClick={() => !disabled && setOpen(!open)}
         className={clsx(
-          "flex min-h-[44px] w-full flex-wrap items-center justify-between rounded-xl border border-[var(--border)] bg-transparent px-3 py-1 text-sm transition-all focus-within:ring-4 focus-within:ring-[var(--ring)]/20 cursor-pointer",
+          "flex min-h-[44px] w-full flex-wrap items-center justify-between rounded-xl border border-[hsl(var(--border))] bg-transparent px-3 py-1 text-sm transition-all focus-within:ring-4 focus-within:ring-[hsl(var(--ring))]/20 cursor-pointer",
           disabled && "opacity-50 cursor-not-allowed",
-          open ? "border-[var(--primary)]" : "hover:border-[var(--border)]"
+          open ? "border-[hsl(var(--primary))]" : "hover:border-[hsl(var(--border))]"
         )}
       >
         <div className="flex flex-wrap gap-1.5 items-center flex-1">
@@ -133,14 +133,14 @@ const MultiSelect = React.forwardRef<HTMLDivElement, MultiSelectProps>((
             return (
               <span
                 key={itemVal}
-                className="inline-flex items-center gap-1 rounded-lg bg-[var(--primary)]/10 text-[var(--primary)] px-2 py-0.5 text-xs font-semibold"
+                className="inline-flex items-center gap-1 rounded-lg bg-[hsl(var(--primary))]/10 text-[hsl(var(--primary))] px-2 py-0.5 text-xs font-semibold"
               >
                 {label}
                 <button
                   type="button"
                   disabled={disabled}
                   onClick={(e) => handleRemoveOption(itemVal, e)}
-                  className="rounded-full hover:bg-[var(--primary)]/20 p-0.5 transition-colors focus:outline-none"
+                  className="rounded-full hover:bg-[hsl(var(--primary))]/20 p-0.5 transition-colors focus:outline-none"
                 >
                   <svg className="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                     <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -161,7 +161,7 @@ const MultiSelect = React.forwardRef<HTMLDivElement, MultiSelectProps>((
               setOpen(true);
             }}
             placeholder={selected.length === 0 ? placeholder : ""}
-            className="flex-1 min-w-[60px] bg-transparent py-1 font-medium text-[var(--foreground)] placeholder:text-slate-400 outline-none border-none focus:ring-0 text-xs"
+            className="flex-1 min-w-[60px] bg-transparent py-1 font-medium text-[hsl(var(--foreground))] placeholder:text-slate-400 outline-none border-none focus:ring-0 text-xs"
           />
         </div>
 
@@ -200,7 +200,7 @@ const MultiSelect = React.forwardRef<HTMLDivElement, MultiSelectProps>((
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 4, scale: 0.98 }}
             transition={{ duration: 0.15, ease: "easeOut" }}
-            className="absolute z-50 mt-1.5 max-h-60 w-full overflow-y-auto rounded-xl border border-[var(--border)] bg-[var(--popover)] p-1.5 shadow-xl outline-none"
+            className="absolute z-50 mt-1.5 max-h-60 w-full overflow-y-auto rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--popover))] p-1.5 shadow-xl outline-none"
             style={{
               backgroundColor: "var(--popover-bg, var(--bg-surface, #ffffff))",
               borderColor: "var(--border)",
@@ -222,13 +222,13 @@ const MultiSelect = React.forwardRef<HTMLDivElement, MultiSelectProps>((
                     className={clsx(
                       "flex items-center justify-between rounded-lg px-2.5 py-2 text-xs font-semibold cursor-pointer select-none transition-colors",
                       isSelected 
-                        ? "bg-[var(--primary)]/10 text-[var(--primary)]" 
-                        : "text-[var(--foreground)] hover:bg-slate-50 dark:hover:bg-slate-800"
+                        ? "bg-[hsl(var(--primary))]/10 text-[hsl(var(--primary))]" 
+                        : "text-[hsl(var(--foreground))] hover:bg-slate-50 dark:hover:bg-slate-800"
                     )}
                   >
                     <span>{option.label}</span>
                     {isSelected && (
-                      <span className="text-[var(--primary)]">
+                      <span className="text-[hsl(var(--primary))]">
                         <svg className="h-3.5 w-3.5 stroke-[3.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                           <polyline points="20 6 9 17 4 12" />
                         </svg>
@@ -247,5 +247,9 @@ const MultiSelect = React.forwardRef<HTMLDivElement, MultiSelectProps>((
 MultiSelect.displayName = "MultiSelect"
 
 export { MultiSelect }
-export default MultiSelect
 
+const DEMO_MS = [{ label: "React", value: "react" }, { label: "Vue", value: "vue" }, { label: "Svelte", value: "svelte" }, { label: "Solid", value: "solid" }, { label: "Angular", value: "angular" }]
+function MultiSelectDemo(props: any) {
+  return <MultiSelect className="w-72" options={DEMO_MS} defaultValue={["react"]} {...props} value={props.value} />
+}
+export default MultiSelectDemo

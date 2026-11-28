@@ -55,4 +55,15 @@ const AvatarGroup = React.forwardRef<HTMLDivElement, AvatarGroupProps>((
 AvatarGroup.displayName = "AvatarGroup"
 
 export { AvatarGroup }
-export default AvatarGroup
+
+function AvatarGroupDemo(props: any) {
+  const names = ["AK", "MJ", "RS", "TP", "LN", "DV"]
+  return (
+    <AvatarGroup max={4} {...props}>
+      {names.map((n) => (
+        <div key={n} className="flex h-full w-full items-center justify-center rounded-full bg-[hsl(var(--secondary))] text-xs font-bold text-[hsl(var(--foreground))]">{n}</div>
+      ))}
+    </AvatarGroup>
+  )
+}
+export default AvatarGroupDemo

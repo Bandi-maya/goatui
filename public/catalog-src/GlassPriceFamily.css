@@ -1,0 +1,72 @@
+/* GlassPriceFamily - glass4 canvas billing toggle, accordion, tooltip. Theme variables only. */
+
+/* billing toggle: canvas glass stage behind positioned DOM content */
+.gpr-bill-wrap{position:relative;width:100%;max-width:340px;box-sizing:border-box}
+.gpr-bill{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;box-sizing:border-box;padding:20px}
+.gpr-bill-toggle{display:flex;gap:5px;padding:4px;border-radius:999px;background:hsl(var(--muted)/.5)}
+.gpr-bill-btn{display:flex;align-items:center;gap:7px;padding:8px 16px;border-radius:999px;cursor:pointer;
+  font-weight:600;font-size:12.5px;color:hsl(var(--muted-foreground));
+  background:transparent;border:none;
+  transition:background .2s cubic-bezier(.22,.9,.3,1),color .15s ease-out,transform 100ms ease-out}
+.gpr-bill-btn:active{transform:scale(.97)}
+.gpr-bill-btn.on{background:hsl(var(--card)/.85);color:hsl(var(--foreground));
+  box-shadow:0 2px 8px hsl(var(--foreground)/.12)}
+.gpr-bill-btn:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:2px}
+.gpr-save{padding:1px 7px;border-radius:999px;font-weight:700;font-size:10px;
+  color:hsl(var(--primary));background:hsl(var(--primary)/.14)}
+.gpr-bill-btn.on .gpr-save{background:hsl(var(--primary)/.16)}
+.gpr-bill-price{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;justify-content:center}
+.gpr-bill-price strong{font-weight:700;font-size:30px;letter-spacing:-.02em;color:hsl(var(--foreground))}
+.gpr-bill-price span{font-size:13px;color:hsl(var(--muted-foreground))}
+
+/* accordion: one canvas glass lens per item, positioned content defines height */
+.gpr-acc{display:flex;flex-direction:column;gap:8px;width:100%;max-width:420px;box-sizing:border-box}
+.gpr-acc-item{position:relative;border-radius:16px}
+.gpr-acc-body{position:relative}
+.gpr-acc-head{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;
+  padding:14px 16px;cursor:pointer;text-align:left;
+  font-weight:600;font-size:13.5px;color:hsl(var(--foreground));
+  background:transparent;border:none;border-radius:16px;
+  transition:color .15s ease-out}
+.gpr-acc-head:hover{color:hsl(var(--primary))}
+.gpr-acc-head:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:-2px}
+.gpr-acc-head svg{width:14px;height:14px;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;
+  transition:transform .25s cubic-bezier(.22,.9,.3,1)}
+.gpr-acc-item.open .gpr-acc-head svg{transform:rotate(180deg)}
+.gpr-acc-panel{padding:0 16px 14px;animation:gpr-open .22s ease-out}
+@keyframes gpr-open{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.gpr-acc-panel p{margin:0;font-size:13px;line-height:1.55;color:hsl(var(--muted-foreground))}
+
+/* tooltip: canvas glass demo stage, DOM buttons keep translucent treatment */
+.gpr-tip-stage{position:relative;width:100%;max-width:420px;box-sizing:border-box}
+.gpr-tip-demo{position:relative;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;
+  padding:36px 28px}
+.gpr-tip-wrap{position:relative;display:inline-block}
+.gpr-btn{padding:9px 18px;border-radius:11px;cursor:pointer;
+  font-weight:600;font-size:13px;color:hsl(var(--foreground));
+  background:hsl(var(--muted)/.5);border:1px solid hsl(var(--foreground)/.16);
+  transition:transform 100ms ease-out,background .2s ease-out}
+.gpr-btn:hover{background:hsl(var(--muted)/.8)}
+.gpr-btn:active{transform:scale(.97)}
+.gpr-btn:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:2px}
+.gpr-tip{position:absolute;left:50%;z-index:5;white-space:nowrap;
+  padding:6px 11px;border-radius:9px;
+  font-weight:600;font-size:11.5px;color:hsl(var(--background));
+  background:hsl(var(--foreground));
+  box-shadow:0 8px 22px hsl(var(--foreground)/.25);
+  animation:gpr-tip-in .16s ease-out}
+.gpr-tip.top{bottom:calc(100% + 8px);transform:translateX(-50%)}
+.gpr-tip.bottom{top:calc(100% + 8px);transform:translateX(-50%)}
+@keyframes gpr-tip-in{from{opacity:0;transform:translateX(-50%) translateY(3px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+
+/* mobile: tighter padding/gaps, scaled type */
+@media (max-width:479px){
+  .gpr-bill{padding:14px;gap:10px}
+  .gpr-bill-btn{padding:7px 12px;font-size:12px}
+  .gpr-bill-price strong{font-size:24px}
+  .gpr-acc-head{padding:12px 13px;font-size:13px}
+  .gpr-acc-panel{padding:0 13px 12px}
+  .gpr-acc-panel p{font-size:12.5px}
+  .gpr-tip-demo{padding:30px 16px;gap:8px}
+  .gpr-btn{padding:8px 14px;font-size:12.5px}
+}

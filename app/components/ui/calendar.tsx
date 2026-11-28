@@ -324,21 +324,21 @@ function Calendar({
 
   return (
     <div
-      className={`w-full max-w-full md:max-w-md rounded-3xl border p-4 sm:p-6 shadow-xl transition-all duration-300 ${className}`}
+      className={`w-full max-w-full md:max-w-md rounded-md border p-4 sm:p-6 transition-all duration-300 ${className}`}
       style={{
         backgroundColor: 'var(--calendar-bg, var(--bg-surface, #ffffff))',
         borderColor: 'var(--calendar-border, var(--border-muted, #e2e8f0))',
         color: 'var(--calendar-text, var(--text-main, #0f172a))',
-        boxShadow: '0 20px 25px -5px var(--calendar-shadow, rgba(148, 163, 184, 0.1)), 0 8px 10px -6px var(--calendar-shadow, rgba(148, 163, 184, 0.1))'
+        boxShadow: '0 1px 2px rgba(16,24,40,0.04), 0 8px 24px -12px rgba(16,24,40,0.10)'
       }}
     >
       {/* Header Controls */}
-      <div className="mb-6 flex items-center justify-between">
+      <div className="mb-5 flex items-center justify-between border-b-2 pb-3" style={{ borderColor: "hsl(var(--foreground))" }}>
         <motion.button
           whileTap={reduceMotion ? undefined : { scale: 0.92 }}
           onClick={handlePrev}
           aria-label={prevLabel}
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border transition-colors duration-200"
+          className="flex h-7 w-7 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-md border transition-colors duration-200"
           style={navButtonStyle}
           onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'var(--calendar-hover-bg, var(--bg-hover, #f8fafc))'}
           onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
@@ -363,7 +363,7 @@ function Calendar({
                   aria-expanded={false}
                   aria-haspopup="grid"
                   aria-label={`Choose month, currently ${MONTHS[currentMonth]}`}
-                  className="whitespace-nowrap rounded-xl px-1.5 sm:px-3 py-1.5 text-sm font-bold transition-colors active:scale-95"
+                  className="whitespace-nowrap rounded-md px-1 sm:px-3 py-1.5 font-serif text-sm sm:text-xl font-normal transition-colors active:scale-95"
                   style={headerButtonStyle}
                   onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'var(--calendar-hover-bg, var(--bg-hover, #f8fafc))'}
                   onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
@@ -376,7 +376,7 @@ function Calendar({
                   aria-expanded={false}
                   aria-haspopup="grid"
                   aria-label={`Choose year, currently ${currentYear}`}
-                  className="whitespace-nowrap rounded-xl px-1.5 sm:px-3 py-1.5 text-sm font-bold transition-colors active:scale-95"
+                  className="whitespace-nowrap rounded-md px-1 sm:px-3 py-1.5 font-serif text-sm sm:text-xl font-normal transition-colors active:scale-95"
                   style={headerButtonStyle}
                   onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'var(--calendar-hover-bg, var(--bg-hover, #f8fafc))'}
                   onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
@@ -396,7 +396,7 @@ function Calendar({
                 transition={labelTransition}
                 onClick={toggleYears}
                 aria-label={`Choose year, currently ${currentYear}`}
-                className="whitespace-nowrap rounded-xl px-1.5 sm:px-3 py-1.5 text-sm font-bold transition-colors active:scale-95"
+                className="whitespace-nowrap rounded-md px-1 sm:px-3 py-1.5 font-serif text-sm sm:text-xl font-normal transition-colors active:scale-95"
                 style={headerButtonStyle}
                 onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'var(--calendar-hover-bg, var(--bg-hover, #f8fafc))'}
                 onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
@@ -415,7 +415,7 @@ function Calendar({
                 transition={labelTransition}
                 onClick={() => { setDirection(0); setViewMode("days"); }}
                 aria-label={`Showing years ${yearPageStart} to ${yearPageStart + YEAR_PAGE_SIZE - 1}, back to calendar`}
-                className="whitespace-nowrap rounded-xl px-1.5 sm:px-3 py-1.5 text-sm font-bold tabular-nums transition-colors active:scale-95"
+                className="whitespace-nowrap rounded-md px-1 sm:px-3 py-1.5 font-serif text-sm sm:text-xl font-normal tabular-nums transition-colors active:scale-95"
                 style={headerButtonStyle}
                 onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'var(--calendar-hover-bg, var(--bg-hover, #f8fafc))'}
                 onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
@@ -430,7 +430,7 @@ function Calendar({
           whileTap={reduceMotion ? undefined : { scale: 0.92 }}
           onClick={handleNext}
           aria-label={nextLabel}
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border transition-colors duration-200"
+          className="flex h-7 w-7 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-md border transition-colors duration-200"
           style={navButtonStyle}
           onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'var(--calendar-hover-bg, var(--bg-hover, #f8fafc))'}
           onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
@@ -440,7 +440,7 @@ function Calendar({
       </div>
 
       {/* Animated view area */}
-      <div className="relative overflow-hidden" style={{ minHeight: 322 }}>
+      <div className="relative min-h-[236px] sm:min-h-[322px] overflow-hidden">
         <AnimatePresence mode="wait" initial={false} custom={direction}>
           {/* Days View Matrix */}
           {viewMode === "days" && (
@@ -457,7 +457,7 @@ function Calendar({
                 {DAYS.map((day) => (
                   <div
                     key={day}
-                    className="flex h-10 items-center justify-center text-[10px] sm:text-xs font-bold uppercase tracking-wider"
+                    className="flex h-7 sm:h-10 items-center justify-center text-[9px] sm:text-xs font-semibold uppercase tracking-[0.06em] sm:tracking-[0.14em]"
                     style={{ color: 'var(--calendar-text-dim, var(--text-dim, #94a3b8))' }}
                   >
                     {day}
@@ -469,7 +469,7 @@ function Calendar({
                 ref={daysGridRef}
                 role="grid"
                 aria-label={`${MONTHS[currentMonth]} ${currentYear}`}
-                className="grid grid-cols-7 gap-1.5 justify-items-center"
+                className="grid grid-cols-7 gap-x-0.5 gap-y-1 sm:gap-1.5 justify-items-center"
                 onKeyDown={(e) => {
                   const idx = Number((e.target as HTMLElement).getAttribute("data-cell-index"));
                   if (!Number.isNaN(idx)) handleGridKeyDown(e, idx, matrixData.length, 7, daysGridRef);
@@ -487,24 +487,28 @@ function Calendar({
                         disabled={disabled}
                         onClick={() => handleSelect(date)}
                         initial={false}
-                        animate={{ scale: selected ? 1.05 : 1 }}
+                        animate={{ scale: 1 }}
                         whileHover={!selected && !disabled && !reduceMotion ? { scale: 1.08 } : undefined}
                         whileTap={!disabled && !reduceMotion ? { scale: 0.88 } : undefined}
                         transition={cellTransition}
                         aria-label={date.toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })}
                         aria-pressed={selected}
-                        className="relative flex h-full w-full items-center justify-center rounded-full text-sm font-semibold focus:outline-none origin-center"
+                        className="relative flex h-full w-full items-center justify-center rounded-full font-serif text-sm sm:text-base focus:outline-none origin-center"
                         style={{
                           color: selected
-                            ? 'var(--calendar-selected-text, #ffffff)'
+                            ? 'var(--calendar-selected-text, hsl(var(--background)))'
                             : !isCurrentMonth
                               ? 'var(--calendar-text-dim, var(--text-dim, #94a3b8))'
                               : 'var(--calendar-text, var(--text-main, #0f172a))',
                           background: selected
-                            ? 'var(--calendar-selected-bg, linear-gradient(to right, #2563eb, #4680e5))'
+                            ? 'var(--calendar-selected-bg, hsl(var(--foreground)))'
                             : 'transparent',
-                          boxShadow: selected ? '0 4px 12px -1px var(--calendar-selected-shadow, rgba(37, 99, 235, 0.4))' : 'none',
-                          border: isToday && !selected ? '2px solid var(--calendar-today-border, #2563eb)' : 'none'
+                          boxShadow: 'none',
+                          border: 'none',
+                          textDecoration: isToday && !selected ? 'underline' : 'none',
+                          textDecorationThickness: '2px',
+                          textUnderlineOffset: '4px',
+                          textDecorationColor: 'var(--calendar-today-border, hsl(var(--primary)))'
                         }}
                         onMouseEnter={(e) => {
                           if (!selected && !disabled) {
@@ -561,12 +565,12 @@ function Calendar({
                       onClick={() => selectMonth(index)}
                       aria-label={month}
                       aria-pressed={isSelected}
-                      className="min-w-0 py-3 text-sm font-semibold rounded-2xl border focus:outline-none"
+                      className="min-w-0 py-3 font-serif text-base rounded-md border focus:outline-none"
                       style={{
-                        backgroundColor: isSelected ? 'var(--calendar-selected-bg, #2563eb)' : 'transparent',
-                        color: isSelected ? 'var(--calendar-selected-text, #ffffff)' : 'var(--calendar-text, var(--text-main, #0f172a))',
-                        borderColor: isThisMonth && !isSelected ? 'var(--calendar-today-border, #2563eb)' : 'transparent',
-                        boxShadow: isSelected ? '0 4px 12px -1px var(--calendar-selected-shadow, rgba(37, 99, 235, 0.4))' : 'none'
+                        backgroundColor: isSelected ? 'var(--calendar-selected-bg, hsl(var(--foreground)))' : 'transparent',
+                        color: isSelected ? 'var(--calendar-selected-text, hsl(var(--background)))' : 'var(--calendar-text, var(--text-main, #0f172a))',
+                        borderColor: isThisMonth && !isSelected ? 'var(--calendar-today-border, hsl(var(--primary)))' : 'transparent',
+                        boxShadow: 'none'
                       }}
                       onMouseEnter={(e) => {
                         if (!isSelected) {
@@ -577,7 +581,7 @@ function Calendar({
                       onMouseLeave={(e) => {
                         if (!isSelected) {
                           e.currentTarget.style.backgroundColor = 'transparent';
-                          e.currentTarget.style.borderColor = isThisMonth ? 'var(--calendar-today-border, #2563eb)' : 'transparent';
+                          e.currentTarget.style.borderColor = isThisMonth ? 'var(--calendar-today-border, hsl(var(--primary)))' : 'transparent';
                         }
                       }}
                     >
@@ -624,16 +628,16 @@ function Calendar({
                       onClick={() => selectYear(year)}
                       aria-label={`${year}`}
                       aria-pressed={isSelected}
-                      className="min-w-0 py-2.5 px-1.5 sm:px-4 text-sm font-semibold rounded-2xl border text-center tabular-nums focus:outline-none"
+                      className="min-w-0 py-2.5 px-1.5 sm:px-4 font-serif text-base rounded-md border text-center tabular-nums focus:outline-none"
                       style={{
-                        backgroundColor: isSelected ? 'var(--calendar-selected-bg, #2563eb)' : 'var(--calendar-bg, var(--bg-surface, #ffffff))',
-                        color: isSelected ? 'var(--calendar-selected-text, #ffffff)' : 'var(--calendar-text, var(--text-main, #0f172a))',
+                        backgroundColor: isSelected ? 'var(--calendar-selected-bg, hsl(var(--foreground)))' : 'var(--calendar-bg, var(--bg-surface, #ffffff))',
+                        color: isSelected ? 'var(--calendar-selected-text, hsl(var(--background)))' : 'var(--calendar-text, var(--text-main, #0f172a))',
                         borderColor: isSelected
                           ? 'transparent'
                           : isThisYear
-                            ? 'var(--calendar-today-border, #2563eb)'
+                            ? 'var(--calendar-today-border, hsl(var(--primary)))'
                             : 'var(--calendar-border, var(--border-muted, #e2e8f0))',
-                        boxShadow: isSelected ? '0 4px 12px -1px var(--calendar-selected-shadow, rgba(37, 99, 235, 0.4))' : 'none'
+                        boxShadow: 'none'
                       }}
                       onMouseEnter={(e) => {
                         if (!isSelected) {
@@ -645,7 +649,7 @@ function Calendar({
                         if (!isSelected) {
                           e.currentTarget.style.backgroundColor = 'var(--calendar-bg, var(--bg-surface, #ffffff))';
                           e.currentTarget.style.borderColor = isThisYear
-                            ? 'var(--calendar-today-border, #2563eb)'
+                            ? 'var(--calendar-today-border, hsl(var(--primary)))'
                             : 'var(--calendar-border, var(--border-muted, #e2e8f0))';
                         }
                       }}
@@ -661,30 +665,17 @@ function Calendar({
       </div>
 
       {/* Footer Meta Sections */}
-      <div className="mt-5 flex items-center justify-between border-t pt-4" style={{ borderColor: 'var(--calendar-border, var(--border-muted, #e2e8f0))' }}>
-        <motion.button
-          whileTap={reduceMotion ? undefined : { scale: 0.94 }}
+      <div className="mt-5 flex items-baseline justify-between gap-2 border-t-2 pt-3" style={{ borderColor: 'hsl(var(--foreground))' }}>
+        <button
           onClick={goToToday}
-          className="rounded-xl px-4 py-2 text-xs font-bold uppercase tracking-wider transition-colors"
-          style={{
-            backgroundColor: 'var(--calendar-secondary-bg, var(--bg-secondary, #f1f5f9))',
-            color: 'var(--calendar-text-muted, var(--text-muted, #64748b))'
-          }}
-          onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'var(--calendar-hover-bg, var(--bg-hover, #f8fafc))'}
-          onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'var(--calendar-secondary-bg, var(--bg-secondary, #f1f5f9))'}
+          className="shrink-0 text-[9px] sm:text-xs font-semibold uppercase tracking-[0.06em] sm:tracking-[0.14em] underline underline-offset-4 transition-opacity hover:opacity-70"
+          style={{ color: 'var(--calendar-text-muted, var(--text-muted, #64748b))', textDecorationColor: 'var(--calendar-border, var(--border-muted, #e2e8f0))' }}
         >
           Today
-        </motion.button>
+        </button>
 
         {value && (
-          <div
-            className="text-xs font-semibold px-3 py-1.5 rounded-xl border"
-            style={{
-              backgroundColor: 'var(--calendar-secondary-bg, var(--bg-secondary, #f1f5f9))',
-              color: 'var(--calendar-text-muted, var(--text-muted, #64748b))',
-              borderColor: 'var(--calendar-border, var(--border-muted, #e2e8f0))'
-            }}
-          >
+          <div className="min-w-0 whitespace-nowrap font-serif text-sm sm:text-base italic" style={{ color: 'var(--calendar-text, var(--text-main, #0f172a))' }}>
             {value.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' })}
           </div>
         )}

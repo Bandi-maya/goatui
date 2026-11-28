@@ -164,6 +164,7 @@ function Avatar({
 export function AvatarV01({ demo = false }: VariantProps) {
   const [spread, setSpread] = useState(false);
   const [active, setActive] = useState(-1);
+  const [picked, setPicked] = useState(-1);
   const instant = useInstant();
   const group = PEOPLE.slice(0, 8);
 
@@ -198,7 +199,10 @@ export function AvatarV01({ demo = false }: VariantProps) {
           >
             <motion.button
               className="dd-v01-btn"
+              type="button"
               aria-label={p.name}
+              aria-pressed={picked === i}
+              onClick={() => setPicked((v) => (v === i ? -1 : i))}
               whileHover={instant ? undefined : { y: -8, scale: 1.14 }}
               whileTap={instant ? undefined : { scale: 0.92 }}
               transition={springs.stiff}
@@ -210,7 +214,7 @@ export function AvatarV01({ demo = false }: VariantProps) {
               <Avatar person={p} size={40} ring />
             </motion.button>
             <AnimatePresence>
-              {active === i && (
+              {(active === i || picked === i) && (
                 <motion.span
                   className="dd-v01-tip"
                   role="tooltip"
@@ -625,8 +629,12 @@ export function ProgressV09({ demo = false }: VariantProps) {
     <div className="dd dd-v09">
       <div className="dd-v09-head">
         <h3>Package 8842-11</h3>
-        <button className="dd-v09-btn" onClick={() => setReached((r) => (r + 1) % MILES.length)}>
-          Advance
+        <button
+          className="dd-v09-btn"
+          disabled={reached >= MILES.length - 1}
+          onClick={() => setReached((r) => Math.min(MILES.length - 1, r + 1))}
+        >
+          {reached >= MILES.length - 1 ? "Delivered" : "Advance"}
         </button>
       </div>
       <div className="dd-v09-rail">
@@ -679,14 +687,24 @@ const LANES = [
 ];
 
 export function ProgressV10({ demo = false }: VariantProps) {
-  const [tick, setTick] = useState(0);
+  const [lanes, setLanes] = useState(() => LANES.map((l) => ({ ...l })));
   const instant = useInstant();
 
   useEffect(() => {
-    if (!demo) return;
-    const t = setInterval(() => setTick((n) => n + 1), 2600);
+    const t = setInterval(() => {
+      setLanes((ls) =>
+        ls.map((l) => {
+          if (l.state !== "run") return l;
+          const next = Math.min(100, l.pct + 3);
+          return next >= 100 ? { ...l, pct: 100, state: "done" as const } : { ...l, pct: next };
+        })
+      );
+    }, 700);
     return () => clearInterval(t);
-  }, [demo]);
+  }, []);
+
+  const toggle = (file: string) =>
+    setLanes((ls) => ls.map((l) => (l.file === file && l.state !== "done" ? { ...l, state: l.state === "run" ? ("pause" as const) : ("run" as const) } : l)));
 
   return (
     <div className="dd dd-v10">
@@ -695,8 +713,8 @@ export function ProgressV10({ demo = false }: VariantProps) {
         <span>3 files</span>
       </div>
       <ul className="dd-v10-list">
-        {LANES.map((lane, i) => {
-          const pct = lane.state === "run" ? Math.min(100, lane.pct + ((tick * 9) % 39)) : lane.pct;
+        {lanes.map((lane, i) => {
+          const pct = lane.pct;
           return (
             <motion.li
               key={lane.file}
@@ -722,7 +740,7 @@ export function ProgressV10({ demo = false }: VariantProps) {
                   />
                 </div>
               </div>
-              <button className="dd-v10-act" aria-label={lane.state === "done" ? "Open file" : lane.state === "pause" ? "Resume" : "Pause"}>
+              <button type="button" className="dd-v10-act" onClick={() => toggle(lane.file)} disabled={lane.state === "done"} aria-label={lane.state === "done" ? "Open file" : lane.state === "pause" ? "Resume" : "Pause"}>
                 {lane.state === "done" ? <Download size={14} /> : lane.state === "pause" ? <ChevronRight size={14} /> : <Pause size={14} />}
               </button>
             </motion.li>
@@ -743,6 +761,7 @@ export function ProgressV10({ demo = false }: VariantProps) {
 
 export function EmptyV11() {
   const instant = useInstant();
+  const [composing, setComposing] = useState(false);
   const draw = (delay: number): Record<string, object | undefined> =>
     instant
       ? {}
@@ -764,15 +783,17 @@ export function EmptyV11() {
         <motion.circle cx="164" cy="30" r="3" className="dd-v11-fill-dot" {...draw(1)} />
         <motion.circle cx="38" cy="24" r="2" className="dd-v11-fill-dot" {...draw(1.15)} />
       </svg>
-      <h3>All caught up</h3>
-      <p>Nothing waiting in the inbox. New messages land here the second they arrive.</p>
+      <h3>{composing ? "Draft started" : "All caught up"}</h3>
+      <p>{composing ? "Your new message is open as a draft. Write it, send it, and replies land here." : "Nothing waiting in the inbox. New messages land here the second they arrive."}</p>
       <motion.button
         className="dd-v11-cta"
+        type="button"
+        onClick={() => setComposing((v) => !v)}
         whileHover={instant ? undefined : { y: -2 }}
         whileTap={instant ? undefined : { scale: 0.95 }}
         transition={springs.stiff}
       >
-        <Mail size={15} /> Write a message
+        <Mail size={15} /> {composing ? "Discard draft" : "Write a message"}
       </motion.button>
     </div>
   );
@@ -784,6 +805,7 @@ export function EmptyV11() {
 
 export function EmptyV12() {
   const instant = useInstant();
+  const [q, setQ] = useState<string | null>("aurora");
   return (
     <div className="dd dd-v12">
       <motion.div
@@ -793,12 +815,15 @@ export function EmptyV12() {
       >
         <Search size={30} strokeWidth={2.2} />
       </motion.div>
-      <h3>No matches for “aurora”</h3>
-      <p>Check the spelling, or try one of these instead:</p>
+      <h3>{q === null ? "Search cleared" : q === "aurora" ? "No matches for “aurora”" : `3 results for “${q}”`}</h3>
+      <p>{q === null ? "Type something to search again, or pick a suggestion." : q === "aurora" ? "Check the spelling, or try one of these instead:" : "Showing the best matches first."}</p>
       <div className="dd-v12-chips">
         {["Aurora borealis", "Aurora UI kit", "Aurora docs"].map((c, i) => (
           <motion.button
             key={c}
+            type="button"
+            aria-pressed={q === c}
+            onClick={() => setQ(c)}
             className="dd-v12-chip"
             initial={instant ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -810,7 +835,7 @@ export function EmptyV12() {
           </motion.button>
         ))}
       </div>
-      <button className="dd-v12-clear">Clear search</button>
+      <button type="button" className="dd-v12-clear" onClick={() => setQ(q === null ? "aurora" : null)}>{q === null ? "Restore search" : "Clear search"}</button>
     </div>
   );
 }
@@ -948,6 +973,7 @@ export function EmptyV14({ demo = false }: VariantProps) {
 
 export function EmptyV15() {
   const [hover, setHover] = useState(false);
+  const [created, setCreated] = useState(false);
   const instant = useInstant();
   return (
     <div className="dd dd-v15">
@@ -957,8 +983,7 @@ export function EmptyV15() {
         onMouseLeave={() => setHover(false)}
         animate={instant ? {} : { scale: hover ? 1.015 : 1 }}
         transition={springs.soft}
-        role="button"
-        tabIndex={0}
+        role="group"
         aria-label="Create your first project"
       >
         <svg className="dd-v15-ants" aria-hidden>
@@ -971,10 +996,10 @@ export function EmptyV15() {
         >
           <Plus size={22} strokeWidth={2.4} />
         </motion.span>
-        <h3>Start your first project</h3>
-        <p>Drop files here, or begin with a blank canvas. Templates are one click away.</p>
-        <motion.button className="dd-v15-cta" whileTap={instant ? undefined : { scale: 0.95 }} transition={springs.stiff}>
-          New project
+        <h3>{created ? "Project created" : "Start your first project"}</h3>
+        <p>{created ? "Untitled project is ready. Add files to begin." : "Drop files here, or begin with a blank canvas. Templates are one click away."}</p>
+        <motion.button type="button" onClick={() => setCreated((v) => !v)} className="dd-v15-cta" whileTap={instant ? undefined : { scale: 0.95 }} transition={springs.stiff}>
+          {created ? "Start over" : "New project"}
         </motion.button>
       </motion.div>
     </div>

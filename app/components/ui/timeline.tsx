@@ -21,7 +21,7 @@ const Timeline = React.forwardRef<HTMLDivElement, TimelineProps>((
 ) => (
   <div
     ref={ref}
-    className={clsx("relative border-l border-[var(--border)] ml-3 pl-6 space-y-6 text-left", className)}
+    className={clsx("relative border-l border-[hsl(var(--border))] ml-3 pl-6 space-y-6 text-left", className)}
     {...props}
   >
     {children}
@@ -76,7 +76,7 @@ const TimelineItem = React.forwardRef<HTMLDivElement, TimelineItemProps>((
           </time>
         )}
         {title && (
-          <h4 className="text-sm font-semibold tracking-tight text-[var(--foreground)] leading-tight">
+          <h4 className="text-sm font-semibold tracking-tight text-[hsl(var(--foreground))] leading-tight">
             {title}
           </h4>
         )}
@@ -92,5 +92,16 @@ const TimelineItem = React.forwardRef<HTMLDivElement, TimelineItemProps>((
 TimelineItem.displayName = "TimelineItem"
 
 export { Timeline, TimelineItem }
-export default Timeline
 
+function TimelineDemo(props: any) {
+  if (props.children) return <Timeline {...props} />
+  return (
+    <Timeline className="w-full max-w-md">
+      <TimelineItem title="Order placed" time="9:02 AM" description="Payment confirmed." variant="success" />
+      <TimelineItem title="Packed" time="11:40 AM" description="Ready for pickup by the courier." variant="info" />
+      <TimelineItem title="Delayed" time="2:15 PM" description="Weather hold at the regional hub." variant="warning" />
+      <TimelineItem title="Out for delivery" time="Tomorrow" description="Arrives between 10 and 12." />
+    </Timeline>
+  )
+}
+export default TimelineDemo

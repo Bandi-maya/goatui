@@ -119,7 +119,7 @@ const HoverCardContent = React.forwardRef<HTMLDivElement, HoverCardContentProps>
           exit={{ opacity: 0, y: 6, scale: 0.96 }}
           transition={{ duration: 0.15 }}
           className={clsx(
-            "absolute z-50 w-64 rounded-xl border border-[var(--border)] bg-[var(--popover)] p-4 shadow-xl text-left outline-none",
+            "absolute z-50 w-64 rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--popover))] p-4 shadow-xl text-left outline-none",
             alignClasses[align] || alignClasses.center,
             className
           )}

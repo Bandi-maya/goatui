@@ -28,7 +28,7 @@ const LoadingSpinner = React.forwardRef<HTMLDivElement, LoadingSpinnerProps>((
   };
 
   const colors = {
-    primary: "text-[var(--primary)]",
+    primary: "text-[hsl(var(--primary))]",
     muted: "text-slate-400 dark:text-slate-600",
     white: "text-white"
   };

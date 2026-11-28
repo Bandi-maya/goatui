@@ -89,7 +89,7 @@ const Notification = React.forwardRef<HTMLDivElement, NotificationProps>((
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 15, scale: 0.95 }}
           className={clsx(
-            "flex w-full max-w-sm flex-col gap-3 rounded-2xl border border-[var(--border)] bg-[var(--popover)] p-4 shadow-xl select-none text-left relative overflow-hidden",
+            "flex w-full max-w-sm flex-col gap-3 rounded-2xl border border-[hsl(var(--border))] bg-[hsl(var(--popover))] p-4 shadow-xl select-none text-left relative overflow-hidden",
             className
           )}
           style={{
@@ -102,7 +102,7 @@ const Notification = React.forwardRef<HTMLDivElement, NotificationProps>((
           {/* Header Row */}
           <div className="flex items-start gap-3">
             {avatar && (
-              <div className="h-9 w-9 shrink-0 overflow-hidden rounded-full border border-[var(--border)]">
+              <div className="h-9 w-9 shrink-0 overflow-hidden rounded-full border border-[hsl(var(--border))]">
                 {typeof avatar === "string" ? (
                   <img src={avatar} alt="Avatar" className="h-full w-full object-cover" />
                 ) : (
@@ -117,7 +117,7 @@ const Notification = React.forwardRef<HTMLDivElement, NotificationProps>((
 
             <div className="flex-1 flex flex-col gap-0.5 pr-5">
               {title && (
-                <h4 className="text-sm font-semibold tracking-tight leading-tight text-[var(--foreground)]">
+                <h4 className="text-sm font-semibold tracking-tight leading-tight text-[hsl(var(--foreground))]">
                   {title}
                 </h4>
               )}
@@ -130,7 +130,7 @@ const Notification = React.forwardRef<HTMLDivElement, NotificationProps>((
 
             <button
               onClick={handleClose}
-              className="absolute right-3 top-3 p-1 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer outline-none focus:ring-1 focus:ring-[var(--ring)]"
+              className="absolute right-3 top-3 p-1 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer outline-none focus:ring-1 focus:ring-[hsl(var(--ring))]"
               aria-label="Close notification"
             >
               <svg className="h-4 w-4 stroke-[2.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
@@ -148,7 +148,7 @@ const Notification = React.forwardRef<HTMLDivElement, NotificationProps>((
                    key={index}
                    type="button"
                    onClick={act.onClick}
-                   className="rounded-lg border border-[var(--border)] px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all active:scale-95 outline-none focus:ring-1 focus:ring-[var(--ring)]"
+                   className="rounded-lg border border-[hsl(var(--border))] px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all active:scale-95 outline-none focus:ring-1 focus:ring-[hsl(var(--ring))]"
                 >
                   {act.label}
                 </button>
@@ -162,7 +162,7 @@ const Notification = React.forwardRef<HTMLDivElement, NotificationProps>((
               initial={{ width: "100%" }}
               animate={{ width: "0%" }}
               transition={{ duration: duration / 1000, ease: "linear" }}
-              className="absolute bottom-0 left-0 h-[3px] bg-[var(--primary)]"
+              className="absolute bottom-0 left-0 h-[3px] bg-[hsl(var(--primary))]"
             />
           )}
         </motion.div>
@@ -173,5 +173,26 @@ const Notification = React.forwardRef<HTMLDivElement, NotificationProps>((
 Notification.displayName = "Notification";
 
 export { Notification }
-export default Notification
 
+function NotificationDemo(props: any) {
+  const [shown, setShown] = React.useState(true)
+  if (props.title || props.description) return <Notification {...props} />
+  return (
+    <div className="flex w-full max-w-md flex-col items-start gap-3">
+      {shown ? (
+        <Notification
+          className="w-full"
+          variant="success"
+          duration={0}
+          title="Deploy finished"
+          description="goatui.vercel.app is live. 3 pages updated."
+          actions={[{ label: "View site", onClick: () => {} }]}
+          onClose={() => setShown(false)}
+        />
+      ) : (
+        <button type="button" onClick={() => setShown(true)} className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] px-4 py-2 text-sm font-semibold text-[hsl(var(--foreground))]">Show notification again</button>
+      )}
+    </div>
+  )
+}
+export default NotificationDemo

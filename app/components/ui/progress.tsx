@@ -27,7 +27,7 @@ const Progress = React.forwardRef<HTMLDivElement, ProgressProps>((
   const percentage = Math.min(100, Math.max(0, (value / max) * 100));
 
   const fillVariants = {
-    default: "bg-[var(--primary)]",
+    default: "bg-[hsl(var(--primary))]",
     success: "bg-emerald-500",
     warning: "bg-amber-500",
     error: "bg-red-500"

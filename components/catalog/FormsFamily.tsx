@@ -2,6 +2,7 @@
 import React, { useEffect, useId, useMemo, useRef, useState, type ReactElement } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import "./FormsFamily.css";
+import { SearchSelectSimple } from "./SearchSelect";
 
 /* ------------------------------------------------------------------ */
 /* shared                                                              */
@@ -40,8 +41,8 @@ const fmtInt = (n: number) => Math.round(n).toLocaleString("en-US");
 /* small inline icon set */
 const I = {
   check: <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="m4 12.5 5 5L20 6.5" /></svg>,
-  arrowR: <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M5 12h14m-6-6 6 6-6 6" /></svg>,
-  arrowL: <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M19 12H5m6 6-6-6 6-6" /></svg>,
+  arrowR: <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="m9 6 6 6-6 6" /></svg>,
+  arrowL: <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="m15 6-6 6 6 6" /></svg>,
   x: <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden><path d="M5 5l14 14M19 5 5 19" /></svg>,
   chevD: <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden><path d="m6 9 6 6 6-6" /></svg>,
   swap: <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M7 16V4m0 0L3 8m4-4 4 4M17 8v12m0 0 4-4m-4 4-4-4" /></svg>,
@@ -158,12 +159,7 @@ export function OnboardingWizard() {
             onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); next(); } }} />
         </Field>
         <Field label="Role" htmlFor={`${uid}-r`}>
-          <div className="ffx-sel-wrap">
-            <select id={`${uid}-r`} className="ffx-in ffx-sel" value={role} onChange={(e) => setRole(e.target.value)}>
-              {["Designer", "Engineer", "Founder", "Product", "Other"].map((r) => <option key={r}>{r}</option>)}
-            </select>
-            {I.chevD}
-          </div>
+          <SearchSelectSimple ariaLabel="Role" items={["Designer", "Engineer", "Founder", "Product", "Other"]} initial={role} onChange={setRole} />
         </Field>
       </div>
     );
@@ -667,7 +663,7 @@ export function ProfileCardForm() {
   return (
     <form className="ffx-card ffx-form" onSubmit={(e) => { e.preventDefault(); setSaved(true); window.setTimeout(() => setSaved(false), 1600); }}>
       <div className="ffx-prof">
-        <motion.div key={banner} className="ffx-prof-banner" style={{ background: `linear-gradient(120deg, ${banner}, ${banner}cc 60%, #1c1c22)` }}
+        <motion.div key={banner} className="ffx-prof-banner" style={{ background: `linear-gradient(120deg, ${banner}, ${banner}cc 60%, #1c1e22)` }}
           initial={reduce ? false : { opacity: 0.4 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }} />
         <motion.div key={initials} className="ffx-prof-av" initial={reduce ? false : { scale: 0.7, opacity: 0.4 }} animate={{ scale: 1, opacity: 1 }} transition={reduce ? { duration: 0 } : SPRING}>
           {initials}
@@ -950,7 +946,7 @@ export function CouponCheckoutForm() {
             </motion.div>
           )}
         </AnimatePresence>
-        <div className="ffx-sum-row is-total"><span>Total</span><span className="ffx-num ffx-total-v">₹{fmtMoney(total)}</span></div>
+        <div className="ffx-sum-row is-total"><span>Total</span><span className="ffx-num ffx-total-v">₹{fmtMoney(Math.round(total))}</span></div>
         <motion.button whileTap={reduce ? undefined : { scale: 0.97 }} className="ffx-btn" type="button" disabled={!email.includes("@")}>
           Pay ₹{fmtMoney(Math.round(total))}
         </motion.button>
@@ -1130,18 +1126,10 @@ export function ContactSubjectForm() {
           {subj === "Sales" && (
             <div className="ffx-row">
               <Field label="Team size" htmlFor={`${uid}-ts`}>
-                <div className="ffx-sel-wrap">
-                  <select id={`${uid}-ts`} className="ffx-in ffx-sel" defaultValue="2-10">
-                    {["Just me", "2-10", "11-50", "50+"].map((o) => <option key={o}>{o}</option>)}
-                  </select>{I.chevD}
-                </div>
+                <SearchSelectSimple ariaLabel="Team size" items={["Just me", "2-10", "11-50", "50+"]} initial="2-10" />
               </Field>
               <Field label="Budget" htmlFor={`${uid}-b`}>
-                <div className="ffx-sel-wrap">
-                  <select id={`${uid}-b`} className="ffx-in ffx-sel" defaultValue="< ₹50k">
-                    {["< ₹50k", "₹50k-2L", "₹2L+"].map((o) => <option key={o}>{o}</option>)}
-                  </select>{I.chevD}
-                </div>
+                <SearchSelectSimple ariaLabel="Budget" items={["< ₹50k", "₹50k-2L", "₹2L+"]} initial="< ₹50k" />
               </Field>
             </div>
           )}
@@ -1275,10 +1263,10 @@ export function QuizCardForm() {
           <motion.div key="result" className="ffx-quiz-card ffx-quiz-result"
             initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={reduce ? { duration: 0 } : SPRING}>
             <svg viewBox="0 0 80 80" width="88" height="88" aria-hidden>
-              <circle cx="40" cy="40" r="34" fill="none" stroke="#e7e7ea" strokeWidth="7" />
-              <circle cx="40" cy="40" r="34" fill="none" stroke="#17171c" strokeWidth="7" strokeLinecap="round"
+              <circle cx="40" cy="40" r="34" fill="none" stroke="#e7e8ea" strokeWidth="7" />
+              <circle cx="40" cy="40" r="34" fill="none" stroke="#17191c" strokeWidth="7" strokeLinecap="round"
                 strokeDasharray={`${(scoreDeg / 360) * 213.6} 213.6`} transform="rotate(-90 40 40)" />
-              <text x="40" y="45" textAnchor="middle" fontSize="17" fontWeight="700" fill="#17171c" className="ffx-num">{score}/{QUIZ.length}</text>
+              <text x="40" y="45" textAnchor="middle" fontSize="17" fontWeight="700" fill="#17191c" className="ffx-num">{score}/{QUIZ.length}</text>
             </svg>
             <h3 className="ffx-h3">{score === QUIZ.length ? "Kiln master." : score >= 2 ? "Solid thrower." : "Back to the wheel."}</h3>
             <button type="button" className="ffx-ghost" onClick={() => { setStep(0); setScore(0); setPicked(null); }}>Retake quiz</button>
@@ -1630,11 +1618,7 @@ export function WaitlistForm() {
         <input id={`${uid}-e`} type="email" className="ffx-in" value={email} autoComplete="email" placeholder="you@studio.com" onChange={(e) => setEmail(e.target.value)} />
       </Field>
       <Field label="You'll use it for" htmlFor={`${uid}-u`}>
-        <div className="ffx-sel-wrap">
-          <select id={`${uid}-u`} className="ffx-in ffx-sel" value={use} onChange={(e) => setUse(e.target.value)}>
-            {["My shop", "A client project", "Learning", "Just curious"].map((o) => <option key={o}>{o}</option>)}
-          </select>{I.chevD}
-        </div>
+        <SearchSelectSimple ariaLabel="Use case" items={["My shop", "A client project", "Learning", "Just curious"]} initial={use} onChange={setUse} />
       </Field>
       <motion.button whileTap={reduce ? undefined : { scale: 0.97 }} className="ffx-btn" type="submit" disabled={!/^\S+@\S+\.\S+$/.test(email)}>
         Save my spot {I.arrowR}
@@ -1824,6 +1808,8 @@ export function FlightSearchForm() {
   const [open, setOpen] = useState(false);
   const [adults, setAdults] = useState(1);
   const [kids, setKids] = useState(0);
+  const [errs, setErrs] = useState<{ from?: string; to?: string; date?: string }>({});
+  const [phase, setPhase] = useState<"idle" | "loading" | "done">("idle");
   const uid = useId();
   const popRef = useRef<HTMLDivElement>(null);
 
@@ -1835,10 +1821,21 @@ export function FlightSearchForm() {
   }, [open]);
 
   return (
-    <form className="ffx-card ffx-flight" onSubmit={(e) => e.preventDefault()}>
+    <form className="ffx-card ffx-flight" noValidate onSubmit={(e) => {
+      e.preventDefault();
+      const ne: { from?: string; to?: string; date?: string } = {};
+      if (from.length < 3) ne.from = "Enter a 3-letter code";
+      if (to.length < 3) ne.to = "Enter a 3-letter code";
+      else if (to === from) ne.to = "Pick a different airport";
+      if (!date) ne.date = "Choose a departure date";
+      setErrs(ne);
+      if (Object.keys(ne).length) { setPhase("idle"); return; }
+      setPhase("loading");
+      window.setTimeout(() => setPhase("done"), 900);
+    }}>
       <h3 className="ffx-h3">Find flights</h3>
       <div className="ffx-flight-route">
-        <Field label="From" htmlFor={`${uid}-f`}>
+        <Field label="From" htmlFor={`${uid}-f`} error={errs.from}>
           <input id={`${uid}-f`} className="ffx-in ffx-num" value={from} maxLength={3}
             onChange={(e) => setFrom(e.target.value.toUpperCase().replace(/[^A-Z]/g, ""))} />
         </Field>
@@ -1849,13 +1846,13 @@ export function FlightSearchForm() {
             {I.swap}
           </motion.span>
         </motion.button>
-        <Field label="To" htmlFor={`${uid}-t`}>
+        <Field label="To" htmlFor={`${uid}-t`} error={errs.to}>
           <input id={`${uid}-t`} className="ffx-in ffx-num" value={to} maxLength={3}
             onChange={(e) => setTo(e.target.value.toUpperCase().replace(/[^A-Z]/g, ""))} />
         </Field>
       </div>
       <div className="ffx-row">
-        <Field label="Departure" htmlFor={`${uid}-d`}>
+        <Field label="Departure" htmlFor={`${uid}-d`} error={errs.date}>
           <input id={`${uid}-d`} type="date" className="ffx-in ffx-num" value={date} onChange={(e) => setDate(e.target.value)} />
         </Field>
         <div className="ffx-field" ref={popRef}>
@@ -1884,10 +1881,21 @@ export function FlightSearchForm() {
           </AnimatePresence>
         </div>
       </div>
-      <motion.button whileTap={reduce ? undefined : { scale: 0.97 }} className="ffx-btn ffx-flight-go" type="submit" disabled={from.length < 3 || to.length < 3 || from === to}>
+      <motion.button whileTap={reduce ? undefined : { scale: 0.97 }} className="ffx-btn ffx-flight-go" type="submit" disabled={phase === "loading"} aria-busy={phase === "loading"}>
         <motion.span aria-hidden animate={reduce ? undefined : { x: [0, 4, 0] }} transition={{ repeat: Infinity, duration: 1.6, ease: "easeInOut" }}>{I.plane}</motion.span>
-        Search {from && to && from.length === 3 && to.length === 3 ? `${from} → ${to}` : "flights"}
+        {phase === "loading" ? "Searching…" : `Search ${from && to && from.length === 3 && to.length === 3 ? `${from} to ${to}` : "flights"}`}
       </motion.button>
+      <div aria-live="polite">
+        {phase === "done" && (
+          <ul className="ffx-hint" style={{ listStyle: "none", margin: "8px 0 0", padding: 0, display: "grid", gap: 6 }}>
+            {[["06:10", "09:05", "₹5,840"], ["11:35", "14:30", "₹6,210"], ["19:20", "22:15", "₹4,990"]].map(([d1, a1, p1]) => (
+              <li key={d1} style={{ display: "flex", justifyContent: "space-between", gap: 8, border: "1px solid hsl(var(--border))", borderRadius: 10, padding: "8px 10px" }}>
+                <span className="ffx-num">{from} {d1} to {to} {a1}</span><strong className="ffx-num">{p1}</strong>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
     </form>
   );
 }

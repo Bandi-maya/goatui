@@ -1,5 +1,5 @@
 <!DOCTYPE html><html><head><title>Liquid glass tab bar</title><meta charset="utf-8"><style>
-html,body{margin:0;padding:0;width:800px;height:600px;overflow:hidden;}
+html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:rgb(132,142,163);display:flex;align-items:center;justify-content:center;}
 canvas{display:block;}
 .ui{position:absolute;inset:0;font-family:Arial,sans-serif}
 .ui button{all:unset;position:absolute;display:grid;place-items:center;cursor:pointer;border-radius:50%;color:#eeeef0;-webkit-tap-highlight-color:transparent;transition:background .2s,transform .15s}
@@ -25,7 +25,7 @@ canvas{display:block;}
 #st{position:absolute;left:168px;top:344px;font:500 13px Arial,sans-serif;color:rgba(255,255,255,.75);opacity:0;transition:opacity .2s}
 #st.show{opacity:1}
 
-</style></head><body>
+</style></head><body><div id="stage" style="position:relative;width:800px;height:600px;flex:none">
 <canvas id="c" width="800" height="600"></canvas>
 <div class="ui">
 <button id="plus" aria-label="Add attachment"><svg viewBox="0 0 28 28" stroke-width="3"><path d="M3 14h22M14 3v22"/></svg></button>
@@ -35,7 +35,7 @@ canvas{display:block;}
 <button id="x" aria-label="Clear"><svg viewBox="0 0 24 24" stroke-width="2.6"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
 <div id="st" role="status"></div>
 </div>
-<script>
+</div><script>
 (function(){
  var q=document.getElementById('q'),mic=document.getElementById('mic'),wave=document.getElementById('wave'),st=document.getElementById('st');
  function say(t){st.textContent=t;st.classList.toggle('show',!!t)}
@@ -105,4 +105,4 @@ glass4(Object.assign({sdf:sdfRR(687.5,300,36.5,36.5,36.5),x0:640,y0:252,x1:735,y
 ctx.drawImage(sc,0,0);
 window.__draw=function(t){};
 window.__ready=true;
-</script></body></html>
+</script><script>const __st=document.getElementById("stage"),__fit=()=>{const k=Math.min(window.innerWidth/800,window.innerHeight/600,1);__st.style.transform="scale("+k+")";};addEventListener("resize",__fit);__fit();</script></body></html>

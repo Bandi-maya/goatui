@@ -2,6 +2,8 @@ import * as React from "react"
 import Calendar from "./calendar"
 import { Popover, PopoverContent, PopoverTrigger } from "./popover"
 import Button from "./button"
+import { HugeiconsIcon } from "@hugeicons/react"
+import { Calendar01Icon } from "@hugeicons/core-free-icons"
 
 export interface DatePickerProps extends React.HTMLAttributes<any> {
   value?: any;
@@ -45,24 +47,14 @@ const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>((
           variant="outline"
           disabled={disabled}
           className={clsx(
-            "w-full h-11 justify-start text-left font-medium rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800",
-            !date && "text-slate-400 dark:text-slate-500",
-            className
+            "w-full h-11 justify-start text-left rounded-md border border-foreground bg-background font-normal text-foreground hover:bg-muted/60 px-3 gap-0",
+            !date && "text-muted-foreground",
+className
           )}
           {...props}
         >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            strokeWidth="2"
-            className="mr-2 h-4 w-4 text-slate-400"
-          >
-            <rect width="18" height="18" x="3" y="4" rx="2" ry="2" />
-            <path d="M16 2v4M8 2v4M3 10h18" />
-          </svg>
-          <span className="truncate">
+          <HugeiconsIcon icon={Calendar01Icon} size={16} className="mr-2 shrink-0 text-muted-foreground" />
+          <span className="truncate font-serif text-base tabular-nums">
             {date ? date.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : placeholder}
           </span>
         </Button>

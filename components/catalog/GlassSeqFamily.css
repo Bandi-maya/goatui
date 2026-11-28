@@ -1,0 +1,82 @@
+/* GlassSeqFamily - canvas glass4 conversion: the engine paints each timeline
+   card, the carousel frame and arrow lenses, the drawer panel and the open
+   button; the DOM overlay holds the content. Responsive from the start:
+   tighter padding and type under 480px. Theme variables only. */
+.gsq-timeline{display:flex;flex-direction:column;gap:14px;width:100%;max-width:400px;box-sizing:border-box;margin:0;padding:0;list-style:none}
+.gsq-event{display:flex;gap:12px}
+.gsq-event-rail{display:flex;flex-direction:column;align-items:center;flex:none}
+.gsq-event-dot{width:12px;height:12px;border-radius:50%;margin-top:14px;flex:none;
+  background:hsl(var(--muted)/.8);border:2px solid hsl(var(--muted-foreground)/.5)}
+.gsq-event.live .gsq-event-dot{background:hsl(var(--primary));border-color:hsl(var(--primary));
+  box-shadow:0 0 0 4px hsl(var(--primary)/.2)}
+.gsq-event-line{width:2px;flex:1;margin-top:4px;border-radius:2px;background:hsl(var(--border))}
+.gsq-stage-event{flex:1;min-width:0}
+.gsq-event-card{position:absolute;inset:5px;padding:13px 15px;box-sizing:border-box}
+.gsq-event-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.gsq-event-head strong{font-weight:600;font-size:13.5px;color:hsl(var(--foreground))}
+.gsq-event-head time{font-size:11.5px;color:hsl(var(--muted-foreground));flex:none}
+.gsq-event-card p{margin:5px 0 0;font-size:12.5px;line-height:1.5;color:hsl(var(--muted-foreground))}
+/* measure rule: MUST come after the overlay rule (specificity tie). */
+.gsq-event-card.gsq-measure, .gsq-measure{position:absolute;inset:5px;inset-block:auto;height:auto;visibility:hidden}
+
+.gsq-stage-car{width:420px;max-width:100%}
+.gsq-car{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px}
+.gsq-car-stage{position:relative;flex:1;border-radius:18px;overflow:hidden;margin:5px}
+.gsq-car-slide{display:grid;place-items:center;height:100%;transition:background .3s ease-out}
+.gsq-car-slide span{font-weight:700;font-size:18px;letter-spacing:.04em;
+  color:hsl(var(--background));text-shadow:0 1px 8px hsl(var(--foreground)/.3)}
+.gsq-car-btn{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;margin:0;padding:0;
+  display:grid;place-items:center;cursor:pointer;color:hsl(var(--foreground));
+  /* over opaque artwork, so this one keeps its own translucent glass */
+  background:hsl(var(--card)/.35);backdrop-filter:blur(10px) saturate(1.3);-webkit-backdrop-filter:blur(10px) saturate(1.3);
+  border:1px solid hsl(var(--border)/.8);
+  transition:transform 100ms ease-out,background .15s ease-out}
+.gsq-car-btn:hover{background:hsl(var(--card)/.55)}
+.gsq-car-btn:active{transform:translateY(-50%) scale(.93)}
+.gsq-car-btn:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:2px}
+.gsq-car-btn.prev{left:11px}
+.gsq-car-btn.next{right:11px}
+.gsq-car-btn svg{width:14px;height:14px;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.gsq-car-dots{display:flex;justify-content:center;gap:7px;height:16px;align-items:center}
+.gsq-car-dot{width:8px;height:8px;border-radius:999px;padding:0;margin:0;cursor:pointer;
+  background:hsl(var(--muted-foreground)/.35);border:none;
+  transition:width .25s cubic-bezier(.22,.9,.3,1),background .2s ease-out}
+.gsq-car-dot.on{width:22px;background:hsl(var(--primary))}
+.gsq-car-dot:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:2px}
+
+.gsq-stage-drawer{width:430px;max-width:100%}
+.gsq-drawer-demo{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.gsq-btn{margin:0;padding:9px 18px;border-radius:11px;border:0;background:none;font:inherit;font-weight:600;font-size:13px;cursor:pointer;
+  color:hsl(var(--foreground));
+  transition:transform 100ms ease-out}
+.gsq-btn:active{transform:scale(.97)}
+.gsq-btn:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:2px}
+.gsq-btn.primary{color:hsl(var(--primary-foreground));background:hsl(var(--primary));width:100%}
+.gsq-btn.primary:hover{filter:brightness(1.08)}
+.gsq-scrim{position:absolute;inset:0;right:min(238px,75%);background:hsl(var(--foreground)/.3);
+  animation:gsq-fade .2s ease-out}
+.gsq-drawer{position:absolute;top:6px;right:6px;bottom:6px;width:220px;max-width:72%;display:flex;flex-direction:column;gap:10px;
+  padding:16px;box-sizing:border-box;
+  animation:gsq-slide .3s cubic-bezier(.22,.9,.3,1)}
+@keyframes gsq-fade{from{opacity:0}to{opacity:1}}
+@keyframes gsq-slide{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+.gsq-drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:2px}
+.gsq-drawer-head strong{font-weight:700;font-size:14px;color:hsl(var(--foreground))}
+.gsq-x{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;cursor:pointer;
+  color:hsl(var(--muted-foreground));background:transparent;border:none;margin:0;padding:0;
+  transition:background .15s ease-out,color .15s ease-out}
+.gsq-x:hover{background:hsl(var(--muted)/.7);color:hsl(var(--foreground))}
+.gsq-x:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:2px}
+.gsq-x svg{width:11px;height:11px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.gsq-check{display:flex;align-items:center;gap:9px;font-size:13px;color:hsl(var(--foreground));cursor:pointer}
+.gsq-check input{accent-color:hsl(var(--primary));width:15px;height:15px}
+
+@media (max-width:479px){
+  .gsq-event{gap:8px}
+  .gsq-event-card{padding:10px 12px}
+  .gsq-event-head strong{font-size:12.5px}
+  .gsq-event-card p{font-size:11.5px}
+  .gsq-car-slide span{font-size:15px}
+  .gsq-drawer{padding:12px}
+  .gsq-check{font-size:12px}
+}

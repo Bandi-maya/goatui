@@ -32,7 +32,7 @@ const ProgressCircle = React.forwardRef<HTMLDivElement, ProgressCircleProps>((
   const strokeDashoffset = circumference - (percentage / 100) * circumference;
 
   const strokeColors = {
-    default: "stroke-[var(--primary)]",
+    default: "stroke-[hsl(var(--primary))]",
     success: "stroke-emerald-500",
     warning: "stroke-amber-500",
     error: "stroke-red-500"

@@ -1,0 +1,40 @@
+/* GlassDisplayFamily - glass4 canvas segmented control, tooltip, accordion.
+   Ink is theme-aware: dark on light themes, light on dark. */
+.gd2-seg-btn,.gd2-icon-btn,.gd2-acc-head{background:none;border:0;font:inherit;margin:0}
+.gd2-ink{color:#17191d}
+.dark .gd2-ink{color:#f2f2f4}
+.gd2-dim{opacity:.82}
+.gd2-seg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:2px;padding:5px}
+.gd2-seg-btn{position:relative;z-index:1;padding:8px 18px;border-radius:999px;font-weight:500;font-size:13.5px;cursor:pointer;
+  white-space:nowrap;opacity:.72;transition:opacity .18s ease-out}
+.gd2-seg-btn:hover{opacity:1}
+.gd2-seg-btn.on{opacity:1;font-weight:600}
+.gd2-seg-btn:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:2px}
+.gd2-tip-wrap{position:relative}
+.gd2-icon-btn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;
+  display:grid;place-items:center;cursor:pointer;transition:opacity .15s ease-out}
+.gd2-icon-btn:hover{opacity:.85}
+.gd2-icon-btn:active{transform:translate(-50%,-50%) scale(.97)}
+.gd2-icon-btn:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:2px}
+.gd2-icon-btn svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.gd2-tip{position:absolute;bottom:calc(100% + 2px);left:50%;transform:translate(-50%,4px);width:254px;z-index:30;
+  opacity:0;pointer-events:none;transition:opacity .18s ease-out,transform .18s ease-out}
+.gd2-tip.show{opacity:1;transform:translate(-50%,0)}
+.gd2-tip-body{position:absolute;inset:0;display:grid;place-items:center;padding:10px 14px;font-weight:400;font-size:12.5px;line-height:1.5;text-align:center}
+.gd2-tip-arrow{position:absolute;top:100%;left:50%;transform:translateX(-50%);width:10px;height:10px;
+  background:rgba(150,155,165,.4);clip-path:polygon(0 0,100% 0,50% 100%);margin-top:1px}
+.gd2-acc-wrap{width:440px;max-width:100%;margin:0 auto}
+.gd2-acc{position:absolute;inset:0;padding:6px 0}
+.gd2-acc-item + .gd2-acc-item{border-top:1px solid rgba(127,127,127,.22)}
+.gd2-acc-head{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;
+  height:54px;padding:0 18px;font-weight:600;font-size:14px;cursor:pointer;transition:opacity .15s ease-out}
+.gd2-acc-head:hover{opacity:.82}
+.gd2-acc-head:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:-2px}
+.gd2-acc-chev{flex:none;width:12px;height:12px;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.7;
+  transition:transform .2s ease-out}
+.gd2-acc-item.open .gd2-acc-chev{transform:rotate(180deg)}
+.gd2-acc-body{padding:0 18px 16px;animation:gd2-in .2s ease-out}
+.gd2-acc-body p{margin:0;font-weight:400;font-size:13.5px;line-height:1.6}
+.gd2-acc-measure{position:absolute;top:6px;left:0;visibility:hidden;pointer-events:none;margin:0;
+  width:calc(100% - 36px);padding:0 18px;font-weight:400;font-size:13.5px;line-height:1.6}
+@keyframes gd2-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}

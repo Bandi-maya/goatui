@@ -31,9 +31,9 @@ const Chip = React.forwardRef<HTMLDivElement, ChipProps>((
   ref
 ) => {
   const variants: Record<string, string> = {
-    default: "bg-[var(--primary)]/10 text-[var(--primary)] border-transparent",
+    default: "bg-[hsl(var(--primary))]/10 text-[hsl(var(--primary))] border-transparent",
     secondary: "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border-transparent",
-    outline: "border-[var(--border)] bg-transparent text-[var(--foreground)]",
+    outline: "border-[hsl(var(--border))] bg-transparent text-[hsl(var(--foreground))]",
     success: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-transparent",
     destructive: "bg-red-500/10 text-red-600 dark:text-red-400 border-transparent",
     warning: "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-transparent"
@@ -70,7 +70,7 @@ const Chip = React.forwardRef<HTMLDivElement, ChipProps>((
             e.stopPropagation();
             onDelete(e);
           }}
-          className="rounded-full p-0.5 hover:bg-black/10 dark:hover:bg-white/10 transition-colors cursor-pointer outline-none focus:ring-1 focus:ring-[var(--ring)] relative z-20"
+          className="rounded-full p-0.5 hover:bg-black/10 dark:hover:bg-white/10 transition-colors cursor-pointer outline-none focus:ring-1 focus:ring-[hsl(var(--ring))] relative z-20"
           aria-label="Remove"
         >
           <svg className="h-3 w-3 stroke-[2.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor">

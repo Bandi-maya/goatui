@@ -64,4 +64,8 @@ function MetricCard({
 }
 
 export { MetricCard }
-export default MetricCard
+
+function MetricCardDemo(props: any) {
+  return <MetricCard className="w-full max-w-xs" title="Conversion" value="3.6%" description="Checkout to paid" chartData={[{ value: 10 }, { value: 14 }, { value: 12 }, { value: 18 }, { value: 17 }, { value: 22 }]} chartColor="hsl(var(--primary))" {...props} />
+}
+export default MetricCardDemo

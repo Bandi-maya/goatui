@@ -129,7 +129,7 @@ const SelectValue = React.forwardRef<HTMLSpanElement, SelectValueProps>((
       ref={ref}
       className={clsx(
         "block truncate text-sm font-semibold relative z-10",
-        !context.selectedValue && "text-[var(--muted-foreground)]/60 font-medium",
+        !context.selectedValue && "text-[hsl(var(--muted-foreground))]/60 font-medium",
         className
       )}
       {...props}
@@ -177,15 +177,15 @@ const SelectTrigger = React.forwardRef<HTMLButtonElement, SelectTriggerProps>((
 
   const states: Record<string, string> = {
     default: "",
-    success: "border-[var(--success)] focus:ring-[var(--success)]/20",
-    warning: "border-[var(--warning)] focus:ring-[var(--warning)]/20",
-    error: "border-[var(--destructive)] focus:ring-[var(--destructive)]/20",
+    success: "border-[hsl(var(--success))] focus:ring-[hsl(var(--success))]/20",
+    warning: "border-[hsl(var(--warning))] focus:ring-[hsl(var(--warning))]/20",
+    error: "border-[hsl(var(--destructive))] focus:ring-[hsl(var(--destructive))]/20",
   };
 
   const variants: Record<string, string> = {
-    default: "bg-[var(--background)] border-[var(--border)]",
-    filled: "bg-[var(--secondary)] border-transparent",
-    glass: "bg-[var(--background)]/10 backdrop-blur-md border-[var(--border)]",
+    default: "bg-[hsl(var(--background))] border-[hsl(var(--border))]",
+    filled: "bg-[hsl(var(--secondary))] border-transparent",
+    glass: "bg-[hsl(var(--background))]/10 backdrop-blur-md border-[hsl(var(--border))]",
   };
 
   const sizes: Record<string, string> = {
@@ -203,26 +203,26 @@ const SelectTrigger = React.forwardRef<HTMLButtonElement, SelectTriggerProps>((
       onClick={() => !(disabled || loading || readonly) && setIsOpen(!isOpen)}
       onKeyDown={handleKeyDown}
       className={clsx(
-        "flex items-center justify-between rounded-xl font-semibold transition-all focus:outline-none focus:ring-4 focus:ring-[var(--ring)]/20 disabled:cursor-not-allowed disabled:opacity-50 text-[var(--foreground)] optiflow-outline-parent",
+        "flex items-center justify-between rounded-xl font-semibold transition-all focus:outline-none focus:ring-4 focus:ring-[hsl(var(--ring))]/20 disabled:cursor-not-allowed disabled:opacity-50 text-[hsl(var(--foreground))] optiflow-outline-parent",
         variants[variant] || variants.default,
         sizes[size] || sizes.default,
         states[state] || states.default,
         fullWidth ? "w-full" : "w-auto",
-        isOpen ? "border-[var(--primary)]" : "",
+        isOpen ? "border-[hsl(var(--primary))]" : "",
         className
       )}
       {...(props as any)}
     >
       <span className="flex items-center gap-2 relative z-10">
         {loading && (
-          <svg className="h-4 w-4 animate-spin text-[var(--muted-foreground)]" viewBox="0 0 24 24" fill="none">
+          <svg className="h-4 w-4 animate-spin text-[hsl(var(--muted-foreground))]" viewBox="0 0 24 24" fill="none">
             <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3" className="opacity-25" />
             <path d="M22 12A10 10 0 0 0 12 2" stroke="currentColor" strokeWidth="3" strokeLinecap="round" className="opacity-75" />
           </svg>
         )}
         {children}
       </span>
-      <span className="text-[var(--muted-foreground)] shrink-0 ml-2 relative z-10">
+      <span className="text-[hsl(var(--muted-foreground))] shrink-0 ml-2 relative z-10">
         <svg
           className={clsx("h-4 w-4 transition-transform duration-200", isOpen && "rotate-180")}
           viewBox="0 0 24 24"
@@ -403,10 +403,10 @@ const SelectItem = React.forwardRef<HTMLDivElement, SelectItemProps>((
       onClick={handleClick}
       onKeyDown={handleKeyDown}
       className={clsx(
-        "relative overflow-hidden z-10 flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-xs font-semibold cursor-pointer select-none outline-none transition-colors text-[var(--foreground)]",
+        "relative overflow-hidden z-10 flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-xs font-semibold cursor-pointer select-none outline-none transition-colors text-[hsl(var(--foreground))]",
         isSelected 
-          ? "text-[var(--primary)] font-bold" 
-          : "hover:bg-[var(--secondary)] focus:bg-[var(--secondary)]",
+          ? "text-[hsl(var(--primary))] font-bold" 
+          : "hover:bg-[hsl(var(--secondary))] focus:bg-[hsl(var(--secondary))]",
         className
       )}
       {...props}
@@ -414,13 +414,13 @@ const SelectItem = React.forwardRef<HTMLDivElement, SelectItemProps>((
       {isSelected && (
         <motion.div
           layoutId="select-item-bg"
-          className="absolute inset-0 bg-[var(--primary)]/10 -z-10 rounded-lg"
+          className="absolute inset-0 bg-[hsl(var(--primary))]/10 -z-10 rounded-lg"
           transition={{ type: "spring", stiffness: 400, damping: 30 }}
         />
       )}
       <span>{children}</span>
       {isSelected && (
-        <span className="text-[var(--primary)] shrink-0 ml-2">
+        <span className="text-[hsl(var(--primary))] shrink-0 ml-2">
           <svg className="h-3.5 w-3.5 stroke-[3.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
             <polyline points="20 6 9 17 4 12" className="optiflow-select-check-draw" />
           </svg>
@@ -433,7 +433,7 @@ SelectItem.displayName = "SelectItem";
 
 const SelectLabel = ({ className, children, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
-    className={clsx("px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[var(--muted-foreground)] select-none", className)}
+    className={clsx("px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[hsl(var(--muted-foreground))] select-none", className)}
     {...props}
   >
     {children}
@@ -442,7 +442,7 @@ const SelectLabel = ({ className, children, ...props }: React.HTMLAttributes<HTM
 SelectLabel.displayName = "SelectLabel";
 
 const SelectSeparator = () => (
-  <div className="h-[1px] bg-[var(--border)] my-1" />
+  <div className="h-[1px] bg-[hsl(var(--border))] my-1" />
 );
 SelectSeparator.displayName = "SelectSeparator";
 
@@ -456,5 +456,21 @@ export {
   SelectItem,
   SelectSeparator
 }
-export default Select
 
+function SelectDemo(props: any) {
+  if (props.children) return <Select {...props} />
+  return (
+    <div className="w-64">
+      <Select defaultValue="design" fullWidth>
+        <SelectTrigger><SelectValue placeholder="Pick a team" /></SelectTrigger>
+        <SelectContent>
+          <SelectItem value="design">Design</SelectItem>
+          <SelectItem value="engineering">Engineering</SelectItem>
+          <SelectItem value="marketing">Marketing</SelectItem>
+          <SelectItem value="support">Support</SelectItem>
+        </SelectContent>
+      </Select>
+    </div>
+  )
+}
+export default SelectDemo

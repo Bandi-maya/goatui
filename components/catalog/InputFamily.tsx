@@ -4,6 +4,9 @@ import React, {
   type ReactElement,
 } from "react";
 import "./InputFamily.css";
+import { SearchSelect } from "./SearchSelect";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { ArrowLeft01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons";
 
 /* ------------------------------------------------------------------ */
 /* shared                                                              */
@@ -506,8 +509,8 @@ export function DeliveryDatePicker() {
             <div className="ifx-cal-head">
               <b>{MONTHS[view.m]} {view.y}</b>
               <div className="ifx-cal-nav">
-                <button aria-label="Previous month" onClick={() => moveView(-1)}>‹</button>
-                <button aria-label="Next month" onClick={() => moveView(1)}>›</button>
+                <button aria-label="Previous month" onClick={() => moveView(-1)}><HugeiconsIcon icon={ArrowLeft01Icon} size={16} strokeWidth={2} aria-hidden="true" /></button>
+                <button aria-label="Next month" onClick={() => moveView(1)}><HugeiconsIcon icon={ArrowRight01Icon} size={16} strokeWidth={2} aria-hidden="true" /></button>
               </div>
             </div>
             <div className="ifx-cal-grid" role="grid" aria-label={`${MONTHS[view.m]} ${view.y}`}>
@@ -552,8 +555,10 @@ export function CountrySelect() {
   const [postal, setPostal] = useState("");
   const [postalErr, setPostalErr] = useState(false);
   const id = useId().replace(/:/g, "");
+  const [cq, setCq] = useState("");
   const wrapRef = useOutside(open, () => setOpen(false));
   const c = COUNTRIES[idx];
+  const cl = COUNTRIES.map((co, i) => ({ co, i })).filter(({ co }) => (co.name + " " + co.dial).toLowerCase().includes(cq.trim().toLowerCase()));
 
   return (
     <div className="ifx-ship ifx-stack" style={{ display: "grid", gap: 12 }}>
@@ -565,11 +570,9 @@ export function CountrySelect() {
         <label htmlFor={`${id}-btn`} className="ifx-sub" style={{ fontSize: 12, display: "block", marginBottom: 5 }}>Country / region</label>
         <button
           id={`${id}-btn`} className="ifx-sel-btn" aria-haspopup="listbox" aria-expanded={open}
-          onClick={() => { setOpen((o) => !o); setActive(idx); }}
+          onClick={() => { setOpen((o) => !o); setActive(0); setCq(""); }}
           onKeyDown={(e) => {
-            if (e.key === "ArrowDown") { e.preventDefault(); setOpen(true); setActive((a) => Math.min(a + 1, COUNTRIES.length - 1)); }
-            if (e.key === "ArrowUp") { e.preventDefault(); setOpen(true); setActive((a) => Math.max(a - 1, 0)); }
-            if ((e.key === "Enter" || e.key === " ") && open) { e.preventDefault(); setIdx(active); setOpen(false); }
+            if (e.key === "ArrowDown" && !open) { e.preventDefault(); setOpen(true); setActive(0); setCq(""); }
             if (e.key === "Escape") setOpen(false);
           }}
         >
@@ -579,11 +582,25 @@ export function CountrySelect() {
         </button>
         {open && (
           <div className="ifx-menu ifx-sel-menu" role="listbox" aria-label="Country or region" tabIndex={-1}>
-            {COUNTRIES.map((co, i) => (
+            <div className="ifx-assign-search">
+              {I.search}
+              <input
+                autoFocus value={cq} placeholder="Search countries…" aria-label="Search countries"
+                onChange={(e) => { setCq(e.target.value); setActive(0); }}
+                onKeyDown={(e) => {
+                  if (e.key === "ArrowDown") { e.preventDefault(); setActive((a) => Math.min(a + 1, cl.length - 1)); }
+                  if (e.key === "ArrowUp") { e.preventDefault(); setActive((a) => Math.max(a - 1, 0)); }
+                  if (e.key === "Enter" && cl[active]) { e.preventDefault(); setIdx(cl[active].i); setOpen(false); }
+                  if (e.key === "Escape") setOpen(false);
+                }}
+              />
+            </div>
+            {cl.length === 0 && <div className="ifx-empty">No country matches “{cq}”.</div>}
+            {cl.map(({ co, i: ci }, i) => (
               <button
-                key={co.name} role="option" aria-selected={i === idx} data-active={i === active}
+                key={co.name} role="option" aria-selected={ci === idx} data-active={i === active}
                 className="ifx-opt" onMouseEnter={() => setActive(i)}
-                onClick={() => { setIdx(i); setOpen(false); }}
+                onClick={() => { setIdx(ci); setOpen(false); }}
               >
                 <span className="ifx-flag" aria-hidden>{co.flag}</span> {co.name}
                 <span className="ifx-opt-kind">{co.dial}</span>
@@ -616,7 +633,7 @@ export function CountrySelect() {
 const SWATCHES = [
   { name: "Sand", css: "#d9c6a5" },
   { name: "Moss", css: "#5a6448" },
-  { name: "Ink", css: "#2c2c34" },
+  { name: "Ink", css: "#2c2f34" },
 ];
 export function SizeChips() {
   const [color, setColor] = useState(0);
@@ -738,7 +755,7 @@ export function FileDrop() {
   const badge = (name: string) => {
     const ext = (name.split(".").pop() || "file").slice(0, 3).toUpperCase();
     const colors: Record<string, string> = { PDF: "#dc2626", PNG: "#0e7490", JPG: "#0e7490", ZIP: "#1e6fe0", DOC: "#1d4ed8" };
-    return <span className="ifx-file-badge" style={{ background: colors[ext] || "#52525b" }}>{ext}</span>;
+    return <span className="ifx-file-badge" style={{ background: colors[ext] || "#52555b" }}>{ext}</span>;
   };
 
   return (
@@ -837,9 +854,9 @@ export function StarRating() {
 /* ------------------------------------------------------------------ */
 /* 13 · Color picker — swatches + validated hex + live preview         */
 /* ------------------------------------------------------------------ */
-const SWATCH_HEX = ["#17171c", "#1363ec", "#0e7490", "#15803d", "#b45309", "#dc2626", "#1e6fe0", "#db2777"];
+const SWATCH_HEX = ["#17191c", "#0062ff", "#0e7490", "#15803d", "#b45309", "#dc2626", "#1e6fe0", "#276cdb"];
 export function ColorPicker() {
-  const [hex, setHex] = useState("#1363ec");
+  const [hex, setHex] = useState("#0062ff");
   const [input, setInput] = useState("0033FF");
   const [bad, setBad] = useState(false);
 
@@ -872,7 +889,7 @@ export function ColorPicker() {
           <input value={input} aria-label="Custom hex color" maxLength={7} spellCheck={false}
             onChange={(e) => apply(e.target.value)} />
         </div>
-        <span className="ifx-hex-preview" style={{ background: bad ? "repeating-linear-gradient(45deg,#fff 0 5px,#f0f0f2 5px 10px)" : hex }} aria-hidden />
+        <span className="ifx-hex-preview" style={{ background: bad ? "repeating-linear-gradient(45deg,#fff 0 5px,#f0f1f2 5px 10px)" : hex }} aria-hidden />
       </div>
       {bad && <p className="ifx-err" role="alert">Use 3 or 6 hex digits, like 0E7490</p>}
       <div className="ifx-color-demo" style={{ background: bad ? "var(--soft)" : hex, color: bad ? "var(--faint)" : "#fff" }}>
@@ -1078,12 +1095,11 @@ export function PhoneField() {
         <p className="ifx-sub">For delivery updates only</p>
       </div>
       <div className="ifx-phone-row">
-        <select
-          className="ifx-field ifx-phone-code" value={di} aria-label="Country calling code"
-          onChange={(e) => { setDi(Number(e.target.value)); setNum(""); }}
-        >
-          {DIALS.map((x, i) => <option key={x.dial} value={i}>{x.flag} {x.dial}</option>)}
-        </select>
+        <SearchSelect
+          className="ss-narrow ifx-phone-code" ariaLabel="Country calling code" searchPlaceholder="Search country or code…"
+          value={String(di)} onChange={(v) => { setDi(Number(v)); setNum(""); }}
+          options={DIALS.map((x, i) => ({ value: String(i), label: x.dial, hint: x.label, lead: <span aria-hidden>{x.flag}</span> }))}
+        />
         <div className="ifx-phone-num">
           <input
             className="ifx-field" value={pretty} inputMode="tel" aria-label={`Phone number, ${d.len} digits`}
@@ -1148,8 +1164,10 @@ export function TimePicker() {
   const [val, setVal] = useState("9:30 AM");
   const [active, setActive] = useState(SLOTS.indexOf("9:30 AM"));
   const [daily, setDaily] = useState(true);
+  const [tq, setTq] = useState("");
   const wrapRef = useOutside(open, () => setOpen(false));
   const listRef = useRef<HTMLDivElement>(null);
+  const tl = SLOTS.filter((x) => x.toLowerCase().replace(/\s/g, "").includes(tq.trim().toLowerCase().replace(/\s/g, "")));
 
   useEffect(() => {
     if (open) listRef.current?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: "center" });
@@ -1164,11 +1182,9 @@ export function TimePicker() {
       <div className="ifx-popwrap" ref={wrapRef}>
         <button
           className="ifx-sel-btn" aria-haspopup="listbox" aria-expanded={open}
-          onClick={() => setOpen((o) => !o)}
+          onClick={() => { setOpen((o) => !o); setTq(""); }}
           onKeyDown={(e) => {
-            if (e.key === "ArrowDown") { e.preventDefault(); setOpen(true); setActive((a) => Math.min(a + 1, SLOTS.length - 1)); }
-            if (e.key === "ArrowUp") { e.preventDefault(); setOpen(true); setActive((a) => Math.max(a - 1, 0)); }
-            if ((e.key === "Enter" || e.key === " ") && open) { e.preventDefault(); setVal(SLOTS[active]); setOpen(false); }
+            if (e.key === "ArrowDown" && !open) { e.preventDefault(); setOpen(true); setTq(""); }
             if (e.key === "Escape") setOpen(false);
           }}
         >
@@ -1176,7 +1192,21 @@ export function TimePicker() {
         </button>
         {open && (
           <div className="ifx-menu ifx-time-menu" role="listbox" aria-label="Standup time" ref={listRef}>
-            {SLOTS.map((s, i) => (
+            <div className="ifx-assign-search">
+              {I.search}
+              <input
+                autoFocus value={tq} placeholder="Search times, e.g. 10" aria-label="Search times"
+                onChange={(e) => { setTq(e.target.value); setActive(0); }}
+                onKeyDown={(e) => {
+                  if (e.key === "ArrowDown") { e.preventDefault(); setActive((a) => Math.min(a + 1, tl.length - 1)); }
+                  if (e.key === "ArrowUp") { e.preventDefault(); setActive((a) => Math.max(a - 1, 0)); }
+                  if (e.key === "Enter" && tl[active]) { e.preventDefault(); setVal(tl[active]); setOpen(false); }
+                  if (e.key === "Escape") setOpen(false);
+                }}
+              />
+            </div>
+            {tl.length === 0 && <div className="ifx-empty">No time matches “{tq}”.</div>}
+            {tl.map((s, i) => (
               <button key={s} role="option" aria-selected={s === val} data-active={i === active}
                 className="ifx-opt" onMouseEnter={() => setActive(i)}
                 onClick={() => { setVal(s); setOpen(false); }}>
@@ -1436,7 +1466,7 @@ const PEOPLE = [
   { name: "Miles Chen", init: "MC", color: "#0e7490", role: "Engineering" },
   { name: "Priya Nair", init: "PN", color: "#1e6fe0", role: "Product" },
   { name: "Tom Okafor", init: "TO", color: "#15803d", role: "Engineering" },
-  { name: "Sana Iqbal", init: "SI", color: "#db2777", role: "Research" },
+  { name: "Sana Iqbal", init: "SI", color: "#276cdb", role: "Research" },
 ];
 export function AssigneeCombobox() {
   const [open, setOpen] = useState(false);
@@ -1507,7 +1537,9 @@ export function SkillsMultiSelect() {
   const MAXS = 4;
   const [open, setOpen] = useState(false);
   const [sel, setSel] = useState<string[]>(["Design systems", "TypeScript"]);
+  const [sq, setSq] = useState("");
   const wrapRef = useOutside(open, () => setOpen(false));
+  const sl = SKILLS.filter((x) => x.toLowerCase().includes(sq.trim().toLowerCase()));
 
   const toggle = (s: string) => setSel((p) =>
     p.includes(s) ? p.filter((x) => x !== s) : p.length < MAXS ? [...p, s] : p);
@@ -1521,7 +1553,7 @@ export function SkillsMultiSelect() {
       <div className="ifx-popwrap" ref={wrapRef}>
         <button
           className="ifx-sel-btn ifx-skills-btn" aria-haspopup="listbox" aria-expanded={open}
-          onClick={() => setOpen((o) => !o)}
+          onClick={() => { setOpen((o) => !o); setSq(""); }}
         >
           {sel.length === 0 && <span className="ifx-ph">Choose skills…</span>}
           {sel.map((s) => (
@@ -1536,7 +1568,19 @@ export function SkillsMultiSelect() {
         </button>
         {open && (
           <div className="ifx-menu" role="listbox" aria-multiselectable="true" aria-label="Skills">
-            {SKILLS.map((s) => {
+            <div className="ifx-assign-search">
+              {I.search}
+              <input
+                autoFocus value={sq} placeholder="Search skills…" aria-label="Search skills"
+                onChange={(e) => setSq(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" && sl[0]) { e.preventDefault(); toggle(sl[0]); }
+                  if (e.key === "Escape") setOpen(false);
+                }}
+              />
+            </div>
+            {sl.length === 0 && <div className="ifx-empty">No skill matches “{sq}”.</div>}
+            {sl.map((s) => {
               const on = sel.includes(s);
               const full = !on && sel.length >= MAXS;
               return (

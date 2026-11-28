@@ -70,12 +70,13 @@ function useThumb(count: number, active: number) {
 export function NavbarGlassPill() {
   const items = ["Product", "Docs", "Pricing", "Blog"];
   const [active, setActive] = useState(0);
+  const [open, setOpen] = useState(false);
   const { refs, r } = useThumb(items.length, active);
   return (
     <MotionConfig reducedMotion="user">
       <div className="nf-glasspill-wrap">
         <header className="nf-glasspill">
-          <a className="brand" href="#"><span className="dot" />Lumen</a>
+          <a className="brand" href="#" onClick={(e) => e.preventDefault()}><span className="dot" />Lumen</a>
           <nav aria-label="Primary">
             <motion.span className="thumb" animate={{ left: r.left, width: r.width }} transition={SPRING} />
             {items.map((it, i) => (
@@ -85,6 +86,22 @@ export function NavbarGlassPill() {
             ))}
           </nav>
           <motion.button className="cta" whileTap={{ scale: 0.94 }}>Get started</motion.button>
+          <button className="nf-burger gp" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>
+            <motion.span animate={open ? { rotate: 45, y: 3.5 } : { rotate: 0, y: 0 }} />
+            <motion.span animate={open ? { rotate: -45, y: -3.5 } : { rotate: 0, y: 0 }} />
+          </button>
+          <AnimatePresence>
+            {open && (
+              <motion.div className="nf-gp-menu" initial={{ opacity: 0, y: -8, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -8, scale: 0.98 }} transition={SPRING_SOFT} style={{ transformOrigin: "top center" }}>
+                {items.map((it, i) => (
+                  <motion.button key={it} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ ...SPRING_SOFT, delay: 0.05 + i * 0.045 }}
+                    aria-current={i === active ? "page" : undefined}
+                    onClick={() => { setActive(i); setOpen(false); }}>{it}</motion.button>
+                ))}
+                <motion.button className="cta" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ ...SPRING_SOFT, delay: 0.05 + items.length * 0.045 }} onClick={() => setOpen(false)}>Get started</motion.button>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </header>
       </div>
     </MotionConfig>
@@ -98,10 +115,11 @@ export function NavbarSplitLedger() {
   const [compact, setCompact] = useState(false);
   const items = ["Platform", "Solutions", "Customers", "Pricing"];
   const [active, setActive] = useState(1);
+  const [open, setOpen] = useState(false);
   return (
-    <div>
+    <div className="nf-ledger-wrap">
       <header className={`nf-ledger${compact ? " compact" : ""}`}>
-        <a className="brand" href="#"><span className="mark">L</span>Ledgerline</a>
+        <a className="brand" href="#" onClick={(e) => e.preventDefault()}><span className="mark">L</span>Ledgerline</a>
         <nav aria-label="Primary">
           {items.map((it, i) => (
             <button key={it} className="link" aria-current={i === active ? "page" : undefined}
@@ -115,7 +133,27 @@ export function NavbarSplitLedger() {
           <motion.button className="solid" whileTap={{ scale: 0.94 }} whileHover={{ y: -1 }} transition={SPRING}>
             Book a demo
           </motion.button>
+          <button className="nf-burger lg" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>
+            <motion.span animate={open ? { rotate: 45, y: 3.5 } : { rotate: 0, y: 0 }} />
+            <motion.span animate={open ? { rotate: -45, y: -3.5 } : { rotate: 0, y: 0 }} />
+          </button>
         </div>
+        <AnimatePresence>
+          {open && (
+            <motion.div className="nf-lg-drawer" initial={{ x: "-100%" }} animate={{ x: 0 }} exit={{ x: "-100%" }} transition={SPRING}>
+              {items.map((it, i) => (
+                <motion.button key={it} initial={{ opacity: 0, x: -18 }} animate={{ opacity: 1, x: 0 }} transition={{ ...SPRING_SOFT, delay: 0.08 + i * 0.06 }}
+                  aria-current={i === active ? "page" : undefined}
+                  onClick={() => { setActive(i); setOpen(false); }}>
+                  <span className="num">0{i + 1}</span>{it}
+                </motion.button>
+              ))}
+              <motion.button className="solid" initial={{ opacity: 0, x: -18 }} animate={{ opacity: 1, x: 0 }} transition={{ ...SPRING_SOFT, delay: 0.08 + items.length * 0.06 }} onClick={() => setOpen(false)}>
+                Book a demo
+              </motion.button>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </header>
     </div>
   );
@@ -142,9 +180,15 @@ function MagLink({ children }: { children: React.ReactNode }) {
 }
 export function NavbarTickerStrip() {
   const news = ["v2.4 is live", "New: edge rendering", "50k stars on GitHub", "Join the Discord"];
+  const [open, setOpen] = useState(false);
+  const [flash, setFlash] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setFlash((f) => (f + 1) % news.length), 2200);
+    return () => clearInterval(t);
+  }, [news.length]);
   return (
     <MotionConfig reducedMotion="user">
-      <div>
+      <div className="nf-ticker-wrap">
         <div className="nf-ticker-tick" role="note">
           <div className="rail">
             {[0, 1].map((k) => (
@@ -154,12 +198,32 @@ export function NavbarTickerStrip() {
             ))}
           </div>
         </div>
+        <div className="nf-ticker-flash" role="note">
+          <AnimatePresence mode="wait">
+            <motion.span key={flash} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={SPRING_SOFT}><b>*</b> {news[flash]}</motion.span>
+          </AnimatePresence>
+        </div>
         <header className="nf-ticker-bar">
-          <a className="brand" href="#">pulseline</a>
+          <a className="brand" href="#" onClick={(e) => e.preventDefault()}>pulseline</a>
           <nav aria-label="Primary">
             {["Feed", "Stats", "Teams", "API"].map((n) => <MagLink key={n}>{n}</MagLink>)}
           </nav>
           <button className="cta">Go live</button>
+          <button className="nf-burger tk" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>
+            <motion.span animate={open ? { rotate: 45, y: 3.5 } : { rotate: 0, y: 0 }} />
+            <motion.span animate={open ? { rotate: -45, y: -3.5 } : { rotate: 0, y: 0 }} />
+          </button>
+          <AnimatePresence>
+            {open && (
+              <motion.div className="nf-tk-menu" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }}>
+                {[...["Feed", "Stats", "Teams", "API"], "Go live"].map((n, i, arr) => (
+                  <motion.button key={n} className={i === arr.length - 1 ? "cta" : ""} initial={{ opacity: 0, x: 28 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 28 }} transition={{ ...SPRING_SOFT, delay: i * 0.055 }} onClick={() => setOpen(false)}>
+                    <b>*</b> {n}
+                  </motion.button>
+                ))}
+              </motion.div>
+            )}
+          </AnimatePresence>
         </header>
       </div>
     </MotionConfig>
@@ -172,9 +236,10 @@ export function NavbarTickerStrip() {
 export function NavbarMonoLine() {
   const items = ["Index", "Work", "Notes", "About"];
   const [active, setActive] = useState(0);
+  const [open, setOpen] = useState(false);
   return (
     <header className="nf-mono">
-      <a className="brand" href="#">STUDIO/KM</a>
+      <a className="brand" href="#" onClick={(e) => e.preventDefault()}>STUDIO/KM</a>
       <nav aria-label="Primary">
         {items.map((it, i) => (
           <button key={it} className="lnk" aria-current={i === active ? "page" : undefined}
@@ -184,6 +249,25 @@ export function NavbarMonoLine() {
         ))}
       </nav>
       <span className="idx">03 / PROJECTS</span>
+      <button className="nf-burger mo" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>
+        <motion.span animate={open ? { rotate: 45, y: 3.5 } : { rotate: 0, y: 0 }} />
+        <motion.span animate={open ? { rotate: -45, y: -3.5 } : { rotate: 0, y: 0 }} />
+      </button>
+      <AnimatePresence>
+        {open && (
+          <motion.div className="nf-mo-menu" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.12 }}>
+            {items.map((it, i) => (
+              <motion.button key={it} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.05, delay: 0.06 + i * 0.09 }}
+                aria-current={i === active ? "page" : undefined}
+                onClick={() => { setActive(i); setOpen(false); }}>
+                <span className="pfx">&gt;</span> {it.toUpperCase()}
+                {i === active && <motion.span className="caret" animate={{ opacity: [1, 0] }} transition={{ duration: 0.7, repeat: Infinity }}>_</motion.span>}
+              </motion.button>
+            ))}
+            <motion.span className="idx" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.06 + items.length * 0.09 }}>03 / PROJECTS</motion.span>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }
@@ -194,9 +278,10 @@ export function NavbarMonoLine() {
 export function NavbarNeubrutal() {
   const items = ["Home", "Shop", "Zine", "Drops"];
   const [active, setActive] = useState(0);
+  const [open, setOpen] = useState(false);
   return (
     <header className="nf-brutal">
-      <a className="brand" href="#">LOUD!</a>
+      <a className="brand" href="#" onClick={(e) => e.preventDefault()}>LOUD!</a>
       <nav aria-label="Primary">
         {items.map((it, i) => (
           <button key={it} className="b" aria-current={i === active ? "page" : undefined}
@@ -204,6 +289,21 @@ export function NavbarNeubrutal() {
         ))}
       </nav>
       <button className="cta">Cart (2)</button>
+      <button className="nf-burger nb" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>
+        <motion.span animate={open ? { rotate: 45, y: 3.5 } : { rotate: 0, y: 0 }} />
+        <motion.span animate={open ? { rotate: -45, y: -3.5 } : { rotate: 0, y: 0 }} />
+      </button>
+      <AnimatePresence>
+        {open && (
+          <motion.div className="nf-nb-menu" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.12 }}>
+            {items.map((it, i) => (
+              <motion.button key={it} initial={{ opacity: 0, scale: 0.7, rotate: i % 2 ? 3 : -3 }} animate={{ opacity: 1, scale: 1, rotate: i % 2 ? 1.2 : -1.2 }} exit={{ opacity: 0, scale: 0.8 }} transition={{ ...SPRING_BOUNCE, delay: 0.04 + i * 0.05 }}
+                aria-current={i === active ? "page" : undefined}
+                onClick={() => { setActive(i); setOpen(false); }}>{it}</motion.button>
+            ))}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }
@@ -214,10 +314,11 @@ export function NavbarNeubrutal() {
 export function NavbarAurora() {
   const items = ["Overview", "Models", "Playground", "Research"];
   const [active, setActive] = useState(2);
+  const [open, setOpen] = useState(false);
   return (
     <div className="nf-aurora">
       <header className="inner">
-        <a className="brand" href="#"><span className="glow" />Nebula AI</a>
+        <a className="brand" href="#" onClick={(e) => e.preventDefault()}><span className="glow" />Nebula AI</a>
         <nav aria-label="Primary">
           {items.map((it, i) => (
             <button key={it} className="lnk" aria-current={i === active ? "page" : undefined}
@@ -227,6 +328,22 @@ export function NavbarAurora() {
         <motion.button className="cta" whileHover={{ y: -1 }} whileTap={{ scale: 0.94 }} transition={SPRING}>
           Try the beta
         </motion.button>
+        <button className="nf-burger au" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>
+          <motion.span animate={open ? { rotate: 45, y: 3.5 } : { rotate: 0, y: 0 }} />
+          <motion.span animate={open ? { rotate: -45, y: -3.5 } : { rotate: 0, y: 0 }} />
+        </button>
+        <AnimatePresence>
+          {open && (
+            <motion.div className="nf-au-menu" initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={SPRING_SOFT}>
+              {items.map((it, i) => (
+                <motion.button key={it} initial={{ opacity: 0, filter: "blur(8px)" }} animate={{ opacity: 1, filter: "blur(0px)" }} exit={{ opacity: 0, filter: "blur(8px)" }} transition={{ duration: 0.25, delay: 0.05 + i * 0.06 }}
+                  aria-current={i === active ? "page" : undefined}
+                  onClick={() => { setActive(i); setOpen(false); }}>{it}<span className="pip" /></motion.button>
+              ))}
+              <motion.button className="cta" initial={{ opacity: 0, filter: "blur(8px)" }} animate={{ opacity: 1, filter: "blur(0px)" }} transition={{ duration: 0.25, delay: 0.05 + items.length * 0.06 }} onClick={() => setOpen(false)}>Try the beta</motion.button>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </header>
     </div>
   );
@@ -238,7 +355,9 @@ export function NavbarAurora() {
 export function NavbarCenterOrb() {
   const L = ["Journal", "Collections"];
   const R = ["Atelier", "Contact"];
+  const ALL = [...L, ...R];
   const [active, setActive] = useState("Journal");
+  const [open, setOpen] = useState(false);
   const Btn = ({ n }: { n: string }) => (
     <button className="lnk" aria-current={active === n ? "page" : undefined} onClick={() => setActive(n)}>{n}</button>
   );
@@ -247,6 +366,25 @@ export function NavbarCenterOrb() {
       <nav className="left" aria-label="Primary left">{L.map((n) => <Btn key={n} n={n} />)}</nav>
       <motion.button className="orb" aria-label="Maison home" whileHover={{ scale: 1.08 }} whileTap={{ scale: 0.92 }} transition={SPRING}>M</motion.button>
       <nav className="right" aria-label="Primary right">{R.map((n) => <Btn key={n} n={n} />)}</nav>
+      <button className="nf-burger co" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>
+        <motion.span animate={open ? { rotate: 45, y: 3.5 } : { rotate: 0, y: 0 }} />
+        <motion.span animate={open ? { rotate: -45, y: -3.5 } : { rotate: 0, y: 0 }} />
+      </button>
+      <AnimatePresence>
+        {open && (
+          <motion.div className="nf-co-menu" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }}>
+            {ALL.map((n, i) => {
+              const mid = (ALL.length - 1) / 2;
+              const delay = 0.05 + Math.abs(i - mid) * 0.06;
+              return (
+                <motion.button key={n} initial={{ opacity: 0, scale: 0.5, y: -18 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.6 }} transition={{ ...SPRING_BOUNCE, delay }}
+                  aria-current={active === n ? "page" : undefined}
+                  onClick={() => { setActive(n); setOpen(false); }}>{n}</motion.button>
+              );
+            })}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }
@@ -269,7 +407,7 @@ export function NavbarScrollGhost() {
           lastY.current = y;
         }}>
         <motion.header className="nf-ghost-nav" animate={{ y: hidden ? -64 : 0 }} transition={SPRING_SOFT}>
-          <a className="brand" href="#">Papertrail</a>
+          <a className="brand" href="#" onClick={(e) => e.preventDefault()}>Papertrail</a>
           <nav aria-label="Primary">
             {items.map((it, i) => (
               <button key={it} className="lnk" aria-current={i === active ? "page" : undefined}
@@ -294,11 +432,12 @@ export function NavbarScrollGhost() {
 export function NavbarSegmentedTabs() {
   const items = ["Overview", "Activity", "Members", "Settings"];
   const [active, setActive] = useState(1);
+  const [open, setOpen] = useState(false);
   const { refs, r } = useThumb(items.length, active);
   return (
     <MotionConfig reducedMotion="user">
       <header className="nf-seg">
-        <a className="brand" href="#">Workspace</a>
+        <a className="brand" href="#" onClick={(e) => e.preventDefault()}>Workspace</a>
         <nav className="seg" aria-label="Section">
           <motion.span className="thumb" animate={{ left: r.left - 3, width: r.width }} transition={SPRING} />
           {items.map((it, i) => (
@@ -307,6 +446,22 @@ export function NavbarSegmentedTabs() {
           ))}
         </nav>
         <button className="bell" aria-label="Notifications, 3 unread"><IBell size={16} /><span className="n">3</span></button>
+        <button className="nf-burger sg" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>
+          <motion.span animate={open ? { rotate: 45, y: 3.5 } : { rotate: 0, y: 0 }} />
+          <motion.span animate={open ? { rotate: -45, y: -3.5 } : { rotate: 0, y: 0 }} />
+        </button>
+        <AnimatePresence>
+          {open && (
+            <motion.div className="nf-sg-menu" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={SPRING_SOFT}>
+              {items.map((it, i) => (
+                <button key={it} aria-current={i === active ? "page" : undefined} onClick={() => { setActive(i); setOpen(false); }}>
+                  {i === active && <motion.span layoutId="nf-sg-mthumb" className="mthumb" transition={SPRING} />}
+                  <span>{it}</span>
+                </button>
+              ))}
+            </motion.div>
+          )}
+        </AnimatePresence>
       </header>
     </MotionConfig>
   );
@@ -326,7 +481,7 @@ export function NavbarCommandBar() {
   }, []);
   return (
     <header className="nf-cmd">
-      <a className="brand" href="#">kit.studio</a>
+      <a className="brand" href="#" onClick={(e) => e.preventDefault()}>kit.studio</a>
       <button className="fake-input" aria-expanded={focus} onClick={() => setFocus(!focus)}>
         <ISearch size={14} />
         <span>{focus ? "Type a command..." : "Search components, docs..."}</span>
@@ -336,6 +491,21 @@ export function NavbarCommandBar() {
       <nav aria-label="Primary">
         {["Docs", "Blocks", "Themes"].map((n) => <button key={n} className="lnk">{n}</button>)}
       </nav>
+      <button className="nf-burger cb" aria-label="Menu" aria-expanded={focus} onClick={() => setFocus(!focus)}>
+        <motion.span animate={focus ? { rotate: 45, y: 3.5 } : { rotate: 0, y: 0 }} />
+        <motion.span animate={focus ? { rotate: -45, y: -3.5 } : { rotate: 0, y: 0 }} />
+      </button>
+      <AnimatePresence>
+        {focus && (
+          <motion.div className="nf-cb-menu" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={SPRING_SOFT}>
+            {[["Docs", "D"], ["Blocks", "B"], ["Themes", "T"]].map(([n, k], i) => (
+              <motion.button key={n} initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ ...SPRING_SOFT, delay: 0.04 + i * 0.05 }} onClick={() => setFocus(false)}>
+                <ISearch size={12} /><span>{n}</span><kbd>{k}</kbd>
+              </motion.button>
+            ))}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }
@@ -353,7 +523,7 @@ export function MegaMenuColumns() {
     <MotionConfig reducedMotion="user">
       <header className="nf-mega">
         <div className="bar">
-          <a className="brand" href="#">foundry</a>
+          <a className="brand" href="#" onClick={(e) => e.preventDefault()}>foundry</a>
           <button className="trig" aria-expanded={open} onClick={() => setOpen(!open)}>
             Platform <span className="chev"><IChev size={13} /></span>
           </button>
@@ -368,7 +538,7 @@ export function MegaMenuColumns() {
                 <div className="col" key={col.h}>
                   <h3>{col.h}</h3>
                   {col.rows.map(([Icon, t, s], ri) => (
-                    <motion.a key={t} href="#" className="row" role="menuitem"
+                    <motion.a key={t} href="#" onClick={(e) => e.preventDefault()} className="row" role="menuitem"
                       initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
                       transition={{ ...SPRING_SOFT, delay: 0.05 + (ci * 3 + ri) * 0.04 }}>
                       <span className="ic"><Icon size={16} /></span>
@@ -377,7 +547,7 @@ export function MegaMenuColumns() {
                   ))}
                 </div>
               ))}
-              <motion.a href="#" className="feat" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
+              <motion.a href="#" onClick={(e) => e.preventDefault()} className="feat" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
                 transition={{ ...SPRING_SOFT, delay: 0.32 }}>
                 <b>What's new in 2.4</b>
                 <small>Edge rendering, a new dock family and 40 fresh blocks.</small>
@@ -394,7 +564,7 @@ export function MegaMenuColumns() {
    12 - MegaMenuCards
    ============================================================ */
 const cardTiles = [
-  [IGrid, "#5b88d6", "Blocks", "Sections and full page shells"],
+  [IGrid, "#5b8ad6", "Blocks", "Sections and full page shells"],
   [IBox, "#0d9488", "Components", "Inputs, cards, tabs and more"],
   [ISpark, "#d97706", "Motion", "Spring presets and transitions"],
   [IFile, "#dc2626", "Templates", "Marketing and app starters"],
@@ -407,7 +577,7 @@ export function MegaMenuCards() {
     <MotionConfig reducedMotion="user">
       <header className="nf-cards">
         <div className="bar">
-          <a className="brand" href="#">stackyard</a>
+          <a className="brand" href="#" onClick={(e) => e.preventDefault()}>stackyard</a>
           <button className="trig" aria-expanded={open} onClick={() => setOpen(!open)}>Library <span className="chev" style={{ display: "inline-grid", transition: "transform .4s", transform: open ? "rotate(180deg)" : "none" }}><IChev size={13} /></span></button>
           <button className="trig">Pricing</button>
           <button className="trig">Changelog</button>
@@ -418,7 +588,7 @@ export function MegaMenuCards() {
               initial={{ opacity: 0, scale: 0.97, y: -6 }} animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.98, y: -4 }} transition={SPRING}>
               {cardTiles.map(([Icon, color, t, s], i) => (
-                <motion.a key={t} href="#" className="tile" role="menuitem"
+                <motion.a key={t} href="#" onClick={(e) => e.preventDefault()} className="tile" role="menuitem"
                   initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }}
                   transition={{ ...SPRING_BOUNCE, delay: 0.05 + i * 0.045 }}>
                   <span className="ic" style={{ background: color }}><Icon size={17} /></span>
@@ -450,7 +620,7 @@ export function MegaMenuTabbed() {
     <MotionConfig reducedMotion="user">
       <header className="nf-mtab">
         <div className="bar">
-          <a className="brand" href="#">hexlab</a>
+          <a className="brand" href="#" onClick={(e) => e.preventDefault()}>hexlab</a>
           <button className="trig" aria-expanded={open} onClick={() => setOpen(!open)}>Explore <span style={{ display: "inline-grid", transition: "transform .4s", transform: open ? "rotate(180deg)" : "none" }}><IChev size={13} /></span></button>
           <button className="trig">Customers</button>
         </div>
@@ -468,7 +638,7 @@ export function MegaMenuTabbed() {
               <div className="body" role="tabpanel">
                 <AnimatePresence mode="popLayout">
                   {mtabData[tabs[tab]].map(([t, s], i) => (
-                    <motion.a key={tabs[tab] + t} href="#" className="cell"
+                    <motion.a key={tabs[tab] + t} href="#" onClick={(e) => e.preventDefault()} className="cell"
                       initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }}
                       transition={{ ...SPRING_SOFT, delay: i * 0.035 }}>
                       <b>{t}</b><small>{s}</small>
@@ -496,7 +666,7 @@ export function MegaMenuMorph() {
   return (
     <MotionConfig reducedMotion="user">
       <header className="nf-morph">
-        <a className="brand" href="#">quiver</a>
+        <a className="brand" href="#" onClick={(e) => e.preventDefault()}>quiver</a>
         {Object.keys(morphMenus).map((k) => (
           <button key={k} className="trig" data-open={open === k}
             onMouseEnter={() => setOpen(k)} onFocus={() => setOpen(k)}>{k}</button>
@@ -510,7 +680,7 @@ export function MegaMenuMorph() {
                 <motion.div className="pad" layout transition={SPRING}
                   style={{ width: open === "Company" ? 250 : 220 }}>
                   {morphMenus[open].map(([Icon, t, s]) => (
-                    <a key={t} href="#" className="mi">
+                    <a key={t} href="#" onClick={(e) => e.preventDefault()} className="mi">
                       <span className="ic"><Icon size={15} /></span>
                       <span>{t}<br /><small>{s}</small></span>
                     </a>
@@ -541,7 +711,7 @@ export function MegaMenuSpotlight() {
     <MotionConfig reducedMotion="user">
       <header className="nf-spot">
         <div className="bar">
-          <a className="brand" href="#">datastack</a>
+          <a className="brand" href="#" onClick={(e) => e.preventDefault()}>datastack</a>
           <button className="trig" aria-expanded={open} onClick={() => setOpen(!open)}>Platform <span style={{ display: "inline-grid", transition: "transform .4s", transform: open ? "rotate(180deg)" : "none" }}><IChev size={13} /></span></button>
           <button className="trig">Pricing</button>
         </div>
@@ -579,8 +749,8 @@ export function MegaMenuSpotlight() {
    16 - DockMagnify (macOS-style distance scaling)
    ============================================================ */
 const dockApps = [
-  [IGrid, "#5b88d6", "Apps"], [ISearch, "#0d9488", "Find"], [IChat, "#d97706", "Chat"],
-  [IMail, "#dc2626", "Mail"], [ICompass, "#0284c7", "Maps"], [IHeart, "#e11d78", "Health"],
+  [IGrid, "#5b8ad6", "Apps"], [ISearch, "#0d9488", "Find"], [IChat, "#d97706", "Chat"],
+  [IMail, "#dc2626", "Mail"], [ICompass, "#0284c7", "Maps"], [IHeart, "#1d68e1", "Health"],
 ] as const;
 function DockIcon({ Icon, color, label, mouseX, on, onPick }:
   { Icon: typeof IBox; color: string; label: string; mouseX: MotionValue<number>; on: boolean; onPick: () => void }) {
@@ -694,7 +864,7 @@ export function MobileSheetNav() {
     <MotionConfig reducedMotion="user">
       <div className="nf-sheet-zone">
         <header className="nf-sheet-top">
-          <a className="brand" href="#">waypoint</a>
+          <a className="brand" href="#" onClick={(e) => e.preventDefault()}>waypoint</a>
           <button className="burger" aria-expanded={open} aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen(!open)}><span className="lines" /></button>
         </header>
@@ -731,7 +901,7 @@ export function MobileOrbReveal() {
   return (
     <div className="nf-orb-zone">
       <header className="nf-orb-top">
-        <a className="brand" href="#">studio/km</a>
+        <a className="brand" href="#" onClick={(e) => e.preventDefault()}>studio/km</a>
         <button className="nf-orb-btn" aria-expanded={open} aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpen(!open)}>
           {open ? <IClose size={17} /> : <IPlus size={17} />}
@@ -788,7 +958,7 @@ export function MobileDrawerBlur() {
     <MotionConfig reducedMotion="user">
       <div className="nf-drawer-zone">
         <header className="nf-drawer-top">
-          <a className="brand" href="#">fieldnotes</a>
+          <a className="brand" href="#" onClick={(e) => e.preventDefault()}>fieldnotes</a>
           <button className="open" onClick={() => setOpen(true)} aria-expanded={open}>Menu</button>
         </header>
         <AnimatePresence>
@@ -838,13 +1008,13 @@ export function BreadcrumbChevron() {
                 <button className="ell" aria-label={`Show ${hidden.length} hidden levels`}
                   onClick={() => setExpanded(true)}>···</button>
                 <span className="peek" role="menu">
-                  {hidden.map((h) => <a key={h} href="#">{h}</a>)}
+                  {hidden.map((h) => <a key={h} href="#" onClick={(e) => e.preventDefault()}>{h}</a>)}
                 </span>
               </span>
             ) : i === visible.length - 1 ? (
               <span className="cur" aria-current="page">{c}</span>
             ) : (
-              <a className="lk" href="#">{c}</a>
+              <a className="lk" href="#" onClick={(e) => e.preventDefault()}>{c}</a>
             )}
           </li>
         ))}
@@ -953,7 +1123,7 @@ export function SearchCommandHeader() {
   return (
     <header className="nf-sc">
       <div className="bar">
-        <a className="brand" href="#">GOAT UI</a>
+        <a className="brand" href="#" onClick={(e) => e.preventDefault()}>GOAT UI</a>
         <div className="field">
           <span className="mag"><ISearch size={14} /></span>
           <input ref={inputRef} type="search" placeholder="Search components..." aria-label="Search components"
@@ -995,7 +1165,7 @@ export function SearchMorphIcon() {
   useEffect(() => { if (on) inputRef.current?.focus(); }, [on]);
   return (
     <header className="nf-sm">
-      <a className="brand" href="#">northwind</a>
+      <a className="brand" href="#" onClick={(e) => e.preventDefault()}>northwind</a>
       <div className="right">
         <nav aria-label="Primary">
           {["Guide", "API", "Blog"].map((n) => <button key={n} className="lnk">{n}</button>)}
@@ -1030,7 +1200,7 @@ export function SearchChipSuggest() {
     <div>
       <header className="nf-sch">
         <div className="bar">
-          <a className="brand" href="#">kitbase</a>
+          <a className="brand" href="#" onClick={(e) => e.preventDefault()}>kitbase</a>
           <div className="field">
             <span className="mag"><ISearch size={14} /></span>
             <input type="search" placeholder="Search the kit..." aria-label="Search the kit"
@@ -1046,7 +1216,7 @@ export function SearchChipSuggest() {
       </header>
       <div className="nf-hits" aria-live="polite">
         {hits.map((h) => (
-          <a key={h.t} href="#" className="nf-hit"><ISearch size={13} />{h.t}<span className="tag">{h.tag}</span></a>
+          <a key={h.t} href="#" onClick={(e) => e.preventDefault()} className="nf-hit"><ISearch size={13} />{h.t}<span className="tag">{h.tag}</span></a>
         ))}
         {hits.length === 0 && <p style={{ padding: 10, fontSize: 13, color: "var(--nf-ink-3)" }}>Nothing in this filter yet.</p>}
       </div>

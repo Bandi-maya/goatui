@@ -24,7 +24,7 @@ export interface ResponsiveTabsProps {
   fullWidth?: boolean;
 }
 
-export default function ResponsiveTabs({
+function ResponsiveTabsBase({
   tabs = [],
   activeTab,
   setActiveTab,
@@ -61,10 +61,10 @@ export default function ResponsiveTabs({
   };
 
   const activeStates: Record<string, string> = {
-    default: "text-[var(--primary)] bg-[var(--card)] shadow-md font-bold",
-    success: "text-[var(--success)] bg-[var(--card)] shadow-md font-bold",
-    warning: "text-[var(--warning)] bg-[var(--card)] shadow-md font-bold",
-    error: "text-[var(--destructive)] bg-[var(--card)] shadow-md font-bold"
+    default: "text-[hsl(var(--primary))] bg-[hsl(var(--card))] shadow-md font-bold",
+    success: "text-[hsl(var(--success))] bg-[hsl(var(--card))] shadow-md font-bold",
+    warning: "text-[hsl(var(--warning))] bg-[hsl(var(--card))] shadow-md font-bold",
+    error: "text-[hsl(var(--destructive))] bg-[hsl(var(--card))] shadow-md font-bold"
   };
 
   const activeTextState = activeStates[state] || activeStates.default;
@@ -87,13 +87,13 @@ export default function ResponsiveTabs({
           disabled={disabled || loading || readonly}
           onClick={() => !readonly && setIsOpen(!isOpen)}
           className={clsx(
-            "flex justify-between items-center w-full rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-[var(--ring)]/20",
+            "flex justify-between items-center w-full rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] text-[hsl(var(--foreground))] font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-[hsl(var(--ring))]/20",
             sizes[size] || sizes.default
           )}
         >
           <span className="font-bold flex items-center gap-2">
             {loading && (
-              <svg className="h-4 w-4 animate-spin text-[var(--muted-foreground)]" viewBox="0 0 24 24" fill="none">
+              <svg className="h-4 w-4 animate-spin text-[hsl(var(--muted-foreground))]" viewBox="0 0 24 24" fill="none">
                 <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3" className="opacity-25" />
                 <path d="M22 12A10 10 0 0 0 12 2" stroke="currentColor" strokeWidth="3" strokeLinecap="round" className="opacity-75" />
               </svg>
@@ -101,7 +101,7 @@ export default function ResponsiveTabs({
             {activeTabObj?.label}
           </span>
           <svg
-            className={clsx("w-4 h-4 text-[var(--muted-foreground)] transition-transform duration-200", isOpen && "transform rotate-180")}
+            className={clsx("w-4 h-4 text-[hsl(var(--muted-foreground))] transition-transform duration-200", isOpen && "transform rotate-180")}
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -111,7 +111,7 @@ export default function ResponsiveTabs({
           </svg>
         </button>
         {isOpen && (
-          <div className="absolute left-0 right-0 mt-2 z-50 bg-[var(--card)] border border-[var(--border)] rounded-xl shadow-lg py-1.5 animate-in fade-in-50 slide-in-from-top-1 duration-100">
+          <div className="absolute left-0 right-0 mt-2 z-50 bg-[hsl(var(--card))] border border-[hsl(var(--border))] rounded-xl shadow-lg py-1.5 animate-in fade-in-50 slide-in-from-top-1 duration-100">
             {tabs.map(tab => (
               <button
                 key={tab.id}
@@ -125,8 +125,8 @@ export default function ResponsiveTabs({
                 className={clsx(
                   "w-full text-left px-4 py-3 min-h-[44px] text-xs font-semibold uppercase tracking-wider transition-colors",
                   activeTab === tab.id
-                    ? 'bg-[var(--secondary)] text-[var(--primary)] font-bold'
-                    : 'text-[var(--muted-foreground)] hover:bg-[var(--secondary)] hover:text-[var(--foreground)]'
+                    ? 'bg-[hsl(var(--secondary))] text-[hsl(var(--primary))] font-bold'
+                    : 'text-[hsl(var(--muted-foreground))] hover:bg-[hsl(var(--secondary))] hover:text-[hsl(var(--foreground))]'
                 )}
               >
                 {tab.label}
@@ -137,7 +137,7 @@ export default function ResponsiveTabs({
       </div>
 
       {/* Desktop/Tablet view: Tab Row */}
-      <div className="hidden md:flex bg-[var(--secondary)] p-1.5 rounded-2xl gap-1.5 w-full flex-wrap sm:flex-nowrap">
+      <div className="hidden md:flex bg-[hsl(var(--secondary))] p-1.5 rounded-2xl gap-1.5 w-full flex-wrap sm:flex-nowrap">
         {tabs.map(tab => (
           <button
             key={tab.id}
@@ -153,7 +153,7 @@ export default function ResponsiveTabs({
               sizes[size] || sizes.default,
               activeTab === tab.id
                 ? activeTextState
-                : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card)]/50'
+                : 'text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] hover:bg-[hsl(var(--card))]/50'
             )}
           >
             {tab.label}
@@ -162,4 +162,17 @@ export default function ResponsiveTabs({
       </div>
     </div>
   );
+}
+
+const DEMO_RT_TABS = [
+  { id: "overview", label: "Overview" },
+  { id: "analytics", label: "Analytics" },
+  { id: "reports", label: "Reports" },
+  { id: "billing", label: "Billing" },
+]
+
+export default function ResponsiveTabs(props: Partial<ResponsiveTabsProps>) {
+  const [active, setActive] = useState("overview")
+  if (props.tabs && props.tabs.length && props.setActiveTab) return <ResponsiveTabsBase {...(props as ResponsiveTabsProps)} />
+  return <ResponsiveTabsBase fullWidth tabs={DEMO_RT_TABS} activeTab={active} setActiveTab={setActive} />
 }

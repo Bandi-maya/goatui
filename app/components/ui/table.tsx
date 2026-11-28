@@ -33,7 +33,7 @@ const Table = React.forwardRef<HTMLTableElement, TableProps>((
   },
   ref
 ) => (
-  <div className="relative w-full overflow-auto rounded-xl border border-[var(--border)] bg-transparent">
+  <div className="relative w-full overflow-auto rounded-xl border border-[hsl(var(--border))] bg-transparent">
     <table
       ref={ref}
       className={clsx("w-full caption-bottom text-sm", className)}
@@ -93,7 +93,7 @@ const TableRow = React.forwardRef<HTMLTableRowElement, TableRowProps>((
   <tr
     ref={ref}
     className={clsx(
-      "border-b border-[var(--border)] transition-colors hover:bg-slate-50/50 dark:hover:bg-slate-900/30 data-[state=selected]:bg-slate-100 dark:data-[state=selected]:bg-slate-800/50",
+      "border-b border-[hsl(var(--border))] transition-colors hover:bg-slate-50/50 dark:hover:bg-slate-900/30 data-[state=selected]:bg-slate-100 dark:data-[state=selected]:bg-slate-800/50",
       className
     )}
     {...props}
@@ -156,5 +156,39 @@ export {
   TableCell,
   TableCaption,
 }
-export default Table
 
+function TableDemo(props: any) {
+  if (props.children) return <Table {...props} />
+  const rows = [
+    { id: "INV-001", name: "Aarav Mehta", status: "Paid", amount: "$250.00" },
+    { id: "INV-002", name: "Isha Rao", status: "Pending", amount: "$150.00" },
+    { id: "INV-003", name: "Kabir Nair", status: "Paid", amount: "$350.00" },
+    { id: "INV-004", name: "Meera Shah", status: "Overdue", amount: "$450.00" },
+  ]
+  return (
+    <div className="w-full overflow-x-auto">
+      <Table>
+        <TableCaption>Recent invoices</TableCaption>
+        <TableHeader>
+          <TableRow>
+            <TableHead>Invoice</TableHead>
+            <TableHead>Customer</TableHead>
+            <TableHead>Status</TableHead>
+            <TableHead>Amount</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {rows.map((r) => (
+            <TableRow key={r.id}>
+              <TableCell>{r.id}</TableCell>
+              <TableCell>{r.name}</TableCell>
+              <TableCell>{r.status}</TableCell>
+              <TableCell>{r.amount}</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </div>
+  )
+}
+export default TableDemo

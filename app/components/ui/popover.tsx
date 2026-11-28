@@ -251,7 +251,7 @@ const PopoverContent = React.forwardRef<HTMLDivElement, PopoverContentProps>((
           <button
             type="button"
             onClick={() => context.setOpen(false)}
-            className="absolute right-3 top-3 p-1 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--secondary)] transition-all active:scale-90 outline-none"
+            className="absolute right-3 top-3 p-1 rounded-lg text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] hover:bg-[hsl(var(--secondary))] transition-all active:scale-90 outline-none"
             aria-label="Close popover"
           >
             <svg className="h-3.5 w-3.5 stroke-[2.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor">

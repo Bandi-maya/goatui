@@ -1,0 +1,419 @@
+"use client";
+
+import React, { useEffect, useRef } from "react";
+
+/* GOAT UI liquid glass runtime (own code, TypeScript port of the glass4 engine).
+   Rim-slope liquid glass for canvas 2D: a signed-distance shape gets real
+   refraction of the backdrop (strong bend at the rim, clear center), chromatic
+   RGB split, frost, tint, meniscus, fresnel, dual speculars, directional rim
+   light, and a drop shadow. One shape per call; call per element per frame.
+
+   RECIPES are the approved Drive material parameter sets (cap, capPair,
+   capSel, strip), copied UNMODIFIED - same keys, same values, same merge
+   order as the reference. Do not tune them per component. */
+
+export type SDF = (px: number, py: number) => number;
+export type GlassShape = Record<string, any> & { sdf: SDF; x0: number; y0: number; x1: number; y1: number };
+
+export function sdfRR(cx: number, cy: number, hw: number, hh: number, r: number): SDF {
+  return function (px: number, py: number) {
+    const dx = Math.max(Math.abs(px - cx) - (hw - r), 0), dy = Math.max(Math.abs(py - cy) - (hh - r), 0);
+    return Math.hypot(dx, dy) - r;
+  };
+}
+
+export function sdfCirc(cx: number, cy: number, r: number): SDF {
+  return function (px: number, py: number) {
+    return Math.hypot(px - cx, py - cy) - r;
+  };
+}
+
+// exact rounded-rect distance (negative depth inside); sdfRR above keeps the flat interior used by older items
+export function sdfRRx(cx: number, cy: number, hw: number, hh: number, r: number): SDF {
+  return function (px: number, py: number) {
+    const qx = Math.abs(px - cx) - (hw - r), qy = Math.abs(py - cy) - (hh - r);
+    return Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - r;
+  };
+}
+
+export function glass4(s: CanvasRenderingContext2D, sc: HTMLCanvasElement, W: number, H: number, shape: GlassShape) {
+  const { sdf, x0, y0, x1, y1, et = 6, rimPow = 2.1, refrRim = 34, refrBase = 6, kR = 1.12, kB = 0.88,
+    tint = [20, 20, 24], tintMix = 0.35, frost = 8, frostMix = 0.6,
+    fresPow = 2.6, fresK = 0.42, n3K = 1.35,
+    sp1L = [-0.45, -0.75, 0.55], sp1Pow = 42, sp1K = 0.95, sp2L = [0.55, 0.68, 0.48], sp2Pow = 28, sp2K = 0.65,
+    rimT = 66, rimB = 41, rimR = 9, rimL = -31, rimW = 1.1, brGlow = 0, brGX = 0, brGY = 0, brGR = 10,
+    menK = -8, menD0 = 1.2, menD1 = 4.5, glossK = 0,
+    shadowK = 0, shadowDX = 0, shadowDY = 0, shadowBlur = 10,
+    nearest = false, menMode = 0 } = shape; // nearest: point-sample the backdrop; menMode: 0 symmetric, 1 top-weighted, 2 bottom-weighted band
+
+  function blurred(img: HTMLCanvasElement, down: number) {
+    const b = document.createElement("canvas"); b.width = Math.max(2, Math.round(W / down)); b.height = Math.max(2, Math.round(H / down));
+    const bc = b.getContext("2d")!; bc.drawImage(img, 0, 0, b.width, b.height);
+    const o = document.createElement("canvas"); o.width = W; o.height = H;
+    const oc = o.getContext("2d")!; oc.imageSmoothingEnabled = true; oc.drawImage(b, 0, 0, W, H);
+    return oc.getImageData(0, 0, W, H);
+  }
+
+  // drop shadow pass (under the shape)
+  const sharp = s.getImageData(0, 0, W, H), blur = blurred(sc, frost);
+  const out = s.getImageData(0, 0, W, H);
+  const S = sharp.data, B = blur.data, O = out.data;
+  if (shadowK > 0) {
+    for (let py = Math.floor(Math.max(0, y0 - 30)); py <= Math.min(H - 1, Math.ceil(y1 + 30)); py++) for (let px = Math.floor(Math.max(0, x0 - 30)); px <= Math.min(W - 1, Math.ceil(x1 + 30)); px++) {
+      const d = sdf(px - shadowDX, py - shadowDY);
+      if (d >= shadowBlur) continue;
+      const m = Math.max(0, 1 - Math.max(0, d) / shadowBlur) * shadowK * (d < 0 ? 0.4 : 1);
+      const idx = (py * W + px) * 4;
+      O[idx] = S[idx] * (1 - m); O[idx + 1] = S[idx + 1] * (1 - m); O[idx + 2] = S[idx + 2] * (1 - m);
+    }
+    s.putImageData(out, 0, 0);
+    const sh2 = s.getImageData(0, 0, W, H); S.set(sh2.data);
+    const bl2 = blurred(sc, frost); B.set(bl2.data);
+  }
+  const L1 = Math.hypot(...sp1L), l1 = [sp1L[0] / L1, sp1L[1] / L1, sp1L[2] / L1];
+  const L2 = Math.hypot(...sp2L), l2 = [sp2L[0] / L2, sp2L[1] / L2, sp2L[2] / L2];
+  const sam = nearest ? (data: Uint8ClampedArray, sx: number, sy: number, ch: number) => {
+    const ix = Math.min(W - 1, Math.max(0, Math.round(sx))), iy = Math.min(H - 1, Math.max(0, Math.round(sy)));
+    return data[(iy * W + ix) * 4 + ch];
+  } : (data: Uint8ClampedArray, sx: number, sy: number, ch: number) => {
+    const x0 = Math.max(0, Math.min(W - 2, Math.floor(sx))), y0 = Math.max(0, Math.min(H - 2, Math.floor(sy)));
+    const fx = Math.min(1, Math.max(0, sx - x0)), fy = Math.min(1, Math.max(0, sy - y0));
+    const i00 = (y0 * W + x0) * 4 + ch, i10 = i00 + 4, i01 = i00 + W * 4, i11 = i01 + 4;
+    return (data[i00] * (1 - fx) + data[i10] * fx) * (1 - fy) + (data[i01] * (1 - fx) + data[i11] * fx) * fy;
+  };
+  for (let py = Math.floor(Math.max(0, y0)); py <= Math.min(H - 1, Math.ceil(y1)); py++) for (let px = Math.floor(Math.max(0, x0)); px <= Math.min(W - 1, Math.ceil(x1)); px++) {
+    const d = sdf(px + 0.5, py + 0.5);
+    if (d >= 2.2) continue;
+    const idx = (py * W + px) * 4;
+    const depth = Math.max(0, -d);
+    const gx = (sdf(px + 1.5, py + 0.5) - sdf(px - 1.5, py + 0.5)) * 0.5;
+    const gy = (sdf(px + 0.5, py + 1.5) - sdf(px + 0.5, py - 1.5)) * 0.5;
+    const gl = Math.hypot(gx, gy) || 1;
+    const nx = gx / gl, ny = gy / gl;
+    // rim-slope method: edgeFactor/rimSlope drive bend + highlights
+    const edgeFactor = Math.min(1, Math.max(0, depth / et));
+    const rimSlope = Math.pow(1 - edgeFactor, rimPow);
+    const n2x = nx * rimSlope, n2y = ny * rimSlope;
+    const baseRefract = refrRim * rimSlope + refrBase * (1 - edgeFactor);
+    const sr = sam(S, px - n2x * baseRefract * kR, py - n2y * baseRefract * kR, 0);
+    const sg = sam(S, px - n2x * baseRefract, py - n2y * baseRefract, 1);
+    const sb2 = sam(S, px - n2x * baseRefract * kB, py - n2y * baseRefract * kB, 2);
+    const fr = sam(B, px - n2x * baseRefract, py - n2y * baseRefract, 0), fg = sam(B, px - n2x * baseRefract, py - n2y * baseRefract, 1), fb = sam(B, px - n2x * baseRefract, py - n2y * baseRefract, 2);
+    const fm = frostMix * Math.min(1, Math.max(0, (depth - 2) / 6));
+    let rr_ = sr * (1 - fm) + fr * fm, gg = sg * (1 - fm) + fg * fm, bb = sb2 * (1 - fm) + fb * fm;
+    // slight tint
+    rr_ = rr_ * (1 - tintMix) + tint[0] * tintMix; gg = gg * (1 - tintMix) + tint[1] * tintMix; bb = bb * (1 - tintMix) + tint[2] * tintMix;
+    // meniscus inner band (signed; strongest at top, shallow on sides/bottom)
+    const men = Math.exp(-Math.pow((depth - (menD0 + menD1) / 2) / ((menD1 - menD0) / 2), 2)) * (menMode === 1 ? 0.45 + 0.55 * Math.max(0, ny) : menMode === 2 ? 0.35 + 0.65 * Math.max(0, -ny) : 0.35 + 0.65 * Math.abs(ny));
+    rr_ += menK * men; gg += menK * men; bb += menK * men;
+    // 3D normal for shading
+    const n3x = n2x * n3K, n3y = n2y * n3K;
+    const n3z = Math.sqrt(Math.max(0.02, 1 - n3x * n3x - n3y * n3y));
+    const nl = Math.hypot(n3x, n3y, n3z);
+    const Nx = n3x / nl, Ny = n3y / nl, Nz = n3z / nl;
+    // fresnel
+    const fres = Math.pow(1 - Nz, fresPow) * fresK;
+    rr_ += 255 * fres; gg += 255 * fres; bb += 255 * fres;
+    // dual speculars (half-vector)
+    const h1x = l1[0], h1y = l1[1], h1z = l1[2] + 1, h1l = Math.hypot(h1x, h1y, h1z);
+    const d1 = (Nx * h1x + Ny * h1y + Nz * h1z) / h1l;
+    const s1 = Math.pow(Math.max(0, d1), sp1Pow) * sp1K * (0.15 + 0.85 * Math.abs(nx));
+    const h2x = l2[0], h2y = l2[1], h2z = l2[2] + 1, h2l = Math.hypot(h2x, h2y, h2z);
+    const d2 = (Nx * h2x + Ny * h2y + Nz * h2z) / h2l;
+    const s2 = Math.pow(Math.max(0, d2), sp2Pow) * sp2K * (0.15 + 0.85 * Math.abs(nx));
+    rr_ += 255 * (s1 + s2); gg += 255 * (s1 + s2); bb += 255 * (s1 + s2);
+    // directional outer rim line
+    const rimDir = rimT * (1 - Math.min(1, Math.abs(nx) * 1.4)) * Math.max(0, -ny) + rimB * Math.max(0, ny) + rimL * Math.max(0, -nx) + rimR * Math.max(0, nx);
+    const brg = brGlow > 0 ? brGlow * 255 * Math.exp(-(Math.pow(px - brGX, 2) + Math.pow(py - brGY, 2)) / (brGR * brGR)) : 0;
+    const rimBand = Math.exp(-Math.pow((d + 0.5) / rimW, 2)) * (d < 0.4 ? 1 : 0);
+    // top gloss sweep
+    if (glossK > 0) { const gl2 = glossK * Math.max(0, -ny) * Math.exp(-Math.max(0, depth - 2) / et); rr_ += 255 * gl2 * 0.2; gg += 255 * gl2 * 0.2; bb += 255 * gl2 * 0.2; }
+    const cov = Math.min(1, Math.max(0, (0.2 - d) / 1.2));
+    rr_ = S[idx] * (1 - cov) + rr_ * cov + rimDir * rimBand + brg;
+    gg = S[idx + 1] * (1 - cov) + gg * cov + rimDir * rimBand + brg;
+    bb = S[idx + 2] * (1 - cov) + bb * cov + rimDir * rimBand + brg;
+    O[idx] = Math.min(255, Math.max(0, rr_)); O[idx + 1] = Math.min(255, Math.max(0, gg)); O[idx + 2] = Math.min(255, Math.max(0, bb));
+  }
+  s.putImageData(out, 0, 0);
+}
+
+/* Approved Drive material recipes, UNMODIFIED (same keys, values and merge
+   order as the reference implementation). */
+const cap = {
+  tint: [196, 200, 208], tintMix: 0.08, frost: 2, frostMix: 0.22, et: 12, rimPow: 2.1, refrRim: 40, refrBase: 6,
+  fresPow: 2.6, fresK: 0.10, sp1K: 0.9, sp2K: 0.5,
+  rimT: 110, rimB: 42, rimL: 40, rimR: 50, rimW: 1.0, menK: -6, menD0: 2, menD1: 6,
+  shadowK: 0.10, shadowDX: -4, shadowDY: 6, shadowBlur: 9,
+};
+const capPair = Object.assign({}, cap, { tint: [216, 218, 224], tintMix: 0.48, frost: 3, frostMix: 0.7, sp1K: 0.5, rimB: 20 });
+const capSel = Object.assign({}, cap, { tint: [150, 155, 165], tintMix: 0.28, frostMix: 0.12, rimT: 150, rimB: 56, rimW: 1.4 });
+// strip: the reference merges these over cap with cap LAST, so cap wins on
+// every shared key; kept in the same order so the result is identical.
+const strip = Object.assign({ rimT: 12, rimL: 8, rimR: 10, rimB: 38, rimW: 0.9, sp1K: 0.25, sp2K: 0.2, fresK: 0.02, menK: -16, menD0: 1, menD1: 3.5, tint: [128, 132, 140], tintMix: 0.10 }, cap);
+
+export const RECIPES = { cap, capPair, capSel, strip };
+
+/* Theme-aware synthetic backdrop. Colours come only from site theme
+   variables; the scene gives the glass something to refract. */
+function token(name: string, fallback: string): string {
+  const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  return v ? `hsl(${v})` : fallback;
+}
+
+export function paintBackdrop(s: CanvasRenderingContext2D, W: number, H: number, dark: boolean) {
+  // Professional display backdrop: calm theme wash with soft, saturated
+  // bokeh so the glass still visibly refracts and rims (Bandi 2026-11-28:
+  // plain/refined backdrop, no loud shapes, keep the reference material).
+  const bg = token("--background", dark ? "hsl(222 30% 6%)" : "hsl(40 33% 93%)");
+  const primary = token("--primary", dark ? "hsl(213 80% 60%)" : "hsl(213 80% 45%)");
+  const accent = token("--accent", dark ? "hsl(172 50% 40%)" : "hsl(172 55% 55%)");
+  const secondary = token("--secondary", dark ? "hsl(30 60% 45%)" : "hsl(30 70% 60%)");
+  const g = s.createLinearGradient(0, 0, 0, H);
+  if (dark) { g.addColorStop(0, "#0b0e15"); g.addColorStop(1, "#05070c"); }
+  else { g.addColorStop(0, "#f4f0e8"); g.addColorStop(1, "#e7e1d4"); }
+  g.addColorStop(0, bg); // theme wash dominates; keep the token-derived base
+  s.fillStyle = g; s.fillRect(0, 0, W, H);
+  // deterministic bokeh blobs from theme hues so refraction shows
+  let seed = 11; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  const cols = [primary, accent, secondary, accent, primary];
+  for (let i = 0; i < 7; i++) {
+    const cx = rnd() * W, cy = rnd() * H, r = (0.14 + rnd() * 0.24) * Math.max(W, H) * 0.5;
+    const rg = s.createRadialGradient(cx, cy, 0, cx, cy, r);
+    rg.addColorStop(0, cols[i % cols.length]);
+    rg.addColorStop(1, "rgba(0,0,0,0)");
+    s.globalAlpha = dark ? 0.6 : 0.7;
+    s.fillStyle = rg; s.fillRect(cx - r, cy - r, r * 2, r * 2);
+  }
+  s.globalAlpha = 1;
+  // diagonal sheen band
+  const sh = s.createLinearGradient(0, 0, W, H);
+  sh.addColorStop(0.32, "rgba(255,255,255,0)");
+  sh.addColorStop(0.5, dark ? "rgba(120,160,200,0.10)" : "rgba(255,255,255,0.35)");
+  sh.addColorStop(0.68, "rgba(255,255,255,0)");
+  s.fillStyle = sh; s.fillRect(0, 0, W, H);
+}
+
+export const GLASS_STAGE_REPAINT = "glass-stage-repaint";
+
+export type SpringRect = { left: number; top: number; width: number; height: number; id?: string };
+
+/* Shared-layout spring for selection lenses (Bandi: continuous motion while
+   moving - no jump, no stop). Each lens is a damped spring per field, so
+   retargeting mid-flight carries velocity and the indicator never halts.
+   Lenses match by id (positionally without ids); added lenses grow from
+   their own centre, removed lenses shrink into their centre then drop. The
+   first non-empty population is instant (no grow-in on mount). Frames
+   repaint the stage through the GLASS_STAGE_REPAINT window event instead of
+   React state, so animation never re-renders the tree or re-creates stage
+   observers. Returns a STABLE live reference, mutated each frame - read it
+   inside draw, never during render. */
+type Lens = {
+  id?: string;
+  l: number; t: number; w: number; h: number;
+  vl: number; vt: number; vw: number; vh: number;
+  dying: boolean;
+  target: SpringRect;
+};
+
+const SPR_K = 200, SPR_C = 27, SPR_EPS = 0.4;
+
+function lensFrom(r: SpringRect, zero: boolean): Lens {
+  return {
+    id: r.id,
+    l: zero ? r.left + r.width / 2 : r.left,
+    t: zero ? r.top + r.height / 2 : r.top,
+    w: zero ? 0 : r.width,
+    h: zero ? 0 : r.height,
+    vl: 0, vt: 0, vw: 0, vh: 0,
+    dying: false,
+    target: r,
+  };
+}
+
+function useSpringCore(targets: SpringRect[], publish: (lenses: Lens[]) => void): void {
+  const lenses = useRef<Lens[]>([]);
+  const raf = useRef(0);
+  const last = useRef(0);
+  const populated = useRef(false);
+  const targetsRef = useRef(targets);
+  targetsRef.current = targets;
+  const publishRef = useRef(publish);
+  publishRef.current = publish;
+
+  const repaint = () => {
+    publishRef.current(lenses.current);
+    window.dispatchEvent(new Event(GLASS_STAGE_REPAINT));
+  };
+
+  const tick = (now: number) => {
+    const dt = Math.min(0.05, Math.max(0.001, (now - last.current) / 1000));
+    last.current = now;
+    let alive = false;
+    const keep: Lens[] = [];
+    for (const ln of lenses.current) {
+      const tg = ln.target;
+      const step = (v: number, vel: number, tv: number): [number, number] => {
+        const a = SPR_K * (tv - v) - SPR_C * vel;
+        vel += a * dt;
+        v += vel * dt;
+        return [v, vel];
+      };
+      [ln.l, ln.vl] = step(ln.l, ln.vl, tg.left);
+      [ln.t, ln.vt] = step(ln.t, ln.vt, tg.top);
+      [ln.w, ln.vw] = step(ln.w, ln.vw, ln.dying ? 0 : tg.width);
+      [ln.h, ln.vh] = step(ln.h, ln.vh, ln.dying ? 0 : tg.height);
+      if (ln.dying) {
+        if (Math.abs(ln.w) < 0.8 && Math.abs(ln.h) < 0.8 && Math.abs(ln.vw) < 3 && Math.abs(ln.vh) < 3) continue;
+        alive = true;
+        keep.push(ln);
+        continue;
+      }
+      const dist = Math.abs(tg.left - ln.l) + Math.abs(tg.top - ln.t) + Math.abs(tg.width - ln.w) + Math.abs(tg.height - ln.h);
+      const speed = Math.abs(ln.vl) + Math.abs(ln.vt) + Math.abs(ln.vw) + Math.abs(ln.vh);
+      if (dist > SPR_EPS || speed > SPR_EPS) {
+        alive = true;
+      } else {
+        ln.l = tg.left; ln.t = tg.top; ln.w = tg.width; ln.h = tg.height;
+        ln.vl = ln.vt = ln.vw = ln.vh = 0;
+      }
+      keep.push(ln);
+    }
+    lenses.current = keep;
+    repaint();
+    if (alive) raf.current = requestAnimationFrame(tick);
+    else raf.current = 0;
+  };
+
+  const key = JSON.stringify(targets);
+  useEffect(() => {
+    const ts = targetsRef.current.filter((t) => t.width > 0 && t.height > 0);
+    if (!populated.current) {
+      if (ts.length > 0) {
+        populated.current = true;
+        lenses.current = ts.map((t) => lensFrom(t, false));
+        repaint();
+      }
+      return;
+    }
+    const used = new Set<Lens>();
+    ts.forEach((t, i) => {
+      let ln: Lens | undefined;
+      if (t.id != null) {
+        ln = lenses.current.find((l) => !used.has(l) && l.id === t.id);
+      } else {
+        const free = lenses.current.filter((l) => !used.has(l) && !l.dying);
+        ln = free[i] ?? lenses.current.filter((l) => !used.has(l))[0];
+      }
+      if (ln) {
+        used.add(ln);
+        ln.dying = false;
+        ln.id = t.id;
+        ln.target = t;
+      } else {
+        const nl = lensFrom(t, true);
+        lenses.current.push(nl);
+        used.add(nl);
+      }
+    });
+    for (const ln of lenses.current) {
+      if (!used.has(ln) && !ln.dying) {
+        ln.dying = true;
+        ln.target = { left: ln.l + ln.w / 2, top: ln.t + ln.h / 2, width: 0, height: 0, id: ln.id };
+      }
+    }
+    repaint();
+    if (!raf.current && lenses.current.length > 0) {
+      last.current = performance.now();
+      raf.current = requestAnimationFrame(tick);
+    }
+  }, [key]);
+}
+
+/* Live array of selection lenses; read inside draw (for..of safe). */
+export function useSpringRects(targets: SpringRect[]): SpringRect[] {
+  const out = useRef<SpringRect[]>([]);
+  useSpringCore(targets, (lenses) => {
+    const arr = out.current;
+    arr.length = lenses.length;
+    for (let i = 0; i < lenses.length; i++) {
+      const ln = lenses[i];
+      const o = arr[i] ?? (arr[i] = { left: 0, top: 0, width: 0, height: 0 });
+      o.left = ln.l; o.top = ln.t; o.width = Math.max(0, ln.w); o.height = Math.max(0, ln.h); o.id = ln.id;
+    }
+  });
+  return out.current;
+}
+
+/* Live single selection lens (width/height 0 while absent); read inside draw. */
+export function useSpringRect(target: SpringRect): SpringRect {
+  const out = useRef<SpringRect>({ left: 0, top: 0, width: 0, height: 0 });
+  useSpringCore([target], (lenses) => {
+    const o = out.current;
+    const ln = lenses.find((l) => !l.dying) ?? lenses[0];
+    if (ln) {
+      o.left = ln.l; o.top = ln.t; o.width = Math.max(0, ln.w); o.height = Math.max(0, ln.h); o.id = ln.id;
+    } else {
+      o.left = 0; o.top = 0; o.width = 0; o.height = 0; o.id = undefined;
+    }
+  });
+  return out.current;
+}
+
+export interface StageCtx {
+  s: CanvasRenderingContext2D;
+  W: number;
+  H: number;
+  dark: boolean;
+  glass4: (shape: GlassShape) => void;
+  sdfRR: typeof sdfRR;
+  sdfCirc: typeof sdfCirc;
+}
+
+/* Canvas glass surface: paints a theme backdrop, then the caller's glass
+   shapes, behind an HTML overlay (children). Re-renders on resize and on
+   theme class changes. */
+export function GlassStage({ height = 120, draw, className, style, children, ariaLabel }: {
+  height?: number;
+  draw: (ctx: StageCtx) => void;
+  className?: string;
+  style?: React.CSSProperties;
+  children?: React.ReactNode;
+  ariaLabel?: string;
+}) {
+  const boxRef = useRef<HTMLDivElement>(null);
+  const cvRef = useRef<HTMLCanvasElement>(null);
+  const drawRef = useRef(draw);
+  drawRef.current = draw;
+  useEffect(() => {
+    const box = boxRef.current, cv = cvRef.current;
+    if (!box || !cv) return;
+    const render = () => {
+      const W = Math.max(2, box.clientWidth), H = Math.max(2, box.clientHeight);
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      const ctx = cv.getContext("2d");
+      if (!ctx) return;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const sc = document.createElement("canvas"); sc.width = W; sc.height = H;
+      const s = sc.getContext("2d");
+      if (!s) return;
+      const dark = document.documentElement.classList.contains("dark");
+      paintBackdrop(s, W, H, dark);
+      drawRef.current({ s, W, H, dark, glass4: (shape: GlassShape) => glass4(s, sc, W, H, shape), sdfRR, sdfCirc });
+      ctx.clearRect(0, 0, W, H);
+      ctx.drawImage(sc, 0, 0);
+    };
+    render();
+    const ro = new ResizeObserver(render); ro.observe(box);
+    const mo = new MutationObserver(render); mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    const onRepaint = () => render();
+    window.addEventListener(GLASS_STAGE_REPAINT, onRepaint);
+    return () => { ro.disconnect(); mo.disconnect(); window.removeEventListener(GLASS_STAGE_REPAINT, onRepaint); };
+  }, []);
+  return (
+    <div ref={boxRef} className={className} data-glass-stage="" style={{ position: "relative", width: "100%", height, overflow: "hidden", borderRadius: 16, ...style }} role={ariaLabel ? "img" : undefined} aria-label={ariaLabel}>
+      <canvas ref={cvRef} style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} />
+      {children}
+    </div>
+  );
+}

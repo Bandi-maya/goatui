@@ -85,7 +85,7 @@ const Modal = ({
             exit={{ scale: 0.95, opacity: 0, y: 15 }}
             transition={{ type: "spring", stiffness: 350, damping: 25 }}
             className={clsx(
-              "relative w-full rounded-2xl border border-[var(--border)] bg-[var(--popover)] p-6 shadow-2xl overflow-hidden flex flex-col gap-4 text-left focus:outline-none",
+              "relative w-full rounded-2xl border border-[hsl(var(--border))] bg-[hsl(var(--popover))] p-6 shadow-2xl overflow-hidden flex flex-col gap-4 text-left focus:outline-none",
               sizeClasses[size] || sizeClasses.md,
               className
             )}
@@ -120,7 +120,7 @@ const Modal = ({
             {(title || description) && (
               <div className="flex flex-col gap-1 pr-6 select-none">
                 {title && (
-                  <h2 id="modal-title" className="text-lg font-semibold tracking-tight text-[var(--foreground)]">
+                  <h2 id="modal-title" className="text-lg font-semibold tracking-tight text-[hsl(var(--foreground))]">
                     {title}
                   </h2>
                 )}

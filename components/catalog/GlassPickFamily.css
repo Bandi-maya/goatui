@@ -1,0 +1,67 @@
+/* GlassPickFamily - canvas glass4 conversion: the engine paints the panels and
+   the capSel selection lenses; the DOM overlay holds the content. Responsive
+   from the start: tighter padding and type under 480px. Theme variables only. */
+.gpk-stage-cal{width:280px;max-width:100%}
+.gpk-cal{position:absolute;inset:5px;padding:14px;box-sizing:border-box}
+.gpk-cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.gpk-cal-head strong{font-weight:600;font-size:13.5px;color:hsl(var(--foreground))}
+.gpk-nav{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;cursor:pointer;margin:0;padding:0;
+  color:hsl(var(--muted-foreground));background:transparent;border:none;
+  transition:background .15s ease-out,color .15s ease-out,transform 100ms ease-out}
+.gpk-nav:hover{background:hsl(var(--muted)/.6);color:hsl(var(--foreground))}
+.gpk-nav:active{transform:scale(.93)}
+.gpk-nav:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:2px}
+.gpk-nav svg{width:13px;height:13px;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.gpk-cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.gpk-dow{text-align:center;font-weight:600;font-size:10px;letter-spacing:.04em;
+  color:hsl(var(--muted-foreground));padding:4px 0}
+.gpk-day{aspect-ratio:1;border-radius:9px;display:grid;place-items:center;cursor:pointer;margin:0;padding:0;
+  font:inherit;font-size:12px;color:hsl(var(--foreground));background:transparent;border:none;
+  transition:color .15s ease-out,transform 100ms ease-out}
+.gpk-day:hover{color:hsl(var(--primary))}
+.gpk-day:active{transform:scale(.92)}
+.gpk-day.on{color:hsl(var(--foreground));font-weight:700}
+.gpk-day:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:-2px}
+
+.gpk-stage-theme{width:320px;max-width:100%}
+.gpk-theme{position:absolute;inset:5px;display:flex;flex-direction:column;gap:14px;padding:16px;box-sizing:border-box}
+.gpk-theme-row{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.gpk-sw{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:11px;cursor:pointer;margin:0;
+  font:inherit;font-weight:500;font-size:12.5px;color:hsl(var(--muted-foreground));
+  background:none;border:0;text-align:left;
+  transition:color .15s ease-out,transform 100ms ease-out}
+.gpk-sw:hover{color:hsl(var(--foreground))}
+.gpk-sw:active{transform:scale(.97)}
+.gpk-sw.on{color:hsl(var(--foreground));font-weight:600}
+.gpk-sw:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:2px}
+.gpk-sw-dot{width:14px;height:14px;border-radius:50%;flex:none;
+  border:1px solid hsl(var(--foreground)/.2)}
+.gpk-mode{display:flex;gap:6px;padding:4px;border-radius:11px;background:hsl(var(--muted)/.5)}
+.gpk-mode-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:7px;margin:0;
+  border-radius:8px;cursor:pointer;font:inherit;font-weight:600;font-size:12px;
+  color:hsl(var(--muted-foreground));background:transparent;border:none;
+  transition:color .15s ease-out}
+.gpk-mode-btn.on{color:hsl(var(--foreground))}
+.gpk-mode-btn:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:2px}
+.gpk-mode-btn svg{width:13px;height:13px;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+.gpk-stage-spark{width:260px;max-width:100%}
+.gpk-spark{position:absolute;inset:5px;padding:16px;box-sizing:border-box}
+.gpk-spark-head{display:flex;align-items:center;justify-content:space-between}
+.gpk-spark-label{font-weight:500;font-size:12px;color:hsl(var(--muted-foreground))}
+.gpk-spark-delta{padding:2px 8px;border-radius:999px;font-weight:700;font-size:10.5px;
+  color:hsl(var(--primary));background:hsl(var(--primary)/.12);border:1px solid hsl(var(--primary)/.25)}
+.gpk-spark-value{display:block;margin:4px 0 10px;font-weight:700;font-size:22px;letter-spacing:-.02em;
+  color:hsl(var(--foreground))}
+.gpk-spark svg{display:block;width:100%;height:56px}
+.gpk-spark-line{fill:none;stroke:hsl(var(--primary));stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.gpk-spark-area{fill:hsl(var(--primary)/.14)}
+
+@media (max-width:479px){
+  .gpk-cal{padding:10px}
+  .gpk-day{font-size:11px}
+  .gpk-theme{padding:12px;gap:10px}
+  .gpk-sw{padding:8px 9px;font-size:11.5px}
+  .gpk-spark{padding:12px}
+  .gpk-spark-value{font-size:19px}
+}

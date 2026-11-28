@@ -1,0 +1,68 @@
+/* ================================================================
+   ChartBatchC - interactive charts, batch 3.
+   Namespace .ch3-*. Theme variables only.
+   ================================================================ */
+
+.ch3-stage{--ease-out:cubic-bezier(0.23,1,0.32,1);display:flex;align-items:center;justify-content:center;min-height:100%;width:100%;padding:22px 14px}
+.ch3-card{width:min(400px,100%);background:hsl(var(--card));color:hsl(var(--card-foreground));border:1px solid hsl(var(--border));border-radius:var(--radius-lg,12px);box-shadow:0 18px 40px -30px rgb(15 23 42 / .35);font-family:ui-sans-serif,system-ui,sans-serif;padding:16px;display:flex;flex-direction:column;gap:12px}
+.ch3-card.wide{width:min(560px,100%)}
+.ch3-card h3{margin:0;font-size:15px;font-weight:700;letter-spacing:-.01em}
+.ch3-card header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ch3-muted{color:hsl(var(--muted-foreground));font-size:12px}
+.ch3-readout{margin:0;font-size:12px;color:hsl(var(--muted-foreground));min-height:16px;font-variant-numeric:tabular-nums}
+.ch3-svg{display:block;width:100%;height:auto}
+
+/* 01 goal bars */
+.ch3-goalchart{position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:6px;height:180px;padding-bottom:20px}
+.ch3-goalline{position:absolute;left:0;right:0;border-top:2px dashed hsl(var(--muted-foreground) / .7);translate:0 -10px}
+.ch3-goalline b{position:absolute;right:0;top:-17px;font-size:10px;font-weight:700;color:hsl(var(--muted-foreground));font-variant-numeric:tabular-nums}
+.ch3-goalchart button{position:relative;border:0;background:transparent;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;border-radius:7px}
+.ch3-goalchart button:hover{background:hsl(var(--secondary))}
+.ch3-goalchart button i{position:absolute;bottom:16px;width:62%;border-radius:5px 5px 3px 3px;background:hsl(var(--primary) / .45);transition:background .2s var(--ease-out)}
+.ch3-goalchart button i.met{background:hsl(var(--primary))}
+.ch3-goalchart button.on i{outline:2px solid hsl(var(--foreground));outline-offset:1px}
+.ch3-goalchart button span{position:absolute;bottom:-2px;font-size:9.5px;font-weight:600;color:hsl(var(--muted-foreground))}
+
+/* 02 KPI matrix */
+.ch3-matrix{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ch3-matrix button{border:1px solid hsl(var(--border));background:hsl(var(--background));border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:3px;cursor:pointer;text-align:left;transition:border-color .15s var(--ease-out),box-shadow .15s}
+.ch3-matrix button:hover{border-color:hsl(var(--primary) / .5)}
+.ch3-matrix button.on{border-color:hsl(var(--primary));box-shadow:0 0 0 3px hsl(var(--primary) / .15)}
+.ch3-matrix .k{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:hsl(var(--muted-foreground))}
+.ch3-matrix .v{font-size:16px;font-weight:800;letter-spacing:-.01em;color:hsl(var(--foreground));font-variant-numeric:tabular-nums}
+.ch3-matrix svg{width:100%;height:22px}
+.ch3-matrix path{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ch3-matrix path.up{stroke:#10b981}
+.ch3-matrix path.down{stroke:#ef4444}
+.ch3-matrix .d{font-size:10.5px;font-weight:700;font-variant-numeric:tabular-nums}
+.ch3-matrix .d.up{color:#059669}
+.ch3-matrix .d.down{color:#dc2626}
+
+/* 03 slope chart */
+.ch3-slope{cursor:pointer;transition:opacity .2s var(--ease-out)}
+.ch3-slope.dim{opacity:.25}
+.ch3-slope line{stroke-width:2.4;stroke-linecap:round}
+.ch3-slope line.up{stroke:#10b981}
+.ch3-slope line.down{stroke:#ef4444}
+.ch3-slope circle.up{fill:#10b981}
+.ch3-slope circle.down{fill:#ef4444}
+.ch3-slope.sel line{stroke-width:3.6}
+.ch3-slope .lbl{font-size:11px;font-weight:600;fill:hsl(var(--muted-foreground))}
+.ch3-slope .lbl.left{text-anchor:end}
+.ch3-slope .lbl.cap{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;text-anchor:middle}
+.ch3-slope .lbl.cap.right{text-anchor:middle}
+.ch3-slope .lbl.right{text-anchor:start}
+
+/* Responsive */
+@media (max-width: 520px){
+  .ch3-stage{padding:14px 10px}
+  .ch3-card,.ch3-card.wide{padding:12px;gap:10px;border-radius:10px;width:100%}
+  .ch3-card h3{font-size:14px}
+  .ch3-matrix{grid-template-columns:repeat(2,1fr)}
+  .ch3-goalchart{height:150px}
+  .ch3-slope .lbl{font-size:10px}
+}
+
+@media (prefers-reduced-motion: reduce){
+  .ch3-stage *{animation:none!important;transition:none!important}
+}

@@ -298,6 +298,7 @@ const ringActions = [
 
 export function RingRadialMenu({ defaultOpen = false }: VariantProps) {
   const [open, setOpen] = useState(defaultOpen);
+  const [done, setDone] = useState<string | null>(null);
   const instant = useInstant();
   const R = 92; // radius, multiple of 4
   const N = ringActions.length;
@@ -325,6 +326,7 @@ export function RingRadialMenu({ defaultOpen = false }: VariantProps) {
             whileHover={instant ? undefined : { scale: 1.15 }}
             whileTap={instant ? undefined : { scale: 0.85 }}
             style={{ pointerEvents: open ? "auto" : "none" }}
+            onClick={() => { setDone(a.label); setOpen(false); }}
           >
             {a.icon}
             <span className="gm-ring-tip" role="tooltip">{a.label}</span>
@@ -342,6 +344,7 @@ export function RingRadialMenu({ defaultOpen = false }: VariantProps) {
       >
         <Plus size={20} />
       </motion.button>
+      <p aria-live="polite" style={{ position: "absolute", left: 0, right: 0, bottom: -44, textAlign: "center", fontSize: 13, color: "hsl(var(--muted-foreground))", margin: 0 }}>{done ? `${done} done` : "Pick an action"}</p>
     </div>
   );
 }
@@ -435,9 +438,9 @@ function DockIcon({
   label,
   hue,
   instant,
-  base = 44,
+  onLaunch,
 }: {
-  base?: number;
+  onLaunch?: (label: string) => void;
   mouseX: ReturnType<typeof useMotionValue<number>>;
   icon: React.ReactNode;
   label: string;
@@ -449,7 +452,7 @@ function DockIcon({
     const b = ref.current?.getBoundingClientRect() ?? { x: 0, width: 0 };
     return x - (b.x + b.width / 2);
   });
-  const target = useTransform(distance, [-110, 0, 110], [base, base + 32, base]);
+  const target = useTransform(distance, [-110, 0, 110], [44, 76, 44]);
   const size = useSpring(target, instant ? { duration: 0.01 } : { stiffness: 420, damping: 24, mass: 0.6 });
   const [hover, setHover] = useState(false);
 
@@ -459,6 +462,7 @@ function DockIcon({
       className="gm-dock-icon"
       style={{ width: size, height: size, background: `color-mix(in srgb, ${hue} 18%, #14161c)` }}
       aria-label={label}
+      onClick={() => onLaunch?.(label)}
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
       onFocus={() => setHover(true)}
@@ -487,9 +491,9 @@ function DockIcon({
 export function DockMagnifyMenu(_: VariantProps) {
   const mouseX = useMotionValue(Infinity);
   const instant = useInstant();
-  const [base, setBase] = useState(44);
-  useEffect(() => { const f = () => setBase(window.innerWidth <= 420 ? 34 : 44); f(); window.addEventListener("resize", f); return () => window.removeEventListener("resize", f); }, []);
+  const [opened, setOpened] = useState<string | null>(null);
   return (
+    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 14 }}>
     <div
       className="gm-dock"
       role="menubar"
@@ -498,8 +502,10 @@ export function DockMagnifyMenu(_: VariantProps) {
       onMouseLeave={() => mouseX.set(Infinity)}
     >
       {dockApps.map((a) => (
-        <DockIcon key={a.label} mouseX={mouseX} icon={a.icon} label={a.label} hue={a.hue} instant={instant} base={base} />
+        <DockIcon key={a.label} mouseX={mouseX} icon={a.icon} label={a.label} hue={a.hue} instant={instant} onLaunch={setOpened} />
       ))}
+    </div>
+    <p aria-live="polite" style={{ margin: 0, fontSize: 13, color: "hsl(var(--muted-foreground))" }}>{opened ? `${opened} is open` : "Click an app to open it"}</p>
     </div>
   );
 }
@@ -636,7 +642,7 @@ export function CommandPalette({ defaultOpen = false }: VariantProps) {
                   value={q}
                   onChange={(e) => setQ(e.target.value)}
                   onKeyDown={onKey}
-                  placeholder="Type a command…"
+                  placeholder="Type a command or search…"
                   aria-label="Search commands"
                   role="combobox"
                   aria-expanded="true"
@@ -689,7 +695,7 @@ const ctxItems: MenuItem[] = [
 ];
 
 export function ContextRippleMenu({ defaultOpen = false }: VariantProps) {
-  const [pos, setPos] = useState<{ x: number; y: number } | null>(defaultOpen ? { x: 20, y: 50 } : null);
+  const [pos, setPos] = useState<{ x: number; y: number } | null>(defaultOpen ? { x: 110, y: 60 } : null);
   const instant = useInstant();
   const stageRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -700,7 +706,7 @@ export function ContextRippleMenu({ defaultOpen = false }: VariantProps) {
     e.preventDefault();
     const b = stageRef.current!.getBoundingClientRect();
     setPos({
-      x: Math.max(8, Math.min(e.clientX - b.left, b.width - 232)),
+      x: Math.min(e.clientX - b.left, b.width - 216),
       y: Math.min(e.clientY - b.top, b.height - 220),
     });
   };
@@ -2563,7 +2569,7 @@ export function OrbitalMenu({ defaultOpen = false }: VariantProps) {
         <motion.circle
           cx="100" cy="100" r={R}
           fill="none"
-          stroke="rgba(120, 165, 244,0.35)"
+          stroke="rgba(109, 165, 255,0.35)"
           strokeWidth="1.5"
           strokeDasharray="3 6"
           animate={open ? (instant ? { opacity: 1 } : { opacity: 1, rotate: 360 }) : { opacity: 0 }}
@@ -2626,7 +2632,7 @@ const spotItems = [
 ];
 
 export function SpotlightContextMenu({ defaultOpen = false }: VariantProps) {
-  const [pos, setPos] = useState<{ x: number; y: number } | null>(defaultOpen ? { x: 12, y: 56 } : null);
+  const [pos, setPos] = useState<{ x: number; y: number } | null>(defaultOpen ? { x: 96, y: 56 } : null);
   const instant = useInstant();
   const stageRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);

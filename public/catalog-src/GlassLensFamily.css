@@ -1,0 +1,17 @@
+/* GlassLensFamily - HTML overlay over the canvas glass. The glass material
+   itself is painted by the glass4 engine (liquid-glass.tsx); only text,
+   icons and interaction states live here. */
+.gll-ink{color:#17191d}
+.dark .gll-ink{color:#f2f2f4}
+.gll-abs{position:absolute;inset:0}
+.gll-btn,.gll-fab,.gll-tab,.gll-mode{all:unset;position:absolute;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform 100ms ease-out}
+.gll-btn:active,.gll-fab:active,.gll-tab:active,.gll-mode:active{transform:translate(-50%,-50%) scale(.97)}
+.gll-btn:focus-visible,.gll-fab:focus-visible,.gll-tab:focus-visible,.gll-mode:focus-visible{outline:2px solid hsl(var(--primary));outline-offset:3px;border-radius:40px}
+.gll-btn{left:50%;width:260px;height:60px;margin-left:-90px;font:600 17px/1 Arial,sans-serif;letter-spacing:-.01em}
+.gll-fab{left:50%;width:60px;height:60px;margin-left:110px;border-radius:50%}
+.gll-fab svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.gll-tab{width:min(44%,300px);height:54px;font:600 15px/1 Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;opacity:.75}
+.gll-tab.gll-on{opacity:1;font-weight:700}
+.gll-mode{width:33.333%;height:52px;font:600 13px/1 Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+.gll-mode.gll-on{opacity:1;font-weight:700}
+@media (max-width:519px){.gll-fab{display:none}.gll-btn{margin-left:0;width:min(260px,72%)}}

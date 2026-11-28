@@ -1,14 +1,14 @@
 import React from "react"
-import { toast as hotToast } from "react-hot-toast"
+import { toast as hotToast, Toaster } from "react-hot-toast"
 
 export const toast = {
   success: (message: string, options?: any) => {
     return hotToast.success(message, {
       ...options,
       style: {
-        background: "var(--bg-secondary, #ffffff)",
-        color: "var(--text-main, #0f172a)",
-        border: "1px solid var(--border-color, #e2e8f0)",
+        background: "hsl(var(--card))",
+        color: "hsl(var(--foreground))",
+        border: "1px solid hsl(var(--border))",
         borderRadius: "var(--radius, 10px)",
       }
     })
@@ -17,8 +17,8 @@ export const toast = {
     return hotToast.error(message, {
       ...options,
       style: {
-        background: "var(--bg-secondary, #ffffff)",
-        color: "var(--text-main, #0f172a)",
+        background: "hsl(var(--card))",
+        color: "hsl(var(--foreground))",
         border: "1px solid #fecaca",
         borderRadius: "var(--radius, 10px)",
       }
@@ -28,9 +28,9 @@ export const toast = {
     return hotToast.loading(message, {
       ...options,
       style: {
-        background: "var(--bg-secondary, #ffffff)",
-        color: "var(--text-main, #0f172a)",
-        border: "1px solid var(--border-color, #e2e8f0)",
+        background: "hsl(var(--card))",
+        color: "hsl(var(--foreground))",
+        border: "1px solid hsl(var(--border))",
         borderRadius: "var(--radius, 10px)",
       }
     })
@@ -42,6 +42,7 @@ export const toast = {
 export default function ToastShowcase() {
   return (
     <div className="flex flex-col sm:flex-row items-center gap-3">
+      <Toaster position="bottom-center" />
       <button
         onClick={() => toast.success("Operation completed successfully!")}
         className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-semibold cursor-pointer transition-colors shadow-sm border-0"

@@ -155,7 +155,7 @@ function keyStep(
 
 /* poster-style artwork so every slide has real imagery without assets */
 const PAL = [
-  ["#f2c98f", "#e07b53", "#fff1d0", "#8a4b43", "#3a2530"],
+  ["#f2c98f", "#e07b53", "#fff1d0", "#8a4b43", "#252d3a"],
   ["#c6dbe0", "#6e9aa8", "#f6f1e4", "#3f6270", "#1d3541"],
   ["#e3e8c4", "#9fb17a", "#fbf4d3", "#58703f", "#26361f"],
   ["#f6dfb4", "#e9a86a", "#fff7e0", "#b5653d", "#6a3322"],

@@ -66,8 +66,8 @@ const Switch = React.forwardRef<HTMLDivElement, SwitchProps>((
         onClick={handleToggle}
         id={inputId}
         className={clsx(
-          "relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-250 ease-in-out focus:outline-none focus:ring-4 focus:ring-[var(--ring)]/20 overflow-hidden",
-          internalChecked ? "bg-[var(--primary)]" : "bg-slate-200 dark:bg-slate-800",
+          "relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-250 ease-in-out focus:outline-none focus:ring-4 focus:ring-[hsl(var(--ring))]/20 overflow-hidden",
+          internalChecked ? "bg-[hsl(var(--primary))]" : "bg-slate-200 dark:bg-slate-800",
           disabled && "opacity-50 cursor-not-allowed",
           className
         )}
@@ -75,7 +75,7 @@ const Switch = React.forwardRef<HTMLDivElement, SwitchProps>((
       >
         {/* Radar glow pulse wave */}
         {pulse && (
-          <span className="absolute inset-0 rounded-full bg-[var(--primary)]/40 pointer-events-none animate-[optiflow-radar-pulse_0.4s_ease-out]" />
+          <span className="absolute inset-0 rounded-full bg-[hsl(var(--primary))]/40 pointer-events-none animate-[optiflow-radar-pulse_0.4s_ease-out]" />
         )}
 
         {/* Spring thumb slider */}
@@ -90,7 +90,7 @@ const Switch = React.forwardRef<HTMLDivElement, SwitchProps>((
           htmlFor={inputId}
           onClick={handleToggle}
           className={clsx(
-            "text-sm font-semibold text-[var(--foreground)] cursor-pointer",
+            "text-sm font-semibold text-[hsl(var(--foreground))] cursor-pointer",
             disabled && "opacity-50 cursor-not-allowed"
           )}
         >

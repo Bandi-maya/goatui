@@ -162,8 +162,8 @@ const RadioGroupItem = React.forwardRef<HTMLDivElement, RadioGroupItemProps>((
         data-value={value}
         id={inputId}
         className={clsx(
-          "relative flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[var(--border)] transition-all duration-200 cursor-pointer focus:outline-none focus:ring-4 focus:ring-[var(--ring)]/20",
-          isSelected ? "border-[var(--primary)] text-[var(--primary)]" : "bg-transparent",
+          "relative flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[hsl(var(--border))] transition-all duration-200 cursor-pointer focus:outline-none focus:ring-4 focus:ring-[hsl(var(--ring))]/20",
+          isSelected ? "border-[hsl(var(--primary))] text-[hsl(var(--primary))]" : "bg-transparent",
           isItemDisabled && "opacity-50 cursor-not-allowed",
           className
         )}
@@ -176,7 +176,7 @@ const RadioGroupItem = React.forwardRef<HTMLDivElement, RadioGroupItemProps>((
               initial={{ scale: 0.6, opacity: 0.6 }}
               animate={{ scale: 1.5, opacity: 0 }}
               transition={{ duration: 0.35, ease: "easeOut" }}
-              className="absolute h-4 w-4 rounded-full bg-[var(--primary)]/30 pointer-events-none"
+              className="absolute h-4 w-4 rounded-full bg-[hsl(var(--primary))]/30 pointer-events-none"
             />
             {/* Inner dot expanding from center */}
             <motion.span
@@ -184,7 +184,7 @@ const RadioGroupItem = React.forwardRef<HTMLDivElement, RadioGroupItemProps>((
               animate={{ scale: 1 }}
               exit={{ scale: 0 }}
               transition={{ type: "spring", stiffness: 450, damping: 25 }}
-              className="h-2.5 w-2.5 rounded-full bg-[var(--primary)]"
+              className="h-2.5 w-2.5 rounded-full bg-[hsl(var(--primary))]"
             />
           </>
         )}
@@ -194,7 +194,7 @@ const RadioGroupItem = React.forwardRef<HTMLDivElement, RadioGroupItemProps>((
           htmlFor={inputId}
           onClick={handleClick}
           className={clsx(
-            "text-sm font-semibold text-[var(--foreground)] cursor-pointer",
+            "text-sm font-semibold text-[hsl(var(--foreground))] cursor-pointer",
             isItemDisabled && "opacity-50 cursor-not-allowed"
           )}
         >
@@ -207,5 +207,15 @@ const RadioGroupItem = React.forwardRef<HTMLDivElement, RadioGroupItemProps>((
 RadioGroupItem.displayName = "RadioGroupItem"
 
 export { RadioGroup, RadioGroupItem }
-export default RadioGroup
 
+function RadioGroupDemo(props: any) {
+  if (props.children) return <RadioGroup {...props} />
+  return (
+    <RadioGroup defaultValue="standard" name="plan-demo">
+      <RadioGroupItem value="standard" label="Standard (3 to 5 days)" id="rg-standard" />
+      <RadioGroupItem value="express" label="Express (next day)" id="rg-express" />
+      <RadioGroupItem value="pickup" label="Store pickup" id="rg-pickup" />
+    </RadioGroup>
+  )
+}
+export default RadioGroupDemo

@@ -1,0 +1,101 @@
+/* GlassOver3Family - glass4 canvas drawer, popover menu, skeleton loaders.
+   The engine paints the glass (cap recipe, unmodified); the DOM overlay holds
+   content and is always POSITIONED so it paints above the absolute canvas.
+   Theme variables only. Measure rules stay AFTER their overlay rules. */
+
+/* --- drawer (inline stage so the demo is self-contained) --- */
+.go3-stage{position:relative;width:100%;max-width:380px;height:230px;border-radius:20px;overflow:hidden;
+  border:1px solid hsl(var(--foreground)/.1)}
+.go3-open{position:absolute;top:14px;left:14px;z-index:1;margin:0;padding:9px 16px;border-radius:11px;cursor:pointer;border:0;
+  font:inherit;font-weight:600;font-size:13px;color:hsl(var(--foreground));
+  background:hsl(var(--muted)/.6);
+  transition:transform 100ms ease-out,background .15s ease-out}
+.go3-open:hover{background:hsl(var(--muted)/.85)}
+.go3-open:active{transform:scale(.97)}
+.go3-open:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:2px}
+.go3-scrim{position:absolute;inset:0;z-index:1;opacity:0;pointer-events:none;
+  background:hsl(var(--foreground)/.3);
+  transition:opacity .25s ease-out}
+.go3-scrim.on{opacity:1;pointer-events:auto}
+.go3-drawer{position:absolute;top:0;left:0;bottom:0;z-index:2;width:200px;max-width:80%;
+  transform:translateX(-102%);
+  transition:transform .28s cubic-bezier(.22,.9,.3,1)}
+.go3-drawer.on{transform:none}
+.go3-drawer-inner{position:absolute;inset:0;padding:16px;box-sizing:border-box}
+.go3-drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.go3-brand{display:flex;align-items:center;gap:8px}
+.go3-brand img{width:22px;height:auto;filter:invert(1) brightness(.14)}
+.dark .go3-brand img{filter:none}
+.go3-drawer-head strong{font-weight:700;font-size:14px;color:hsl(var(--foreground))}
+.go3-x{display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;cursor:pointer;border:0;background:none;padding:0;
+  color:hsl(var(--muted-foreground));
+  transition:background .15s ease-out,color .15s ease-out}
+.go3-x:hover{background:hsl(var(--muted)/.7);color:hsl(var(--foreground))}
+.go3-x:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:1px}
+.go3-x svg{width:10px;height:10px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;fill:none}
+.go3-drawer ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.go3-drawer a{display:block;padding:9px 11px;border-radius:10px;text-decoration:none;
+  font-weight:500;font-size:13.5px;color:hsl(var(--muted-foreground));
+  transition:background .15s ease-out,color .15s ease-out}
+.go3-drawer a:hover{background:hsl(var(--muted)/.6);color:hsl(var(--foreground))}
+.go3-drawer a:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:-2px}
+.go3-drawer a.now{color:hsl(var(--primary));background:hsl(var(--primary)/.12)}
+
+/* --- popover menu --- */
+.go3-pop-wrap{position:relative;width:max-content;max-width:100%}
+.go3-pop-btnwrap{position:relative;display:inline-block;width:max-content;max-width:100%;user-select:none;
+  transition:transform 100ms ease-out}
+.go3-pop-btnwrap:active{transform:scale(.97)}
+.go3-pop-btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 16px;border-radius:11px;
+  font-weight:600;font-size:13px;color:hsl(var(--foreground));white-space:nowrap}
+.go3-btn-size{visibility:hidden;pointer-events:none}
+.go3-btn-ov{position:absolute;inset:0;width:100%;cursor:pointer;border:0;background:none;margin:0;font-family:inherit}
+.go3-btn-ov:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:2px}
+.go3-pop-btn svg{width:10px;height:10px;stroke:hsl(var(--muted-foreground));stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.go3-menu{position:absolute;top:calc(100% + 6px);left:0;z-index:5;min-width:170px;width:max-content;max-width:100%;
+  animation:go3-menu-in .16s ease-out}
+@keyframes go3-menu-in{from{opacity:0;transform:translateY(-4px) scale(.98)}to{opacity:1;transform:none}}
+.go3-menu-list{list-style:none;margin:0;padding:6px;display:grid;gap:2px;box-sizing:border-box}
+/* overlay (positioned so it paints above the canvas) */
+.go3-menu .go3-menu-list:not(.go3-menu-size){position:absolute;inset:0}
+/* static hidden copy sizes the menu */
+.go3-menu-list.go3-menu-size{visibility:hidden;pointer-events:none}
+.go3-menu-item{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;
+  padding:8px 10px;border-radius:8px;cursor:pointer;text-align:left;border:0;background:none;margin:0;
+  font:inherit;font-weight:500;font-size:13px;color:hsl(var(--foreground));
+  transition:background .12s ease-out}
+.go3-menu-item:hover{background:hsl(var(--muted)/.7)}
+.go3-menu-item:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:-2px}
+.go3-menu-item.danger{color:hsl(var(--destructive))}
+.go3-menu-item.danger:hover{background:hsl(var(--destructive)/.1)}
+.go3-menu-item kbd{font-family:inherit;font-weight:600;font-size:10.5px;padding:1px 5px;border-radius:4px;
+  color:hsl(var(--muted-foreground));background:hsl(var(--muted)/.8);
+  border:1px solid hsl(var(--foreground)/.12)}
+
+/* --- skeleton loaders --- */
+.go3-skel-wrap{width:100%;max-width:320px}
+/* overlay */
+.go3-skel{position:absolute;inset:0;padding:18px;box-sizing:border-box;border-radius:20px;display:grid;gap:14px;align-content:start}
+/* measure (must follow the overlay rule) */
+.go3-skel.go3-measure{inset:auto;top:0;left:0;right:0;bottom:auto;height:auto;visibility:hidden;pointer-events:none}
+.go3-skel-row{display:flex;align-items:center;gap:12px}
+.go3-skel-row.end{justify-content:flex-end}
+.go3-skel-col{flex:1;display:grid;gap:8px}
+.go3-skel-block{display:block;border-radius:8px;
+  background:linear-gradient(90deg,hsl(var(--muted)) 25%,hsl(var(--muted)/.45) 50%,hsl(var(--muted)) 75%);
+  background-size:200% 100%;
+  animation:go3-shimmer 1.4s linear infinite}
+@keyframes go3-shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.go3-skel-block{animation:none}}
+.go3-skel-block.circle{width:42px;height:42px;border-radius:50%;flex:none}
+.go3-skel-block.line{height:11px}
+.go3-skel-block.line.w60{width:60%}
+.go3-skel-block.line.w40{width:40%}
+.go3-skel-block.box{height:74px;border-radius:14px}
+.go3-skel-block.pill{width:84px;height:26px;border-radius:99px}
+.go3-skel-block.pill.w60{width:60px}
+
+@media (max-width:480px){
+  .go3-skel{padding:14px;gap:12px}
+  .go3-drawer{width:180px}
+}
