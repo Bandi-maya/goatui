@@ -1,0 +1,43 @@
+/* ================================================================
+   TableBatchA - table components, batch 1.
+   Namespace .tb1-*. Theme variables only.
+   ================================================================ */
+
+.tb1-stage{--ease-out:cubic-bezier(0.23,1,0.32,1);display:flex;align-items:center;justify-content:center;min-height:100%;width:100%;padding:22px 14px}
+.tb1-card{width:min(440px,100%);min-width:250px;background:hsl(var(--card));color:hsl(var(--card-foreground));border:1px solid hsl(var(--border));border-radius:var(--radius-lg,12px);box-shadow:0 18px 40px -30px rgb(15 23 42 / .35);font-family:ui-sans-serif,system-ui,sans-serif;padding:16px;display:flex;flex-direction:column;gap:10px}
+.tb1-head{display:flex;align-items:center;gap:8px}
+.tb1-ic{color:hsl(var(--primary));flex:none}
+.tb1-title{font-weight:700;font-size:15px;letter-spacing:-.01em}
+.tb1-nav{margin-left:auto;display:inline-flex;gap:6px}
+.tb1-chev{width:44px;height:44px;border:1px solid hsl(var(--border));border-radius:10px;background:transparent;color:hsl(var(--foreground));display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s var(--ease-out),border-color .15s}
+.tb1-chev:hover{background:hsl(var(--secondary));border-color:hsl(var(--ring))}
+.tb1-frame{border:1px solid hsl(var(--border));border-radius:var(--radius-md,10px);overflow:hidden}
+.tb1-table{border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed}
+.tb1-table th,.tb1-table td{padding:9px 10px;font-size:12.5px;background:hsl(var(--card));border-bottom:1px solid hsl(var(--border));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb1-table thead th{background:hsl(var(--muted) / .5);font-size:11px;color:hsl(var(--muted-foreground));text-align:right;padding:4px 6px}
+.tb1-table tbody tr:last-child td{border-bottom:0}
+.tb1-table tbody{animation:tb1-fade .28s var(--ease-out)}
+@keyframes tb1-fade{from{opacity:.25}to{opacity:1}}
+.tb1-name{text-align:left!important;font-weight:600;width:112px}
+.tb1-col,.tb1-num{width:84px}
+.tb1-num{text-align:right;font-variant-numeric:tabular-nums}
+.tb1-pin{background:hsl(var(--primary) / .06)!important}
+.tb1-table thead .tb1-pin{background:hsl(var(--primary) / .12)!important}
+.tb1-hbtn{display:inline-flex;align-items:center;justify-content:flex-end;gap:4px;width:100%;min-height:44px;border:0;background:transparent;color:inherit;font-size:11px;font-weight:700;cursor:pointer;padding:6px 2px;border-radius:6px}
+.tb1-hbtn:hover{color:hsl(var(--foreground))}
+.tb1-hbtn.tb1-on{color:hsl(var(--primary))}
+.tb1-hint{margin:0;font-size:12px;color:hsl(var(--muted-foreground));min-height:16px}
+
+@media (max-width:520px){
+  .tb1-stage{padding:14px 10px}
+  .tb1-card{padding:12px;gap:8px}
+  .tb1-title{font-size:14px}
+  .tb1-table th,.tb1-table td{padding:8px;font-size:12px}
+  .tb1-name{width:96px}
+  .tb1-col,.tb1-num{width:76px}
+  /* phone fits name + two columns; the third is reachable via the chevrons */
+  .tb1-table tr > :nth-child(4){display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .tb1-stage *{transition:none!important;animation:none!important}
+}

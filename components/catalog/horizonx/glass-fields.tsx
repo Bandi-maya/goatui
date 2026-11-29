@@ -1,28 +1,15 @@
 // @ts-nocheck
 // GOAT UI glass fields (own code) - text input, textarea, select on the Drive liquid glass material.
 import React, {useEffect, useRef, useState} from 'react';
-import {GlassSurface, sdfRR, CAP, CAP_SEL, CAP_STRIP, LIME, WHITE, Spring, REDUCED, paintProBackdrop} from './glass-engine';
+import {GlassSurface, sdfRR, CAP, CAP_SEL, CAP_STRIP, LIME, WHITE, Spring, REDUCED, paintProBackdrop,useRaf,curCv,markCv} from './glass-engine';
 
 const DPR=2;
 const INK='#f5f7fa';
 const FONT='"Mont", "Montserrat", sans-serif';
 const sstep=(x:number)=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x);};
 
-function useRaf(draw:(dt:number)=>void){
-  const ref=useRef(draw); ref.current=draw;
-  useEffect(()=>{
-    let raf=0, last=0, lastVer=-1, painted=false;
-    const loop=(t:number)=>{
-      const dt=Math.min(0.05,last?(t-last)/1000:0.016); last=t;
-      if(!painted || Spring.anyActive || Spring.version!==lastVer){ painted=true; lastVer=Spring.version; ref.current(dt); }
-      raf=requestAnimationFrame(loop);
-    };
-    raf=requestAnimationFrame(loop);
-    return ()=>cancelAnimationFrame(raf);
-  },[]);
-}
 function useSurface(cssW:number,cssH:number){
-  const cvRef=useRef<HTMLCanvasElement>(null);
+  const cvRef=useRef<HTMLCanvasElement>(null); curCv.r=cvRef;
   const surfRef=useRef<GlassSurface|null>(null);
   const baseRef=useRef<HTMLCanvasElement|null>(null);
   useEffect(()=>{

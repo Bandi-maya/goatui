@@ -9,6 +9,7 @@ import {
 import Button from "@/app/components/ui/button";
 import { useRouter } from "next/navigation";
 import { REGISTRY_DEMOS } from "@/components/registry-demos";
+import ComponentDocs from "@/components/component-docs";
 
 export default function ComponentDetailWrapper({ slug }: { slug: string }) {
   const router = useRouter();
@@ -101,6 +102,9 @@ export default function ComponentDetailWrapper({ slug }: { slug: string }) {
             {matched.source}
           </pre>
         </div>
+
+        {/* Generated documentation (antd-style): when to use, API tables, accessibility */}
+        <ComponentDocs name={matched.name} />
       </div>
 
       {/* Right Side */}

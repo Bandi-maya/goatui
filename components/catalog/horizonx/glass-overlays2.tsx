@@ -1,7 +1,7 @@
 // @ts-nocheck
 // GOAT UI glass overlays 2 (own code) - command palette + drawer/sheet on the Drive liquid glass material.
 import React, {useEffect, useRef, useState} from 'react';
-import {GlassSurface, sdfRR, sdfCirc, roundRectPath, CAP, CAP_SEL, CAP_STRIP, LIME, WHITE, Spring, REDUCED, paintProBackdrop} from './glass-engine';
+import {GlassSurface, sdfRR, sdfCirc, roundRectPath, CAP, CAP_SEL, CAP_STRIP, LIME, WHITE, Spring, REDUCED, paintProBackdrop,useRaf,curCv,markCv} from './glass-engine';
 import {chevron} from './glass-tabs';
 
 const DPR=2;
@@ -9,19 +9,6 @@ const INK='#f5f7fa';
 const MUT='rgba(232,238,246,0.72)';
 const FONT='"Mont", "Montserrat", sans-serif';
 
-function useRaf(draw:(dt:number)=>void){
-  const ref=useRef(draw); ref.current=draw;
-  useEffect(()=>{
-    let raf=0, last=0, lastVer=-1, painted=false;
-    const loop=(t:number)=>{
-      const dt=Math.min(0.05,last?(t-last)/1000:0.016); last=t;
-      if(!painted || Spring.anyActive || Spring.version!==lastVer){ painted=true; lastVer=Spring.version; ref.current(dt); }
-      raf=requestAnimationFrame(loop);
-    };
-    raf=requestAnimationFrame(loop);
-    return ()=>cancelAnimationFrame(raf);
-  },[]);
-}
 function label(c:CanvasRenderingContext2D,text:string,x:number,y:number,font:string,col:string,alpha:number,align:CanvasTextAlign='left'){
   c.save(); c.globalAlpha=Math.min(1,Math.max(0,alpha)); c.font=font; c.textAlign=align; c.textBaseline='middle'; c.shadowColor='rgba(0,0,0,0.85)'; c.shadowBlur=6*DPR; c.fillStyle=col; c.fillText(text,x,y); c.restore();
 }
@@ -40,7 +27,7 @@ export function GlassCommandPalette({open,commands,onPick,onClose,placeholder='T
   const rows=filt.slice(0,MAXROWS);
   const cssH=HEADH+Math.max(rows.length,1)*ROWH+10;
   const W=cssW*DPR, H=cssH*DPR;
-  const cvRef=useRef<HTMLCanvasElement>(null);
+  const cvRef=useRef<HTMLCanvasElement>(null); curCv.r=cvRef;
   const surfRef=useRef<GlassSurface|null>(null);
   const st=useRef({t:new Spring(0)});
   useEffect(()=>{ const cv=cvRef.current; if(!cv) return; cv.width=W; cv.height=H; surfRef.current=new GlassSurface(W,H); Spring.version++; },[W,H,mounted]);
@@ -110,7 +97,7 @@ export function GlassDrawer({open,title,children,onClose,width=300,ariaLabel}:{
   open:boolean; title:string; children?:React.ReactNode; onClose?:()=>void; width?:number; ariaLabel?:string;
 }){
   const cssW=Math.min(300,width);
-  const cvRef=useRef<HTMLCanvasElement>(null);
+  const cvRef=useRef<HTMLCanvasElement>(null); curCv.r=cvRef;
   const surfRef=useRef<GlassSurface|null>(null);
   const st=useRef({t:new Spring(0)});
   const [mounted,setMounted]=useState(open);

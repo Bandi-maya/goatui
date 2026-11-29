@@ -3,21 +3,22 @@
 import React, { useEffect, useRef, useState } from "react"
 
 // Shows a fixed-size page (iframe) scaled to the available width.
-export function ScaledFrame({ src, title, w = 800, h = 600, interactive = true, maxScale = 1, lazy = false }: { src: string; title: string; w?: number; h?: number; interactive?: boolean; maxScale?: number; lazy?: boolean }) {
+export function ScaledFrame({ src, title, w = 800, h = 600, interactive = true, maxScale = 1, lazy = false, fill = false }: { src: string; title: string; w?: number; h?: number; interactive?: boolean; maxScale?: number; lazy?: boolean; fill?: boolean }) {
   const box = useRef<HTMLDivElement>(null)
   const [scale, setScale] = useState(1)
+  const [bh, setBh] = useState(h)
   useEffect(() => {
     const el = box.current
     if (!el) return
-    const fit = () => setScale(Math.min(maxScale, el.clientWidth / w))
+    const fit = () => { const k = Math.min(maxScale, el.clientWidth / w); setScale(k); if (fill && k > 0) setBh(Math.ceil(el.clientHeight / k)) }
     const ro = new ResizeObserver(fit)
     ro.observe(el)
     fit()
     return () => ro.disconnect()
-  }, [w, maxScale])
+  }, [w, maxScale, fill])
   return (
-    <div ref={box} className="w-full overflow-hidden" style={{ height: h * scale }}>
-      <iframe src={src} title={title} width={w} height={h} loading={lazy ? "lazy" : undefined} tabIndex={interactive ? undefined : -1} className={`block origin-top-left border-0 ${interactive ? "" : "pointer-events-none"}`} style={{ transform: `scale(${scale})` }} />
+    <div ref={box} className={fill ? "h-full w-full overflow-hidden" : "w-full overflow-hidden"} style={fill ? undefined : { height: h * scale }}>
+      <iframe src={src} title={title} width={w} height={fill ? bh : h} loading={lazy ? "lazy" : undefined} tabIndex={interactive ? undefined : -1} className={`block origin-top-left border-0 ${interactive ? "" : "pointer-events-none"}`} style={{ transform: `scale(${scale})` }} />
     </div>
   )
 }

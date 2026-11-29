@@ -1,0 +1,74 @@
+/* BackgroundsBatchC — stage + sample (self-contained, gu-bgc- prefix) */
+.gu-bgc-stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--background));
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px;
+}
+.gu-bgc-sample {
+  position: relative;
+  z-index: 2;
+  padding: 8px 16px;
+  border-radius: 12px;
+  background: radial-gradient(closest-side, hsl(var(--background) / 0.88), hsl(var(--background) / 0));
+}
+.gu-bgc-sample-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: hsl(var(--foreground));
+}
+.gu-bgc-sample-sub {
+  margin: 6px 0 0;
+  font-size: 0.82rem;
+  color: hsl(var(--muted-foreground));
+  max-width: 42ch;
+}
+
+/* AnimatedMeshBackground — low-res canvas upscaled smoothly */
+.gu-bgc-mesh {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* SwirlBackground — oversized canvas rotating behind content */
+.gu-bgc-swirl {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+  width: 150%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  animation: gu-bgc-swirl-rotate 60s linear infinite;
+  pointer-events: none;
+}
+@keyframes gu-bgc-swirl-rotate {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gu-bgc-swirl { animation: none; }
+}
+
+/* DitheredGradientBackground — 1-bit cells upscaled pixelated */
+.gu-bgc-dither {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+}

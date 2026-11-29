@@ -1,4 +1,10 @@
-export default function Steps({ setAntdStepActive, antdStepActive }: any) {
+import { useState } from "react"
+
+export default function Steps(props: any) {
+    const [own, setOwn] = useState(1)
+    const controlled = typeof props.setAntdStepActive === "function"
+    const antdStepActive = controlled ? props.antdStepActive : own
+    const setAntdStepActive = controlled ? props.setAntdStepActive : setOwn
     return <div className="w-full max-w-md flex flex-col md:flex-row items-start gap-4 text-left select-none">
         {[
             { title: "Authenticate", desc: "Verify gateway configuration keys" },

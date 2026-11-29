@@ -36,6 +36,8 @@ export function sdfRRx(cx: number, cy: number, hw: number, hh: number, r: number
   };
 }
 
+const _scr: HTMLCanvasElement[] = [];
+function scratchCv(i: number) { return _scr[i] || (_scr[i] = document.createElement("canvas")); }
 export function glass4(s: CanvasRenderingContext2D, sc: HTMLCanvasElement, W: number, H: number, shape: GlassShape) {
   const { sdf, x0, y0, x1, y1, et = 6, rimPow = 2.1, refrRim = 34, refrBase = 6, kR = 1.12, kB = 0.88,
     tint = [20, 20, 24], tintMix = 0.35, frost = 8, frostMix = 0.6,
@@ -46,46 +48,64 @@ export function glass4(s: CanvasRenderingContext2D, sc: HTMLCanvasElement, W: nu
     shadowK = 0, shadowDX = 0, shadowDY = 0, shadowBlur = 10,
     nearest = false, menMode = 0 } = shape; // nearest: point-sample the backdrop; menMode: 0 symmetric, 1 top-weighted, 2 bottom-weighted band
 
+  // Only the pixels the lens can touch are read, blurred and written back (was: the whole canvas).
+  const M = Math.ceil(Math.max(shadowK > 0 ? 30 + shadowBlur + Math.hypot(shadowDX, shadowDY) : 0, (refrRim + refrBase) * Math.max(1, kR, kB) + 3) + frost * 2 + 4);
+  const rx = Math.max(0, Math.floor(x0 - M)), ry = Math.max(0, Math.floor(y0 - M));
+  const rw = Math.min(W, Math.ceil(x1 + M)) - rx, rh = Math.min(H, Math.ceil(y1 + M)) - ry;
+  if (rw <= 0 || rh <= 0) return;
   function blurred(img: HTMLCanvasElement, down: number) {
-    const b = document.createElement("canvas"); b.width = Math.max(2, Math.round(W / down)); b.height = Math.max(2, Math.round(H / down));
-    const bc = b.getContext("2d")!; bc.drawImage(img, 0, 0, b.width, b.height);
-    const o = document.createElement("canvas"); o.width = W; o.height = H;
-    const oc = o.getContext("2d")!; oc.imageSmoothingEnabled = true; oc.drawImage(b, 0, 0, W, H);
-    return oc.getImageData(0, 0, W, H);
+    const b = scratchCv(0), o = scratchCv(1);
+    b.width = Math.max(2, Math.round(rw / down)); b.height = Math.max(2, Math.round(rh / down));
+    const bc = b.getContext("2d", { willReadFrequently: true })!; bc.imageSmoothingEnabled = true; bc.clearRect(0, 0, b.width, b.height); bc.drawImage(img, rx, ry, rw, rh, 0, 0, b.width, b.height);
+    o.width = rw; o.height = rh;
+    const oc = o.getContext("2d", { willReadFrequently: true })!; oc.imageSmoothingEnabled = true; oc.clearRect(0, 0, rw, rh); oc.drawImage(b, 0, 0, rw, rh);
+    return oc.getImageData(0, 0, rw, rh);
   }
 
   // drop shadow pass (under the shape)
-  const sharp = s.getImageData(0, 0, W, H), blur = blurred(sc, frost);
-  const out = s.getImageData(0, 0, W, H);
+  const sharp = s.getImageData(rx, ry, rw, rh), blur = blurred(sc, frost);
+  const out = s.getImageData(rx, ry, rw, rh);
   const S = sharp.data, B = blur.data, O = out.data;
   if (shadowK > 0) {
-    for (let py = Math.floor(Math.max(0, y0 - 30)); py <= Math.min(H - 1, Math.ceil(y1 + 30)); py++) for (let px = Math.floor(Math.max(0, x0 - 30)); px <= Math.min(W - 1, Math.ceil(x1 + 30)); px++) {
+    for (let py = Math.max(ry, Math.floor(y0 - 30)); py <= Math.min(ry + rh - 1, Math.ceil(y1 + 30)); py++) for (let px = Math.max(rx, Math.floor(x0 - 30)); px <= Math.min(rx + rw - 1, Math.ceil(x1 + 30)); px++) {
       const d = sdf(px - shadowDX, py - shadowDY);
       if (d >= shadowBlur) continue;
       const m = Math.max(0, 1 - Math.max(0, d) / shadowBlur) * shadowK * (d < 0 ? 0.4 : 1);
-      const idx = (py * W + px) * 4;
+      const idx = ((py - ry) * rw + (px - rx)) * 4;
       O[idx] = S[idx] * (1 - m); O[idx + 1] = S[idx + 1] * (1 - m); O[idx + 2] = S[idx + 2] * (1 - m);
     }
-    s.putImageData(out, 0, 0);
-    const sh2 = s.getImageData(0, 0, W, H); S.set(sh2.data);
+    s.putImageData(out, rx, ry);
+    S.set(O);
     const bl2 = blurred(sc, frost); B.set(bl2.data);
   }
+  // Deep interior = frost + tint only (no refraction, fresnel or bands left); see horizonx/glass-engine.ts.
+  const fastD = (glossK > 0 || brGlow > 0) ? 1e9 : Math.max(et + 1, (menD0 + menD1) / 2 + 5 * ((menD1 - menD0) / 2), 16);
   const L1 = Math.hypot(...sp1L), l1 = [sp1L[0] / L1, sp1L[1] / L1, sp1L[2] / L1];
   const L2 = Math.hypot(...sp2L), l2 = [sp2L[0] / L2, sp2L[1] / L2, sp2L[2] / L2];
+  const _h1l = Math.hypot(l1[0], l1[1], l1[2] + 1), _h2l = Math.hypot(l2[0], l2[1], l2[2] + 1);
+  const SPEC_C = 255 * (Math.pow(Math.max(0, (l1[2] + 1) / _h1l), sp1Pow) * sp1K + Math.pow(Math.max(0, (l2[2] + 1) / _h2l), sp2Pow) * sp2K);
   const sam = nearest ? (data: Uint8ClampedArray, sx: number, sy: number, ch: number) => {
-    const ix = Math.min(W - 1, Math.max(0, Math.round(sx))), iy = Math.min(H - 1, Math.max(0, Math.round(sy)));
-    return data[(iy * W + ix) * 4 + ch];
+    const ix = Math.min(rw - 1, Math.max(0, Math.round(sx - rx))), iy = Math.min(rh - 1, Math.max(0, Math.round(sy - ry)));
+    return data[(iy * rw + ix) * 4 + ch];
   } : (data: Uint8ClampedArray, sx: number, sy: number, ch: number) => {
-    const x0 = Math.max(0, Math.min(W - 2, Math.floor(sx))), y0 = Math.max(0, Math.min(H - 2, Math.floor(sy)));
+    sx -= rx; sy -= ry;
+    const x0 = Math.max(0, Math.min(rw - 2, Math.floor(sx))), y0 = Math.max(0, Math.min(rh - 2, Math.floor(sy)));
     const fx = Math.min(1, Math.max(0, sx - x0)), fy = Math.min(1, Math.max(0, sy - y0));
-    const i00 = (y0 * W + x0) * 4 + ch, i10 = i00 + 4, i01 = i00 + W * 4, i11 = i01 + 4;
+    const i00 = (y0 * rw + x0) * 4 + ch, i10 = i00 + 4, i01 = i00 + rw * 4, i11 = i01 + 4;
     return (data[i00] * (1 - fx) + data[i10] * fx) * (1 - fy) + (data[i01] * (1 - fx) + data[i11] * fx) * fy;
   };
   for (let py = Math.floor(Math.max(0, y0)); py <= Math.min(H - 1, Math.ceil(y1)); py++) for (let px = Math.floor(Math.max(0, x0)); px <= Math.min(W - 1, Math.ceil(x1)); px++) {
     const d = sdf(px + 0.5, py + 0.5);
     if (d >= 2.2) continue;
-    const idx = (py * W + px) * 4;
+    const idx = ((py - ry) * rw + (px - rx)) * 4;
     const depth = Math.max(0, -d);
+    if (depth > fastD) {
+      const spc = SPEC_C * 0.5, tm = 1 - tintMix;
+      O[idx] = Math.min(255, Math.max(0, (S[idx] * (1 - frostMix) + B[idx] * frostMix) * tm + tint[0] * tintMix + spc));
+      O[idx + 1] = Math.min(255, Math.max(0, (S[idx + 1] * (1 - frostMix) + B[idx + 1] * frostMix) * tm + tint[1] * tintMix + spc));
+      O[idx + 2] = Math.min(255, Math.max(0, (S[idx + 2] * (1 - frostMix) + B[idx + 2] * frostMix) * tm + tint[2] * tintMix + spc));
+      continue;
+    }
     const gx = (sdf(px + 1.5, py + 0.5) - sdf(px - 1.5, py + 0.5)) * 0.5;
     const gy = (sdf(px + 0.5, py + 1.5) - sdf(px + 0.5, py - 1.5)) * 0.5;
     const gl = Math.hypot(gx, gy) || 1;
@@ -134,7 +154,7 @@ export function glass4(s: CanvasRenderingContext2D, sc: HTMLCanvasElement, W: nu
     bb = S[idx + 2] * (1 - cov) + bb * cov + rimDir * rimBand + brg;
     O[idx] = Math.min(255, Math.max(0, rr_)); O[idx + 1] = Math.min(255, Math.max(0, gg)); O[idx + 2] = Math.min(255, Math.max(0, bb));
   }
-  s.putImageData(out, 0, 0);
+  s.putImageData(out, rx, ry);
 }
 
 /* Approved Drive material recipes, UNMODIFIED (same keys, values and merge
@@ -387,6 +407,19 @@ export interface StageCtx {
   sdfCirc: typeof sdfCirc;
 }
 
+const _stageQ: Array<() => void> = []; let _stageRaf = 0;
+function enqueueStagePaint(fn: () => void) {
+  _stageQ.push(fn);
+  if (_stageRaf) return;
+  const pump = () => {
+    _stageRaf = 0;
+    const t0 = performance.now();
+    while (_stageQ.length && (performance.now() - t0 < 7)) (_stageQ.shift() as () => void)();
+    if (_stageQ.length) _stageRaf = requestAnimationFrame(pump);
+  };
+  _stageRaf = requestAnimationFrame(pump);
+}
+
 /* Canvas glass surface: paints a theme backdrop, then the caller's glass
    shapes, behind an HTML overlay (children). Re-renders on resize and on
    theme class changes. */
@@ -408,16 +441,24 @@ export function GlassStage({ height = 120, draw, className, style, children, ari
     // Overlay text that sits beside the stage (not inside it) must also read as dark-theme ink on the black stage.
     const par = box.parentElement;
     if (par && /(^|\s)g[a-z0-9]{1,6}-[a-z-]*(wrap|root|card|box|panel|stage|demo)/.test(par.className || "")) par.classList.add("dark");
+    // Cheap-by-default: a stage paints only while near the viewport, first paints are spread over
+    // frames (time budget), and a stage never repaints for a size it already shows.
+    let visible = typeof IntersectionObserver === "undefined", dirty = true, queued = false, lastKey = "", alive = true;
+    const sc = document.createElement("canvas");
+    const s = sc.getContext("2d", { willReadFrequently: true });
     const render = () => {
+      queued = false;
+      if (!alive || !s) return;
       const W = Math.max(2, box.clientWidth), H = Math.max(2, box.clientHeight);
       const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const key = W + "x" + H + "@" + dpr;
+      if (key === lastKey && !dirty) return;
+      lastKey = key; dirty = false;
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
       const ctx = cv.getContext("2d");
       if (!ctx) return;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const sc = document.createElement("canvas"); sc.width = W; sc.height = H;
-      const s = sc.getContext("2d");
-      if (!s) return;
+      sc.width = W; sc.height = H;
       const dark = true; // black stage: dark variants (white ink) everywhere
       paintBackdrop(s, W, H, dark);
       drawRef.current({ s, W, H, dark, glass4: (shape: GlassShape) => {
@@ -428,12 +469,20 @@ export function GlassStage({ height = 120, draw, className, style, children, ari
       ctx.clearRect(0, 0, W, H);
       ctx.drawImage(sc, 0, 0);
     };
-    render();
-    const ro = new ResizeObserver(render); ro.observe(box);
-    const mo = new MutationObserver(render); mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
-    const onRepaint = () => render();
+    const request = () => {
+      if (!visible) { dirty = true; return; }
+      if (queued) return;
+      queued = true; enqueueStagePaint(render);
+    };
+    let io: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== "undefined") {
+      io = new IntersectionObserver((es) => { const v = es[es.length - 1].isIntersecting; if (v && !visible) { visible = true; request(); } else visible = v; }, { rootMargin: "300px" });
+      io.observe(box);
+    } else request();
+    const ro = new ResizeObserver(() => { dirty = true; request(); }); ro.observe(box);
+    const onRepaint = () => { dirty = true; request(); };
     window.addEventListener(GLASS_STAGE_REPAINT, onRepaint);
-    return () => { ro.disconnect(); mo.disconnect(); window.removeEventListener(GLASS_STAGE_REPAINT, onRepaint); };
+    return () => { alive = false; io?.disconnect(); ro.disconnect(); window.removeEventListener(GLASS_STAGE_REPAINT, onRepaint); };
   }, []);
   return (
     <div ref={boxRef} className={"dark" + (className ? " " + className : "")} data-glass-stage="" style={{ position: "relative", width: "100%", height, overflow: "hidden", borderRadius: 16, ...style }} role={ariaLabel ? "img" : undefined} aria-label={ariaLabel}>

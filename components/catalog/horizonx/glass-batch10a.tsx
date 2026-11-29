@@ -1,7 +1,7 @@
 // @ts-nocheck
 // GOAT UI glass batch 10a (own code) - stat chart/sparkline, timeline, vertical stepper, toggle group.
 import React, {useEffect, useRef, useState} from 'react';
-import {GlassSurface, sdfRR, sdfCirc, roundRectPath, CAP, CAP_SEL, CAP_STRIP, LIME, WHITE, Spring, REDUCED, paintProBackdrop} from './glass-engine';
+import {GlassSurface, sdfRR, sdfCirc, roundRectPath, CAP, CAP_SEL, CAP_STRIP, LIME, WHITE, Spring, REDUCED, paintProBackdrop,useRaf,curCv,markCv} from './glass-engine';
 import {chevron} from './glass-tabs';
 
 const DPR=2;
@@ -10,21 +10,8 @@ const MUT='rgba(232,238,246,0.72)';
 const OLIVE='#7dd3fc';
 const FONT='"Mont", "Montserrat", sans-serif';
 
-function useRaf(draw:(dt:number)=>void){
-  const ref=useRef(draw); ref.current=draw;
-  useEffect(()=>{
-    let raf=0, last=0, lastVer=-1, painted=false;
-    const loop=(t:number)=>{
-      const dt=Math.min(0.05,last?(t-last)/1000:0.016); last=t;
-      if(!painted || Spring.anyActive || Spring.version!==lastVer){ painted=true; lastVer=Spring.version; ref.current(dt); }
-      raf=requestAnimationFrame(loop);
-    };
-    raf=requestAnimationFrame(loop);
-    return ()=>cancelAnimationFrame(raf);
-  },[]);
-}
 function useSurface(cssW:number,cssH:number){
-  const cvRef=useRef<HTMLCanvasElement>(null);
+  const cvRef=useRef<HTMLCanvasElement>(null); curCv.r=cvRef;
   const surfRef=useRef<GlassSurface|null>(null);
   useEffect(()=>{
     const cv=cvRef.current; if(!cv) return;
@@ -33,7 +20,7 @@ function useSurface(cssW:number,cssH:number){
       if(!live) return;
       cv.width=cssW*DPR; cv.height=cssH*DPR;
       surfRef.current=new GlassSurface(cssW*DPR,cssH*DPR);
-      Spring.version++;
+      Spring.version++; markCv(cv);
     };
     if(surfRef.current){ init(); return; }
     if(typeof IntersectionObserver==='undefined'){ init(); return; }

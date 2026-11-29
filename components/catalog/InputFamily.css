@@ -797,3 +797,6 @@ input[type="range"].ifx-range {
 
 /* cap implicit grid tracks so input max-content can never stretch a card */
 .ifx-stack { grid-template-columns: minmax(0, 1fr); }
+
+/* side padding so the date and time pickers never touch the card edge at 360 */
+.ifx-date, .ifx-time { padding-inline: 16px; box-sizing: border-box; }

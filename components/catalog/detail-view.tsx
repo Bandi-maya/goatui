@@ -18,7 +18,13 @@ type Props = {
   variant?: string
   onVariant?: (v: string) => void
   onBack: () => void
+  onPrev?: () => void
+  onNext?: () => void
+  pos?: string
+  prevLabel?: string
+  nextLabel?: string
   backLabel?: string
+  docs?: React.ReactNode // generated docs sections, rendered above the browse row
   fillPreview?: boolean // preview brings its own full canvas (no dotted stage)
   meta?: [string, string][]
 }
@@ -59,7 +65,7 @@ export function DetailView(p: Props) {
             {p.backLabel || "All components"}
           </button>
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="min-w-0 max-w-full break-words text-[26px] font-semibold leading-tight tracking-[-0.02em] sm:text-[32px]">{p.title}</h2>
+            <h2 className="min-w-0 max-w-full break-words text-[clamp(1.375rem,6.4vw,1.625rem)] font-semibold leading-tight tracking-[-0.02em] sm:text-[32px]">{p.title.split(" ").map((w, i) => <React.Fragment key={i}>{i > 0 && " "}{w.split(/(?<=[a-z0-9])(?=[A-Z])/).map((x, j) => <React.Fragment key={j}>{j > 0 && <wbr />}{x}</React.Fragment>)}</React.Fragment>)}</h2>
             {p.category && <span className="rounded-full border border-border px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground">{p.category}</span>}
             {p.status && <span className="rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-500">{p.status}</span>}
           </div>
@@ -117,10 +123,6 @@ export function DetailView(p: Props) {
             {done === "prompt" ? <Check className="h-4 w-4 text-emerald-500" /> : <Sparkles className="h-4 w-4" />}
             <span className="text-[13px] sm:text-sm"><span className="sm:hidden">{done === "prompt" ? "Copied" : "Prompt"}</span><span className="hidden sm:inline">{done === "prompt" ? "Copied" : "Copy prompt"}</span></span>
           </button>
-          <button onClick={() => copy("code", mainFile)} aria-label="Copy code" className="relative after:absolute after:inset-x-0 after:-inset-y-[2px] after:content-[''] flex h-10 items-center justify-center gap-1.5 rounded-[10px] bg-foreground px-3 text-sm font-medium text-background transition-all duration-150 hover:opacity-90 active:scale-[0.97] sm:px-4">
-            {done === "code" ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-            <span className="text-[13px] sm:text-sm"><span className="sm:hidden">{done === "code" ? "Copied" : "Copy"}</span><span className="hidden sm:inline">{done === "code" ? "Copied" : "Copy code"}</span></span>
-          </button>
         </div>
       </div>
 
@@ -130,8 +132,7 @@ export function DetailView(p: Props) {
           <div className="flex justify-center overflow-hidden rounded-xl bg-muted/20 shadow-[0_0_0_1px_rgba(0,0,0,0.07),0_25px_50px_-12px_rgba(0,0,0,0.18)]"><div className="w-full">{p.preview}</div></div>
         ) : (
           <div
-            className="flex min-h-[260px] justify-center overflow-auto rounded-xl bg-muted/20 p-0 shadow-[0_0_0_1px_rgba(0,0,0,0.07),0_25px_50px_-12px_rgba(0,0,0,0.18)] sm:min-h-[460px] sm:p-8"
-            style={{ backgroundImage: "radial-gradient(hsl(var(--border)) 1px, transparent 1px)", backgroundSize: "18px 18px" }}
+            className="mx-auto flex min-h-0 w-fit min-w-[min(100%,320px)] max-w-full items-center justify-center overflow-auto rounded-xl bg-muted/20 p-0 shadow-[0_0_0_1px_rgba(0,0,0,0.07),0_25px_50px_-12px_rgba(0,0,0,0.18)] sm:p-3"
           >
             <div className="flex w-full items-center justify-center transition-all duration-300" style={{ maxWidth: vpW }}>
               {p.preview}
@@ -150,6 +151,10 @@ export function DetailView(p: Props) {
                 </span>
               )}
             </span>
+            <button onClick={() => copy("code", cur.code)} aria-label="Copy code" className="relative flex h-8 items-center gap-1.5 rounded-lg border border-border bg-card px-2.5 text-xs font-medium transition-colors duration-150 hover:bg-muted active:scale-[0.97] after:absolute after:-inset-y-[6px] after:inset-x-0 after:content-['']">
+              {done === "code" ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <Copy className="h-3.5 w-3.5" />}
+              {done === "code" ? "Copied" : "Copy"}
+            </button>
           </div>
           <div className="max-h-[560px] overflow-auto py-3 font-mono text-[13px] leading-[1.6] text-foreground/90">
             {lines.map((l, i) => (
@@ -163,9 +168,10 @@ export function DetailView(p: Props) {
       )}
 
       {/* Usage + details */}
-      {(p.usage || p.meta) && (
-        <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_260px]">
-          {p.usage && (
+      {((p.usage && !p.docs) || p.meta) && (
+
+      <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_260px]">
+          {p.usage && !p.docs && (
             <section className="min-w-0">
               <h3 className="mb-2 text-sm font-semibold">Usage</h3>
               <pre className="overflow-x-auto rounded-xl border border-border bg-muted/40 p-4 font-mono text-[12.5px] leading-relaxed"><code>{p.usage}</code></pre>
@@ -185,6 +191,29 @@ export function DetailView(p: Props) {
             </section>
           )}
         </div>
+      )}
+
+      {p.docs}
+
+      {/* Browse: always the last block on the page, so docs and examples can slot in above it */}
+      {(p.onPrev || p.onNext) && (
+        <nav aria-label="Browse components" role="group" className="mt-12 border-t border-border pt-6">
+          {p.pos && <p className="mb-4 text-center text-xs tabular-nums text-muted-foreground">{p.pos}</p>}
+          <div className="grid grid-cols-1 gap-3 min-[460px]:grid-cols-2">
+            {p.onPrev ? (
+              <button onClick={p.onPrev} aria-label={p.prevLabel ? `Previous: ${p.prevLabel}` : "Previous component"} className="group flex min-h-11 min-w-0 items-center gap-3 rounded-[10px] text-left transition-transform duration-150 ease-out active:scale-[0.98]">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border bg-card transition-colors group-hover:bg-muted"><ChevronRight className="h-4 w-4 rotate-180" /></span>
+                <span className="min-w-0"><span className="block text-xs text-muted-foreground">Previous</span><span className="block text-sm font-medium leading-snug [overflow-wrap:normal] [word-break:normal]">{p.prevLabel}</span></span>
+              </button>
+            ) : <span className="hidden min-[460px]:block" />}
+            {p.onNext ? (
+              <button onClick={p.onNext} aria-label={p.nextLabel ? `Next: ${p.nextLabel}` : "Next component"} className="group flex min-h-11 min-w-0 items-center justify-end gap-3 rounded-[10px] text-right transition-transform duration-150 ease-out active:scale-[0.98]">
+                <span className="min-w-0"><span className="block text-xs text-muted-foreground">Next</span><span className="block text-sm font-medium leading-snug [overflow-wrap:normal] [word-break:normal]">{p.nextLabel}</span></span>
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border bg-card transition-colors group-hover:bg-muted"><ChevronRight className="h-4 w-4" /></span>
+              </button>
+            ) : <span className="hidden min-[460px]:block" />}
+          </div>
+        </nav>
       )}
     </div>
   )

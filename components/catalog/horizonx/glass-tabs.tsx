@@ -1,28 +1,15 @@
 // @ts-nocheck
 // GOAT UI glass navigation (own code) - tabs + accordion on the Drive liquid glass material.
 import React, {useEffect, useRef, useCallback, useState} from 'react';
-import {GlassSurface, sdfRR, roundRectPath, CAP, CAP_SEL, CAP_STRIP, LIME, WHITE, Spring, REDUCED, paintProBackdrop} from './glass-engine';
+import {GlassSurface, sdfRR, roundRectPath, CAP, CAP_SEL, CAP_STRIP, LIME, WHITE, Spring, REDUCED, paintProBackdrop,useRaf,curCv,markCv} from './glass-engine';
 
 const DPR=2;
 const INK='#f5f7fa';
 const MUT='rgba(232,238,246,0.72)';
 const FONT='"Mont", "Montserrat", sans-serif';
 
-function useRaf(draw:(dt:number)=>void){
-  const ref=useRef(draw); ref.current=draw;
-  useEffect(()=>{
-    let raf=0, last=0, lastVer=-1, painted=false;
-    const loop=(t:number)=>{
-      const dt=Math.min(0.05,last?(t-last)/1000:0.016); last=t;
-      if(!painted || Spring.anyActive || Spring.version!==lastVer){ painted=true; lastVer=Spring.version; ref.current(dt); }
-      raf=requestAnimationFrame(loop);
-    };
-    raf=requestAnimationFrame(loop);
-    return ()=>cancelAnimationFrame(raf);
-  },[]);
-}
 function useSurface(cssW:number,cssH:number){
-  const cvRef=useRef<HTMLCanvasElement>(null);
+  const cvRef=useRef<HTMLCanvasElement>(null); curCv.r=cvRef;
   const surfRef=useRef<GlassSurface|null>(null);
   const baseRef=useRef<HTMLCanvasElement|null>(null);
   const artRef=useRef<HTMLCanvasElement|null>(null);

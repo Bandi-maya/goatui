@@ -1,30 +1,17 @@
 // @ts-nocheck
 // GOAT UI glass cards (own code) - avatar and card on the Drive liquid glass material.
 import React, {useEffect, useRef} from 'react';
-import {GlassSurface, sdfRR, sdfCirc, CAP, CAP_SEL, CAP_STRIP, LIME, WHITE, paintProBackdrop, Spring} from './glass-engine';
+import {GlassSurface, sdfRR, sdfCirc, CAP, CAP_SEL, CAP_STRIP, LIME, WHITE, paintProBackdrop, Spring,useRaf,curCv,markCv} from './glass-engine';
 
 const DPR=2;
 const FONT='"Mont", "Montserrat", sans-serif';
 
-function useRaf(draw:(dt:number)=>void){
-  const ref=useRef(draw); ref.current=draw;
-  useEffect(()=>{
-    let raf=0, last=0, lastVer=-1, painted=false;
-    const loop=(t:number)=>{
-      const dt=Math.min(0.05,last?(t-last)/1000:0.016); last=t;
-      if(!painted || Spring.anyActive || Spring.version!==lastVer){ painted=true; lastVer=Spring.version; ref.current(dt); }
-      raf=requestAnimationFrame(loop);
-    };
-    raf=requestAnimationFrame(loop);
-    return ()=>cancelAnimationFrame(raf);
-  },[]);
-}
 
 // ---------------------------------------------------------------- GlassAvatar
 // Disclosed placeholder: initials monogram drawn in the glass disc (no real photo).
 export function GlassAvatar({initials,size=56}:{initials:string; size?:number}){
   const cssW=size+16, cssH=size+16, W=cssW*DPR, H=cssH*DPR;
-  const cvRef=useRef<HTMLCanvasElement>(null);
+  const cvRef=useRef<HTMLCanvasElement>(null); curCv.r=cvRef;
   const surfRef=useRef<GlassSurface|null>(null);
   useEffect(()=>{
     const cv=cvRef.current!; cv.width=W; cv.height=H;
@@ -51,7 +38,7 @@ export function GlassCard({title,body,footer,width=300}:{
 }){
   const pad=20, lineH=20, footH=footer?36:0;
   const cssW=width, cssH=pad*2+22+10+body.length*lineH+footH, W=cssW*DPR, H=cssH*DPR;
-  const cvRef=useRef<HTMLCanvasElement>(null);
+  const cvRef=useRef<HTMLCanvasElement>(null); curCv.r=cvRef;
   useEffect(()=>{
     const cv=cvRef.current!; cv.width=W; cv.height=H;
     const surf=new GlassSurface(W,H);

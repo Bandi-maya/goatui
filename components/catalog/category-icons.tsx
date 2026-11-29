@@ -4,7 +4,7 @@ import React from "react"
 import { HugeiconsIcon } from "@hugeicons/react"
 import {
   GridViewIcon, BadgeCheckIcon, BrowserIcon, Chart01Icon, Database01Icon, FormIcon, InputCursorTextIcon, DropletIcon,
-  Loading03Icon, Menu01Icon, LayoutTopIcon, Navigation01Icon, Package01Icon, Layout01Icon, SlidersHorizontalIcon, Table01Icon, SquareIcon, ToggleRightIcon, CheckmarkSquare01Icon, Select01Icon, SearchList01Icon,
+  Loading03Icon, Menu01Icon, LayoutTopIcon, Navigation01Icon, Package01Icon, Layout01Icon, SlidersHorizontalIcon, Table01Icon, SquareIcon, ToggleRightIcon, CheckmarkSquare01Icon, Select01Icon, SearchList01Icon, Calendar01Icon,
 } from "@hugeicons/core-free-icons"
 
 type P = { className?: string }
@@ -62,6 +62,7 @@ const map: Record<string, React.ComponentType<P>> = {
   Checkboxes: huge(CheckmarkSquare01Icon),
   Selects: huge(Select01Icon),
   Comboboxes: huge(SearchList01Icon),
+  "Calendars & pickers": huge(Calendar01Icon),
   Toasts: ToastSvg,
 }
 

@@ -1,0 +1,37 @@
+/* ================================================================
+   DataBatchF - data-display components, batch 6.
+   Namespace .dd8-*. Theme variables only.
+   ================================================================ */
+
+.dd8-stage{--ease-out:cubic-bezier(0.23,1,0.32,1);display:flex;align-items:center;justify-content:center;min-height:100%;width:100%;padding:22px 14px}
+.dd8-card{width:min(420px,100%);min-width:250px;background:hsl(var(--card));color:hsl(var(--card-foreground));border:1px solid hsl(var(--border));border-radius:var(--radius-lg,12px);box-shadow:0 18px 40px -30px rgb(15 23 42 / .35);font-family:ui-sans-serif,system-ui,sans-serif;padding:16px;display:flex;flex-direction:column;gap:10px}
+.dd8-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dd8-ic{color:hsl(var(--primary));flex:none}
+.dd8-title{font-weight:700;font-size:15px;letter-spacing:-.01em}
+.dd8-filter{margin-left:auto;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:10px 14px;border-radius:10px;border:1px solid hsl(var(--border));background:transparent;color:hsl(var(--foreground));font-size:12px;font-weight:700;cursor:pointer;transition:background .15s var(--ease-out),border-color .15s}
+.dd8-filter:hover{background:hsl(var(--secondary))}
+.dd8-filter.dd8-on{border-color:hsl(var(--primary) / .5);background:hsl(var(--primary) / .08);color:hsl(var(--primary))}
+.dd8-sub{margin:-4px 0 0;font-size:12px;color:hsl(var(--muted-foreground))}
+.dd8-rows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.dd8-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px;border-radius:8px;border-left:2px solid transparent}
+.dd8-row:nth-child(odd){background:hsl(var(--muted) / .3)}
+.dd8-changed{border-left-color:hsl(var(--primary));background:hsl(var(--primary) / .06)!important}
+.dd8-key{font-size:12.5px;font-weight:700}
+.dd8-vals{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-variant-numeric:tabular-nums;min-width:0;flex-wrap:wrap;justify-content:flex-end}
+.dd8-vals s{color:hsl(var(--muted-foreground));font-weight:500}
+.dd8-vals b{color:hsl(var(--primary))}
+.dd8-vals .dd8-plain{color:hsl(var(--muted-foreground));text-decoration:none;font-weight:500}
+.dd8-arrow{color:hsl(var(--muted-foreground));flex:none}
+.dd8-changed .dd8-arrow{color:hsl(var(--primary))}
+
+@media (max-width:520px){
+  .dd8-stage{padding:14px 10px}
+  .dd8-card{padding:12px;gap:8px}
+  .dd8-title{font-size:14px}
+  .dd8-row{padding:8px}
+  .dd8-key{font-size:12px}
+  .dd8-vals{font-size:11.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  .dd8-stage *{transition:none!important}
+}

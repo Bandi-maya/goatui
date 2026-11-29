@@ -1,0 +1,58 @@
+/* BackgroundsBatchB — stage + sample (self-contained, gu-bgb- prefix) */
+.gu-bgb-stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--background));
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px;
+}
+.gu-bgb-sample {
+  position: relative;
+  z-index: 2;
+}
+.gu-bgb-sample-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: hsl(var(--foreground));
+}
+.gu-bgb-sample-sub {
+  margin: 6px 0 0;
+  font-size: 0.82rem;
+  color: hsl(var(--muted-foreground));
+  max-width: 42ch;
+}
+
+/* SunburstRaysBackground — conic rays from above the top edge */
+.gu-bgb-rays {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: repeating-conic-gradient(
+    from 172deg at 50% -32%,
+    hsl(var(--foreground) / 0.075) 0deg 2.5deg,
+    transparent 2.5deg 15deg
+  );
+}
+
+/* PixelDissolveBackground — offset checker squares, radial mask dissolve */
+.gu-bgb-pixels {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(45deg, hsl(var(--foreground) / 0.1) 25%, transparent 25% 75%, hsl(var(--foreground) / 0.1) 75%),
+    linear-gradient(45deg, hsl(var(--foreground) / 0.1) 25%, transparent 25% 75%, hsl(var(--foreground) / 0.1) 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 8px 8px;
+  -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 46%, #000 28%, transparent 74%);
+  mask-image: radial-gradient(ellipse 72% 72% at 50% 46%, #000 28%, transparent 74%);
+}

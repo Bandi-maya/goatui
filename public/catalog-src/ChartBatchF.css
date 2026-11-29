@@ -1,0 +1,33 @@
+/* ================================================================
+   ChartBatchF - chart components, batch 6.
+   Namespace .ch8-*. Theme variables only.
+   ================================================================ */
+
+.ch8-stage{--ease-out:cubic-bezier(0.23,1,0.32,1);display:flex;align-items:center;justify-content:center;min-height:100%;width:100%;padding:22px 14px}
+.ch8-card{width:min(420px,100%);min-width:250px;background:hsl(var(--card));color:hsl(var(--card-foreground));border:1px solid hsl(var(--border));border-radius:var(--radius-lg,12px);box-shadow:0 18px 40px -30px rgb(15 23 42 / .35);font-family:ui-sans-serif,system-ui,sans-serif;padding:16px;display:flex;flex-direction:column;gap:10px}
+.ch8-head{display:flex;align-items:center;gap:8px}
+.ch8-ic{color:hsl(var(--primary));flex:none}
+.ch8-title{font-weight:700;font-size:15px;letter-spacing:-.01em}
+.ch8-meta{margin-left:auto;font-size:12px;color:hsl(var(--muted-foreground))}
+.ch8-svg{width:100%;height:auto;display:block}
+.ch8-grid{stroke:hsl(var(--border));stroke-width:1;stroke-dasharray:2 4}
+.ch8-axis{font-size:9.5px;fill:hsl(var(--muted-foreground));font-weight:700;text-anchor:middle;font-variant-numeric:tabular-nums}
+.ch8-round{text-anchor:middle}
+.ch8-team{opacity:1;transition:opacity .2s var(--ease-out)}
+.ch8-team.ch8-dim{opacity:.14}
+.ch8-endlbl{font-size:8px;font-weight:800;fill:hsl(var(--primary-foreground));text-anchor:middle;font-variant-numeric:tabular-nums}
+.ch8-legend{display:flex;gap:6px;flex-wrap:wrap}
+.ch8-chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:10px 13px;border-radius:99px;border:1px solid hsl(var(--border));background:transparent;color:hsl(var(--foreground));font-size:11.5px;font-weight:700;cursor:pointer;transition:background .15s var(--ease-out),border-color .15s}
+.ch8-chip:hover{background:hsl(var(--secondary))}
+.ch8-chip.ch8-on{border-color:hsl(var(--primary) / .5);background:hsl(var(--primary) / .08)}
+.ch8-chip i{width:9px;height:9px;border-radius:3px;flex:none}
+.ch8-hint{margin:0;font-size:12px;color:hsl(var(--muted-foreground));min-height:16px}
+
+@media (max-width:520px){
+  .ch8-stage{padding:14px 10px}
+  .ch8-card{padding:12px;gap:8px}
+  .ch8-title{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  .ch8-stage *{transition:none!important}
+}

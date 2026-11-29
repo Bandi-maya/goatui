@@ -1,0 +1,75 @@
+/* SplitFlapText */
+.gu-txb-flap {
+  display: inline-flex;
+  gap: 4px;
+  perspective: 420px;
+}
+.gu-txb-flap-gap {
+  width: 16px;
+}
+.gu-txb-flap-char {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 48px;
+  border-radius: 6px;
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--card, var(--background)));
+  box-shadow: 0 1px 2px hsl(var(--foreground) / 0.06);
+}
+.gu-txb-flap-char::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: hsl(var(--border));
+}
+.gu-txb-flap-glyph {
+  display: inline-block;
+  font: 700 1.35rem/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: hsl(var(--foreground));
+  transform-origin: 50% 0%;
+  animation: gu-txb-flap-in 80ms linear;
+}
+@keyframes gu-txb-flap-in {
+  from { transform: rotateX(-88deg); }
+  to { transform: rotateX(0deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gu-txb-flap-glyph { animation: none; }
+}
+
+/* CircularText */
+.gu-txb-circ {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto;
+  color: hsl(var(--foreground));
+}
+.gu-txb-circ-svg {
+  display: block;
+  animation: gu-txb-spin 14s linear infinite;
+}
+.gu-txb-circ-text {
+  font: 600 10px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 2.6px;
+  text-transform: uppercase;
+  fill: hsl(var(--muted-foreground));
+}
+.gu-txb-circ-chev {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  color: hsl(var(--foreground));
+}
+@keyframes gu-txb-spin {
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gu-txb-circ-svg { animation: none; }
+}

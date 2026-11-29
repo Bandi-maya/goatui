@@ -1,5 +1,6 @@
 // @ts-nocheck
 // GOAT UI liquid glass engine (own code) - TS port, byte-faithful to the Drive glass4-engine.js.
+import {useEffect,useRef} from 'react';
 export interface GlassShape {
   sdf:(px:number,py:number)=>number;
   x0:number;y0:number;x1:number;y1:number;
@@ -13,23 +14,25 @@ export interface GlassShape {
   menK?:number; menD0?:number; menD1?:number; glossK?:number; bezelK?:number; innerGlowK?:number;
   shadowK?:number; shadowDX?:number; shadowDY?:number; shadowBlur?:number;
 }
+const _scr:HTMLCanvasElement[]=[];
+function scratch(i:number){ return _scr[i]||(_scr[i]=document.createElement('canvas')); }
 export class GlassSurface {
   W:number; H:number;
   sc:HTMLCanvasElement; s:CanvasRenderingContext2D;
   constructor(w:number,h:number){
     this.W=w; this.H=h;
     this.sc=document.createElement('canvas'); this.sc.width=w; this.sc.height=h;
-    this.s=this.sc.getContext('2d')!;
+    this.s=this.sc.getContext('2d',{willReadFrequently:true})!;
     Spring.version++; // a new surface means the visible canvas was just resized/cleared: wake painters
   }
   resize(w:number,h:number){ this.W=w; this.H=h; this.sc.width=w; this.sc.height=h; }
-  blurred(img:HTMLCanvasElement,down:number){
-    const {W,H}=this;
-    const b=document.createElement('canvas'); b.width=Math.max(2,Math.round(W/down)); b.height=Math.max(2,Math.round(H/down));
-    const bc=b.getContext('2d')!; bc.drawImage(img,0,0,b.width,b.height);
-    const o=document.createElement('canvas'); o.width=W; o.height=H;
-    const oc=o.getContext('2d')!; oc.imageSmoothingEnabled=true; oc.drawImage(b,0,0,W,H);
-    return oc.getImageData(0,0,W,H);
+  blurred(img:HTMLCanvasElement,down:number,rx=0,ry=0,rw=this.W,rh=this.H){
+    const b=scratch(0), o=scratch(1);
+    b.width=Math.max(2,Math.round(rw/down)); b.height=Math.max(2,Math.round(rh/down));
+    const bc=b.getContext('2d',{willReadFrequently:true})!; bc.imageSmoothingEnabled=true; bc.clearRect(0,0,b.width,b.height); bc.drawImage(img,rx,ry,rw,rh,0,0,b.width,b.height);
+    o.width=rw; o.height=rh;
+    const oc=o.getContext('2d',{willReadFrequently:true})!; oc.imageSmoothingEnabled=true; oc.clearRect(0,0,rw,rh); oc.drawImage(b,0,0,rw,rh);
+    return oc.getImageData(0,0,rw,rh);
   }
   glass4(shape:GlassShape){
     const {W,H,s,sc}=this;
@@ -40,35 +43,53 @@ export class GlassSurface {
       rimT=66, rimB=41, rimR=9, rimL=-31, rimW=1.1, brGlow=0, brGX=0, brGY=0, brGR=10,
       menK=-8, menD0=1.2, menD1=4.5, glossK=0, bezelK=0.85, innerGlowK=0.13,
       shadowK=0, shadowDX=0, shadowDY=0, shadowBlur=10}=shape;
-    const sharp=s.getImageData(0,0,W,H), blur=this.blurred(sc,frost);
-    const out=s.getImageData(0,0,W,H);
+    // Only the pixels the lens can touch are read, blurred and written back (was: the whole canvas, every frame).
+    const M=Math.ceil(Math.max(shadowK>0?shadowBlur+12+Math.hypot(shadowDX,shadowDY):0,(refrRim+refrBase)*Math.max(1,kR,kB)+3)+frost*2+4);
+    const rx=Math.max(0,Math.floor(x0-M)), ry=Math.max(0,Math.floor(y0-M));
+    const rw=Math.min(W,Math.ceil(x1+M))-rx, rh=Math.min(H,Math.ceil(y1+M))-ry;
+    if(rw<=0||rh<=0) return;
+    const sharp=s.getImageData(rx,ry,rw,rh), blur=this.blurred(sc,frost,rx,ry,rw,rh);
+    const out=s.getImageData(rx,ry,rw,rh);
     const S=sharp.data, B=blur.data, O=out.data;
     if(shadowK>0){
       const sm=shadowBlur+12;
-      for(let py=Math.floor(Math.max(0,y0-sm));py<=Math.min(H-1,Math.ceil(y1+sm));py++)for(let px=Math.floor(Math.max(0,x0-sm));px<=Math.min(W-1,Math.ceil(x1+sm));px++){
+      for(let py=Math.max(ry,Math.floor(y0-sm));py<=Math.min(ry+rh-1,Math.ceil(y1+sm));py++)for(let px=Math.max(rx,Math.floor(x0-sm));px<=Math.min(rx+rw-1,Math.ceil(x1+sm));px++){
         const d=sdf(px-shadowDX,py-shadowDY);
         if(d>=shadowBlur) continue;
         const m=Math.max(0,1-Math.max(0,d)/shadowBlur)*shadowK*(d<0?0.4:1);
-        const idx=(py*W+px)*4;
+        const idx=((py-ry)*rw+(px-rx))*4;
         O[idx]=S[idx]*(1-m); O[idx+1]=S[idx+1]*(1-m); O[idx+2]=S[idx+2]*(1-m);
       }
-      s.putImageData(out,0,0);
-      const sh2=s.getImageData(0,0,W,H); S.set(sh2.data);
-      const bl2=this.blurred(sc,frost); B.set(bl2.data);
+      s.putImageData(out,rx,ry);
+      S.set(O);
+      const bl2=this.blurred(sc,frost,rx,ry,rw,rh); B.set(bl2.data);
     }
+    // Deep interior (past the bevel and every Gaussian band) has zero refraction/fresnel and a near-constant
+    // specular, so it reduces to frost + tint. Skips ~5 SDF evaluations and the shading maths for most pixels.
+    const fastD=(glossK>0||brGlow>0)?1e9:Math.max(et+1,(menD0+menD1)/2+5*((menD1-menD0)/2),16);
     const L1=Math.hypot(...sp1L), l1=[sp1L[0]/L1,sp1L[1]/L1,sp1L[2]/L1];
     const L2=Math.hypot(...sp2L), l2=[sp2L[0]/L2,sp2L[1]/L2,sp2L[2]/L2];
+    const _h1l=Math.hypot(l1[0],l1[1],l1[2]+1), _h2l=Math.hypot(l2[0],l2[1],l2[2]+1);
+    const SPEC_C=255*(Math.pow(Math.max(0,(l1[2]+1)/_h1l),sp1Pow)*sp1K+Math.pow(Math.max(0,(l2[2]+1)/_h2l),sp2Pow)*sp2K);
     const sam=(data:Uint8ClampedArray,sx:number,sy:number,ch:number)=>{
-      const x0=Math.max(0,Math.min(W-2,Math.floor(sx))), y0=Math.max(0,Math.min(H-2,Math.floor(sy)));
+      sx-=rx; sy-=ry;
+      const x0=Math.max(0,Math.min(rw-2,Math.floor(sx))), y0=Math.max(0,Math.min(rh-2,Math.floor(sy)));
       const fx=Math.min(1,Math.max(0,sx-x0)), fy=Math.min(1,Math.max(0,sy-y0));
-      const i00=(y0*W+x0)*4+ch, i10=i00+4, i01=i00+W*4, i11=i01+4;
+      const i00=(y0*rw+x0)*4+ch, i10=i00+4, i01=i00+rw*4, i11=i01+4;
       return (data[i00]*(1-fx)+data[i10]*fx)*(1-fy)+(data[i01]*(1-fx)+data[i11]*fx)*fy;
     };
     for(let py=Math.floor(Math.max(0,y0));py<=Math.min(H-1,Math.ceil(y1));py++)for(let px=Math.floor(Math.max(0,x0));px<=Math.min(W-1,Math.ceil(x1));px++){
       const d=sdf(px+0.5,py+0.5);
       if(d>=2.2) continue;
-      const idx=(py*W+px)*4;
+      const idx=((py-ry)*rw+(px-rx))*4;
       const depth=Math.max(0,-d);
+      if(depth>fastD){
+        const fm0=frostMix, tm=1-tintMix, spc=SPEC_C*0.5;
+        O[idx]=Math.min(255,Math.max(0,(S[idx]*(1-fm0)+B[idx]*fm0)*tm+tint[0]*tintMix+spc));
+        O[idx+1]=Math.min(255,Math.max(0,(S[idx+1]*(1-fm0)+B[idx+1]*fm0)*tm+tint[1]*tintMix+spc));
+        O[idx+2]=Math.min(255,Math.max(0,(S[idx+2]*(1-fm0)+B[idx+2]*fm0)*tm+tint[2]*tintMix+spc));
+        continue;
+      }
       const gx=(sdf(px+1.5,py+0.5)-sdf(px-1.5,py+0.5))*0.5;
       const gy=(sdf(px+0.5,py+1.5)-sdf(px+0.5,py-1.5))*0.5;
       const gl=Math.hypot(gx,gy)||1;
@@ -113,7 +134,7 @@ export class GlassSurface {
       bb=S[idx+2]*(1-cov)+bb*cov+rimAdd;
       O[idx]=Math.min(255,Math.max(0,rr_)); O[idx+1]=Math.min(255,Math.max(0,gg)); O[idx+2]=Math.min(255,Math.max(0,bb));
     }
-    s.putImageData(out,0,0);
+    s.putImageData(out,rx,ry);
   }
 }
 export function sdfRR(cx:number,cy:number,hw:number,hh:number,r:number){
@@ -141,18 +162,93 @@ export const WHITE='rgb(246,247,248)';
 export class Spring {
   x:number; v=0; target:number; K=210; C=24;
   private static all=new Set<Spring>();
-  static version=0; // bumped on every retarget: lets painters sleep when nothing moved
+  static _v=0; static cur:any=null; private static _aT=-1; private static _aV=false;
+  // version: bumped on every retarget. Painters wake from it (see the shared scheduler below).
+  static get version(){ return Spring._v; }
+  static set version(v:number){ Spring._v=v; if(Spring.cur){ Spring.cur.pending=true; } else wakeAll(); }
   constructor(x:number){ this.x=x; this.target=x; Spring.all.add(this); }
   set(t:number,keepVelocity=true){ if(t!==this.target){ this.target=t; Spring.version++; } if(!keepVelocity) this.v=0; }
-  static get anyActive(){ for(const s of Spring.all) if(!s.settled) return true; return false; }
+  static get anyActive(){ const n=performance.now(); if(n-Spring._aT<8) return Spring._aV; Spring._aT=n; let r=false; for(const s of Spring.all) if(!s.settled){ r=true; break; } return (Spring._aV=r); }
   step(dt:number){ const a=-this.K*(this.x-this.target)-this.C*this.v; this.v+=a*dt; this.x+=this.v*dt;
-    if(Math.abs(this.x-this.target)<0.001&&Math.abs(this.v)<0.02){ this.x=this.target; this.v=0; return true; } return false; }
+    if(Math.abs(this.x-this.target)<0.001&&Math.abs(this.v)<0.02){ this.x=this.target; this.v=0; return true; }
+    if(Spring.cur) Spring.cur.active=true; return false; }
   get settled(){ return this.x===this.target && this.v===0; }
 }
+
+// ---- Shared painter scheduler: one rAF for every glass canvas -------------------------------------
+// Sleeps when nothing moves, skips off-screen canvases, repaints only the canvas the pointer is on
+// (plus canvases whose React state changed or whose springs are still moving) and spreads the rest
+// over frames under a time budget, so the grid of live glass cards never blocks a frame.
+interface Client{ ref:{current:(dt:number)=>void}; el:HTMLElement|null; vis:boolean; painted:boolean; pending:boolean; active:boolean; last:number; hotUntil:number; }
+const clients=new Set<Client>(); const byEl=new Map<Element,Client>(); const preDirty=new WeakSet<Element>();
+let rafId=0; let seenVer=-1; const BUDGET_MS=6;
+export const curCv:{r:any}={r:null};
+function wakeAll(){ if(!rafId&&typeof requestAnimationFrame!=='undefined'&&clients.size) rafId=requestAnimationFrame(tickAll); }
+export function markCv(cv:Element|null){ if(!cv) return; const c=byEl.get(cv); if(c){ c.pending=true; wakeAll(); } else preDirty.add(cv); }
+function runClient(c:Client,t:number){
+  const dt=Math.min(0.05,c.last?(t-c.last)/1000:0.016); c.last=t;
+  c.active=false; c.pending=false;
+  Spring.cur=c; try{ c.ref.current(dt); } finally{ Spring.cur=null; }
+  c.painted=!c.el||c.el.width>8; // a canvas still at its 4px placeholder has no surface yet: try again next frame
+}
+function tickAll(t:number){
+  rafId=0;
+  const now=performance.now();
+  if(Spring._v!==seenVer){ seenVer=Spring._v; for(const c of clients){ if(!c.vis) continue; if(!c.el||now<c.hotUntil) c.pending=true; } }
+  const hot:Client[]=[], rest:Client[]=[]; let more=false;
+  for(const c of clients){
+    if(!c.vis) continue;
+    if(!c.painted||c.active||c.pending){ (c.el&&now<c.hotUntil?hot:rest).push(c); }
+  }
+  for(const c of hot) runClient(c,t);
+  const start=performance.now(); let n=0;
+  for(const c of rest){
+    if(n>0&&performance.now()-start>BUDGET_MS){ more=true; break; }
+    runClient(c,t); n++;
+  }
+  if(more||hot.length||rest.length){ for(const c of clients) if(c.vis&&(c.active||c.pending||!c.painted)){ more=true; break; } }
+  if(more) rafId=requestAnimationFrame(tickAll);
+}
+export function useRaf(draw:(dt:number)=>void){
+  const ref=useRef(draw); ref.current=draw;
+  const cvRef=curCv.r; curCv.r=null;
+  const cl=useRef<Client|null>(null);
+  if(cl.current){ cl.current.pending=true; wakeAll(); } // a re-render means state/props changed: repaint this one
+  useEffect(()=>{
+    const el:HTMLElement|null=cvRef&&cvRef.current?cvRef.current:null;
+    const c:Client={ref,el,vis:!el,painted:false,pending:true,active:false,last:0,hotUntil:0};
+    cl.current=c; clients.add(c);
+    let io:IntersectionObserver|null=null; let host:HTMLElement|null=null;
+    const hit=()=>{ c.hotUntil=performance.now()+1200; };
+    if(el){
+      byEl.set(el,c); if(preDirty.has(el)){ c.pending=true; preDirty.delete(el); }
+      host=el.parentElement||el;
+      for(const ev of ['pointerenter','pointermove','pointerdown','pointerup','pointerleave','focusin','keydown','wheel']) host.addEventListener(ev,hit,{capture:true,passive:true});
+      if(typeof IntersectionObserver!=='undefined'){
+        io=new IntersectionObserver(es=>{ const v=es[es.length-1].isIntersecting; if(v&&!c.vis) c.pending=true; c.vis=v; wakeAll(); },{rootMargin:'160px'});
+        io.observe(el);
+      } else c.vis=true;
+    }
+    wakeAll();
+    return ()=>{ clients.delete(c); cl.current=null; if(el) byEl.delete(el); io&&io.disconnect(); if(host) for(const ev of ['pointerenter','pointermove','pointerdown','pointerup','pointerleave','focusin','keydown','wheel']) host.removeEventListener(ev,hit,true as any); };
+  },[]);
+}
+
 export const REDUCED=typeof window!=='undefined'&&window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)').matches:false;
 
 // Black graphic stage (Bandi 2026-11-29): black field + bold colourful shapes so the lens refracts something real. No purple.
+const _bd=new Map<string,HTMLCanvasElement>();
 export function paintProBackdrop(s:CanvasRenderingContext2D,W:number,H:number){
+  // The stage artwork is static: paint it once per size, then blit (was: ~40 path draws per frame per card).
+  const m=s.getTransform(); const key=W+'x'+H;
+  if(m.a===1&&m.d===1&&m.b===0&&m.c===0&&m.e===0&&m.f===0){
+    let c=_bd.get(key);
+    if(!c){ c=document.createElement('canvas'); c.width=W; c.height=H; paintProBackdropRaw(c.getContext('2d')!,W,H); if(_bd.size>40) _bd.clear(); _bd.set(key,c); }
+    s.drawImage(c,0,0); return;
+  }
+  paintProBackdropRaw(s,W,H);
+}
+function paintProBackdropRaw(s:CanvasRenderingContext2D,W:number,H:number){
   // Black graphic stage (Bandi 2026-11-29 reference): a black field with bold
   // colourful line and flat shapes so the lens refracts something real.
   // Same stage in every theme; no purple or violet.

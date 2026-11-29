@@ -1,26 +1,13 @@
 // @ts-nocheck
 // GOAT UI glass shell (own code) - modal/dialog, navbar, stepper on the Drive liquid glass material.
 import React, {useEffect, useRef, useState} from 'react';
-import {GlassSurface, sdfRR, sdfCirc, CAP, CAP_SEL, CAP_STRIP, LIME, WHITE, Spring, REDUCED, paintProBackdrop} from './glass-engine';
+import {GlassSurface, sdfRR, sdfCirc, CAP, CAP_SEL, CAP_STRIP, LIME, WHITE, Spring, REDUCED, paintProBackdrop,useRaf,curCv,markCv} from './glass-engine';
 
 const DPR=2;
 const INK='#f5f7fa';
 const FONT='"Mont", "Montserrat", sans-serif';
 const sstep=(x:number)=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x);};
 
-function useRaf(draw:(dt:number)=>void){
-  const ref=useRef(draw); ref.current=draw;
-  useEffect(()=>{
-    let raf=0, last=0, lastVer=-1, painted=false;
-    const loop=(t:number)=>{
-      const dt=Math.min(0.05,last?(t-last)/1000:0.016); last=t;
-      if(!painted || Spring.anyActive || Spring.version!==lastVer){ painted=true; lastVer=Spring.version; ref.current(dt); }
-      raf=requestAnimationFrame(loop);
-    };
-    raf=requestAnimationFrame(loop);
-    return ()=>cancelAnimationFrame(raf);
-  },[]);
-}
 function bake(surf:GlassSurface,W:number,H:number,radius:number){
   const s=surf.s;
   s.setTransform(1,0,0,1,0,0); s.clearRect(0,0,W,H);
@@ -46,7 +33,7 @@ export function GlassModal({open,title,lines,primaryLabel='Done',onClose,onPrima
     fit(); window.addEventListener('resize',fit); return ()=>window.removeEventListener('resize',fit);
   },[width]);
   const W=cssW*DPR, H=cssH*DPR;
-  const cvRef=useRef<HTMLCanvasElement>(null);
+  const cvRef=useRef<HTMLCanvasElement>(null); curCv.r=cvRef;
   const surfRef=useRef<GlassSurface|null>(null);
   const baseRef=useRef<HTMLCanvasElement|null>(null);
   const st=useRef({t:new Spring(0)});
@@ -125,7 +112,7 @@ export function GlassNavbar({brand='GOAT',links,active,onSelect}:{
     fit(); window.addEventListener('resize',fit); return ()=>window.removeEventListener('resize',fit);
   },[natW]);
   const W=cssW*DPR, H=cssH*DPR;
-  const cvRef=useRef<HTMLCanvasElement>(null);
+  const cvRef=useRef<HTMLCanvasElement>(null); curCv.r=cvRef;
   const surfRef=useRef<GlassSurface|null>(null);
   const baseRef=useRef<HTMLCanvasElement|null>(null);
   const st=useRef({x:new Spring(0),hover:-1});
@@ -193,7 +180,7 @@ export function GlassStepper({steps,current,onSelect}:{
   const [cur,setCur]=useState(current??0);
   useEffect(()=>{ if(current!==undefined) setCur(current); },[current]);
   const cssW=300, cssH=88, W=cssW*DPR, H=cssH*DPR;
-  const cvRef=useRef<HTMLCanvasElement>(null);
+  const cvRef=useRef<HTMLCanvasElement>(null); curCv.r=cvRef;
   const surfRef=useRef<GlassSurface|null>(null);
   const baseRef=useRef<HTMLCanvasElement|null>(null);
   const st=useRef({x:new Spring(cur)});

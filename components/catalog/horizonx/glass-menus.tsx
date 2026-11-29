@@ -13,26 +13,13 @@ function useTextWidth(text:string,font:string,fallback:number){
   },[text,font]);
   return w;
 }
-import {GlassSurface, sdfRR, CAP, CAP_SEL, CAP_STRIP, LIME, WHITE, Spring, REDUCED, paintProBackdrop} from './glass-engine';
+import {GlassSurface, sdfRR, CAP, CAP_SEL, CAP_STRIP, LIME, WHITE, Spring, REDUCED, paintProBackdrop,useRaf,curCv,markCv} from './glass-engine';
 
 const DPR=2;
 const INK='#f5f7fa';
 const FONT='"Mont", "Montserrat", sans-serif';
 const sstep=(x:number)=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x);};
 
-function useRaf(draw:(dt:number)=>void){
-  const ref=useRef(draw); ref.current=draw;
-  useEffect(()=>{
-    let raf=0, last=0, lastVer=-1, painted=false;
-    const loop=(t:number)=>{
-      const dt=Math.min(0.05,last?(t-last)/1000:0.016); last=t;
-      if(!painted || Spring.anyActive || Spring.version!==lastVer){ painted=true; lastVer=Spring.version; ref.current(dt); }
-      raf=requestAnimationFrame(loop);
-    };
-    raf=requestAnimationFrame(loop);
-    return ()=>cancelAnimationFrame(raf);
-  },[]);
-}
 function bakePanel(surfRef:React.MutableRefObject<GlassSurface|null>,baseRef:React.MutableRefObject<HTMLCanvasElement|null>,
   cv:HTMLCanvasElement,W:number,H:number,radius:number){
   cv.width=W; cv.height=H;
@@ -53,7 +40,7 @@ export function GlassDropdownMenu({buttonLabel='Menu',items,onSelect,width=200}:
 }){
   const itemH=36, pad=8, inset=16, cssW=width, cssH=pad*2+items.length*itemH, W=cssW*DPR, H=cssH*DPR;
   const wrapRef=useRef<HTMLDivElement>(null);
-  const cvRef=useRef<HTMLCanvasElement>(null);
+  const cvRef=useRef<HTMLCanvasElement>(null); curCv.r=cvRef;
   const surfRef=useRef<GlassSurface|null>(null);
   const baseRef=useRef<HTMLCanvasElement|null>(null);
   const [open,setOpen]=useState(false);
@@ -131,7 +118,7 @@ export function GlassToast({message,actionLabel,show,duration=2600,onAction,onDi
   const msgW=useTextWidth(message,`500 ${12*DPR}px ${FONT}`,message.length*6.8);
   const actW=useTextWidth(actionLabel||'',`500 ${12*DPR}px ${FONT}`,(actionLabel||'').length*6.8);
   const cssW=Math.ceil(msgW+(actionLabel?actW+24:0)+32), cssH=52, W=cssW*DPR, H=cssH*DPR; // 16px side insets, 24px gap before action
-  const cvRef=useRef<HTMLCanvasElement>(null);
+  const cvRef=useRef<HTMLCanvasElement>(null); curCv.r=cvRef;
   const surfRef=useRef<GlassSurface|null>(null);
   const baseRef=useRef<HTMLCanvasElement|null>(null);
   const st=useRef({t:new Spring(0)});

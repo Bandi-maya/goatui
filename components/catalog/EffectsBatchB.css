@@ -1,0 +1,162 @@
+/* SwipeActionsRow */
+.gu-fxb-swipe-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+.gu-fxb-swipe {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid hsl(var(--border));
+}
+.gu-fxb-swipe-actions {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  width: 128px;
+}
+.gu-fxb-swipe-btn {
+  flex: 1;
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: hsl(var(--primary-foreground, 0 0% 100%));
+}
+.gu-fxb-swipe-archive {
+  background: hsl(var(--primary));
+}
+.gu-fxb-swipe-delete {
+  background: hsl(0 72% 46%);
+}
+.gu-fxb-swipe-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-height: 64px;
+  padding: 12px 16px;
+  background: hsl(var(--card, var(--background)));
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 0.2s ease;
+}
+.gu-fxb-swipe-row.is-live {
+  transition: none;
+  cursor: grabbing;
+}
+.gu-fxb-swipe-title {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gu-fxb-swipe-meta {
+  margin-left: auto;
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  color: hsl(var(--muted-foreground));
+}
+.gu-fxb-swipe.is-archived .gu-fxb-swipe-title {
+  color: hsl(var(--muted-foreground));
+  text-decoration: line-through;
+}
+.gu-fxb-swipe-empty {
+  margin: 0;
+  padding: 24px 16px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: hsl(var(--muted-foreground));
+  border: 1px dashed hsl(var(--border));
+  border-radius: 10px;
+}
+
+/* FlipRevealCard */
+.gu-fxb-flip-wrap {
+  perspective: 900px;
+  width: 100%;
+}
+.gu-fxb-flip {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+}
+.gu-fxb-flip-inner {
+  position: relative;
+  display: block;
+  height: 168px;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.gu-fxb-flip.is-flip .gu-fxb-flip-inner {
+  transform: rotateY(180deg);
+}
+.gu-fxb-flip-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: 20px;
+  border: 1px solid hsl(var(--border));
+  border-radius: 10px;
+  background: hsl(var(--card, var(--background)));
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.gu-fxb-flip-back {
+  transform: rotateY(180deg);
+  background: hsl(var(--secondary, var(--card, var(--background))));
+}
+.gu-fxb-flip-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: hsl(var(--foreground));
+}
+.gu-fxb-flip-meta {
+  font-size: 0.78rem;
+  color: hsl(var(--muted-foreground));
+}
+.gu-fxb-flip-hint {
+  margin-top: 8px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: hsl(var(--muted-foreground));
+}
+.gu-fxb-flip-backcopy {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: hsl(var(--foreground));
+  max-width: 34ch;
+}
+.gu-fxb-flip-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: hsl(var(--primary));
+}
+@media (prefers-reduced-motion: reduce) {
+  .gu-fxb-flip-inner { transition: none; }
+}

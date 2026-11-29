@@ -1,5 +1,6 @@
 "use client"
 
+import ComponentDocs from "@/components/component-docs"
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import Link from "next/link"
 import { Search, Sun, Moon, Menu, X } from "lucide-react"
@@ -43,9 +44,10 @@ const catFix = (id: string, name: string, cat: string): string => {
 }
 const primCat = (n: string, k: string): string => {
   const R: [RegExp, string][] = [
+    [/^InputEmojiPicker$/, "Inputs"], [/^ButtonScramble$/, "Buttons"], [/^CheckboxMatrix$/, "Checkboxes"], [/^Slider(Dial|BudgetSplit)$/, "Sliders"], [/^TimeAnalogClock$/, "Calendars & pickers"],
     [/^Pricing/, "Pricing"], [/^Cta/, "Calls to action"], [/^Testimonial/, "Testimonials"], [/^Faq/, "FAQs"],
     [/^Accordion$/, "Accordions"], [/Tabs$/, "Tabs"], [/^Hero$/, "Heroes"], [/^Navbar$/, "Navbars"], [/^Card$/, "Cards"], [/^LogoCloud$/, "Marquees"], [/^PasswordInput$/, "Inputs"], [/^ActivityMap$/, "Charts"],
-    [/^Loader|^Spin|^Skeleton|^LoadingSpinner$/, "Loaders"], [/^Progress/, "Progress"], [/Table$|^Table$/, "Tables"],
+    [/^Loader|^Spin|^Skeleton|^LoadingSpinner$/, "Loaders"], [/^Progress|^UploadProgress/, "Progress"], [/Table$|^Table$/, "Tables"],
     [/Chart$|Bars$|^SpendMix$|^SpendMonth$|^SleepWeek$|^WalkWeek$/, "Charts"],
     [/^Calendar$|Calendar$|Picker$|^DateList$|^AvailabilityPicker$|^WeekStrip$|^MoonStrip$/, "Calendars & pickers"],
     [/^Button$/, "Buttons"], [/^Checkbox$/, "Checkboxes"], [/^Combobox$|^Autocomplete$/, "Comboboxes"], [/Select$/, "Selects"], [/^Slider$/, "Sliders"], [/^Switch$/, "Toggles"],
@@ -148,10 +150,10 @@ function Thumb({ it }: { it: Item }) {
   }
   if (it.kind === "glass") return <ScaledFrame src={`/goat-glass/${it.ref.id}${EXT}`} title={it.name} w={800} h={600} interactive={false} lazy />
   if (it.kind === "block" && it.category === EXTRA) return <WhenVisible className="flex h-full w-full items-center bg-white"><div className="w-full"><ScaledFrame src={bsrc(it)} title={it.name} w={bw(it)} h={bh(it)} interactive={false} maxScale={1} /></div></WhenVisible>
-  if (it.kind === "block" && /banner/i.test(String(it.ref))) return <WhenVisible className="flex h-full w-full items-center bg-white"><div className="w-full"><ScaledFrame src={bsrc(it)} title={it.name} w={1280} h={90} interactive={false} maxScale={1} /></div></WhenVisible>
-  if (it.kind === "block") return <WhenVisible className="h-full"><ScaledFrame src={bsrc(it)} title={it.name} w={bw(it)} h={bh(it)} interactive={false} maxScale={it.category === EXTRA ? 1 : 0.3} /></WhenVisible>
+  if (it.kind === "block" && /banner/i.test(String(it.ref))) return <WhenVisible className="flex h-full w-full items-center bg-white"><div className="w-full"><ScaledFrame src={bsrc(it)} title={it.name} w={360} h={72} interactive={false} maxScale={1.2} /></div></WhenVisible>
+  if (it.kind === "block") return <WhenVisible className="h-full">{it.category === EXTRA ? <ScaledFrame src={bsrc(it)} title={it.name} w={bw(it)} h={bh(it)} interactive={false} maxScale={1} /> : <ScaledFrame src={bsrc(it)} title={it.name} w={560} h={bh(it)} interactive={false} maxScale={1} fill />}</WhenVisible>
   if (it.family === "ModalFamily") return <WhenVisible className="h-full overflow-hidden"><ModalThumb it={it} /></WhenVisible>
-  const s = UP[it.family!] ?? (BIG.has(it.family!) ? 0.5 : 0.8)
+  const s = UP[it.family!] ?? (it.family === "TableFamily" ? 0.9 : BIG.has(it.family!) ? 0.5 : 0.8)
   return (
     <WhenVisible className="h-full overflow-hidden">
       <FitStage it={it} base={s} />
@@ -163,6 +165,18 @@ function Thumb({ it }: { it: Item }) {
 const OVERLAY_FAMILIES = new Set(["ModalFamily", "OverlayFamily"])
 
 // Measures where the visible leaf elements of a live render actually sit and returns the shift that puts their middle on the frame's middle.
+// Clip a rect by any scrolling or hidden-overflow ancestor (up to root), so off-screen scroller content does not count as visible ink.
+function scrollClip(e: HTMLElement, root: HTMLElement, q: { left: number; right: number; top?: number; bottom?: number }) {
+  let l = q.left, r = q.right
+  for (let n = e.parentElement; n && n !== root.parentElement; n = n.parentElement) {
+    const ox = getComputedStyle(n).overflowX
+    if (ox === "visible") continue
+    const nb = n.getBoundingClientRect()
+    l = Math.max(l, nb.left); r = Math.min(r, nb.right)
+  }
+  return { left: l, right: r }
+}
+
 export function useCenterShift(frame: React.RefObject<HTMLElement | null>, content: React.RefObject<HTMLElement | null>, dep: unknown, clipToContent = false) {
   const [d, setD] = useState({ x: 0, y: 0 })
   useEffect(() => {
@@ -186,7 +200,9 @@ export function useCenterShift(frame: React.RefObject<HTMLElement | null>, conte
         const tag = e.tagName.toLowerCase()
         const paints = (e.textContent || "").trim().length > 0 || ["svg", "img", "canvas", "input", "video", "select", "textarea"].includes(tag) || (cs2.backgroundColor !== "rgba(0, 0, 0, 0)" && cs2.backgroundColor !== "transparent") || cs2.backgroundImage !== "none" || parseFloat(cs2.borderTopWidth) > 0 || parseFloat(cs2.borderBottomWidth) > 0 || cs2.boxShadow !== "none"
         if (!paints) return
-        const q0 = e.getBoundingClientRect()
+        const q0r = e.getBoundingClientRect()
+        const sc0 = scrollClip(e, c, q0r)
+        const q0 = { left: sc0.left, right: sc0.right, top: q0r.top, bottom: q0r.bottom }
         const q = { left: Math.max(q0.left, fr.left), right: Math.min(q0.right, fr.right), top: Math.max(q0.top, fr.top), bottom: Math.min(q0.bottom, fr.bottom), width: 0, height: 0 }
         q.width = q.right - q.left; q.height = q.bottom - q.top
         if (q.width < 2 || q.height < 2) return
@@ -262,7 +278,7 @@ function FitStage({ it, base }: { it: Item; base: number }) {
       const sc = i.getBoundingClientRect().width / Math.max(1, i.offsetWidth) || 1
       let ul = 1e9, ur = -1e9
       const ib2 = /Marquee/.test(it.name) || it.family === "ToggleFamily" || (it.family === "CarouselFamily" && /Peek/.test(it.name)) ? i.getBoundingClientRect() : { left: -1e9, right: 1e9 }
-      i.querySelectorAll("*").forEach((el) => { const e = el as HTMLElement; if (e.children.length) return; const q = e.getBoundingClientRect(); if (q.width < 2 || q.height < 2) return; ul = Math.min(ul, Math.max(q.left, ib2.left)); ur = Math.max(ur, Math.min(q.right, ib2.right)) })
+      i.querySelectorAll("*").forEach((el) => { const e = el as HTMLElement; if (e.children.length) return; const q0 = e.getBoundingClientRect(); if (q0.width < 2 || q0.height < 2) return; const q = scrollClip(e, i, q0); if (q.right - q.left < 2) return; ul = Math.min(ul, Math.max(q.left, ib2.left)); ur = Math.max(ur, Math.min(q.right, ib2.right)) })
       if (ur > ul && W > 0) { const natural = (ur - ul) / sc; kk = Math.min(kk, (W * (it.family === "ToggleFamily" || it.family === "CheckboxFamily" ? 0.8 : 0.96)) / natural) }
       setK(Math.max(0.1, kk))
     }
@@ -414,9 +430,15 @@ export default function ComponentsExplorer() {
       setSel(h ? items.find((i) => i.key === h) || null : null)
     }
     sync()
+    // Demo links with a bare "#" must not clear the hash and throw the user out of the detail view.
+    const noJump = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement | null)?.closest?.("a")
+      if (a && a.getAttribute("href") === "#") e.preventDefault()
+    }
+    document.addEventListener("click", noJump)
     window.addEventListener("hashchange", sync)
     window.addEventListener("popstate", sync)
-    return () => { window.removeEventListener("hashchange", sync); window.removeEventListener("popstate", sync) }
+    return () => { document.removeEventListener("click", noJump); window.removeEventListener("hashchange", sync); window.removeEventListener("popstate", sync) }
   }, [items])
   // Opening a component is a real history entry, so Back returns to the list with its category and search intact.
   const open = (i: Item | null) => {
@@ -436,6 +458,28 @@ export default function ComponentsExplorer() {
   const openRef = useRef(open)
   openRef.current = open
   const openStable = useCallback((i: Item) => openRef.current(i), [])
+  const sibs = useMemo(() => (sel ? items.filter((i) => i.category === sel.category) : []), [items, sel])
+  const si = sel ? sibs.findIndex((i) => i.key === sel.key) : -1
+  const goRef = useRef<(d: number) => void>(() => {})
+  goRef.current = (d: number) => {
+    const n = sibs[si + d]
+    if (!n || typeof window === "undefined") return
+    history.replaceState({ goatDetail: true }, "", `#${encodeURIComponent(n.key)}`)
+    setSel(n)
+    window.scrollTo?.(0, 0)
+    mainRef.current?.scrollTo?.(0, 0)
+  }
+  useEffect(() => {
+    const f = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return
+      const a = document.activeElement as HTMLElement | null
+      if (a && a !== document.body && !a.closest('[role="group"][aria-label="Browse components"]')) return
+      goRef.current(e.key === "ArrowLeft" ? -1 : 1)
+    }
+    window.addEventListener("keydown", f)
+    return () => window.removeEventListener("keydown", f)
+  }, [])
   // Cmd/Ctrl+K jumps to the search box (opens the drawer first on small screens); Esc closes the detail view.
   useEffect(() => {
     const f = (e: KeyboardEvent) => {
@@ -551,6 +595,12 @@ export default function ComponentsExplorer() {
               variant={variant}
               onVariant={setVariant}
               onBack={() => open(null)}
+              docs={sel.kind === "prim" ? <ComponentDocs name={sel.name} usage={`import { ${sel.name} } from "@/components/ui/${sel.name.toLowerCase()}"`} /> : undefined}
+              onPrev={si > 0 ? () => goRef.current(-1) : undefined}
+              onNext={si >= 0 && si < sibs.length - 1 ? () => goRef.current(1) : undefined}
+              pos={si >= 0 ? `${si + 1} / ${sibs.length}` : undefined}
+              prevLabel={si > 0 ? ((sibs[si - 1] as any).title || pretty(sibs[si - 1].name)) : undefined}
+              nextLabel={si >= 0 && si < sibs.length - 1 ? ((sibs[si + 1] as any).title || pretty(sibs[si + 1].name)) : undefined}
               meta={[["Category", sel.category]]}
             />
           </div>
@@ -574,7 +624,7 @@ function DetailStage({ it }: { it: Item }) {
       const avail = fe.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)
       const sc = ce.getBoundingClientRect().width / Math.max(1, ce.offsetWidth) || 1
       let ul = 1e9, ur = -1e9
-      ce.querySelectorAll("*").forEach((el) => { const e = el as HTMLElement; if (e.children.length) return; const q = e.getBoundingClientRect(); if (q.width < 2 || q.height < 2) return; ul = Math.min(ul, q.left); ur = Math.max(ur, q.right) })
+      ce.querySelectorAll("*").forEach((el) => { const e = el as HTMLElement; if (e.children.length) return; const q0 = e.getBoundingClientRect(); if (q0.width < 2 || q0.height < 2) return; const q = scrollClip(e, ce, q0); if (q.right - q.left < 2) return; ul = Math.min(ul, q.left); ur = Math.max(ur, q.right) })
       const natural = ur > ul ? (ur - ul) / sc : 0
       const kk = !FULL.has(it.family!) && !/Marquee|AvatarV04/.test(it.name) && natural > avail && avail > 0 ? Math.max(0.3, avail / natural) : 1
       setK((p) => (Math.abs(p - kk) > 0.01 ? kk : p))
@@ -586,7 +636,7 @@ function DetailStage({ it }: { it: Item }) {
   const d0 = useCenterShift(f, c, `${it.name}|${k}`)
   const d = (it.family === "NavbarFamily" || it.family === "MenuFamily" || it.family === "ModalFamily" || it.family === "NavFlowFamily" || it.family === "AccordionFamily" || it.family === "SectionsFamily" || /Marquee|AvatarV04/.test(it.name) || /^TabBatch/.test(it.family || "")) ? { x: 0, y: 0 } : d0
   return (
-    <div ref={f} style={{ background: STAGE_BG[it.family!] || "hsl(var(--card))", color: it.family === "NavbarFamily" ? "var(--stage-fg)" : "hsl(var(--foreground))" }} className={`flex w-full min-w-0 items-center justify-center overflow-hidden rounded-lg p-3 sm:p-6 ${OVERLAY_FAMILIES.has(it.family!) ? "min-h-[620px]" : it.family === "NavFlowFamily" ? "min-h-[440px]" : /^MegaMenu/.test(it.name) ? "min-h-[580px] items-start" : "min-h-[320px]"}`}>
+    <div ref={f} style={{ background: STAGE_BG[it.family!] || "hsl(var(--card))", color: it.family === "NavbarFamily" ? "var(--stage-fg)" : "hsl(var(--foreground))" }} className={`flex w-full min-w-0 items-center justify-center overflow-hidden rounded-lg p-3 sm:p-4 ${OVERLAY_FAMILIES.has(it.family!) ? "min-h-[620px]" : it.family === "NavFlowFamily" ? "min-h-[440px]" : /^MegaMenu/.test(it.name) ? "min-h-[580px] items-start" : "min-h-[120px]"}`}>
       <div style={{ minHeight: hh, width: "100%" }} className="flex items-start justify-center">
         <div ref={c} style={{ transform: `translate(${d.x}px,${d.y}px) scale(${k})`, transformOrigin: "center" }} className={`flex w-full flex-none justify-center ${FULL.has(it.family!) ? "[&>*]:w-full" : ""} ${it.family === "SectionsFamily" ? "[&>*>*]:w-full" : ""}`}><LiveFamily family={it.family!} name={it.name} /></div>
       </div>
