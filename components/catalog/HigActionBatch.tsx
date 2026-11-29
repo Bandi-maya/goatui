@@ -86,23 +86,3 @@ export function HoldToConfirmTrigger({label='Hold to confirm',onConfirm}:{label?
 }
 
 /* ---------- 4. SplitMorphAction ---------- */
-export function SplitMorphAction({label='Deploy',onDone}:{label?:string;onDone?:()=>void}){
- const [state,setState]=useState<'idle'|'busy'|'done'>('idle');
- const go=()=>{
-  if(state!=='idle')return;
-  setState('busy');
-  setTimeout(()=>{setState('done');onDone?.();setTimeout(()=>setState('idle'),1600);},1400);
- };
- return <span className="hac-stage">
-  <button type="button" className={`hac-split is-${state}`} onClick={go} aria-live="polite" aria-busy={state==='busy'}>
-   <span className="hac-split-half hac-split-left">
-    {state==='idle'&&<span>{label}</span>}
-    {state==='busy'&&<span className="hac-split-spin" aria-hidden="true"/>}
-    {state==='done'&&<span>Live</span>}
-   </span>
-   <span className="hac-split-half hac-split-right" aria-hidden={state!=='idle'}>
-    {state==='done'?<CheckIcon/>:<svg viewBox="0 0 24 24" className="hac-ic" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v13M6.5 9.5L12 3l5.5 6.5"/><path d="M5 21h14"/></svg>}
-   </span>
-  </button>
- </span>;
-}

@@ -183,68 +183,6 @@ export function MapPreviewTooltip() {
 /* 3 ----------------------------------------------------------------- */
 /* LinkPreviewCard: hover card over an inline link                     */
 
-export function LinkPreviewCard() {
-  const [show, setShow] = useState(false);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const open = () => { timer.current = setTimeout(() => setShow(true), 300); };
-  const close = () => { if (timer.current) clearTimeout(timer.current); setShow(false); };
-  useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
-  return (
-    <div className="flex h-[360px] w-full flex-col items-center justify-end gap-5 rounded-xl border border-border bg-background p-4 pb-6">
-      <p className="relative max-w-[300px] text-center text-sm leading-6 text-muted-foreground">
-        GOAT UI components are copy-paste, no install. Read the{" "}
-        <span className="inline-block">
-          <button
-            onMouseEnter={open}
-            onMouseLeave={close}
-            onFocus={open}
-            onBlur={close}
-            className="inline-flex items-center gap-0.5 font-medium text-primary hover:underline"
-          >
-            documentation
-            <HugeiconsIcon icon={ArrowUpRight01Icon} size={13} strokeWidth={2} />
-          </button>
-          </span>
-          <AnimatePresence>
-            {show && (
-              <motion.span
-                initial={{ opacity: 0, scale: 0.96, y: 4 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.96, y: 4 }}
-                transition={{ duration: 0.16, ease: EASE_OUT }}
-                style={{ transformOrigin: "50% 100%" }}
-                onMouseEnter={() => { if (timer.current) clearTimeout(timer.current); setShow(true); }}
-                onMouseLeave={close}
-                className="absolute bottom-full left-1/2 z-30 mb-2 block w-56 -translate-x-1/2 rounded-xl border border-border bg-popover p-3 text-left shadow-xl"
-              >
-                <span className="flex items-center gap-2">
-                  <span className="flex h-7 w-7 items-center justify-center rounded-md bg-primary text-primary-foreground">
-                    <HugeiconsIcon icon={Link02Icon} size={14} strokeWidth={1.8} />
-                  </span>
-                  <span>
-                    <span className="block text-[13px] font-semibold text-popover-foreground">Getting started</span>
-                    <span className="block text-[11px] text-muted-foreground">goatui.vercel.app/docs</span>
-                  </span>
-                </span>
-                <span className="mt-2 block text-[12px] leading-5 text-muted-foreground">
-                  Copy any component, paste it into your app, and it just works. No package install.
-                </span>
-                <span className="mt-2 flex items-center gap-2 text-[11px] text-muted-foreground">
-                  <span>Updated today</span>
-                  <span className="h-0.5 w-0.5 rounded-full bg-muted-foreground" />
-                  <span>3 min read</span>
-                </span>
-              </motion.span>
-            )}
-          </AnimatePresence>
-          {" "}
-        to ship your first block.
-      </p>
-      <p className="text-xs text-muted-foreground">Hover the inline link.</p>
-    </div>
-  );
-}
-
 /* 4 ----------------------------------------------------------------- */
 /* ProfileHoverCard: user card with working Follow                     */
 
@@ -317,125 +255,8 @@ export function ProfileHoverCard() {
 /* 5 ----------------------------------------------------------------- */
 /* FormPopover: anchored mini-form, Esc and outside close              */
 
-export function FormPopover() {
-  const [open, setOpen] = useState(false);
-  const [name, setName] = useState("Q4 launch");
-  const [draft, setDraft] = useState(name);
-  const ref = useRef<HTMLDivElement>(null);
-  useEscape(open, () => setOpen(false));
-  useClickOutside(open, ref, () => setOpen(false));
-  return (
-    <div className="flex h-[320px] w-full flex-col items-center justify-start gap-5 rounded-xl border border-border bg-background p-4 pt-10">
-      <div className="relative" ref={ref}>
-        <button onClick={() => { setDraft(name); setOpen(!open); }} className={btn}>
-          <HugeiconsIcon icon={Edit02Icon} size={15} strokeWidth={1.8} /> Rename "{name}"
-        </button>
-        <AnimatePresence>
-          {open && (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96, y: -4 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: -4 }}
-              transition={{ duration: 0.16, ease: EASE_OUT }}
-              style={{ transformOrigin: "50% 0%" }}
-              className="absolute left-1/2 top-full z-30 mt-2 w-64 -translate-x-1/2 rounded-xl border border-border bg-popover p-3 shadow-xl"
-            >
-              <p className="text-[13px] font-semibold text-popover-foreground">Rename project</p>
-              <input
-                autoFocus
-                value={draft}
-                onChange={(e) => setDraft(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" && draft.trim()) { setName(draft.trim()); setOpen(false); }
-                }}
-                className="mt-2 h-9 w-full rounded-lg border border-input bg-background px-2.5 text-[13px] outline-none focus:ring-2 focus:ring-ring/40"
-              />
-              <div className="mt-2.5 flex justify-end gap-1.5">
-                <button onClick={() => setOpen(false)} className="h-8 rounded-lg px-3 text-xs font-medium text-muted-foreground transition-all hover:bg-muted active:scale-95">
-                  Cancel
-                </button>
-                <button
-                  disabled={!draft.trim()}
-                  onClick={() => { setName(draft.trim()); setOpen(false); }}
-                  className="h-8 rounded-lg bg-primary px-3 text-xs font-semibold text-primary-foreground transition-all hover:opacity-90 active:scale-95 disabled:opacity-40"
-                >
-                  Save
-                </button>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-      <p className="text-xs text-muted-foreground">Enter saves, Esc or outside closes.</p>
-    </div>
-  );
-}
-
 /* 6 ----------------------------------------------------------------- */
 /* SharePopover: working copy-link plus channel rows                   */
-
-export function SharePopover() {
-  const [open, setOpen] = useState(false);
-  const [copied, setCopied] = useState(false);
-  const [sent, setSent] = useState<string[]>([]);
-  const ref = useRef<HTMLDivElement>(null);
-  useEscape(open, () => setOpen(false));
-  useClickOutside(open, ref, () => setOpen(false));
-  const copy = async () => {
-    try { await navigator.clipboard.writeText("https://goatui.vercel.app/components"); } catch {}
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1600);
-  };
-  const channels = [
-    { id: "x", label: "Post to X", icon: NewTwitterIcon },
-    { id: "mail", label: "Send by email", icon: Mail01Icon },
-    { id: "dm", label: "Send as message", icon: SentIcon },
-  ];
-  return (
-    <div className="flex h-[340px] w-full flex-col items-center justify-start gap-5 rounded-xl border border-border bg-background p-4 pt-8">
-      <div className="relative" ref={ref}>
-        <button onClick={() => setOpen(!open)} className={btn}>
-          <HugeiconsIcon icon={Share08Icon} size={15} strokeWidth={1.8} /> Share
-        </button>
-        <AnimatePresence>
-          {open && (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96, y: -4 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: -4 }}
-              transition={{ duration: 0.16, ease: EASE_OUT }}
-              style={{ transformOrigin: "50% 0%" }}
-              className="absolute left-1/2 top-full z-30 mt-2 w-64 -translate-x-1/2 rounded-xl border border-border bg-popover p-2 shadow-xl"
-            >
-              <div className="flex items-center gap-1.5 rounded-lg border border-border bg-background p-1.5">
-                <span className="min-w-0 flex-1 truncate px-1 text-[11px] text-muted-foreground">goatui.vercel.app/components</span>
-                <button onClick={copy} className="flex h-7 items-center gap-1 rounded-md bg-primary px-2 text-[11px] font-semibold text-primary-foreground transition-all hover:opacity-90 active:scale-95">
-                  <HugeiconsIcon icon={copied ? Tick02Icon : Copy01Icon} size={12} strokeWidth={2} />
-                  {copied ? "Copied" : "Copy"}
-                </button>
-              </div>
-              {channels.map((c) => {
-                const done = sent.includes(c.id);
-                return (
-                  <button
-                    key={c.id}
-                    onClick={() => setSent((s) => (done ? s : [...s, c.id]))}
-                    className="mt-1 flex w-full items-center gap-2.5 rounded-lg px-2 py-2 text-[13px] font-medium text-popover-foreground transition-colors hover:bg-muted"
-                  >
-                    <HugeiconsIcon icon={c.icon} size={15} strokeWidth={1.7} className="text-muted-foreground" />
-                    {c.label}
-                    {done && <HugeiconsIcon icon={CheckmarkCircle02Icon} size={14} className="ml-auto text-primary" />}
-                  </button>
-                );
-              })}
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-      <p className="text-xs text-muted-foreground">{copied ? "Link copied to the clipboard." : "Copy writes the real link."}</p>
-    </div>
-  );
-}
 
 /* 7 ----------------------------------------------------------------- */
 /* NotificationPopover: bell with unread count and mark-all-read       */
@@ -446,8 +267,8 @@ const NOTIFS = [
   { id: "n3", icon: FavouriteIcon, title: "Milestone", desc: "Sidebar kit hit 1k copies", time: "3h" },
 ];
 
-export function NotificationPopover() {
-  const [open, setOpen] = useState(false);
+export function NotificationPopover({ defaultOpen = false }: { defaultOpen?: boolean } = {}) {
+  const [open, setOpen] = useState(defaultOpen);
   const [read, setRead] = useState<string[]>([]);
   const ref = useRef<HTMLDivElement>(null);
   useEscape(open, () => setOpen(false));
@@ -519,8 +340,8 @@ export function NotificationPopover() {
 /* 8 ----------------------------------------------------------------- */
 /* PopconfirmSpring: anchored destructive confirm with inline result   */
 
-export function PopconfirmSpring() {
-  const [open, setOpen] = useState(false);
+export function PopconfirmSpring({ defaultOpen = false }: { defaultOpen?: boolean } = {}) {
+  const [open, setOpen] = useState(defaultOpen);
   const [deleted, setDeleted] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   useEscape(open, () => setOpen(false));

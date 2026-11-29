@@ -40,37 +40,6 @@ export function DateRangePicker() {
   );
 }
 
-export function MaskedPinInput() {
-  const [v, setV] = useState<string[]>(Array(6).fill(""));
-  const [show, setShow] = useState(false);
-  const [state, setState] = useState<"" | "bad" | "ok">("");
-  const refs = useRef<(HTMLInputElement | null)[]>([]);
-  const set = (next: string[]) => {
-    setV(next); setState("");
-    if (next.every(Boolean)) setState(next.join("") === "246810" ? "ok" : "bad");
-  };
-  const change = (i: number, e: ChangeEvent<HTMLInputElement>) => {
-    const c = e.target.value.replace(/\D/g, "").slice(-1);
-    const n = [...v]; n[i] = c; set(n);
-    if (c && i < 5) refs.current[i + 1]?.focus();
-  };
-  const key = (i: number, e: KeyboardEvent<HTMLInputElement>) => { if (e.key === "Backspace" && !v[i] && i > 0) refs.current[i - 1]?.focus(); };
-  const paste = (e: ClipboardEvent) => { const t = e.clipboardData.getData("text").replace(/\D/g, "").slice(0, 6); if (t) { e.preventDefault(); set(Array.from({ length: 6 }, (_, i) => t[i] || "")); refs.current[Math.min(t.length, 5)]?.focus(); } };
-  useEffect(() => { if (state === "bad") { const id = setTimeout(() => { setV(Array(6).fill("")); setState(""); refs.current[0]?.focus(); }, 900); return () => clearTimeout(id); } }, [state]);
-  return (
-    <div className="nb nb-card">
-      <span className="nb-label">Enter your 6 digit PIN</span>
-      <div className={"nb-pin" + (state === "bad" ? " shake" : "")} onPaste={paste}>
-        {v.map((c, i) => (<input key={i} ref={(el) => { refs.current[i] = el; }} inputMode="numeric" autoComplete="off" aria-label={`Digit ${i + 1}`} type={show ? "text" : "password"} value={c} onChange={(e) => change(i, e)} onKeyDown={(e) => key(i, e)} onFocus={(e) => e.target.select()} />))}
-      </div>
-      <div className="nb-row" style={{ justifyContent: "space-between", marginTop: 8 }}>
-        <div className={"nb-hint " + state} style={{ margin: 0 }} aria-live="polite">{state === "ok" ? "PIN accepted" : state === "bad" ? "Wrong PIN, try again" : "Demo PIN is 246810"}</div>
-        <button className="nb-btn ghost" style={{ height: 34, padding: "0 12px", gap: 6 }} onClick={() => setShow(!show)} aria-pressed={show}><Ic i={show ? ViewOffIcon : ViewIcon} s={16} />{show ? "Hide" : "Show"}</button>
-      </div>
-    </div>
-  );
-}
-
 export function SignaturePad() {
   const cv = useRef<HTMLCanvasElement>(null);
   const [has, setHas] = useState(false);

@@ -34,10 +34,6 @@ export default function Layout({ children }: LayoutProps) {
               <p className="text-xs text-muted-foreground leading-relaxed">
                 Enterprise-grade React component ecosystem. Built with absolute visual precision and modern developer accessibility.
               </p>
-              <div className="flex items-center gap-3">
-                
-                <a href="#" className="text-muted-foreground hover:text-foreground"><MessageSquare className="h-4 w-4" /></a>
-              </div>
             </div>
 
             {/* Links column 1 */}
@@ -62,16 +58,6 @@ export default function Layout({ children }: LayoutProps) {
               </ul>
             </div>
 
-            {/* Links column 3 */}
-            <div className="space-y-3.5 text-left">
-              <h4 className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground/60">Company</h4>
-              <ul className="space-y-2 text-xs font-semibold text-slate-600 dark:text-slate-400">
-                <li><a href="#" className="hover:text-foreground">About Us</a></li>
-                <li><a href="#" className="hover:text-foreground">Careers</a></li>
-                <li><a href="#" className="hover:text-foreground">Privacy Policy</a></li>
-                <li><a href="#" className="hover:text-foreground">Terms of Service</a></li>
-              </ul>
-            </div>
           </div>
 
           <div className="mt-8 border-t border-border/80 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] text-muted-foreground font-semibold">

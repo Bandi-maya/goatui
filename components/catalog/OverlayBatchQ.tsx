@@ -40,7 +40,6 @@ const triggerBtn =
 const panel =
   "absolute z-30 w-[300px] max-w-full max-h-[330px] overflow-y-auto rounded-xl border border-border bg-card shadow-2xl";
 
-
 /* A11y (tester findings C/D): focus moves into the panel on open, Tab  */
 /* cycles inside it, Esc closes, focus returns to the trigger.          */
 const FOCUSABLE = 'button, input, textarea, select, [href], [tabindex]:not([tabindex="-1"])';
@@ -137,72 +136,11 @@ function PanelHead({ title, onClose }: { title: string; onClose: () => void }) {
 
 const SIZES = ["S", "M", "L", "XL"] as const;
 
-export function QuickViewModal() {
-  const [open, setOpen] = useState(false);
-  const [size, setSize] = useState<(typeof SIZES)[number]>("M");
-  const [qty, setQty] = useState(1);
-  const [added, setAdded] = useState(false);
-  return (
-    <Stage hint="Open quick view; size and qty feed the bag line.">
-      <button onClick={() => { setOpen(true); setAdded(false); setQty(1); }} className={triggerBtn}>
-        <HugeiconsIcon icon={ShoppingBag01Icon} size={13} /> Quick view
-      </button>
-      <Overlay open={open} onClose={() => setOpen(false)}>
-        <PanelHead title="Everyday tote" onClose={() => setOpen(false)} />
-        <div className="p-3">
-          <div className="flex gap-3">
-            <div className="h-20 w-20 shrink-0 rounded-lg bg-gradient-to-br from-amber-500/40 to-rose-500/30" />
-            <div className="min-w-0">
-              <p className="text-[14px] font-bold text-foreground">$38</p>
-              <p className="flex items-center gap-1 text-[10.5px] text-muted-foreground">
-                <HugeiconsIcon icon={StarIcon} size={10} className="text-amber-500" /> 4.8, 212 reviews
-              </p>
-              <p className="mt-1 text-[10.5px] leading-4 text-muted-foreground">Waxed canvas, laptop sleeve, 3 colours.</p>
-            </div>
-          </div>
-          <p className="mb-1 mt-3 text-[10.5px] font-medium text-muted-foreground">Size</p>
-          <div className="flex gap-1.5">
-            {SIZES.map((s) => (
-              <button
-                key={s}
-                onClick={() => setSize(s)}
-                aria-pressed={size === s}
-                className={`flex-1 rounded-md border py-1 text-[11px] font-medium transition-all active:scale-95 ${size === s ? "border-primary bg-primary/10 text-primary" : "border-border text-muted-foreground hover:bg-muted"}`}
-              >
-                {s}
-              </button>
-            ))}
-          </div>
-          <div className="mt-3 flex items-center gap-2">
-            <div className="flex items-center rounded-lg border border-border">
-              <button onClick={() => setQty(Math.max(1, qty - 1))} aria-label="Less" className="px-2.5 py-1.5 text-[13px] text-muted-foreground transition-all hover:text-foreground active:scale-90">-</button>
-              <span className="w-6 text-center text-[12px] font-semibold tabular-nums text-foreground">{qty}</span>
-              <button onClick={() => setQty(Math.min(9, qty + 1))} aria-label="More" className="px-2.5 py-1.5 text-[13px] text-muted-foreground transition-all hover:text-foreground active:scale-90">+</button>
-            </div>
-            <button
-              onClick={() => setAdded(true)}
-              className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg py-2 text-[11.5px] font-semibold transition-all active:scale-[0.98] ${added ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400" : "bg-primary text-primary-foreground"}`}
-            >
-              <HugeiconsIcon icon={added ? Tick01Icon : ShoppingBag01Icon} size={12} />
-              {added ? "In the bag" : "Add to bag"}
-            </button>
-          </div>
-          {added && (
-            <motion.p initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} className="mt-2 text-center text-[10.5px] text-muted-foreground">
-              {qty} x size {size}, ${38 * qty} total.
-            </motion.p>
-          )}
-        </div>
-      </Overlay>
-    </Stage>
-  );
-}
-
 /* 2 ----------------------------------------------------------------- */
 /* TypeConfirmDialog: type the word to unlock the danger action          */
 
-export function TypeConfirmDialog() {
-  const [open, setOpen] = useState(false);
+export function TypeConfirmDialog({ defaultOpen = false }: { defaultOpen?: boolean } = {}) {
+  const [open, setOpen] = useState(defaultOpen);
   const [typed, setTyped] = useState("");
   const [gone, setGone] = useState(false);
   const ok = typed.trim() === "DELETE";
@@ -261,58 +199,6 @@ export function TypeConfirmDialog() {
 /* 3 ----------------------------------------------------------------- */
 /* VideoPlayerModal: modal player with working play/pause + progress     */
 
-export function VideoPlayerModal() {
-  const [open, setOpen] = useState(false);
-  const [playing, setPlaying] = useState(false);
-  const [t, setT] = useState(0);
-  const total = 42;
-  useEffect(() => {
-    if (!playing) return;
-    const id = setInterval(() => setT((x) => (x + 1 > total ? 0 : x + 1)), 500);
-    return () => clearInterval(id);
-  }, [playing]);
-  const mm = Math.floor(t / 60);
-  const ss = String(t % 60).padStart(2, "0");
-  return (
-    <Stage hint="Open the player; play advances the timeline for real.">
-      <button onClick={() => { setOpen(true); setT(0); setPlaying(false); }} className={triggerBtn}>
-        <HugeiconsIcon icon={PlayIcon} size={13} /> Watch teaser
-      </button>
-      <Overlay open={open} onClose={() => { setOpen(false); setPlaying(false); }}>
-        <PanelHead title="Launch teaser" onClose={() => { setOpen(false); setPlaying(false); }} />
-        <div className="p-3">
-          <div className="relative flex h-32 items-center justify-center overflow-hidden rounded-lg bg-gradient-to-br from-sky-600/50 to-indigo-600/40">
-            {playing && (
-              <motion.span
-                animate={{ opacity: [0.15, 0.35, 0.15] }}
-                transition={{ duration: 2, repeat: Infinity }}
-                className="absolute inset-0 bg-white/10"
-              />
-            )}
-            <button
-              onClick={() => setPlaying(!playing)}
-              aria-label={playing ? "Pause" : "Play"}
-              className="flex h-11 w-11 items-center justify-center rounded-full bg-background/85 text-foreground shadow-lg transition-all hover:scale-105 active:scale-95"
-            >
-              <HugeiconsIcon icon={playing ? PauseIcon : PlayIcon} size={17} />
-            </button>
-          </div>
-          <div className="mt-2.5 flex items-center gap-2">
-            <span className="text-[10px] tabular-nums text-muted-foreground">{mm}:{ss}</span>
-            <div className="h-1 flex-1 overflow-hidden rounded-full bg-muted">
-              <div className="h-1 rounded-full bg-primary transition-all duration-500" style={{ width: `${(t / total) * 100}%` }} />
-            </div>
-            <span className="text-[10px] tabular-nums text-muted-foreground">0:{total}</span>
-          </div>
-          <p className="mt-2 text-center text-[10.5px] text-muted-foreground">
-            {playing ? "Playing the teaser loop." : t > 0 ? "Paused. Tap play to resume." : "Tap play to start."}
-          </p>
-        </div>
-      </Overlay>
-    </Stage>
-  );
-}
-
 /* 4 ----------------------------------------------------------------- */
 /* PaywallModal: upgrade gate with tier pick and feature list            */
 
@@ -321,73 +207,13 @@ const TIERS = [
   { id: "Team", price: "$20/mo", feats: ["Everything in Pro", "5 seats", "Shared library"] },
 ] as const;
 
-export function PaywallModal() {
-  const [open, setOpen] = useState(false);
-  const [tier, setTier] = useState<(typeof TIERS)[number]["id"]>("Pro");
-  const [done, setDone] = useState(false);
-  return (
-    <Stage hint="Hit the locked feature, pick a tier, unlock it.">
-      <button onClick={() => { setOpen(true); setDone(false); }} className={triggerBtn}>
-        <HugeiconsIcon icon={CrownIcon} size={13} /> Try custom domains
-      </button>
-      <Overlay open={open} onClose={() => setOpen(false)}>
-        <PanelHead title="Custom domains are Pro" onClose={() => setOpen(false)} />
-        {done ? (
-          <div className="flex flex-col items-center p-6 text-center">
-            <motion.span initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 0.25, ease: EASE_OUT }} className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-              <HugeiconsIcon icon={Tick01Icon} size={18} />
-            </motion.span>
-            <p className="mt-2.5 text-[12.5px] font-semibold text-foreground">Welcome to {tier}</p>
-            <p className="mt-1 text-[11px] text-muted-foreground">Custom domains unlocked. Trial runs 14 days.</p>
-            <button onClick={() => setOpen(false)} className="mt-3 rounded-lg bg-primary px-3 py-1.5 text-[11.5px] font-semibold text-primary-foreground transition-all active:scale-95">
-              Start building
-            </button>
-          </div>
-        ) : (
-          <div className="p-3">
-            <div className="space-y-1.5">
-              {TIERS.map((t) => (
-                <button
-                  key={t.id}
-                  onClick={() => setTier(t.id)}
-                  aria-pressed={tier === t.id}
-                  className={`w-full rounded-lg border p-2.5 text-left transition-all active:scale-[0.99] ${tier === t.id ? "border-primary bg-primary/5" : "border-border hover:bg-muted/60"}`}
-                >
-                  <span className="flex items-center justify-between">
-                    <span className="text-[12px] font-semibold text-foreground">{t.id}</span>
-                    <span className="text-[12px] font-bold text-primary">{t.price}</span>
-                  </span>
-                  <span className="mt-1 block space-y-0.5">
-                    {t.feats.map((f) => (
-                      <span key={f} className="flex items-center gap-1.5 text-[10.5px] text-muted-foreground">
-                        <HugeiconsIcon icon={Tick01Icon} size={10} className="text-emerald-500" /> {f}
-                      </span>
-                    ))}
-                  </span>
-                </button>
-              ))}
-            </div>
-            <button
-              onClick={() => setDone(true)}
-              className="mt-2.5 w-full rounded-lg bg-primary py-2 text-[12px] font-semibold text-primary-foreground transition-all active:scale-[0.98]"
-            >
-              Start 14-day trial, {tier}
-            </button>
-            <p className="mt-1.5 text-center text-[9.5px] text-muted-foreground">No card needed for the trial.</p>
-          </div>
-        )}
-      </Overlay>
-    </Stage>
-  );
-}
-
 /* 5 ----------------------------------------------------------------- */
 /* OnboardingChecklistPopover: setup checklist with a progress ring      */
 
 const CHECKS = ["Name your workspace", "Invite a teammate", "Create a project", "Ship the first build"] as const;
 
-export function OnboardingChecklistPopover() {
-  const [open, setOpen] = useState(false);
+export function OnboardingChecklistPopover({ defaultOpen = false }: { defaultOpen?: boolean } = {}) {
+  const [open, setOpen] = useState(defaultOpen);
   const [done, setDone] = useState<number[]>([0]);
   const pct = done.length / CHECKS.length;
   const R = 9;
@@ -454,178 +280,9 @@ const ASPECTS = [
   { id: "16:9", w: 170, h: 96 },
 ] as const;
 
-export function ImageCropModal() {
-  const [open, setOpen] = useState(false);
-  const [aspect, setAspect] = useState<(typeof ASPECTS)[number]["id"]>("1:1");
-  const [rot, setRot] = useState(0);
-  const [flip, setFlip] = useState(false);
-  const a = ASPECTS.find((x) => x.id === aspect)!;
-  const [saved, setSaved] = useState(false);
-  return (
-    <Stage hint="Crop controls really reshape, rotate and flip the image.">
-      <button onClick={() => { setOpen(true); setSaved(false); }} className={triggerBtn}>
-        <HugeiconsIcon icon={CropIcon} size={13} /> Edit photo
-      </button>
-      <Overlay open={open} onClose={() => setOpen(false)}>
-        <PanelHead title="Crop photo" onClose={() => setOpen(false)} />
-        <div className="p-3">
-          <div className="flex h-[130px] items-center justify-center rounded-lg bg-muted/50">
-            <motion.div
-              animate={{ width: a.w, height: a.h, rotate: rot, scaleX: flip ? -1 : 1 }}
-              transition={{ duration: 0.25, ease: EASE_OUT }}
-              className="rounded-md border-2 border-dashed border-primary/70 bg-gradient-to-br from-emerald-500/40 to-sky-500/30"
-            />
-          </div>
-          <div className="mt-2.5 flex items-center justify-between gap-1.5">
-            <div className="flex gap-1">
-              {ASPECTS.map((x) => (
-                <button
-                  key={x.id}
-                  onClick={() => setAspect(x.id)}
-                  aria-pressed={aspect === x.id}
-                  className={`rounded-md border px-2 py-1 text-[10.5px] font-medium transition-all active:scale-95 ${aspect === x.id ? "border-primary bg-primary/10 text-primary" : "border-border text-muted-foreground hover:bg-muted"}`}
-                >
-                  {x.id}
-                </button>
-              ))}
-            </div>
-            <div className="flex gap-1">
-              <button onClick={() => setRot((rot + 90) % 360)} aria-label="Rotate" className="rounded-md border border-border p-1.5 text-muted-foreground transition-all hover:bg-muted hover:text-foreground active:scale-90">
-                <HugeiconsIcon icon={RotateRight01Icon} size={12} />
-              </button>
-              <button onClick={() => setFlip(!flip)} aria-label="Flip" aria-pressed={flip} className={`rounded-md border p-1.5 transition-all active:scale-90 ${flip ? "border-primary bg-primary/10 text-primary" : "border-border text-muted-foreground hover:bg-muted"}`}>
-                <HugeiconsIcon icon={FlipHorizontalIcon} size={12} />
-              </button>
-            </div>
-          </div>
-          <button
-            onClick={() => { setSaved(true); setTimeout(() => setOpen(false), 700); }}
-            className={`mt-2.5 w-full rounded-lg py-2 text-[12px] font-semibold transition-all active:scale-[0.98] ${saved ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400" : "bg-primary text-primary-foreground"}`}
-          >
-            {saved ? "Saved" : `Save ${aspect} crop${rot ? `, ${rot} deg` : ""}${flip ? ", flipped" : ""}`}
-          </button>
-        </div>
-      </Overlay>
-    </Stage>
-  );
-}
-
 /* 7 ----------------------------------------------------------------- */
 /* NpsSurveyModal: 0-10 score, follow-up text, thanks state              */
-
-export function NpsSurveyModal() {
-  const [open, setOpen] = useState(false);
-  const [score, setScore] = useState<number | null>(null);
-  const [sent, setSent] = useState(false);
-  return (
-    <Stage hint="Score 0-10, send it, get the thanks state.">
-      <button onClick={() => { setOpen(true); setScore(null); setSent(false); }} className={triggerBtn}>
-        Rate this product
-      </button>
-      <Overlay open={open} onClose={() => setOpen(false)}>
-        <PanelHead title="One quick question" onClose={() => setOpen(false)} />
-        {sent ? (
-          <div className="flex flex-col items-center p-6 text-center">
-            <motion.span initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 0.25, ease: EASE_OUT }} className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-              <HugeiconsIcon icon={Tick01Icon} size={18} />
-            </motion.span>
-            <p className="mt-2.5 text-[12.5px] font-semibold text-foreground">Thanks for the {score}</p>
-            <p className="mt-1 text-[11px] text-muted-foreground">
-              {score !== null && score >= 9 ? "A promoter. Glad it clicks for you." : score !== null && score >= 7 ? "Noted. We will earn that 10." : "Heard. Your notes go straight to the team."}
-            </p>
-            <button onClick={() => setOpen(false)} className="mt-3 rounded-lg bg-primary px-3 py-1.5 text-[11.5px] font-semibold text-primary-foreground transition-all active:scale-95">
-              Close
-            </button>
-          </div>
-        ) : (
-          <div className="p-3.5">
-            <p className="text-[12px] font-medium text-foreground">How likely are you to recommend us?</p>
-            <div className="mt-2.5 grid grid-cols-11 gap-0.5">
-              {Array.from({ length: 11 }, (_, i) => (
-                <button
-                  key={i}
-                  onClick={() => setScore(i)}
-                  aria-pressed={score === i}
-                  className={`rounded-md py-1.5 text-[10.5px] font-semibold tabular-nums transition-all active:scale-90 ${score === i ? "bg-primary text-primary-foreground" : i >= 9 ? "bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/20 dark:text-emerald-400" : i >= 7 ? "bg-amber-500/10 text-amber-700 hover:bg-amber-500/20 dark:text-amber-400" : "bg-rose-500/10 text-rose-700 hover:bg-rose-500/20 dark:text-rose-400"}`}
-                >
-                  {i}
-                </button>
-              ))}
-            </div>
-            <div className="mt-1 flex justify-between text-[9px] text-muted-foreground">
-              <span>Not likely</span>
-              <span>Very likely</span>
-            </div>
-            <textarea
-              rows={2}
-              placeholder="Why that score? (optional)"
-              className="mt-2.5 w-full resize-none rounded-lg border border-input bg-background p-2 text-[11.5px] text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
-            />
-            <button
-              onClick={() => setSent(true)}
-              disabled={score === null}
-              className="mt-2.5 w-full rounded-lg bg-primary py-2 text-[12px] font-semibold text-primary-foreground transition-all active:scale-[0.98] disabled:opacity-40"
-            >
-              Send feedback
-            </button>
-          </div>
-        )}
-      </Overlay>
-    </Stage>
-  );
-}
 
 /* 8 ----------------------------------------------------------------- */
 /* TrialExpiredModal: expired trial wall with plan choices               */
 
-export function TrialExpiredModal() {
-  const [open, setOpen] = useState(false);
-  const [picked, setPicked] = useState<string | null>(null);
-  return (
-    <Stage hint="The trial wall blocks until you pick a plan or compare.">
-      <button onClick={() => { setOpen(true); setPicked(null); }} className={triggerBtn}>
-        <HugeiconsIcon icon={Alert02Icon} size={13} /> Open locked project
-      </button>
-      <Overlay open={open} onClose={() => setOpen(false)}>
-        <div className="p-4">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400">
-            <HugeiconsIcon icon={CrownIcon} size={16} />
-          </span>
-          <p className="mt-2.5 text-[13px] font-semibold text-foreground">Your trial ended 2 days ago</p>
-          <p className="mt-1 text-[11.5px] leading-5 text-muted-foreground">
-            legacy-archive is read-only until you pick a plan. Nothing is deleted for 30 days.
-          </p>
-          <div className="mt-3 space-y-1.5">
-            {[
-              { id: "Pro", line: "$8/mo, solo work" },
-              { id: "Team", line: "$20/mo, up to 5 seats" },
-            ].map((p) => (
-              <button
-                key={p.id}
-                onClick={() => setPicked(p.id)}
-                aria-pressed={picked === p.id}
-                className={`flex w-full items-center justify-between rounded-lg border p-2.5 text-left transition-all active:scale-[0.99] ${picked === p.id ? "border-primary bg-primary/5" : "border-border hover:bg-muted/60"}`}
-              >
-                <span>
-                  <span className="block text-[12px] font-semibold text-foreground">{p.id}</span>
-                  <span className="block text-[10.5px] text-muted-foreground">{p.line}</span>
-                </span>
-                {picked === p.id && <HugeiconsIcon icon={Tick01Icon} size={13} className="text-primary" />}
-              </button>
-            ))}
-          </div>
-          <button
-            disabled={!picked}
-            onClick={() => setOpen(false)}
-            className="mt-2.5 w-full rounded-lg bg-primary py-2 text-[12px] font-semibold text-primary-foreground transition-all active:scale-[0.98] disabled:opacity-40"
-          >
-            {picked ? `Continue with ${picked}` : "Pick a plan to continue"}
-          </button>
-          <button onClick={() => setOpen(false)} className="mt-1.5 w-full rounded-lg py-1.5 text-[11px] font-medium text-muted-foreground transition-all hover:bg-muted active:scale-95">
-            Compare plans first
-          </button>
-        </div>
-      </Overlay>
-    </Stage>
-  );
-}

@@ -62,8 +62,8 @@ export default function PricingPage() {
           <div className="mt-4 space-y-2">
             {faqs.map(([q, a], i) => (
               <div key={q} className="rounded-md border border-border bg-card">
-                <button type="button" aria-expanded={open === i} onClick={() => setOpen(open === i ? null : i)} className="w-full px-4 py-3 text-left text-sm font-medium text-foreground">{q}</button>
-                {open === i && <p className="px-4 pb-4 text-sm leading-relaxed text-muted-foreground animate-in fade-in duration-200 motion-reduce:animate-none">{a}</p>}
+                <button type="button" aria-expanded={open === i} aria-controls={`faq-a-${i}`} onClick={() => setOpen(open === i ? null : i)} className="w-full px-4 py-3 text-left text-sm font-medium text-foreground">{q}</button>
+                {open === i && <p id={`faq-a-${i}`} className="px-4 pb-4 text-sm leading-relaxed text-muted-foreground animate-in fade-in duration-200 motion-reduce:animate-none">{a}</p>}
               </div>
             ))}
           </div>

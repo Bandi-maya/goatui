@@ -6,25 +6,6 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { UserAdd01Icon, ThumbsUpIcon, ThumbsDownIcon, LockPasswordIcon, Download01Icon, Tick02Icon, Cancel01Icon, ViewIcon, ViewOffIcon, Mail01Icon } from "@hugeicons/core-free-icons";
 const Ic = ({ i, s = 16 }: { i: any; s?: number }) => <HugeiconsIcon icon={i} size={s} strokeWidth={2} aria-hidden="true" />;
 
-export function NewsletterInlineForm() {
-  const [e, setE] = useState("");
-  const [touched, setTouched] = useState(false);
-  const [ok, setOk] = useState(false);
-  const valid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
-  if (ok) return (<div className="nb nb-card" style={{ textAlign: "center" }}><b>You are on the list</b><div className="nb-hint ok">{e}</div><button className="nb-btn ghost" onClick={() => { setOk(false); setE(""); setTouched(false); }}>Use another email</button></div>);
-  return (
-    <form className="nb nb-card" noValidate onSubmit={(ev) => { ev.preventDefault(); setTouched(true); if (valid) setOk(true); }}>
-      <b style={{ display: "block", marginBottom: 4 }}>Product updates</b>
-      <div className="nb-hint" style={{ marginBottom: 10 }}>One short email a month.</div>
-      <div className="nb-inline">
-        <div className="nb-inl-field"><span className="nb-inl-ic"><Ic i={Mail01Icon} /></span><input className={"nb-field" + (touched && !valid ? " bad" : "")} type="email" aria-label="Email" aria-invalid={touched && !valid} placeholder="you@company.com" value={e} onChange={(x) => setE(x.target.value)} onBlur={() => e && setTouched(true)} /></div>
-        <button className="nb-btn" type="submit">Subscribe</button>
-      </div>
-      {touched && !valid && <div className="nb-hint bad" role="alert">Enter a valid email address.</div>}
-    </form>
-  );
-}
-
 export function LoginRememberForm() {
   const [u, setU] = useState("");
   const [p, setP] = useState("");
@@ -70,31 +51,6 @@ export function ThumbsFeedbackForm() {
           <button className="nb-btn" style={{ marginTop: 10 }} onClick={() => setSent(true)}>Send</button>
         </div>
       )}
-    </div>
-  );
-}
-
-export function ProfileSaveBarForm() {
-  const base = { name: "Alex Morgan", role: "Designer" };
-  const [saved, setSaved] = useState(base);
-  const [f, setF] = useState(base);
-  const dirty = f.name !== saved.name || f.role !== saved.role;
-  const [flash, setFlash] = useState(false);
-  return (
-    <div className="nb nb-card">
-      <b style={{ display: "block", marginBottom: 10 }}>Profile</b>
-      <label className="nb-label" htmlFor="nb-pn">Name</label>
-      <input id="nb-pn" className="nb-field" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} />
-      <label className="nb-label" htmlFor="nb-pr" style={{ marginTop: 10 }}>Role</label>
-      <input id="nb-pr" className="nb-field" value={f.role} onChange={(e) => setF({ ...f, role: e.target.value })} />
-      <div className="nb-savebar" data-show={dirty ? "1" : "0"} aria-hidden={!dirty}>
-        <span>Unsaved changes</span>
-        <span className="nb-row">
-          <button className="nb-btn ghost" tabIndex={dirty ? 0 : -1} onClick={() => setF(saved)}>Discard</button>
-          <button className="nb-btn" tabIndex={dirty ? 0 : -1} onClick={() => { setSaved(f); setFlash(true); setTimeout(() => setFlash(false), 1500); }}>Save</button>
-        </span>
-      </div>
-      {flash && <div className="nb-hint ok">Saved</div>}
     </div>
   );
 }

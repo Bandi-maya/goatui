@@ -4,10 +4,10 @@ import React, {useEffect, useRef, useState} from 'react';
 import {GlassSurface, sdfRR, sdfCirc, roundRectPath, CAP, CAP_STRIP, LIME, WHITE, Spring, REDUCED, paintProBackdrop} from './glass-engine';
 
 const DPR=2;
-const INK='#33363b';
-const MUT='#6a6e75';
-const OLIVE='#3f5116';
-const AMBER='#8a5a1e';
+const INK='#f5f7fa';
+const MUT='rgba(232,238,246,0.72)';
+const OLIVE='#7dd3fc';
+const AMBER='#fcd34d';
 const FONT='"Mont", "Montserrat", sans-serif';
 
 function useRaf(draw:(dt:number)=>void){
@@ -47,7 +47,7 @@ function useSurface(cssW:number,cssH:number){
   return {cvRef,surfRef};
 }
 function label(c:CanvasRenderingContext2D,text:string,x:number,y:number,font:string,col:string,alpha:number,align:CanvasTextAlign='left'){
-  c.save(); c.globalAlpha=Math.min(1,Math.max(0,alpha)); c.font=font; c.textAlign=align; c.textBaseline='middle'; c.fillStyle=col; c.fillText(text,x,y); c.restore();
+  c.save(); c.globalAlpha=Math.min(1,Math.max(0,alpha)); c.font=font; c.textAlign=align; c.textBaseline='middle'; c.shadowColor='rgba(0,0,0,0.85)'; c.shadowBlur=6*DPR; c.fillStyle=col; c.fillText(text,x,y); c.restore();
 }
 function useFit(maxW:number,minW=200){
   const ref=useRef<HTMLDivElement|null>(null);
@@ -83,7 +83,7 @@ function fieldPlate(s:CanvasRenderingContext2D,x:number,y:number,w:number,h:numb
   s.save();
   roundRectPath(s,x,y,w,h,8*DPR);
   s.fillStyle='rgba(255,255,255,0.4)'; s.fill();
-  s.strokeStyle='rgba(106,110,117,0.45)'; s.lineWidth=1*DPR; s.stroke();
+  s.strokeStyle='rgba(232,238,246,0.45)'; s.lineWidth=1*DPR; s.stroke();
   s.restore();
 }
 
@@ -268,7 +268,7 @@ export function GlassWeatherChip({days=[{d:'Fri',t:'72°F',c:'Clear',g:'Golden h
       s.save();
       roundRectPath(s,bx,by,bw2,18*DPR,9*DPR);
       if(on>0.02){ s.globalAlpha=on; s.fillStyle=LIME; s.fill(); s.globalAlpha=1; }
-      s.strokeStyle=on>0.5?OLIVE:'rgba(106,110,117,0.5)'; s.lineWidth=1.1*DPR; s.stroke();
+      s.strokeStyle=on>0.5?OLIVE:'rgba(232,238,246,0.5)'; s.lineWidth=1.1*DPR; s.stroke();
       s.restore();
       label(s,d.d,bx+bw2/2,by+9*DPR,`600 ${9.5*DPR}px ${FONT}`,INK,0.55+0.45*on,'center');
       hs.push({id:String(i),x:bx,y:by,w:bw2,h:18*DPR});
@@ -318,7 +318,7 @@ export function GlassCalendarSync({title='Add this session to your calendar',max
       s.save();
       roundRectPath(s,bx,by,bw,bh,10*DPR);
       if(on){ s.fillStyle=LIME; s.fill(); s.strokeStyle=OLIVE; }
-      else{ s.fillStyle='rgba(255,255,255,0.35)'; s.fill(); s.strokeStyle='rgba(106,110,117,0.5)'; }
+      else{ s.fillStyle='rgba(255,255,255,0.35)'; s.fill(); s.strokeStyle='rgba(232,238,246,0.5)'; }
       s.lineWidth=1.2*DPR; s.stroke();
       s.restore();
       label(s,op+' Calendar',bx+bw/2,by+bh/2+0.5*DPR,`600 ${10.5*DPR}px ${FONT}`,INK,on?1:0.75,'center');
@@ -422,7 +422,7 @@ export function GlassAddonQtyRow({name='Extra retouching',unit=25,unitLabel='/im
     s.save();
     roundRectPath(s,mx,cy-bs/2,bs,bs,7*DPR);
     s.fillStyle='rgba(255,255,255,0.4)'; s.fill();
-    s.strokeStyle=qty>1?INK:'rgba(106,110,117,0.4)'; s.lineWidth=1.2*DPR; s.stroke();
+    s.strokeStyle=qty>1?INK:'rgba(232,238,246,0.4)'; s.lineWidth=1.2*DPR; s.stroke();
     s.restore();
     label(s,'−',mx+bs/2,cy+0.5*DPR,`600 ${13*DPR}px ${FONT}`,qty>1?INK:MUT,1,'center');
     hs.push({id:'minus',x:mx,y:cy-bs/2,w:bs,h:bs});
@@ -485,7 +485,7 @@ export function GlassInvoiceAging({buckets=[{n:'Current',v:800},{n:'30d',v:450},
       s.save();
       roundRectPath(s,bx,by,bw,bh,4*DPR);
       if(sel===i){ s.fillStyle=LIME; s.fill(); s.strokeStyle=OLIVE; s.lineWidth=1.4*DPR; s.stroke(); }
-      else s.fillStyle=bkt.v===0?'rgba(106,110,117,0.25)':i>=2?'rgba(138,90,30,0.6)':'rgba(63,81,22,0.55)', s.fill();
+      else s.fillStyle=bkt.v===0?'rgba(232,238,246,0.25)':i>=2?'rgba(138,90,30,0.6)':'rgba(56,189,248,0.55)', s.fill();
       s.restore();
       label(s,bkt.n,bx+bw/2,top+maxH+12*DPR,`500 ${9.5*DPR}px ${FONT}`,sel===i?OLIVE:MUT,1,'center');
       hs.push({id:String(i),x:16*DPR+cw*i,y:top-4*DPR,w:cw,h:maxH+22*DPR});

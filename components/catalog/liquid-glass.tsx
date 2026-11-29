@@ -139,17 +139,19 @@ export function glass4(s: CanvasRenderingContext2D, sc: HTMLCanvasElement, W: nu
 
 /* Approved Drive material recipes, UNMODIFIED (same keys, values and merge
    order as the reference implementation). */
+/* Reference-lens recipes (Bandi 2026-11-29, "all will look like the profile card and the tabs"):
+   near-clear lens over the black stage, sharp bright rim, strong edge refraction, inner highlight. */
 const cap = {
-  tint: [196, 200, 208], tintMix: 0.08, frost: 2, frostMix: 0.22, et: 12, rimPow: 2.1, refrRim: 40, refrBase: 6,
-  fresPow: 2.6, fresK: 0.10, sp1K: 0.9, sp2K: 0.5,
-  rimT: 110, rimB: 42, rimL: 40, rimR: 50, rimW: 1.0, menK: -6, menD0: 2, menD1: 6,
-  shadowK: 0.10, shadowDX: -4, shadowDY: 6, shadowBlur: 9,
+  tint: [14, 16, 22], tintMix: 0.10, frost: 1.5, frostMix: 0.10, et: 14, rimPow: 1.8, refrRim: 52, refrBase: 5,
+  fresPow: 2.2, fresK: 0.22, sp1K: 1.1, sp2K: 0.7,
+  rimT: 200, rimB: 120, rimL: 110, rimR: 120, rimW: 1.2, menK: -2, menD0: 2, menD1: 6,
+  shadowK: 0.5, shadowDX: 0, shadowDY: 10, shadowBlur: 28,
 };
-const capPair = Object.assign({}, cap, { tint: [216, 218, 224], tintMix: 0.48, frost: 3, frostMix: 0.7, sp1K: 0.5, rimB: 20 });
-const capSel = Object.assign({}, cap, { tint: [150, 155, 165], tintMix: 0.28, frostMix: 0.12, rimT: 150, rimB: 56, rimW: 1.4 });
-// strip: the reference merges these over cap with cap LAST, so cap wins on
-// every shared key; kept in the same order so the result is identical.
-const strip = Object.assign({ rimT: 12, rimL: 8, rimR: 10, rimB: 38, rimW: 0.9, sp1K: 0.25, sp2K: 0.2, fresK: 0.02, menK: -16, menD0: 1, menD1: 3.5, tint: [128, 132, 140], tintMix: 0.10 }, cap);
+const capPair = Object.assign({}, cap, { tint: [6, 7, 10], tintMix: 0.78, frost: 3, frostMix: 0.7, refrRim: 22, refrBase: 2, rimT: 150, rimB: 70, rimL: 60, rimR: 70, rimW: 1.0, sp1K: 0.35, sp2K: 0.25, shadowK: 0.35 });
+const capSel = Object.assign({}, cap, { tint: [255, 255, 255], tintMix: 0.06, frostMix: 0.04, refrRim: 62, rimT: 255, rimB: 170, rimL: 150, rimR: 160, rimW: 1.5 });
+const strip = Object.assign({}, capPair, { tintMix: 0.82, shadowK: 0.3 });
+
+const PANEL_LOOK = { tint: [6, 7, 10], tintMix: 0.80, frost: 3, frostMix: 0.75, refrRim: 22, refrBase: 2 };
 
 export const RECIPES = { cap, capPair, capSel, strip };
 
@@ -160,37 +162,53 @@ function token(name: string, fallback: string): string {
   return v ? `hsl(${v})` : fallback;
 }
 
-export function paintBackdrop(s: CanvasRenderingContext2D, W: number, H: number, dark: boolean) {
-  // Professional display backdrop: calm theme wash with soft, saturated
-  // bokeh so the glass still visibly refracts and rims (Bandi 2026-11-28:
-  // plain/refined backdrop, no loud shapes, keep the reference material).
-  const bg = token("--background", dark ? "hsl(222 30% 6%)" : "hsl(40 33% 93%)");
-  const primary = token("--primary", dark ? "hsl(213 80% 60%)" : "hsl(213 80% 45%)");
-  const accent = token("--accent", dark ? "hsl(172 50% 40%)" : "hsl(172 55% 55%)");
-  const secondary = token("--secondary", dark ? "hsl(30 60% 45%)" : "hsl(30 70% 60%)");
-  const g = s.createLinearGradient(0, 0, 0, H);
-  if (dark) { g.addColorStop(0, "#0b0e15"); g.addColorStop(1, "#05070c"); }
-  else { g.addColorStop(0, "#f4f0e8"); g.addColorStop(1, "#e7e1d4"); }
-  g.addColorStop(0, bg); // theme wash dominates; keep the token-derived base
-  s.fillStyle = g; s.fillRect(0, 0, W, H);
-  // deterministic bokeh blobs from theme hues so refraction shows
-  let seed = 11; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-  const cols = [primary, accent, secondary, accent, primary];
-  for (let i = 0; i < 7; i++) {
-    const cx = rnd() * W, cy = rnd() * H, r = (0.14 + rnd() * 0.24) * Math.max(W, H) * 0.5;
-    const rg = s.createRadialGradient(cx, cy, 0, cx, cy, r);
-    rg.addColorStop(0, cols[i % cols.length]);
-    rg.addColorStop(1, "rgba(0,0,0,0)");
-    s.globalAlpha = dark ? 0.6 : 0.7;
-    s.fillStyle = rg; s.fillRect(cx - r, cy - r, r * 2, r * 2);
+export function paintBackdrop(s: CanvasRenderingContext2D, W: number, H: number, _dark?: boolean) {
+  // Black graphic stage (Bandi 2026-11-29 reference): a black field with bold
+  // colourful line and flat shapes so the lens refracts something real.
+  // Same stage in every theme; no purple or violet.
+  s.fillStyle = "#050506"; s.fillRect(0, 0, W, H);
+  const sz = Math.max(60, Math.min(120, H * 0.7));
+  const lw = Math.max(4, sz * 0.045);
+  s.lineCap = "round"; s.lineJoin = "round";
+  const arch = (cx: number, cy: number, r: number, col: string) => {
+    s.strokeStyle = col; s.lineWidth = lw;
+    s.beginPath(); s.moveTo(cx - r, cy + r * 1.4); s.lineTo(cx - r, cy); s.arc(cx, cy, r, Math.PI, 0); s.lineTo(cx + r, cy + r * 1.4); s.stroke();
+  };
+  const bolt = (cx: number, cy: number, k: number) => {
+    const pts = [[-0.5, -0.1], [0.05, -1], [0.1, -0.4], [0.55, -0.55], [0.05, 0.9], [-0.02, 0.2]];
+    s.beginPath(); pts.forEach(([x, y], i) => (i ? s.lineTo(cx + x * k, cy + y * k) : s.moveTo(cx + x * k, cy + y * k))); s.closePath();
+    s.fillStyle = "#ffffff"; s.fill(); s.strokeStyle = "#38bdf8"; s.lineWidth = lw * 0.9; s.stroke();
+  };
+  const wedge = (cx: number, cy: number, k: number) => {
+    const cols = ["#f97316", "#facc15", "#fb923c"];
+    cols.forEach((c, i) => {
+      s.beginPath(); s.moveTo(cx - k * 0.1 + i * k * 0.22, cy + k * 0.8); s.lineTo(cx + k * 0.25 + i * k * 0.22, cy - k * 0.7); s.lineTo(cx + k * 0.55 + i * k * 0.22, cy + k * 0.8); s.closePath();
+      s.fillStyle = c; s.fill();
+    });
+  };
+  const rainbow = (cx: number, cy: number, r: number) => {
+    ["#facc15", "#fb7185", "#22d3ee", "#f97316"].forEach((c, i) => { s.strokeStyle = c; s.lineWidth = lw * 1.4; s.beginPath(); s.arc(cx, cy, r - i * lw * 1.7, Math.PI, 0); s.stroke(); });
+  };
+  const wave = (cx: number, cy: number, k: number) => {
+    s.strokeStyle = "#34d399"; s.lineWidth = lw; s.beginPath();
+    for (let i = 0; i <= 24; i++) { const x = cx - k + (i / 24) * k * 2, y = cy + Math.sin(i * 0.9) * k * 0.18; i ? s.lineTo(x, y) : s.moveTo(x, y); }
+    s.stroke();
+  };
+  let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  const step = sz * 1.15;
+  let kind = 0;
+  for (let x = -sz * 0.2; x < W + sz * 0.5; x += step, kind++) {
+    const cy = H * (0.25 + rnd() * 0.55);
+    const cx = x + rnd() * sz * 0.4;
+    switch (kind % 6) {
+      case 0: arch(cx, cy - sz * 0.15, sz * 0.5, "#fb7185"); arch(cx, cy - sz * 0.15, sz * 0.34, "#fb7185"); arch(cx, cy - sz * 0.15, sz * 0.18, "#fb7185"); break;
+      case 1: bolt(cx, cy, sz * 0.55); break;
+      case 2: wedge(cx, cy, sz * 0.7); break;
+      case 3: rainbow(cx, cy + sz * 0.3, sz * 0.5); break;
+      case 4: wave(cx, cy, sz * 0.55); bolt(cx + sz * 0.5, cy - sz * 0.1, sz * 0.3); break;
+      default: arch(cx, cy, sz * 0.4, "#38bdf8"); arch(cx, cy, sz * 0.26, "#ffffff"); break;
+    }
   }
-  s.globalAlpha = 1;
-  // diagonal sheen band
-  const sh = s.createLinearGradient(0, 0, W, H);
-  sh.addColorStop(0.32, "rgba(255,255,255,0)");
-  sh.addColorStop(0.5, dark ? "rgba(120,160,200,0.10)" : "rgba(255,255,255,0.35)");
-  sh.addColorStop(0.68, "rgba(255,255,255,0)");
-  s.fillStyle = sh; s.fillRect(0, 0, W, H);
 }
 
 export const GLASS_STAGE_REPAINT = "glass-stage-repaint";
@@ -387,6 +405,9 @@ export function GlassStage({ height = 120, draw, className, style, children, ari
   useEffect(() => {
     const box = boxRef.current, cv = cvRef.current;
     if (!box || !cv) return;
+    // Overlay text that sits beside the stage (not inside it) must also read as dark-theme ink on the black stage.
+    const par = box.parentElement;
+    if (par && /(^|\s)g[a-z0-9]{1,6}-[a-z-]*(wrap|root|card|box|panel|stage|demo)/.test(par.className || "")) par.classList.add("dark");
     const render = () => {
       const W = Math.max(2, box.clientWidth), H = Math.max(2, box.clientHeight);
       const dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -397,9 +418,13 @@ export function GlassStage({ height = 120, draw, className, style, children, ari
       const sc = document.createElement("canvas"); sc.width = W; sc.height = H;
       const s = sc.getContext("2d");
       if (!s) return;
-      const dark = document.documentElement.classList.contains("dark");
+      const dark = true; // black stage: dark variants (white ink) everywhere
       paintBackdrop(s, W, H, dark);
-      drawRef.current({ s, W, H, dark, glass4: (shape: GlassShape) => glass4(s, sc, W, H, shape), sdfRR, sdfCirc });
+      drawRef.current({ s, W, H, dark, glass4: (shape: GlassShape) => {
+        // Panels (tall surfaces) get the dark frosted treatment so text stays readable; small lenses stay clear.
+        const big = shape.y1 - shape.y0 > 96 && (shape.tintMix ?? 0) < 0.5;
+        glass4(s, sc, W, H, big ? { ...shape, ...PANEL_LOOK } : shape);
+      }, sdfRR, sdfCirc });
       ctx.clearRect(0, 0, W, H);
       ctx.drawImage(sc, 0, 0);
     };
@@ -411,7 +436,7 @@ export function GlassStage({ height = 120, draw, className, style, children, ari
     return () => { ro.disconnect(); mo.disconnect(); window.removeEventListener(GLASS_STAGE_REPAINT, onRepaint); };
   }, []);
   return (
-    <div ref={boxRef} className={className} data-glass-stage="" style={{ position: "relative", width: "100%", height, overflow: "hidden", borderRadius: 16, ...style }} role={ariaLabel ? "img" : undefined} aria-label={ariaLabel}>
+    <div ref={boxRef} className={"dark" + (className ? " " + className : "")} data-glass-stage="" style={{ position: "relative", width: "100%", height, overflow: "hidden", borderRadius: 16, ...style }} role={ariaLabel ? "img" : undefined} aria-label={ariaLabel}>
       <canvas ref={cvRef} style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} />
       {children}
     </div>

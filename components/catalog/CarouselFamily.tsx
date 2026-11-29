@@ -953,7 +953,6 @@ export function QuoteCarousel() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* 11. RingCarousel - 3D ring, drag or chevrons to spin                */
 /* ------------------------------------------------------------------ */
@@ -1153,7 +1152,6 @@ export function FlipCarousel() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* v15 DepthCarousel - depth of field: centre sharp, sides blur         */
 /* ------------------------------------------------------------------ */
@@ -1289,7 +1287,6 @@ export function WheelCarousel() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* v17 CurveCarousel - cards ride an arc, edges dip and tilt            */
 /* ------------------------------------------------------------------ */
@@ -1346,7 +1343,6 @@ export function CurveCarousel() {
     </section>
   );
 }
-
 
 /* ------------------------------------------------------------------ */
 /* v18 MemoryDeckCarousel - fanned deck, drag the top card away        */
@@ -1412,7 +1408,6 @@ export function MemoryDeckCarousel() {
     </section>
   );
 }
-
 
 /* ------------------------------------------------------------------ */
 /* v19 DragStripCarousel - draggable numbered photo strip              */
@@ -1483,7 +1478,6 @@ export function DragStripCarousel() {
     </section>
   );
 }
-
 
 /* ------------------------------------------------------------------ */
 /* v20 CompareSlider - draggable before/after divider (aidxn Compare)  */
@@ -1658,7 +1652,6 @@ export function ExpandCardsCarousel() {
     </section>
   );
 }
-
 
 /* ------------------------------------------------------------------ */
 /* v22 FreeScrollMediaStrip - native momentum, drag-to-scroll, no snap */
@@ -2093,7 +2086,6 @@ export function TimelineSlider() {
   );
 }
 
-
 /* v28 DeviceFrameCarousel - screenshots inside a CSS-drawn phone frame: crossfade, swipe, chevrons, dots */
 const DF_SHOTS: Slide[] = [
   { seed: "goat-app-home", title: "Home dashboard", tag: "App" },
@@ -2263,7 +2255,6 @@ export function QuoteCrossfadeCarousel() {
   );
 }
 
-
 /* v30 CoverflowSlider - 3D coverflow: perspective + rotateY, flattened under reduced motion */
 export function CoverflowSlider() {
   const reduce = useReducedMotion();
@@ -2406,7 +2397,6 @@ export function StackedSwipeDeck() {
     </section>
   );
 }
-
 
 /* v32 HeroFullscreenSlider - full-bleed hero slides with a frosted content card; user-paced, directional */
 type HeroSlide = { seed: string; eyebrow: string; title: string; desc: string; cta: string };
@@ -2552,7 +2542,6 @@ export function PricingPlanSlider() {
     </section>
   );
 }
-
 
 /* v34 SyncedCompareCarousel - photo stage and spec card move in sync from one index */
 const SYNC_ITEMS = [
@@ -2785,7 +2774,6 @@ export function OnboardingSlides() {
   );
 }
 
-
 /* v37 EventsCarousel - upcoming event cards, snap-scroll with chevrons */
 const EVENTS = [
   { day: "05", mon: "Dec", title: "Design systems clinic", venue: "Online", tag: "Workshop" },
@@ -2886,7 +2874,6 @@ export function ChaptersCarousel() {
     </section>
   );
 }
-
 
 /* v39 TabbedMenuCarousel - course tabs switch a snap-scroll row of dish cards */
 const MENU: Record<string, { name: string; desc: string; price: string }[]> = {
@@ -3009,7 +2996,6 @@ export function ArticlePeekCarousel() {
     </section>
   );
 }
-
 
 /* ------------------------------------------------------------------ */
 /* 41. BookshelfCarousel - typographic covers, reading progress        */
@@ -3167,7 +3153,6 @@ export function KanbanBoardCarousel() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* 43. FontPairingCarousel - type specimen cards, snap scroll          */
 /* ------------------------------------------------------------------ */
@@ -3281,7 +3266,6 @@ export function DateStripCarousel() {
     </section>
   );
 }
-
 
 /* ------------------------------------------------------------------ */
 /* 45. CourseModulesCarousel - curriculum modules, snap scroll         */
@@ -3407,7 +3391,6 @@ export function HomeControlsCarousel() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* 47. LanguagePhrasesCarousel - phrase of the day cards               */
 /* ------------------------------------------------------------------ */
@@ -3510,7 +3493,6 @@ export function ServiceLogCarousel() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* 49. PetProfilesCarousel - pet cards with next-vaccine info          */
 /* ------------------------------------------------------------------ */
@@ -3608,7 +3590,6 @@ export function TrailConditionsCarousel() {
     </section>
   );
 }
-
 
 /* ------------------------------------------------------------------ */
 /* 51. WatchlistCarousel - film cards with ratings                     */
@@ -3711,7 +3692,6 @@ export function CoffeeBeansCarousel() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* 53. SpiceRackCarousel - spice tins with heat chips                  */
 /* ------------------------------------------------------------------ */
@@ -3810,7 +3790,6 @@ export function StreetFoodCarousel() {
     </section>
   );
 }
-
 
 /* ------------------------------------------------------------------ */
 /* 55. MetroLinesCarousel - city metro lines                           */
@@ -3925,7 +3904,6 @@ export function CricketFormCarousel() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* 57. WeekendMarketsCarousel - market day cards                       */
 /* ------------------------------------------------------------------ */
@@ -3939,42 +3917,6 @@ const MARKETS: Market[] = [
   { name: "Mapusa Market", day: "Fri", area: "Mapusa, Goa", best: "Spices, chorizo", timing: "8 AM to 6 PM" },
   { name: "Laad Bazaar", day: "Daily", area: "Charminar", best: "Bangles, attar", timing: "11 AM to 11 PM" },
 ];
-
-export function WeekendMarketsCarousel() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const scrollByPage = (dir: 1 | -1) => {
-    const el = trackRef.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
-  };
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Weekend markets carousel">
-      <div className="mb-3 flex items-end justify-between gap-3">
-        <div className="min-w-0">
-          <h3 className="text-sm font-bold text-foreground">Market days</h3>
-          <p className="mt-0.5 text-[11px] text-muted-foreground">{MARKETS.length} markets worth planning around</p>
-        </div>
-        <div className="flex shrink-0 gap-2">
-          <CircleBtn onClick={() => scrollByPage(-1)} label="Scroll markets back"><HugeiconsIcon icon={ArrowLeft01Icon} size={16} /></CircleBtn>
-          <CircleBtn onClick={() => scrollByPage(1)} label="Scroll markets forward"><HugeiconsIcon icon={ArrowRight01Icon} size={16} /></CircleBtn>
-        </div>
-      </div>
-      <div ref={trackRef} className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {MARKETS.map((m) => (
-          <article key={m.name} className="flex w-48 shrink-0 snap-start flex-col rounded-md border border-border bg-card p-4 shadow-sm">
-            <div className="flex items-center justify-between gap-2">
-              <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide text-primary">{m.day}</span>
-              <span className="text-[10px] text-muted-foreground">{m.area}</span>
-            </div>
-            <p className="mt-2 text-[13px] font-bold leading-snug text-foreground">{m.name}</p>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">Best for {m.best}</p>
-            <p className="mt-auto border-t border-border pt-2 text-[10px] tabular-nums text-muted-foreground" style={{ marginTop: "auto" }}>{m.timing}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 /* 58. FolkInstrumentsCarousel - instruments with family chips         */
@@ -4023,7 +3965,6 @@ export function FolkInstrumentsCarousel() {
     </section>
   );
 }
-
 
 /* ------------------------------------------------------------------ */
 /* 59. RadioStationsCarousel - FM station cards                        */
@@ -4177,7 +4118,6 @@ export function SeasonalFruitsCarousel() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* 61. SleeperBusesCarousel - overnight bus cards                      */
 /* ------------------------------------------------------------------ */
@@ -4292,7 +4232,6 @@ export function WeddingHallsCarousel() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* 63. TiffinServicesCarousel - dabba delivery cards                   */
 /* ------------------------------------------------------------------ */
@@ -4306,47 +4245,6 @@ const TIFFINS: Tiffin[] = [
   { name: "Punjabi Tadka Dabba", area: "Whitefield", meals: "Dinner only", price: "₹2,100 a month", trial: "3-day trial" },
   { name: "Auntie's Kitchen", area: "BTM Layout", meals: "Lunch, Sundays off", price: "₹1,650 a month", trial: "No trial" },
 ];
-
-export function TiffinServicesCarousel() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const scrollByPage = (dir: 1 | -1) => {
-    const el = trackRef.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
-  };
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Tiffin services carousel">
-      <div className="mb-3 flex items-end justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <HugeiconsIcon icon={DishIcon} size={17} />
-          </span>
-          <span className="min-w-0">
-            <h3 className="text-sm font-bold text-foreground">Dabba services nearby</h3>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">{TIFFINS.length} kitchens that deliver to the block</p>
-          </span>
-        </div>
-        <div className="flex shrink-0 gap-2">
-          <CircleBtn onClick={() => scrollByPage(-1)} label="Scroll tiffins back"><HugeiconsIcon icon={ArrowLeft01Icon} size={16} /></CircleBtn>
-          <CircleBtn onClick={() => scrollByPage(1)} label="Scroll tiffins forward"><HugeiconsIcon icon={ArrowRight01Icon} size={16} /></CircleBtn>
-        </div>
-      </div>
-      <div ref={trackRef} className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {TIFFINS.map((t) => (
-          <article key={t.name} className="flex w-48 shrink-0 snap-start flex-col rounded-md border border-border bg-card p-4 shadow-sm">
-            <p className="text-[13px] font-bold leading-snug text-foreground">{t.name}</p>
-            <p className="mt-0.5 text-[10px] text-muted-foreground">{t.area}</p>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              <span className="rounded-full bg-muted px-2 py-0.5 text-[9px] font-semibold text-foreground">{t.meals}</span>
-              <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[9px] font-semibold text-primary">{t.trial}</span>
-            </div>
-            <p className="mt-auto border-t border-border pt-2 text-[11px] font-semibold tabular-nums text-foreground" style={{ marginTop: "auto" }}>{t.price}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 /* 64. MusicClassesCarousel - music class cards                        */
@@ -4401,7 +4299,6 @@ export function MusicClassesCarousel() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* 65. PlatformBookstallsCarousel - bookstall cards                    */
 /* ------------------------------------------------------------------ */
@@ -4415,47 +4312,6 @@ const STALLS: Stall[] = [
   { name: "Nagashree Stall", station: "Entry, Yeshwantpur", best: "Children's comics", since: "1984", note: "Tinkle by the bundle" },
   { name: "New India Traders", station: "Platform 2, Cantonment", best: "Used paperbacks", since: "1967", note: "Two for one hundred" },
 ];
-
-export function PlatformBookstallsCarousel() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const scrollByPage = (dir: 1 | -1) => {
-    const el = trackRef.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
-  };
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Platform bookstalls carousel">
-      <div className="mb-3 flex items-end justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <HugeiconsIcon icon={Book02Icon} size={17} />
-          </span>
-          <span className="min-w-0">
-            <h3 className="text-sm font-bold text-foreground">Bookstalls for the journey</h3>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">{STALLS.length} stalls worth missing a train for</p>
-          </span>
-        </div>
-        <div className="flex shrink-0 gap-2">
-          <CircleBtn onClick={() => scrollByPage(-1)} label="Scroll bookstalls back"><HugeiconsIcon icon={ArrowLeft01Icon} size={16} /></CircleBtn>
-          <CircleBtn onClick={() => scrollByPage(1)} label="Scroll bookstalls forward"><HugeiconsIcon icon={ArrowRight01Icon} size={16} /></CircleBtn>
-        </div>
-      </div>
-      <div ref={trackRef} className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {STALLS.map((s) => (
-          <article key={s.name} className="flex w-52 shrink-0 snap-start flex-col rounded-md border border-border bg-card p-4 shadow-sm">
-            <div className="flex items-baseline justify-between gap-2">
-              <span className="truncate text-[13px] font-bold text-foreground">{s.name}</span>
-              <span className="shrink-0 text-[9px] tabular-nums text-muted-foreground">est. {s.since}</span>
-            </div>
-            <p className="mt-0.5 text-[10px] text-muted-foreground">{s.station}</p>
-            <span className="mt-2 self-start rounded-full bg-primary/10 px-2 py-0.5 text-[9px] font-bold text-primary">{s.best}</span>
-            <p className="mt-auto border-t border-border pt-2 text-[10px] leading-snug text-muted-foreground" style={{ marginTop: "auto" }}>{s.note}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 /* 66. DrivingSchoolsCarousel - driving school cards                   */
@@ -4511,7 +4367,6 @@ export function DrivingSchoolsCarousel() {
     </section>
   );
 }
-
 
 /* ------------------------------------------------------------------ */
 /* 67. TailorShopsCarousel - tailor shop cards                         */
@@ -4582,48 +4437,6 @@ const VENDORS: Vendor[] = [
   { name: "Fresh Petals", market: "Jayanagar 4th Block", known: "Mixed pooja packs", rate: "₹50 a pack", by: "By 7 AM" },
 ];
 
-export function FlowerVendorsCarousel() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const scrollByPage = (dir: 1 | -1) => {
-    const el = trackRef.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
-  };
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Flower vendors carousel">
-      <div className="mb-3 flex items-end justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <HugeiconsIcon icon={FlowerIcon} size={17} />
-          </span>
-          <span className="min-w-0">
-            <h3 className="text-sm font-bold text-foreground">Flowers for the pooja</h3>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">{VENDORS.length} vendors who know the regulars</p>
-          </span>
-        </div>
-        <div className="flex shrink-0 gap-2">
-          <CircleBtn onClick={() => scrollByPage(-1)} label="Scroll vendors back"><HugeiconsIcon icon={ArrowLeft01Icon} size={16} /></CircleBtn>
-          <CircleBtn onClick={() => scrollByPage(1)} label="Scroll vendors forward"><HugeiconsIcon icon={ArrowRight01Icon} size={16} /></CircleBtn>
-        </div>
-      </div>
-      <div ref={trackRef} className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {VENDORS.map((v) => (
-          <article key={v.name} className="flex w-52 shrink-0 snap-start flex-col rounded-md border border-border bg-card p-4 shadow-sm">
-            <p className="text-[13px] font-bold leading-snug text-foreground">{v.name}</p>
-            <p className="mt-0.5 text-[10px] text-muted-foreground">{v.market}</p>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[9px] font-semibold text-primary">{v.known}</span>
-              <span className="rounded-full bg-muted px-2 py-0.5 text-[9px] font-semibold text-foreground">{v.by}</span>
-            </div>
-            <p className="mt-auto border-t border-border pt-2 text-[11px] font-semibold tabular-nums text-foreground" style={{ marginTop: "auto" }}>{v.rate}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-
 /* ------------------------------------------------------------------ */
 /* 69. CycleRepairCarousel - cycle repair shop cards                   */
 /* ------------------------------------------------------------------ */
@@ -4637,47 +4450,6 @@ const CYCLE_SHOPS: CycleShop[] = [
   { name: "National Cycle Hub", corner: "College Road", best: "Kids' cycles, seats", while: "Same day", rate: "Seat ₹350" },
   { name: "Old Kumar's Shed", corner: "Under the peepal", best: "Raleigh restorations", while: "Two days", rate: "Full overhaul ₹800" },
 ];
-
-export function CycleRepairCarousel() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const scrollByPage = (dir: 1 | -1) => {
-    const el = trackRef.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
-  };
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Cycle repair carousel">
-      <div className="mb-3 flex items-end justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <HugeiconsIcon icon={BicycleIcon} size={17} />
-          </span>
-          <span className="min-w-0">
-            <h3 className="text-sm font-bold text-foreground">When the tyre goes flat</h3>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">{CYCLE_SHOPS.length} shops within pushing distance</p>
-          </span>
-        </div>
-        <div className="flex shrink-0 gap-2">
-          <CircleBtn onClick={() => scrollByPage(-1)} label="Scroll cycle shops back"><HugeiconsIcon icon={ArrowLeft01Icon} size={16} /></CircleBtn>
-          <CircleBtn onClick={() => scrollByPage(1)} label="Scroll cycle shops forward"><HugeiconsIcon icon={ArrowRight01Icon} size={16} /></CircleBtn>
-        </div>
-      </div>
-      <div ref={trackRef} className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {CYCLE_SHOPS.map((c) => (
-          <article key={c.name} className="flex w-52 shrink-0 snap-start flex-col rounded-md border border-border bg-card p-4 shadow-sm">
-            <p className="text-[13px] font-bold leading-snug text-foreground">{c.name}</p>
-            <p className="mt-0.5 text-[10px] text-muted-foreground">{c.corner}</p>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              <span className="rounded-full bg-muted px-2 py-0.5 text-[9px] font-semibold text-foreground">{c.best}</span>
-              <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[9px] font-semibold text-primary">{c.while}</span>
-            </div>
-            <p className="mt-auto border-t border-border pt-2 text-[11px] font-semibold tabular-nums text-foreground" style={{ marginTop: "auto" }}>{c.rate}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 /* 70. KiranaStoresCarousel - kirana store cards                       */
@@ -4737,7 +4509,6 @@ export function KiranaStoresCarousel() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* 71. PhotoStudiosCarousel - photo studio cards                       */
 /* ------------------------------------------------------------------ */
@@ -4751,47 +4522,6 @@ const STUDIOS: Studio[] = [
   { name: "Sri Lakshmi Photos", corner: "School Road", best: "Kids' portraits", while: "Same day", rate: "Print ₹30" },
   { name: "Click Point", corner: "Bus stand complex", best: "Urgent visa photos", while: "15 minutes", rate: "6 copies ₹150" },
 ];
-
-export function PhotoStudiosCarousel() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const scrollByPage = (dir: 1 | -1) => {
-    const el = trackRef.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
-  };
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Photo studios carousel">
-      <div className="mb-3 flex items-end justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <HugeiconsIcon icon={Camera01Icon} size={17} />
-          </span>
-          <span className="min-w-0">
-            <h3 className="text-sm font-bold text-foreground">Passport photos while you wait</h3>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">{STUDIOS.length} studios, one white curtain each</p>
-          </span>
-        </div>
-        <div className="flex shrink-0 gap-2">
-          <CircleBtn onClick={() => scrollByPage(-1)} label="Scroll studios back"><HugeiconsIcon icon={ArrowLeft01Icon} size={16} /></CircleBtn>
-          <CircleBtn onClick={() => scrollByPage(1)} label="Scroll studios forward"><HugeiconsIcon icon={ArrowRight01Icon} size={16} /></CircleBtn>
-        </div>
-      </div>
-      <div ref={trackRef} className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {STUDIOS.map((s) => (
-          <article key={s.name} className="flex w-52 shrink-0 snap-start flex-col rounded-md border border-border bg-card p-4 shadow-sm">
-            <p className="text-[13px] font-bold leading-snug text-foreground">{s.name}</p>
-            <p className="mt-0.5 text-[10px] text-muted-foreground">{s.corner}</p>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              <span className="rounded-full bg-muted px-2 py-0.5 text-[9px] font-semibold text-foreground">{s.best}</span>
-              <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[9px] font-semibold text-primary">{s.while}</span>
-            </div>
-            <p className="mt-auto border-t border-border pt-2 text-[11px] font-semibold tabular-nums text-foreground" style={{ marginTop: "auto" }}>{s.rate}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 /* 72. KeyMakersCarousel - key maker and locksmith cards               */
@@ -4807,48 +4537,6 @@ const KEYMAKERS: KeyMaker[] = [
   { name: "Kerala Key Point", corner: "Temple Street", best: "Safe keys", while: "Two hours", rate: "Safe key ₹450" },
 ];
 
-export function KeyMakersCarousel() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const scrollByPage = (dir: 1 | -1) => {
-    const el = trackRef.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
-  };
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Key makers carousel">
-      <div className="mb-3 flex items-end justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <HugeiconsIcon icon={Key01Icon} size={17} />
-          </span>
-          <span className="min-w-0">
-            <h3 className="text-sm font-bold text-foreground">Duplicate keys in ten minutes</h3>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">{KEYMAKERS.length} makers, one near every gate</p>
-          </span>
-        </div>
-        <div className="flex shrink-0 gap-2">
-          <CircleBtn onClick={() => scrollByPage(-1)} label="Scroll key makers back"><HugeiconsIcon icon={ArrowLeft01Icon} size={16} /></CircleBtn>
-          <CircleBtn onClick={() => scrollByPage(1)} label="Scroll key makers forward"><HugeiconsIcon icon={ArrowRight01Icon} size={16} /></CircleBtn>
-        </div>
-      </div>
-      <div ref={trackRef} className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {KEYMAKERS.map((k) => (
-          <article key={k.name} className="flex w-52 shrink-0 snap-start flex-col rounded-md border border-border bg-card p-4 shadow-sm">
-            <p className="text-[13px] font-bold leading-snug text-foreground">{k.name}</p>
-            <p className="mt-0.5 text-[10px] text-muted-foreground">{k.corner}</p>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              <span className="rounded-full bg-muted px-2 py-0.5 text-[9px] font-semibold text-foreground">{k.best}</span>
-              <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[9px] font-semibold text-primary">{k.while}</span>
-            </div>
-            <p className="mt-auto border-t border-border pt-2 text-[11px] font-semibold tabular-nums text-foreground" style={{ marginTop: "auto" }}>{k.rate}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-
 /* ------------------------------------------------------------------ */
 /* 73. IroningCartCarousel - istri and pressing cards                  */
 /* ------------------------------------------------------------------ */
@@ -4862,47 +4550,6 @@ const PRESS_SHOPS: PressShop[] = [
   { name: "Coal Iron Point", corner: "Under the tamarind", best: "Old coal iron", while: "While you wait", rate: "Veshti ₹12" },
   { name: "Quick Press", corner: "Bus depot side", best: "Bulk hotel linen", while: "Next day", rate: "Sheet ₹8" },
 ];
-
-export function IroningCartCarousel() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const scrollByPage = (dir: 1 | -1) => {
-    const el = trackRef.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
-  };
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Ironing carts carousel">
-      <div className="mb-3 flex items-end justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <HugeiconsIcon icon={HangerIcon} size={17} />
-          </span>
-          <span className="min-w-0">
-            <h3 className="text-sm font-bold text-foreground">Sarees starched by evening</h3>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">{PRESS_SHOPS.length} carts and presses near home</p>
-          </span>
-        </div>
-        <div className="flex shrink-0 gap-2">
-          <CircleBtn onClick={() => scrollByPage(-1)} label="Scroll ironing carts back"><HugeiconsIcon icon={ArrowLeft01Icon} size={16} /></CircleBtn>
-          <CircleBtn onClick={() => scrollByPage(1)} label="Scroll ironing carts forward"><HugeiconsIcon icon={ArrowRight01Icon} size={16} /></CircleBtn>
-        </div>
-      </div>
-      <div ref={trackRef} className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {PRESS_SHOPS.map((s) => (
-          <article key={s.name} className="flex w-52 shrink-0 snap-start flex-col rounded-md border border-border bg-card p-4 shadow-sm">
-            <p className="text-[13px] font-bold leading-snug text-foreground">{s.name}</p>
-            <p className="mt-0.5 text-[10px] text-muted-foreground">{s.corner}</p>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              <span className="rounded-full bg-muted px-2 py-0.5 text-[9px] font-semibold text-foreground">{s.best}</span>
-              <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[9px] font-semibold text-primary">{s.while}</span>
-            </div>
-            <p className="mt-auto border-t border-border pt-2 text-[11px] font-semibold tabular-nums text-foreground" style={{ marginTop: "auto" }}>{s.rate}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 /* 74. CobblerShopsCarousel - cobbler and shoe repair cards            */
@@ -4918,48 +4565,6 @@ const COBBLERS: Cobbler[] = [
   { name: "Old City Shoe Works", corner: "Avenue Road", best: "Full rebuilds", while: "Two days", rate: "Resole ₹250" },
 ];
 
-export function CobblerShopsCarousel() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const scrollByPage = (dir: 1 | -1) => {
-    const el = trackRef.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
-  };
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Cobbler shops carousel">
-      <div className="mb-3 flex items-end justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <HugeiconsIcon icon={ShoesIcon} size={17} />
-          </span>
-          <span className="min-w-0">
-            <h3 className="text-sm font-bold text-foreground">Chappal stitching while you wait</h3>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">{COBBLERS.length} repair spots within a short walk</p>
-          </span>
-        </div>
-        <div className="flex shrink-0 gap-2">
-          <CircleBtn onClick={() => scrollByPage(-1)} label="Scroll cobblers back"><HugeiconsIcon icon={ArrowLeft01Icon} size={16} /></CircleBtn>
-          <CircleBtn onClick={() => scrollByPage(1)} label="Scroll cobblers forward"><HugeiconsIcon icon={ArrowRight01Icon} size={16} /></CircleBtn>
-        </div>
-      </div>
-      <div ref={trackRef} className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {COBBLERS.map((s) => (
-          <article key={s.name} className="flex w-52 shrink-0 snap-start flex-col rounded-md border border-border bg-card p-4 shadow-sm">
-            <p className="text-[13px] font-bold leading-snug text-foreground">{s.name}</p>
-            <p className="mt-0.5 text-[10px] text-muted-foreground">{s.corner}</p>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              <span className="rounded-full bg-muted px-2 py-0.5 text-[9px] font-semibold text-foreground">{s.best}</span>
-              <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[9px] font-semibold text-primary">{s.while}</span>
-            </div>
-            <p className="mt-auto border-t border-border pt-2 text-[11px] font-semibold tabular-nums text-foreground" style={{ marginTop: "auto" }}>{s.rate}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-
 /* ------------------------------------------------------------------ */
 /* 75. CourierShopsCarousel - courier and parcel cards                 */
 /* ------------------------------------------------------------------ */
@@ -4973,47 +4578,6 @@ const COURIERS: Courier[] = [
   { name: "Shree Maruti", corner: "Gandhi Chowk", best: "Heavy parcels", while: "By 7 PM", rate: "Per kg ₹45" },
   { name: "Blue Dart point", corner: "Mall complex", best: "Air express", while: "By 8 PM", rate: "Doc ₹120" },
 ];
-
-export function CourierShopsCarousel() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const scrollByPage = (dir: 1 | -1) => {
-    const el = trackRef.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
-  };
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Courier shops carousel">
-      <div className="mb-3 flex items-end justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <HugeiconsIcon icon={DeliveryBox01Icon} size={17} />
-          </span>
-          <span className="min-w-0">
-            <h3 className="text-sm font-bold text-foreground">Parcels sent same evening</h3>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">{COURIERS.length} counters for the festival package</p>
-          </span>
-        </div>
-        <div className="flex shrink-0 gap-2">
-          <CircleBtn onClick={() => scrollByPage(-1)} label="Scroll couriers back"><HugeiconsIcon icon={ArrowLeft01Icon} size={16} /></CircleBtn>
-          <CircleBtn onClick={() => scrollByPage(1)} label="Scroll couriers forward"><HugeiconsIcon icon={ArrowRight01Icon} size={16} /></CircleBtn>
-        </div>
-      </div>
-      <div ref={trackRef} className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {COURIERS.map((s) => (
-          <article key={s.name} className="flex w-52 shrink-0 snap-start flex-col rounded-md border border-border bg-card p-4 shadow-sm">
-            <p className="text-[13px] font-bold leading-snug text-foreground">{s.name}</p>
-            <p className="mt-0.5 text-[10px] text-muted-foreground">{s.corner}</p>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              <span className="rounded-full bg-muted px-2 py-0.5 text-[9px] font-semibold text-foreground">{s.best}</span>
-              <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[9px] font-semibold text-primary">{s.while}</span>
-            </div>
-            <p className="mt-auto border-t border-border pt-2 text-[11px] font-semibold tabular-nums text-foreground" style={{ marginTop: "auto" }}>{s.rate}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 /* 76. XeroxShopsCarousel - xerox and binding shop cards               */
@@ -5029,48 +4593,6 @@ const XEROX_SHOPS: XeroxShop[] = [
   { name: "Digital Corner", corner: "Library Road", best: "Colour prints", while: "Two hours", rate: "Colour ₹15" },
 ];
 
-export function XeroxShopsCarousel() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const scrollByPage = (dir: 1 | -1) => {
-    const el = trackRef.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
-  };
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Xerox shops carousel">
-      <div className="mb-3 flex items-end justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <HugeiconsIcon icon={PrinterIcon} size={17} />
-          </span>
-          <span className="min-w-0">
-            <h3 className="text-sm font-bold text-foreground">Notes by the bundle, spiral bound</h3>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">{XEROX_SHOPS.length} shops the college runs on</p>
-          </span>
-        </div>
-        <div className="flex shrink-0 gap-2">
-          <CircleBtn onClick={() => scrollByPage(-1)} label="Scroll xerox shops back"><HugeiconsIcon icon={ArrowLeft01Icon} size={16} /></CircleBtn>
-          <CircleBtn onClick={() => scrollByPage(1)} label="Scroll xerox shops forward"><HugeiconsIcon icon={ArrowRight01Icon} size={16} /></CircleBtn>
-        </div>
-      </div>
-      <div ref={trackRef} className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {XEROX_SHOPS.map((s) => (
-          <article key={s.name} className="flex w-52 shrink-0 snap-start flex-col rounded-md border border-border bg-card p-4 shadow-sm">
-            <p className="text-[13px] font-bold leading-snug text-foreground">{s.name}</p>
-            <p className="mt-0.5 text-[10px] text-muted-foreground">{s.corner}</p>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              <span className="rounded-full bg-muted px-2 py-0.5 text-[9px] font-semibold text-foreground">{s.best}</span>
-              <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[9px] font-semibold text-primary">{s.while}</span>
-            </div>
-            <p className="mt-auto border-t border-border pt-2 text-[11px] font-semibold tabular-nums text-foreground" style={{ marginTop: "auto" }}>{s.rate}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-
 /* ------------------------------------------------------------------ */
 /* 77. BarberShopsCarousel - barber and saloon cards                   */
 /* ------------------------------------------------------------------ */
@@ -5084,47 +4606,6 @@ const BARBERS: Barber[] = [
   { name: "Star Gents Parlour", corner: "Market complex", best: "Head massage", while: "15 minutes", rate: "Massage ₹100" },
   { name: "Modern Cut", corner: "College road", best: "Colour, streaks", while: "By appointment", rate: "Colour ₹350" },
 ];
-
-export function BarberShopsCarousel() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const scrollByPage = (dir: 1 | -1) => {
-    const el = trackRef.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
-  };
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Barber shops carousel">
-      <div className="mb-3 flex items-end justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <HugeiconsIcon icon={ScissorsIcon} size={17} />
-          </span>
-          <span className="min-w-0">
-            <h3 className="text-sm font-bold text-foreground">A proper trim before the wedding</h3>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">{BARBERS.length} saloons the lane swears by</p>
-          </span>
-        </div>
-        <div className="flex shrink-0 gap-2">
-          <CircleBtn onClick={() => scrollByPage(-1)} label="Scroll barber shops back"><HugeiconsIcon icon={ArrowLeft01Icon} size={16} /></CircleBtn>
-          <CircleBtn onClick={() => scrollByPage(1)} label="Scroll barber shops forward"><HugeiconsIcon icon={ArrowRight01Icon} size={16} /></CircleBtn>
-        </div>
-      </div>
-      <div ref={trackRef} className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {BARBERS.map((s) => (
-          <article key={s.name} className="flex w-52 shrink-0 snap-start flex-col rounded-md border border-border bg-card p-4 shadow-sm">
-            <p className="text-[13px] font-bold leading-snug text-foreground">{s.name}</p>
-            <p className="mt-0.5 text-[10px] text-muted-foreground">{s.corner}</p>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              <span className="rounded-full bg-muted px-2 py-0.5 text-[9px] font-semibold text-foreground">{s.best}</span>
-              <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[9px] font-semibold text-primary">{s.while}</span>
-            </div>
-            <p className="mt-auto border-t border-border pt-2 text-[11px] font-semibold tabular-nums text-foreground" style={{ marginTop: "auto" }}>{s.rate}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 /* 78. MobileRepairCarousel - phone repair shop cards                  */
@@ -5140,48 +4621,6 @@ const MOBILE_SHOPS: MobileShop[] = [
   { name: "iFix Zone", corner: "Circle corner", best: "Back glass", while: "Same day", rate: "Glass ₹1,800" },
 ];
 
-export function MobileRepairCarousel() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const scrollByPage = (dir: 1 | -1) => {
-    const el = trackRef.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
-  };
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Mobile repair carousel">
-      <div className="mb-3 flex items-end justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <HugeiconsIcon icon={SmartPhone01Icon} size={17} />
-          </span>
-          <span className="min-w-0">
-            <h3 className="text-sm font-bold text-foreground">Cracked screens, same-day fixes</h3>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">{MOBILE_SHOPS.length} counters that open at ten</p>
-          </span>
-        </div>
-        <div className="flex shrink-0 gap-2">
-          <CircleBtn onClick={() => scrollByPage(-1)} label="Scroll repair shops back"><HugeiconsIcon icon={ArrowLeft01Icon} size={16} /></CircleBtn>
-          <CircleBtn onClick={() => scrollByPage(1)} label="Scroll repair shops forward"><HugeiconsIcon icon={ArrowRight01Icon} size={16} /></CircleBtn>
-        </div>
-      </div>
-      <div ref={trackRef} className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {MOBILE_SHOPS.map((s) => (
-          <article key={s.name} className="flex w-52 shrink-0 snap-start flex-col rounded-md border border-border bg-card p-4 shadow-sm">
-            <p className="text-[13px] font-bold leading-snug text-foreground">{s.name}</p>
-            <p className="mt-0.5 text-[10px] text-muted-foreground">{s.corner}</p>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              <span className="rounded-full bg-muted px-2 py-0.5 text-[9px] font-semibold text-foreground">{s.best}</span>
-              <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[9px] font-semibold text-primary">{s.while}</span>
-            </div>
-            <p className="mt-auto border-t border-border pt-2 text-[11px] font-semibold tabular-nums text-foreground" style={{ marginTop: "auto" }}>{s.rate}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-
 /* ------------------------------------------------------------------ */
 /* 79. PanShopsCarousel - pan shop cards                               */
 /* ------------------------------------------------------------------ */
@@ -5195,47 +4634,6 @@ const PAN_SHOPS: PanShop[] = [
   { name: "New Kashmir Pan", corner: "Circle corner", best: "Calcutta pan", while: "While you wait", rate: "Pan ₹35" },
   { name: "Night Pan Point", corner: "Auto stand", best: "Sada pan", while: "Till 1 AM", rate: "Sada ₹15" },
 ];
-
-export function PanShopsCarousel() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const scrollByPage = (dir: 1 | -1) => {
-    const el = trackRef.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
-  };
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Pan shops carousel">
-      <div className="mb-3 flex items-end justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <HugeiconsIcon icon={Leaf01Icon} size={17} />
-          </span>
-          <span className="min-w-0">
-            <h3 className="text-sm font-bold text-foreground">One meetha pan after dinner</h3>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">{PAN_SHOPS.length} counters that know your usual</p>
-          </span>
-        </div>
-        <div className="flex shrink-0 gap-2">
-          <CircleBtn onClick={() => scrollByPage(-1)} label="Scroll pan shops back"><HugeiconsIcon icon={ArrowLeft01Icon} size={16} /></CircleBtn>
-          <CircleBtn onClick={() => scrollByPage(1)} label="Scroll pan shops forward"><HugeiconsIcon icon={ArrowRight01Icon} size={16} /></CircleBtn>
-        </div>
-      </div>
-      <div ref={trackRef} className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {PAN_SHOPS.map((s) => (
-          <article key={s.name} className="flex w-52 shrink-0 snap-start flex-col rounded-md border border-border bg-card p-4 shadow-sm">
-            <p className="text-[13px] font-bold leading-snug text-foreground">{s.name}</p>
-            <p className="mt-0.5 text-[10px] text-muted-foreground">{s.corner}</p>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              <span className="rounded-full bg-muted px-2 py-0.5 text-[9px] font-semibold text-foreground">{s.best}</span>
-              <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[9px] font-semibold text-primary">{s.while}</span>
-            </div>
-            <p className="mt-auto border-t border-border pt-2 text-[11px] font-semibold tabular-nums text-foreground" style={{ marginTop: "auto" }}>{s.rate}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 /* 80. MedicalShopsCarousel - pharmacy cards                           */
@@ -5251,48 +4649,6 @@ const MED_SHOPS: MedShop[] = [
   { name: "Night Care Pharmacy", corner: "Hospital gate", best: "Emergency stock", while: "All night", rate: "Open 24 x 7" },
 ];
 
-export function MedicalShopsCarousel() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const scrollByPage = (dir: 1 | -1) => {
-    const el = trackRef.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
-  };
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Medical shops carousel">
-      <div className="mb-3 flex items-end justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <HugeiconsIcon icon={Medicine01Icon} size={17} />
-          </span>
-          <span className="min-w-0">
-            <h3 className="text-sm font-bold text-foreground">Tablets at ten, balm at midnight</h3>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">{MED_SHOPS.length} medical shops near home</p>
-          </span>
-        </div>
-        <div className="flex shrink-0 gap-2">
-          <CircleBtn onClick={() => scrollByPage(-1)} label="Scroll medical shops back"><HugeiconsIcon icon={ArrowLeft01Icon} size={16} /></CircleBtn>
-          <CircleBtn onClick={() => scrollByPage(1)} label="Scroll medical shops forward"><HugeiconsIcon icon={ArrowRight01Icon} size={16} /></CircleBtn>
-        </div>
-      </div>
-      <div ref={trackRef} className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {MED_SHOPS.map((s) => (
-          <article key={s.name} className="flex w-52 shrink-0 snap-start flex-col rounded-md border border-border bg-card p-4 shadow-sm">
-            <p className="text-[13px] font-bold leading-snug text-foreground">{s.name}</p>
-            <p className="mt-0.5 text-[10px] text-muted-foreground">{s.corner}</p>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              <span className="rounded-full bg-muted px-2 py-0.5 text-[9px] font-semibold text-foreground">{s.best}</span>
-              <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[9px] font-semibold text-primary">{s.while}</span>
-            </div>
-            <p className="mt-auto border-t border-border pt-2 text-[11px] font-semibold tabular-nums text-foreground" style={{ marginTop: "auto" }}>{s.rate}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-
 /* ------------------------------------------------------------------ */
 /* 81. TeaStallsCarousel - tea stall cards                             */
 /* ------------------------------------------------------------------ */
@@ -5306,47 +4662,6 @@ const TEA_STALLS: TeaStall[] = [
   { name: "Anna Tea Stall", corner: "College gate", best: "Bun butter", while: "Evening crowd", rate: "Bun ₹20" },
   { name: "Night Owl Tea", corner: "Auto stand", best: "Boost with milk", while: "Till 2 AM", rate: "Boost ₹15" },
 ];
-
-export function TeaStallsCarousel() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const scrollByPage = (dir: 1 | -1) => {
-    const el = trackRef.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
-  };
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Tea stalls carousel">
-      <div className="mb-3 flex items-end justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <HugeiconsIcon icon={TeaIcon} size={17} />
-          </span>
-          <span className="min-w-0">
-            <h3 className="text-sm font-bold text-foreground">One by two, extra strong</h3>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">{TEA_STALLS.length} stalls the lane runs on</p>
-          </span>
-        </div>
-        <div className="flex shrink-0 gap-2">
-          <CircleBtn onClick={() => scrollByPage(-1)} label="Scroll tea stalls back"><HugeiconsIcon icon={ArrowLeft01Icon} size={16} /></CircleBtn>
-          <CircleBtn onClick={() => scrollByPage(1)} label="Scroll tea stalls forward"><HugeiconsIcon icon={ArrowRight01Icon} size={16} /></CircleBtn>
-        </div>
-      </div>
-      <div ref={trackRef} className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {TEA_STALLS.map((s) => (
-          <article key={s.name} className="flex w-52 shrink-0 snap-start flex-col rounded-md border border-border bg-card p-4 shadow-sm">
-            <p className="text-[13px] font-bold leading-snug text-foreground">{s.name}</p>
-            <p className="mt-0.5 text-[10px] text-muted-foreground">{s.corner}</p>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              <span className="rounded-full bg-muted px-2 py-0.5 text-[9px] font-semibold text-foreground">{s.best}</span>
-              <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[9px] font-semibold text-primary">{s.while}</span>
-            </div>
-            <p className="mt-auto border-t border-border pt-2 text-[11px] font-semibold tabular-nums text-foreground" style={{ marginTop: "auto" }}>{s.rate}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 /* 82. OpticalShopsCarousel - optical shop cards                       */
@@ -5362,48 +4677,6 @@ const OPTICALS: OpticalShop[] = [
   { name: "Old Bangalore Opticals", corner: "Market complex", best: "Repairs, screws", while: "Ten minutes", rate: "Repair ₹50" },
 ];
 
-export function OpticalShopsCarousel() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const scrollByPage = (dir: 1 | -1) => {
-    const el = trackRef.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
-  };
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Optical shops carousel">
-      <div className="mb-3 flex items-end justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <HugeiconsIcon icon={GlassesIcon} size={17} />
-          </span>
-          <span className="min-w-0">
-            <h3 className="text-sm font-bold text-foreground">New specs before school reopens</h3>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">{OPTICALS.length} shops with same-day lenses</p>
-          </span>
-        </div>
-        <div className="flex shrink-0 gap-2">
-          <CircleBtn onClick={() => scrollByPage(-1)} label="Scroll optical shops back"><HugeiconsIcon icon={ArrowLeft01Icon} size={16} /></CircleBtn>
-          <CircleBtn onClick={() => scrollByPage(1)} label="Scroll optical shops forward"><HugeiconsIcon icon={ArrowRight01Icon} size={16} /></CircleBtn>
-        </div>
-      </div>
-      <div ref={trackRef} className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {OPTICALS.map((s) => (
-          <article key={s.name} className="flex w-52 shrink-0 snap-start flex-col rounded-md border border-border bg-card p-4 shadow-sm">
-            <p className="text-[13px] font-bold leading-snug text-foreground">{s.name}</p>
-            <p className="mt-0.5 text-[10px] text-muted-foreground">{s.corner}</p>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              <span className="rounded-full bg-muted px-2 py-0.5 text-[9px] font-semibold text-foreground">{s.best}</span>
-              <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[9px] font-semibold text-primary">{s.while}</span>
-            </div>
-            <p className="mt-auto border-t border-border pt-2 text-[11px] font-semibold tabular-nums text-foreground" style={{ marginTop: "auto" }}>{s.rate}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-
 /* ------------------------------------------------------------------ */
 /* 83. JuiceShopsCarousel - juice shop cards                           */
 /* ------------------------------------------------------------------ */
@@ -5418,47 +4691,6 @@ const JUICE_SHOPS: JuiceShop[] = [
   { name: "Night Juice Point", corner: "Auto stand", best: "Grape, lime", while: "Till midnight", rate: "Glass ₹35" },
 ];
 
-export function JuiceShopsCarousel() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const scrollByPage = (dir: 1 | -1) => {
-    const el = trackRef.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
-  };
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Juice shops carousel">
-      <div className="mb-3 flex items-end justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <HugeiconsIcon icon={DrinkIcon} size={17} />
-          </span>
-          <span className="min-w-0">
-            <h3 className="text-sm font-bold text-foreground">One cold glass for the heat</h3>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">{JUICE_SHOPS.length} counters with washed glasses</p>
-          </span>
-        </div>
-        <div className="flex shrink-0 gap-2">
-          <CircleBtn onClick={() => scrollByPage(-1)} label="Scroll juice shops back"><HugeiconsIcon icon={ArrowLeft01Icon} size={16} /></CircleBtn>
-          <CircleBtn onClick={() => scrollByPage(1)} label="Scroll juice shops forward"><HugeiconsIcon icon={ArrowRight01Icon} size={16} /></CircleBtn>
-        </div>
-      </div>
-      <div ref={trackRef} className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {JUICE_SHOPS.map((s) => (
-          <article key={s.name} className="flex w-52 shrink-0 snap-start flex-col rounded-md border border-border bg-card p-4 shadow-sm">
-            <p className="text-[13px] font-bold leading-snug text-foreground">{s.name}</p>
-            <p className="mt-0.5 text-[10px] text-muted-foreground">{s.corner}</p>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              <span className="rounded-full bg-muted px-2 py-0.5 text-[9px] font-semibold text-foreground">{s.best}</span>
-              <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[9px] font-semibold text-primary">{s.while}</span>
-            </div>
-            <p className="mt-auto border-t border-border pt-2 text-[11px] font-semibold tabular-nums text-foreground" style={{ marginTop: "auto" }}>{s.rate}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 /* ------------------------------------------------------------------ */
 /* 84. BakeryShopsCarousel - bakery cards                              */
 /* ------------------------------------------------------------------ */
@@ -5472,48 +4704,6 @@ const BAKERIES: Bakery[] = [
   { name: "Sri Sai Bakes", corner: "College road", best: "Veg puff", while: "Hot at 4 PM", rate: "Puff ₹18" },
   { name: "Night Bakery", corner: "Circle corner", best: "Cream bun", while: "Till 11 PM", rate: "Bun ₹22" },
 ];
-
-export function BakeryShopsCarousel() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const scrollByPage = (dir: 1 | -1) => {
-    const el = trackRef.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
-  };
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Bakery shops carousel">
-      <div className="mb-3 flex items-end justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <HugeiconsIcon icon={Bread01Icon} size={17} />
-          </span>
-          <span className="min-w-0">
-            <h3 className="text-sm font-bold text-foreground">Hot puffs at four sharp</h3>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">{BAKERIES.length} bakeries with an evening batch</p>
-          </span>
-        </div>
-        <div className="flex shrink-0 gap-2">
-          <CircleBtn onClick={() => scrollByPage(-1)} label="Scroll bakeries back"><HugeiconsIcon icon={ArrowLeft01Icon} size={16} /></CircleBtn>
-          <CircleBtn onClick={() => scrollByPage(1)} label="Scroll bakeries forward"><HugeiconsIcon icon={ArrowRight01Icon} size={16} /></CircleBtn>
-        </div>
-      </div>
-      <div ref={trackRef} className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {BAKERIES.map((s) => (
-          <article key={s.name} className="flex w-52 shrink-0 snap-start flex-col rounded-md border border-border bg-card p-4 shadow-sm">
-            <p className="text-[13px] font-bold leading-snug text-foreground">{s.name}</p>
-            <p className="mt-0.5 text-[10px] text-muted-foreground">{s.corner}</p>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              <span className="rounded-full bg-muted px-2 py-0.5 text-[9px] font-semibold text-foreground">{s.best}</span>
-              <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[9px] font-semibold text-primary">{s.while}</span>
-            </div>
-            <p className="mt-auto border-t border-border pt-2 text-[11px] font-semibold tabular-nums text-foreground" style={{ marginTop: "auto" }}>{s.rate}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 
 /* ------------------------------------------------------------------ */
 /* 85. DryCleanersCarousel - dry cleaner cards                         */
@@ -5584,48 +4774,6 @@ const APPLIANCES: ApplianceShop[] = [
   { name: "Geyser Guru", corner: "College road", best: "Geyser install", while: "Half day", rate: "Install ₹800" },
 ];
 
-export function ApplianceRepairCarousel() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const scrollByPage = (dir: 1 | -1) => {
-    const el = trackRef.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
-  };
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Appliance repair carousel">
-      <div className="mb-3 flex items-end justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <HugeiconsIcon icon={ToolsIcon} size={17} />
-          </span>
-          <span className="min-w-0">
-            <h3 className="text-sm font-bold text-foreground">The fridge hums again by evening</h3>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">{APPLIANCES.length} service shops that come home</p>
-          </span>
-        </div>
-        <div className="flex shrink-0 gap-2">
-          <CircleBtn onClick={() => scrollByPage(-1)} label="Scroll appliance shops back"><HugeiconsIcon icon={ArrowLeft01Icon} size={16} /></CircleBtn>
-          <CircleBtn onClick={() => scrollByPage(1)} label="Scroll appliance shops forward"><HugeiconsIcon icon={ArrowRight01Icon} size={16} /></CircleBtn>
-        </div>
-      </div>
-      <div ref={trackRef} className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {APPLIANCES.map((s) => (
-          <article key={s.name} className="flex w-52 shrink-0 snap-start flex-col rounded-md border border-border bg-card p-4 shadow-sm">
-            <p className="text-[13px] font-bold leading-snug text-foreground">{s.name}</p>
-            <p className="mt-0.5 text-[10px] text-muted-foreground">{s.corner}</p>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              <span className="rounded-full bg-muted px-2 py-0.5 text-[9px] font-semibold text-foreground">{s.best}</span>
-              <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[9px] font-semibold text-primary">{s.while}</span>
-            </div>
-            <p className="mt-auto border-t border-border pt-2 text-[11px] font-semibold tabular-nums text-foreground" style={{ marginTop: "auto" }}>{s.rate}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-
 /* ------------------------------------------------------------------ */
 /* 87. HardwareShopsCarousel - hardware shop cards                     */
 /* ------------------------------------------------------------------ */
@@ -5639,47 +4787,6 @@ const HARDWARE_SHOPS: HardwareShop[] = [
   { name: "Channappa & Sons", corner: "Temple street", best: "Old fittings", while: "Since 1972", rate: "Bolt ₹5" },
   { name: "City Tools", corner: "Circle corner", best: "Tools on rent", while: "Deposit ₹500", rate: "Drill/day ₹150" },
 ];
-
-export function HardwareShopsCarousel() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const scrollByPage = (dir: 1 | -1) => {
-    const el = trackRef.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
-  };
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Hardware shops carousel">
-      <div className="mb-3 flex items-end justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <HugeiconsIcon icon={HammerIcon} size={17} />
-          </span>
-          <span className="min-w-0">
-            <h3 className="text-sm font-bold text-foreground">One washer for the leaking tap</h3>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">{HARDWARE_SHOPS.length} shops that sell by the piece</p>
-          </span>
-        </div>
-        <div className="flex shrink-0 gap-2">
-          <CircleBtn onClick={() => scrollByPage(-1)} label="Scroll hardware shops back"><HugeiconsIcon icon={ArrowLeft01Icon} size={16} /></CircleBtn>
-          <CircleBtn onClick={() => scrollByPage(1)} label="Scroll hardware shops forward"><HugeiconsIcon icon={ArrowRight01Icon} size={16} /></CircleBtn>
-        </div>
-      </div>
-      <div ref={trackRef} className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {HARDWARE_SHOPS.map((s) => (
-          <article key={s.name} className="flex w-52 shrink-0 snap-start flex-col rounded-md border border-border bg-card p-4 shadow-sm">
-            <p className="text-[13px] font-bold leading-snug text-foreground">{s.name}</p>
-            <p className="mt-0.5 text-[10px] text-muted-foreground">{s.corner}</p>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              <span className="rounded-full bg-muted px-2 py-0.5 text-[9px] font-semibold text-foreground">{s.best}</span>
-              <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[9px] font-semibold text-primary">{s.while}</span>
-            </div>
-            <p className="mt-auto border-t border-border pt-2 text-[11px] font-semibold tabular-nums text-foreground" style={{ marginTop: "auto" }}>{s.rate}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 /* 88. PaintShopsCarousel - paint shop cards                           */
@@ -5695,48 +4802,6 @@ const PAINT_SHOPS: PaintShop[] = [
   { name: "Budget Paints", corner: "Godown lane", best: "Distemper bulk", while: "Wholesale", rate: "Bag ₹900" },
 ];
 
-export function PaintShopsCarousel() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const scrollByPage = (dir: 1 | -1) => {
-    const el = trackRef.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
-  };
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Paint shops carousel">
-      <div className="mb-3 flex items-end justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <HugeiconsIcon icon={PaintBucketIcon} size={17} />
-          </span>
-          <span className="min-w-0">
-            <h3 className="text-sm font-bold text-foreground">A fresh coat before the festival</h3>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">{PAINT_SHOPS.length} shops with a mixing machine</p>
-          </span>
-        </div>
-        <div className="flex shrink-0 gap-2">
-          <CircleBtn onClick={() => scrollByPage(-1)} label="Scroll paint shops back"><HugeiconsIcon icon={ArrowLeft01Icon} size={16} /></CircleBtn>
-          <CircleBtn onClick={() => scrollByPage(1)} label="Scroll paint shops forward"><HugeiconsIcon icon={ArrowRight01Icon} size={16} /></CircleBtn>
-        </div>
-      </div>
-      <div ref={trackRef} className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {PAINT_SHOPS.map((s) => (
-          <article key={s.name} className="flex w-52 shrink-0 snap-start flex-col rounded-md border border-border bg-card p-4 shadow-sm">
-            <p className="text-[13px] font-bold leading-snug text-foreground">{s.name}</p>
-            <p className="mt-0.5 text-[10px] text-muted-foreground">{s.corner}</p>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              <span className="rounded-full bg-muted px-2 py-0.5 text-[9px] font-semibold text-foreground">{s.best}</span>
-              <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[9px] font-semibold text-primary">{s.while}</span>
-            </div>
-            <p className="mt-auto border-t border-border pt-2 text-[11px] font-semibold tabular-nums text-foreground" style={{ marginTop: "auto" }}>{s.rate}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-
 /* ------------------------------------------------------------------ */
 /* 89. SweetShopsCarousel - sweet shop cards                           */
 /* ------------------------------------------------------------------ */
@@ -5750,47 +4815,6 @@ const SWEET_SHOPS: SweetShop[] = [
   { name: "Bangalore Sweets", corner: "Circle corner", best: "Carrot halwa", while: "Winter special", rate: "Kg ₹520" },
   { name: "Festival Sweets", corner: "College road", best: "Jalebi, hot", while: "4 PM batch", rate: "Plate ₹30" },
 ];
-
-export function SweetShopsCarousel() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const scrollByPage = (dir: 1 | -1) => {
-    const el = trackRef.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
-  };
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Sweet shops carousel">
-      <div className="mb-3 flex items-end justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <HugeiconsIcon icon={CandyIcon} size={17} />
-          </span>
-          <span className="min-w-0">
-            <h3 className="text-sm font-bold text-foreground">A box of sweets for the guests</h3>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">{SWEET_SHOPS.length} shops with a ghee smell outside</p>
-          </span>
-        </div>
-        <div className="flex shrink-0 gap-2">
-          <CircleBtn onClick={() => scrollByPage(-1)} label="Scroll sweet shops back"><HugeiconsIcon icon={ArrowLeft01Icon} size={16} /></CircleBtn>
-          <CircleBtn onClick={() => scrollByPage(1)} label="Scroll sweet shops forward"><HugeiconsIcon icon={ArrowRight01Icon} size={16} /></CircleBtn>
-        </div>
-      </div>
-      <div ref={trackRef} className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {SWEET_SHOPS.map((s) => (
-          <article key={s.name} className="flex w-52 shrink-0 snap-start flex-col rounded-md border border-border bg-card p-4 shadow-sm">
-            <p className="text-[13px] font-bold leading-snug text-foreground">{s.name}</p>
-            <p className="mt-0.5 text-[10px] text-muted-foreground">{s.corner}</p>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              <span className="rounded-full bg-muted px-2 py-0.5 text-[9px] font-semibold text-foreground">{s.best}</span>
-              <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[9px] font-semibold text-primary">{s.while}</span>
-            </div>
-            <p className="mt-auto border-t border-border pt-2 text-[11px] font-semibold tabular-nums text-foreground" style={{ marginTop: "auto" }}>{s.rate}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 /* 90. ComputerServiceCarousel - computer service cards                */
@@ -5806,48 +4830,6 @@ const COMPUTER_SHOPS: ComputerShop[] = [
   { name: "Home PC Doctor", corner: "Temple street", best: "Home visits", while: "By appointment", rate: "Visit ₹350" },
 ];
 
-export function ComputerServiceCarousel() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const scrollByPage = (dir: 1 | -1) => {
-    const el = trackRef.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
-  };
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Computer service carousel">
-      <div className="mb-3 flex items-end justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <HugeiconsIcon icon={ComputerIcon} size={17} />
-          </span>
-          <span className="min-w-0">
-            <h3 className="text-sm font-bold text-foreground">The old laptop lives again</h3>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">{COMPUTER_SHOPS.length} service counters on SP Road</p>
-          </span>
-        </div>
-        <div className="flex shrink-0 gap-2">
-          <CircleBtn onClick={() => scrollByPage(-1)} label="Scroll computer shops back"><HugeiconsIcon icon={ArrowLeft01Icon} size={16} /></CircleBtn>
-          <CircleBtn onClick={() => scrollByPage(1)} label="Scroll computer shops forward"><HugeiconsIcon icon={ArrowRight01Icon} size={16} /></CircleBtn>
-        </div>
-      </div>
-      <div ref={trackRef} className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {COMPUTER_SHOPS.map((s) => (
-          <article key={s.name} className="flex w-52 shrink-0 snap-start flex-col rounded-md border border-border bg-card p-4 shadow-sm">
-            <p className="text-[13px] font-bold leading-snug text-foreground">{s.name}</p>
-            <p className="mt-0.5 text-[10px] text-muted-foreground">{s.corner}</p>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              <span className="rounded-full bg-muted px-2 py-0.5 text-[9px] font-semibold text-foreground">{s.best}</span>
-              <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[9px] font-semibold text-primary">{s.while}</span>
-            </div>
-            <p className="mt-auto border-t border-border pt-2 text-[11px] font-semibold tabular-nums text-foreground" style={{ marginTop: "auto" }}>{s.rate}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-
 /* ------------------------------------------------------------------ */
 /* 91. TuitionTeachersCarousel - tuition teacher cards                 */
 /* ------------------------------------------------------------------ */
@@ -5861,47 +4843,6 @@ const TUITIONS: Tuition[] = [
   { name: "Geetha Miss", corner: "Market road", best: "All subjects, 1 - 5", while: "4 - 6 PM", rate: "Month ₹500" },
   { name: "Anand Sir", corner: "Bus stand lane", best: "Accounts, commerce", while: "Weekends", rate: "Month ₹900" },
 ];
-
-export function TuitionTeachersCarousel() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const scrollByPage = (dir: 1 | -1) => {
-    const el = trackRef.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
-  };
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Tuition teachers carousel">
-      <div className="mb-3 flex items-end justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <HugeiconsIcon icon={GraduateMaleIcon} size={17} />
-          </span>
-          <span className="min-w-0">
-            <h3 className="text-sm font-bold text-foreground">Tuition before the boards</h3>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">{TUITIONS.length} teachers within a cycle ride</p>
-          </span>
-        </div>
-        <div className="flex shrink-0 gap-2">
-          <CircleBtn onClick={() => scrollByPage(-1)} label="Scroll tuition teachers back"><HugeiconsIcon icon={ArrowLeft01Icon} size={16} /></CircleBtn>
-          <CircleBtn onClick={() => scrollByPage(1)} label="Scroll tuition teachers forward"><HugeiconsIcon icon={ArrowRight01Icon} size={16} /></CircleBtn>
-        </div>
-      </div>
-      <div ref={trackRef} className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {TUITIONS.map((s) => (
-          <article key={s.name} className="flex w-52 shrink-0 snap-start flex-col rounded-md border border-border bg-card p-4 shadow-sm">
-            <p className="text-[13px] font-bold leading-snug text-foreground">{s.name}</p>
-            <p className="mt-0.5 text-[10px] text-muted-foreground">{s.corner}</p>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              <span className="rounded-full bg-muted px-2 py-0.5 text-[9px] font-semibold text-foreground">{s.best}</span>
-              <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[9px] font-semibold text-primary">{s.while}</span>
-            </div>
-            <p className="mt-auto border-t border-border pt-2 text-[11px] font-semibold tabular-nums text-foreground" style={{ marginTop: "auto" }}>{s.rate}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 /* 92. YogaClassesCarousel - yoga class cards                          */
@@ -5917,48 +4858,6 @@ const YOGA_CLASSES: YogaClass[] = [
   { name: "Prenatal Care Yoga", corner: "Clinic lane", best: "Gentle sessions", while: "By batch", rate: "Month ₹900" },
 ];
 
-export function YogaClassesCarousel() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const scrollByPage = (dir: 1 | -1) => {
-    const el = trackRef.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
-  };
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Yoga classes carousel">
-      <div className="mb-3 flex items-end justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <HugeiconsIcon icon={GymnasticIcon} size={17} />
-          </span>
-          <span className="min-w-0">
-            <h3 className="text-sm font-bold text-foreground">A mat's width of quiet</h3>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">{YOGA_CLASSES.length} classes before the day begins</p>
-          </span>
-        </div>
-        <div className="flex shrink-0 gap-2">
-          <CircleBtn onClick={() => scrollByPage(-1)} label="Scroll yoga classes back"><HugeiconsIcon icon={ArrowLeft01Icon} size={16} /></CircleBtn>
-          <CircleBtn onClick={() => scrollByPage(1)} label="Scroll yoga classes forward"><HugeiconsIcon icon={ArrowRight01Icon} size={16} /></CircleBtn>
-        </div>
-      </div>
-      <div ref={trackRef} className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {YOGA_CLASSES.map((s) => (
-          <article key={s.name} className="flex w-52 shrink-0 snap-start flex-col rounded-md border border-border bg-card p-4 shadow-sm">
-            <p className="text-[13px] font-bold leading-snug text-foreground">{s.name}</p>
-            <p className="mt-0.5 text-[10px] text-muted-foreground">{s.corner}</p>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              <span className="rounded-full bg-muted px-2 py-0.5 text-[9px] font-semibold text-foreground">{s.best}</span>
-              <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[9px] font-semibold text-primary">{s.while}</span>
-            </div>
-            <p className="mt-auto border-t border-border pt-2 text-[11px] font-semibold tabular-nums text-foreground" style={{ marginTop: "auto" }}>{s.rate}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-
 /* ------------------------------------------------------------------ */
 /* 93. BookBindersCarousel - book binder cards                         */
 /* ------------------------------------------------------------------ */
@@ -5972,47 +4871,6 @@ const BINDERS: Binder[] = [
   { name: "Ganga Binding Works", corner: "Kalasipalya", best: "Old book repair", while: "A week", rate: "Repair ₹120" },
   { name: "Perfect Binders", corner: "Shivajinagar", best: "Golden lettering", while: "Two days", rate: "Lettering ₹80" },
 ];
-
-export function BookBindersCarousel() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const scrollByPage = (dir: 1 | -1) => {
-    const el = trackRef.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
-  };
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Book binders carousel">
-      <div className="mb-3 flex items-end justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <HugeiconsIcon icon={Book02Icon} size={17} />
-          </span>
-          <span className="min-w-0">
-            <h3 className="text-sm font-bold text-foreground">Loose pages, bound to last</h3>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">{BINDERS.length} binders around Avenue Road</p>
-          </span>
-        </div>
-        <div className="flex shrink-0 gap-2">
-          <CircleBtn onClick={() => scrollByPage(-1)} label="Scroll book binders back"><HugeiconsIcon icon={ArrowLeft01Icon} size={16} /></CircleBtn>
-          <CircleBtn onClick={() => scrollByPage(1)} label="Scroll book binders forward"><HugeiconsIcon icon={ArrowRight01Icon} size={16} /></CircleBtn>
-        </div>
-      </div>
-      <div ref={trackRef} className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {BINDERS.map((s) => (
-          <article key={s.name} className="flex w-52 shrink-0 snap-start flex-col rounded-md border border-border bg-card p-4 shadow-sm">
-            <p className="text-[13px] font-bold leading-snug text-foreground">{s.name}</p>
-            <p className="mt-0.5 text-[10px] text-muted-foreground">{s.corner}</p>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              <span className="rounded-full bg-muted px-2 py-0.5 text-[9px] font-semibold text-foreground">{s.best}</span>
-              <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[9px] font-semibold text-primary">{s.while}</span>
-            </div>
-            <p className="mt-auto border-t border-border pt-2 text-[11px] font-semibold tabular-nums text-foreground" style={{ marginTop: "auto" }}>{s.rate}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 /* 94. AyurvedicShopsCarousel - ayurvedic shop cards                   */
@@ -6028,48 +4886,6 @@ const AYURVEDIC_SHOPS: AyurvedicShop[] = [
   { name: "Herbal Roots", corner: "Lake road", best: "Raw herbs", while: "Weighed loose", rate: "100 g ₹50" },
 ];
 
-export function AyurvedicShopsCarousel() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const scrollByPage = (dir: 1 | -1) => {
-    const el = trackRef.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
-  };
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Ayurvedic shops carousel">
-      <div className="mb-3 flex items-end justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <HugeiconsIcon icon={Leaf01Icon} size={17} />
-          </span>
-          <span className="min-w-0">
-            <h3 className="text-sm font-bold text-foreground">Bitter roots, patient cures</h3>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">{AYURVEDIC_SHOPS.length} counters that still grind by hand</p>
-          </span>
-        </div>
-        <div className="flex shrink-0 gap-2">
-          <CircleBtn onClick={() => scrollByPage(-1)} label="Scroll ayurvedic shops back"><HugeiconsIcon icon={ArrowLeft01Icon} size={16} /></CircleBtn>
-          <CircleBtn onClick={() => scrollByPage(1)} label="Scroll ayurvedic shops forward"><HugeiconsIcon icon={ArrowRight01Icon} size={16} /></CircleBtn>
-        </div>
-      </div>
-      <div ref={trackRef} className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {AYURVEDIC_SHOPS.map((s) => (
-          <article key={s.name} className="flex w-52 shrink-0 snap-start flex-col rounded-md border border-border bg-card p-4 shadow-sm">
-            <p className="text-[13px] font-bold leading-snug text-foreground">{s.name}</p>
-            <p className="mt-0.5 text-[10px] text-muted-foreground">{s.corner}</p>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              <span className="rounded-full bg-muted px-2 py-0.5 text-[9px] font-semibold text-foreground">{s.best}</span>
-              <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[9px] font-semibold text-primary">{s.while}</span>
-            </div>
-            <p className="mt-auto border-t border-border pt-2 text-[11px] font-semibold tabular-nums text-foreground" style={{ marginTop: "auto" }}>{s.rate}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-
 /* ------------------------------------------------------------------ */
 /* 95. UmbrellaRepairCarousel - umbrella repair cards                  */
 /* ------------------------------------------------------------------ */
@@ -6083,47 +4899,6 @@ const UMBRELLA_SHOPS: UmbrellaShop[] = [
   { name: "Rain Gear Point", corner: "College road", best: "Raincoat stitching", while: "By evening", rate: "Stitch ₹60" },
   { name: "Old Faithful Repairs", corner: "Temple street", best: "Big garden umbrellas", while: "Two days", rate: "From ₹120" },
 ];
-
-export function UmbrellaRepairCarousel() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const scrollByPage = (dir: 1 | -1) => {
-    const el = trackRef.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
-  };
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Umbrella repair carousel">
-      <div className="mb-3 flex items-end justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <HugeiconsIcon icon={ToolsIcon} size={17} />
-          </span>
-          <span className="min-w-0">
-            <h3 className="text-sm font-bold text-foreground">Saved before the monsoon</h3>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">{UMBRELLA_SHOPS.length} repair corners under awnings</p>
-          </span>
-        </div>
-        <div className="flex shrink-0 gap-2">
-          <CircleBtn onClick={() => scrollByPage(-1)} label="Scroll umbrella repair back"><HugeiconsIcon icon={ArrowLeft01Icon} size={16} /></CircleBtn>
-          <CircleBtn onClick={() => scrollByPage(1)} label="Scroll umbrella repair forward"><HugeiconsIcon icon={ArrowRight01Icon} size={16} /></CircleBtn>
-        </div>
-      </div>
-      <div ref={trackRef} className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {UMBRELLA_SHOPS.map((s) => (
-          <article key={s.name} className="flex w-52 shrink-0 snap-start flex-col rounded-md border border-border bg-card p-4 shadow-sm">
-            <p className="text-[13px] font-bold leading-snug text-foreground">{s.name}</p>
-            <p className="mt-0.5 text-[10px] text-muted-foreground">{s.corner}</p>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              <span className="rounded-full bg-muted px-2 py-0.5 text-[9px] font-semibold text-foreground">{s.best}</span>
-              <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[9px] font-semibold text-primary">{s.while}</span>
-            </div>
-            <p className="mt-auto border-t border-border pt-2 text-[11px] font-semibold tabular-nums text-foreground" style={{ marginTop: "auto" }}>{s.rate}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 /* 96. ChitFundsCarousel - chit fund cards                             */
@@ -6139,48 +4914,6 @@ const CHIT_FUNDS: ChitFund[] = [
   { name: "Employees' Chit Fund", corner: "Factory gate", best: "Salary-day draw", while: "20 months", rate: "Month ₹2,000" },
 ];
 
-export function ChitFundsCarousel() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const scrollByPage = (dir: 1 | -1) => {
-    const el = trackRef.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
-  };
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Chit funds carousel">
-      <div className="mb-3 flex items-end justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <HugeiconsIcon icon={Coins01Icon} size={17} />
-          </span>
-          <span className="min-w-0">
-            <h3 className="text-sm font-bold text-foreground">The draw falls on the first</h3>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">{CHIT_FUNDS.length} offices above the shops</p>
-          </span>
-        </div>
-        <div className="flex shrink-0 gap-2">
-          <CircleBtn onClick={() => scrollByPage(-1)} label="Scroll chit funds back"><HugeiconsIcon icon={ArrowLeft01Icon} size={16} /></CircleBtn>
-          <CircleBtn onClick={() => scrollByPage(1)} label="Scroll chit funds forward"><HugeiconsIcon icon={ArrowRight01Icon} size={16} /></CircleBtn>
-        </div>
-      </div>
-      <div ref={trackRef} className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {CHIT_FUNDS.map((s) => (
-          <article key={s.name} className="flex w-52 shrink-0 snap-start flex-col rounded-md border border-border bg-card p-4 shadow-sm">
-            <p className="text-[13px] font-bold leading-snug text-foreground">{s.name}</p>
-            <p className="mt-0.5 text-[10px] text-muted-foreground">{s.corner}</p>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              <span className="rounded-full bg-muted px-2 py-0.5 text-[9px] font-semibold text-foreground">{s.best}</span>
-              <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[9px] font-semibold text-primary">{s.while}</span>
-            </div>
-            <p className="mt-auto border-t border-border pt-2 text-[11px] font-semibold tabular-nums text-foreground" style={{ marginTop: "auto" }}>{s.rate}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-
 /* ------------------------------------------------------------------ */
 /* 97. PestControlCarousel - pest control service cards                */
 /* ------------------------------------------------------------------ */
@@ -6194,47 +4927,6 @@ const PEST_SERVICES: PestService[] = [
   { name: "City Pest Solutions", corner: "Shivajinagar", best: "Rodent control", while: "Traps and bait", rate: "Visit ₹700" },
   { name: "HomeGuard Pest", corner: "Indiranagar", best: "Bed bug heat", while: "Two sessions", rate: "Room ₹1,500" },
 ];
-
-export function PestControlCarousel() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const scrollByPage = (dir: 1 | -1) => {
-    const el = trackRef.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
-  };
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Pest control carousel">
-      <div className="mb-3 flex items-end justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <HugeiconsIcon icon={Bug01Icon} size={17} />
-          </span>
-          <span className="min-w-0">
-            <h3 className="text-sm font-bold text-foreground">No more guests in the walls</h3>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">{PEST_SERVICES.length} pest services with AMC cards</p>
-          </span>
-        </div>
-        <div className="flex shrink-0 gap-2">
-          <CircleBtn onClick={() => scrollByPage(-1)} label="Scroll pest control back"><HugeiconsIcon icon={ArrowLeft01Icon} size={16} /></CircleBtn>
-          <CircleBtn onClick={() => scrollByPage(1)} label="Scroll pest control forward"><HugeiconsIcon icon={ArrowRight01Icon} size={16} /></CircleBtn>
-        </div>
-      </div>
-      <div ref={trackRef} className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {PEST_SERVICES.map((s) => (
-          <article key={s.name} className="flex w-52 shrink-0 snap-start flex-col rounded-md border border-border bg-card p-4 shadow-sm">
-            <p className="text-[13px] font-bold leading-snug text-foreground">{s.name}</p>
-            <p className="mt-0.5 text-[10px] text-muted-foreground">{s.corner}</p>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              <span className="rounded-full bg-muted px-2 py-0.5 text-[9px] font-semibold text-foreground">{s.best}</span>
-              <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[9px] font-semibold text-primary">{s.while}</span>
-            </div>
-            <p className="mt-auto border-t border-border pt-2 text-[11px] font-semibold tabular-nums text-foreground" style={{ marginTop: "auto" }}>{s.rate}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 /* 98. InverterBatteryCarousel - inverter and battery shop cards       */
@@ -6250,48 +4942,6 @@ const INVERTER_SHOPS: InverterShop[] = [
   { name: "Steady Volt", corner: "Malleshwaram", best: "Home UPS", while: "Free site check", rate: "From ₹16,000" },
 ];
 
-export function InverterBatteryCarousel() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const scrollByPage = (dir: 1 | -1) => {
-    const el = trackRef.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
-  };
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Inverter battery carousel">
-      <div className="mb-3 flex items-end justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <HugeiconsIcon icon={BatteryCharging01Icon} size={17} />
-          </span>
-          <span className="min-w-0">
-            <h3 className="text-sm font-bold text-foreground">Four hours when the grid drops</h3>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">{INVERTER_SHOPS.length} inverter shops that fit this week</p>
-          </span>
-        </div>
-        <div className="flex shrink-0 gap-2">
-          <CircleBtn onClick={() => scrollByPage(-1)} label="Scroll inverter shops back"><HugeiconsIcon icon={ArrowLeft01Icon} size={16} /></CircleBtn>
-          <CircleBtn onClick={() => scrollByPage(1)} label="Scroll inverter shops forward"><HugeiconsIcon icon={ArrowRight01Icon} size={16} /></CircleBtn>
-        </div>
-      </div>
-      <div ref={trackRef} className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {INVERTER_SHOPS.map((s) => (
-          <article key={s.name} className="flex w-52 shrink-0 snap-start flex-col rounded-md border border-border bg-card p-4 shadow-sm">
-            <p className="text-[13px] font-bold leading-snug text-foreground">{s.name}</p>
-            <p className="mt-0.5 text-[10px] text-muted-foreground">{s.corner}</p>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              <span className="rounded-full bg-muted px-2 py-0.5 text-[9px] font-semibold text-foreground">{s.best}</span>
-              <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[9px] font-semibold text-primary">{s.while}</span>
-            </div>
-            <p className="mt-auto border-t border-border pt-2 text-[11px] font-semibold tabular-nums text-foreground" style={{ marginTop: "auto" }}>{s.rate}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-
 /* ------------------------------------------------------------------ */
 /* 99. PlantNurseriesCarousel - plant nursery cards                    */
 /* ------------------------------------------------------------------ */
@@ -6305,47 +4955,6 @@ const NURSERIES: Nursery[] = [
   { name: "City Garden Centre", corner: "Indiranagar", best: "Pots, soil, tools", while: "Home delivery", rate: "Pot ₹80" },
   { name: "Rose Bazaar", corner: "Russell Market", best: "Rose, jasmine", while: "By the dozen", rate: "Plant ₹50" },
 ];
-
-export function PlantNurseriesCarousel() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const scrollByPage = (dir: 1 | -1) => {
-    const el = trackRef.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
-  };
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Plant nurseries carousel">
-      <div className="mb-3 flex items-end justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <HugeiconsIcon icon={Plant01Icon} size={17} />
-          </span>
-          <span className="min-w-0">
-            <h3 className="text-sm font-bold text-foreground">Something alive for the balcony</h3>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">{NURSERIES.length} nurseries within a bus ride</p>
-          </span>
-        </div>
-        <div className="flex shrink-0 gap-2">
-          <CircleBtn onClick={() => scrollByPage(-1)} label="Scroll nurseries back"><HugeiconsIcon icon={ArrowLeft01Icon} size={16} /></CircleBtn>
-          <CircleBtn onClick={() => scrollByPage(1)} label="Scroll nurseries forward"><HugeiconsIcon icon={ArrowRight01Icon} size={16} /></CircleBtn>
-        </div>
-      </div>
-      <div ref={trackRef} className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {NURSERIES.map((s) => (
-          <article key={s.name} className="flex w-52 shrink-0 snap-start flex-col rounded-md border border-border bg-card p-4 shadow-sm">
-            <p className="text-[13px] font-bold leading-snug text-foreground">{s.name}</p>
-            <p className="mt-0.5 text-[10px] text-muted-foreground">{s.corner}</p>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              <span className="rounded-full bg-muted px-2 py-0.5 text-[9px] font-semibold text-foreground">{s.best}</span>
-              <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[9px] font-semibold text-primary">{s.while}</span>
-            </div>
-            <p className="mt-auto border-t border-border pt-2 text-[11px] font-semibold tabular-nums text-foreground" style={{ marginTop: "auto" }}>{s.rate}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 /* 100. CyberCafeCarousel - cyber cafe cards                           */
@@ -6361,48 +4970,6 @@ const CYBER_CAFES: CyberCafe[] = [
   { name: "FastLine Net Zone", corner: "Station road", best: "Ticket printouts", while: "Open till 11", rate: "A4 print ₹5" },
 ];
 
-export function CyberCafeCarousel() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const scrollByPage = (dir: 1 | -1) => {
-    const el = trackRef.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
-  };
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Cyber cafe carousel">
-      <div className="mb-3 flex items-end justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <HugeiconsIcon icon={PrinterIcon} size={17} />
-          </span>
-          <span className="min-w-0">
-            <h3 className="text-sm font-bold text-foreground">Printouts, forms and a quiet browser</h3>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">{CYBER_CAFES.length} browsing centres still going strong</p>
-          </span>
-        </div>
-        <div className="flex shrink-0 gap-2">
-          <CircleBtn onClick={() => scrollByPage(-1)} label="Scroll cyber cafes back"><HugeiconsIcon icon={ArrowLeft01Icon} size={16} /></CircleBtn>
-          <CircleBtn onClick={() => scrollByPage(1)} label="Scroll cyber cafes forward"><HugeiconsIcon icon={ArrowRight01Icon} size={16} /></CircleBtn>
-        </div>
-      </div>
-      <div ref={trackRef} className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {CYBER_CAFES.map((s) => (
-          <article key={s.name} className="flex w-52 shrink-0 snap-start flex-col rounded-md border border-border bg-card p-4 shadow-sm">
-            <p className="text-[13px] font-bold leading-snug text-foreground">{s.name}</p>
-            <p className="mt-0.5 text-[10px] text-muted-foreground">{s.corner}</p>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              <span className="rounded-full bg-muted px-2 py-0.5 text-[9px] font-semibold text-foreground">{s.best}</span>
-              <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[9px] font-semibold text-primary">{s.while}</span>
-            </div>
-            <p className="mt-auto border-t border-border pt-2 text-[11px] font-semibold tabular-nums text-foreground" style={{ marginTop: "auto" }}>{s.rate}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-
 /* ------------------------------------------------------------------ */
 /* 101. FruitStallsCarousel - fruit stall cards                        */
 /* ------------------------------------------------------------------ */
@@ -6416,47 +4983,6 @@ const FRUIT_STALLS: FruitStall[] = [
   { name: "Raju's Fruit Cart", corner: "School gate", best: "Guava, chilli salt", while: "Afternoons", rate: "Guava ₹40" },
   { name: "Orchard Direct", corner: "Koramangala", best: "Exotic corner", while: "Weekend stock", rate: "Avocado ₹120" },
 ];
-
-export function FruitStallsCarousel() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const scrollByPage = (dir: 1 | -1) => {
-    const el = trackRef.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
-  };
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Fruit stalls carousel">
-      <div className="mb-3 flex items-end justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <HugeiconsIcon icon={AppleIcon} size={17} />
-          </span>
-          <span className="min-w-0">
-            <h3 className="text-sm font-bold text-foreground">Weighed, washed, cut if you ask</h3>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">{FRUIT_STALLS.length} fruit stalls on the way home</p>
-          </span>
-        </div>
-        <div className="flex shrink-0 gap-2">
-          <CircleBtn onClick={() => scrollByPage(-1)} label="Scroll fruit stalls back"><HugeiconsIcon icon={ArrowLeft01Icon} size={16} /></CircleBtn>
-          <CircleBtn onClick={() => scrollByPage(1)} label="Scroll fruit stalls forward"><HugeiconsIcon icon={ArrowRight01Icon} size={16} /></CircleBtn>
-        </div>
-      </div>
-      <div ref={trackRef} className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {FRUIT_STALLS.map((s) => (
-          <article key={s.name} className="flex w-52 shrink-0 snap-start flex-col rounded-md border border-border bg-card p-4 shadow-sm">
-            <p className="text-[13px] font-bold leading-snug text-foreground">{s.name}</p>
-            <p className="mt-0.5 text-[10px] text-muted-foreground">{s.corner}</p>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              <span className="rounded-full bg-muted px-2 py-0.5 text-[9px] font-semibold text-foreground">{s.best}</span>
-              <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[9px] font-semibold text-primary">{s.while}</span>
-            </div>
-            <p className="mt-auto border-t border-border pt-2 text-[11px] font-semibold tabular-nums text-foreground" style={{ marginTop: "auto" }}>{s.rate}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 /* 102. FurnitureShopsCarousel - furniture shop cards                  */
@@ -6472,48 +4998,6 @@ const FURNITURE_SHOPS: FurnitureShop[] = [
   { name: "Home Needs Furniture", corner: "Ring road", best: "Budget beds", while: "EMI cards", rate: "Bed ₹6,999" },
 ];
 
-export function FurnitureShopsCarousel() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const scrollByPage = (dir: 1 | -1) => {
-    const el = trackRef.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
-  };
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Furniture shops carousel">
-      <div className="mb-3 flex items-end justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <HugeiconsIcon icon={Sofa01Icon} size={17} />
-          </span>
-          <span className="min-w-0">
-            <h3 className="text-sm font-bold text-foreground">Polish smells and sawdust</h3>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">{FURNITURE_SHOPS.length} furniture shops that deliver free</p>
-          </span>
-        </div>
-        <div className="flex shrink-0 gap-2">
-          <CircleBtn onClick={() => scrollByPage(-1)} label="Scroll furniture shops back"><HugeiconsIcon icon={ArrowLeft01Icon} size={16} /></CircleBtn>
-          <CircleBtn onClick={() => scrollByPage(1)} label="Scroll furniture shops forward"><HugeiconsIcon icon={ArrowRight01Icon} size={16} /></CircleBtn>
-        </div>
-      </div>
-      <div ref={trackRef} className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {FURNITURE_SHOPS.map((s) => (
-          <article key={s.name} className="flex w-52 shrink-0 snap-start flex-col rounded-md border border-border bg-card p-4 shadow-sm">
-            <p className="text-[13px] font-bold leading-snug text-foreground">{s.name}</p>
-            <p className="mt-0.5 text-[10px] text-muted-foreground">{s.corner}</p>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              <span className="rounded-full bg-muted px-2 py-0.5 text-[9px] font-semibold text-foreground">{s.best}</span>
-              <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[9px] font-semibold text-primary">{s.while}</span>
-            </div>
-            <p className="mt-auto border-t border-border pt-2 text-[11px] font-semibold tabular-nums text-foreground" style={{ marginTop: "auto" }}>{s.rate}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-
 /* ------------------------------------------------------------------ */
 /* 103. TailorsCarousel - tailor shop cards                            */
 /* ------------------------------------------------------------------ */
@@ -6527,47 +5011,6 @@ const TAILOR_SHOPS: TailorShop[] = [
   { name: "Darzi House", corner: "Old market", best: "School uniforms", while: "Same week", rate: "Uniform ₹300" },
   { name: "Needle & Thread", corner: "Cross lane", best: "Falls, pico, zips", while: "While you wait", rate: "Pico ₹20" },
 ];
-
-export function TailorsCarousel() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const scrollByPage = (dir: 1 | -1) => {
-    const el = trackRef.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
-  };
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Tailors carousel">
-      <div className="mb-3 flex items-end justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <HugeiconsIcon icon={ScissorIcon} size={17} />
-          </span>
-          <span className="min-w-0">
-            <h3 className="text-sm font-bold text-foreground">Measured twice, cut once</h3>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">{TAILOR_SHOPS.length} tailors who deliver on time</p>
-          </span>
-        </div>
-        <div className="flex shrink-0 gap-2">
-          <CircleBtn onClick={() => scrollByPage(-1)} label="Scroll tailors back"><HugeiconsIcon icon={ArrowLeft01Icon} size={16} /></CircleBtn>
-          <CircleBtn onClick={() => scrollByPage(1)} label="Scroll tailors forward"><HugeiconsIcon icon={ArrowRight01Icon} size={16} /></CircleBtn>
-        </div>
-      </div>
-      <div ref={trackRef} className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {TAILOR_SHOPS.map((s) => (
-          <article key={s.name} className="flex w-52 shrink-0 snap-start flex-col rounded-md border border-border bg-card p-4 shadow-sm">
-            <p className="text-[13px] font-bold leading-snug text-foreground">{s.name}</p>
-            <p className="mt-0.5 text-[10px] text-muted-foreground">{s.corner}</p>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              <span className="rounded-full bg-muted px-2 py-0.5 text-[9px] font-semibold text-foreground">{s.best}</span>
-              <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[9px] font-semibold text-primary">{s.while}</span>
-            </div>
-            <p className="mt-auto border-t border-border pt-2 text-[11px] font-semibold tabular-nums text-foreground" style={{ marginTop: "auto" }}>{s.rate}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 /* 104. JuiceCentresCarousel - juice centre cards                      */
@@ -6583,48 +5026,6 @@ const JUICE_CENTRES: JuiceCentre[] = [
   { name: "Tender Cart", corner: "Beach road", best: "Tender coconut", while: "All day", rate: "Coconut ₹50" },
 ];
 
-export function JuiceCentresCarousel() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const scrollByPage = (dir: 1 | -1) => {
-    const el = trackRef.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
-  };
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Juice centres carousel">
-      <div className="mb-3 flex items-end justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <HugeiconsIcon icon={DrinkIcon} size={17} />
-          </span>
-          <span className="min-w-0">
-            <h3 className="text-sm font-bold text-foreground">Squeezed while you watch</h3>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">{JUICE_CENTRES.length} juice centres on the walk home</p>
-          </span>
-        </div>
-        <div className="flex shrink-0 gap-2">
-          <CircleBtn onClick={() => scrollByPage(-1)} label="Scroll juice centres back"><HugeiconsIcon icon={ArrowLeft01Icon} size={16} /></CircleBtn>
-          <CircleBtn onClick={() => scrollByPage(1)} label="Scroll juice centres forward"><HugeiconsIcon icon={ArrowRight01Icon} size={16} /></CircleBtn>
-        </div>
-      </div>
-      <div ref={trackRef} className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {JUICE_CENTRES.map((s) => (
-          <article key={s.name} className="flex w-52 shrink-0 snap-start flex-col rounded-md border border-border bg-card p-4 shadow-sm">
-            <p className="text-[13px] font-bold leading-snug text-foreground">{s.name}</p>
-            <p className="mt-0.5 text-[10px] text-muted-foreground">{s.corner}</p>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              <span className="rounded-full bg-muted px-2 py-0.5 text-[9px] font-semibold text-foreground">{s.best}</span>
-              <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[9px] font-semibold text-primary">{s.while}</span>
-            </div>
-            <p className="mt-auto border-t border-border pt-2 text-[11px] font-semibold tabular-nums text-foreground" style={{ marginTop: "auto" }}>{s.rate}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-
 /* ------------------------------------------------------------------ */
 /* 105. VegetableStallsCarousel - vegetable stall cards                */
 /* ------------------------------------------------------------------ */
@@ -6638,47 +5039,6 @@ const VEGETABLE_STALLS: VegetableStall[] = [
   { name: "Anna's Onion Depot", corner: "APMC yard", best: "Onions, potatoes", while: "Wholesale also", rate: "Onion ₹35 / kg" },
   { name: "Oota Corner Veggies", corner: "Bus stand", best: "Curry leaves free", while: "Regulars' rate", rate: "Carrot ₹50" },
 ];
-
-export function VegetableStallsCarousel() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const scrollByPage = (dir: 1 | -1) => {
-    const el = trackRef.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
-  };
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Vegetable stalls carousel">
-      <div className="mb-3 flex items-end justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <HugeiconsIcon icon={Leaf01Icon} size={17} />
-          </span>
-          <span className="min-w-0">
-            <h3 className="text-sm font-bold text-foreground">Weighed on the old scale</h3>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">{VEGETABLE_STALLS.length} vegetable stalls that know your usual</p>
-          </span>
-        </div>
-        <div className="flex shrink-0 gap-2">
-          <CircleBtn onClick={() => scrollByPage(-1)} label="Scroll vegetable stalls back"><HugeiconsIcon icon={ArrowLeft01Icon} size={16} /></CircleBtn>
-          <CircleBtn onClick={() => scrollByPage(1)} label="Scroll vegetable stalls forward"><HugeiconsIcon icon={ArrowRight01Icon} size={16} /></CircleBtn>
-        </div>
-      </div>
-      <div ref={trackRef} className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {VEGETABLE_STALLS.map((s) => (
-          <article key={s.name} className="flex w-52 shrink-0 snap-start flex-col rounded-md border border-border bg-card p-4 shadow-sm">
-            <p className="text-[13px] font-bold leading-snug text-foreground">{s.name}</p>
-            <p className="mt-0.5 text-[10px] text-muted-foreground">{s.corner}</p>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              <span className="rounded-full bg-muted px-2 py-0.5 text-[9px] font-semibold text-foreground">{s.best}</span>
-              <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[9px] font-semibold text-primary">{s.while}</span>
-            </div>
-            <p className="mt-auto border-t border-border pt-2 text-[11px] font-semibold tabular-nums text-foreground" style={{ marginTop: "auto" }}>{s.rate}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 /* 106. DhabasCarousel - highway dhaba cards                           */
@@ -6694,48 +5054,6 @@ const DHABAS: Dhaba[] = [
   { name: "Charpai Restaurant", corner: "Old highway", best: "Sit on the charpai", while: "Family side too", rate: "Thali ₹150" },
 ];
 
-export function DhabasCarousel() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const scrollByPage = (dir: 1 | -1) => {
-    const el = trackRef.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
-  };
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Dhabas carousel">
-      <div className="mb-3 flex items-end justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <HugeiconsIcon icon={DishIcon} size={17} />
-          </span>
-          <span className="min-w-0">
-            <h3 className="text-sm font-bold text-foreground">Charpais, steel plates, hot rotis</h3>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">{DHABAS.length} dhabas on the way out of town</p>
-          </span>
-        </div>
-        <div className="flex shrink-0 gap-2">
-          <CircleBtn onClick={() => scrollByPage(-1)} label="Scroll dhabas back"><HugeiconsIcon icon={ArrowLeft01Icon} size={16} /></CircleBtn>
-          <CircleBtn onClick={() => scrollByPage(1)} label="Scroll dhabas forward"><HugeiconsIcon icon={ArrowRight01Icon} size={16} /></CircleBtn>
-        </div>
-      </div>
-      <div ref={trackRef} className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {DHABAS.map((s) => (
-          <article key={s.name} className="flex w-52 shrink-0 snap-start flex-col rounded-md border border-border bg-card p-4 shadow-sm">
-            <p className="text-[13px] font-bold leading-snug text-foreground">{s.name}</p>
-            <p className="mt-0.5 text-[10px] text-muted-foreground">{s.corner}</p>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              <span className="rounded-full bg-muted px-2 py-0.5 text-[9px] font-semibold text-foreground">{s.best}</span>
-              <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[9px] font-semibold text-primary">{s.while}</span>
-            </div>
-            <p className="mt-auto border-t border-border pt-2 text-[11px] font-semibold tabular-nums text-foreground" style={{ marginTop: "auto" }}>{s.rate}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-
 /* ------------------------------------------------------------------ */
 /* 107. MilkBoothsCarousel - milk booth cards                          */
 /* ------------------------------------------------------------------ */
@@ -6750,47 +5068,6 @@ const MILK_BOOTHS: MilkBooth[] = [
   { name: "Booth on Wheels", corner: "Layout gate", best: "Buttermilk sachets", while: "Afternoons", rate: "Sachet ₹10" },
 ];
 
-export function MilkBoothsCarousel() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const scrollByPage = (dir: 1 | -1) => {
-    const el = trackRef.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
-  };
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Milk booths carousel">
-      <div className="mb-3 flex items-end justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <HugeiconsIcon icon={MilkBottleIcon} size={17} />
-          </span>
-          <span className="min-w-0">
-            <h3 className="text-sm font-bold text-foreground">Cold chain, short queue</h3>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">{MILK_BOOTHS.length} milk booths on the morning run</p>
-          </span>
-        </div>
-        <div className="flex shrink-0 gap-2">
-          <CircleBtn onClick={() => scrollByPage(-1)} label="Scroll milk booths back"><HugeiconsIcon icon={ArrowLeft01Icon} size={16} /></CircleBtn>
-          <CircleBtn onClick={() => scrollByPage(1)} label="Scroll milk booths forward"><HugeiconsIcon icon={ArrowRight01Icon} size={16} /></CircleBtn>
-        </div>
-      </div>
-      <div ref={trackRef} className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {MILK_BOOTHS.map((s) => (
-          <article key={s.name} className="flex w-52 shrink-0 snap-start flex-col rounded-md border border-border bg-card p-4 shadow-sm">
-            <p className="text-[13px] font-bold leading-snug text-foreground">{s.name}</p>
-            <p className="mt-0.5 text-[10px] text-muted-foreground">{s.corner}</p>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              <span className="rounded-full bg-muted px-2 py-0.5 text-[9px] font-semibold text-foreground">{s.best}</span>
-              <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[9px] font-semibold text-primary">{s.while}</span>
-            </div>
-            <p className="mt-auto border-t border-border pt-2 text-[11px] font-semibold tabular-nums text-foreground" style={{ marginTop: "auto" }}>{s.rate}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 /* ------------------------------------------------------------------ */
 /* 108. PoojaStoresCarousel - pooja store cards                        */
 /* ------------------------------------------------------------------ */
@@ -6804,47 +5081,6 @@ const POOJA_STORES: PoojaStore[] = [
   { name: "Ganesha Traders", corner: "Cross road", best: "Clay idols", while: "Seasonal", rate: "Idol ₹350" },
   { name: "Deepa Oils", corner: "Main road", best: "Gingelly, lamp oil", while: "Friday fresh", rate: "Oil ₹90" },
 ];
-
-export function PoojaStoresCarousel() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const scrollByPage = (dir: 1 | -1) => {
-    const el = trackRef.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
-  };
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Pooja stores carousel">
-      <div className="mb-3 flex items-end justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <HugeiconsIcon icon={FlowerIcon} size={17} />
-          </span>
-          <span className="min-w-0">
-            <h3 className="text-sm font-bold text-foreground">Everything for the Friday pooja</h3>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">{POOJA_STORES.length} pooja stores around the temple</p>
-          </span>
-        </div>
-        <div className="flex shrink-0 gap-2">
-          <CircleBtn onClick={() => scrollByPage(-1)} label="Scroll pooja stores back"><HugeiconsIcon icon={ArrowLeft01Icon} size={16} /></CircleBtn>
-          <CircleBtn onClick={() => scrollByPage(1)} label="Scroll pooja stores forward"><HugeiconsIcon icon={ArrowRight01Icon} size={16} /></CircleBtn>
-        </div>
-      </div>
-      <div ref={trackRef} className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {POOJA_STORES.map((s) => (
-          <article key={s.name} className="flex w-52 shrink-0 snap-start flex-col rounded-md border border-border bg-card p-4 shadow-sm">
-            <p className="text-[13px] font-bold leading-snug text-foreground">{s.name}</p>
-            <p className="mt-0.5 text-[10px] text-muted-foreground">{s.corner}</p>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              <span className="rounded-full bg-muted px-2 py-0.5 text-[9px] font-semibold text-foreground">{s.best}</span>
-              <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[9px] font-semibold text-primary">{s.while}</span>
-            </div>
-            <p className="mt-auto border-t border-border pt-2 text-[11px] font-semibold tabular-nums text-foreground" style={{ marginTop: "auto" }}>{s.rate}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
 
 export const CAROUSEL_FAMILY = [
   { id: "v01", name: "PeekCarousel", Component: PeekCarousel },
@@ -6903,56 +5139,14 @@ export const CAROUSEL_FAMILY = [
   { id: "v54", name: "StreetFoodCarousel", Component: StreetFoodCarousel },
   { id: "v55", name: "MetroLinesCarousel", Component: MetroLinesCarousel },
   { id: "v56", name: "CricketFormCarousel", Component: CricketFormCarousel },
-  { id: "v57", name: "WeekendMarketsCarousel", Component: WeekendMarketsCarousel },
   { id: "v58", name: "FolkInstrumentsCarousel", Component: FolkInstrumentsCarousel },
   { id: "v59", name: "RadioStationsCarousel", Component: RadioStationsCarousel },
   { id: "v60", name: "SeasonalFruitsCarousel", Component: SeasonalFruitsCarousel },
   { id: "v61", name: "SleeperBusesCarousel", Component: SleeperBusesCarousel },
   { id: "v62", name: "WeddingHallsCarousel", Component: WeddingHallsCarousel },
-  { id: "v63", name: "TiffinServicesCarousel", Component: TiffinServicesCarousel },
   { id: "v64", name: "MusicClassesCarousel", Component: MusicClassesCarousel },
-  { id: "v65", name: "PlatformBookstallsCarousel", Component: PlatformBookstallsCarousel },
   { id: "v66", name: "DrivingSchoolsCarousel", Component: DrivingSchoolsCarousel },
   { id: "v67", name: "TailorShopsCarousel", Component: TailorShopsCarousel },
-  { id: "v68", name: "FlowerVendorsCarousel", Component: FlowerVendorsCarousel },
-  { id: "v69", name: "CycleRepairCarousel", Component: CycleRepairCarousel },
   { id: "v70", name: "KiranaStoresCarousel", Component: KiranaStoresCarousel },
-  { id: "v71", name: "PhotoStudiosCarousel", Component: PhotoStudiosCarousel },
-  { id: "v72", name: "KeyMakersCarousel", Component: KeyMakersCarousel },
-  { id: "v73", name: "IroningCartCarousel", Component: IroningCartCarousel },
-  { id: "v74", name: "CobblerShopsCarousel", Component: CobblerShopsCarousel },
-  { id: "v75", name: "CourierShopsCarousel", Component: CourierShopsCarousel },
-  { id: "v76", name: "XeroxShopsCarousel", Component: XeroxShopsCarousel },
-  { id: "v77", name: "BarberShopsCarousel", Component: BarberShopsCarousel },
-  { id: "v78", name: "MobileRepairCarousel", Component: MobileRepairCarousel },
-  { id: "v79", name: "PanShopsCarousel", Component: PanShopsCarousel },
-  { id: "v80", name: "MedicalShopsCarousel", Component: MedicalShopsCarousel },
-  { id: "v81", name: "TeaStallsCarousel", Component: TeaStallsCarousel },
-  { id: "v82", name: "OpticalShopsCarousel", Component: OpticalShopsCarousel },
-  { id: "v83", name: "JuiceShopsCarousel", Component: JuiceShopsCarousel },
-  { id: "v84", name: "BakeryShopsCarousel", Component: BakeryShopsCarousel },
   { id: "v85", name: "DryCleanersCarousel", Component: DryCleanersCarousel },
-  { id: "v86", name: "ApplianceRepairCarousel", Component: ApplianceRepairCarousel },
-  { id: "v87", name: "HardwareShopsCarousel", Component: HardwareShopsCarousel },
-  { id: "v88", name: "PaintShopsCarousel", Component: PaintShopsCarousel },
-  { id: "v89", name: "SweetShopsCarousel", Component: SweetShopsCarousel },
-  { id: "v90", name: "ComputerServiceCarousel", Component: ComputerServiceCarousel },
-  { id: "v91", name: "TuitionTeachersCarousel", Component: TuitionTeachersCarousel },
-  { id: "v92", name: "YogaClassesCarousel", Component: YogaClassesCarousel },
-  { id: "v93", name: "BookBindersCarousel", Component: BookBindersCarousel },
-  { id: "v94", name: "AyurvedicShopsCarousel", Component: AyurvedicShopsCarousel },
-  { id: "v95", name: "UmbrellaRepairCarousel", Component: UmbrellaRepairCarousel },
-  { id: "v96", name: "ChitFundsCarousel", Component: ChitFundsCarousel },
-  { id: "v97", name: "PestControlCarousel", Component: PestControlCarousel },
-  { id: "v98", name: "InverterBatteryCarousel", Component: InverterBatteryCarousel },
-  { id: "v99", name: "PlantNurseriesCarousel", Component: PlantNurseriesCarousel },
-  { id: "v100", name: "CyberCafeCarousel", Component: CyberCafeCarousel },
-  { id: "v101", name: "FruitStallsCarousel", Component: FruitStallsCarousel },
-  { id: "v102", name: "FurnitureShopsCarousel", Component: FurnitureShopsCarousel },
-  { id: "v103", name: "TailorsCarousel", Component: TailorsCarousel },
-  { id: "v104", name: "JuiceCentresCarousel", Component: JuiceCentresCarousel },
-  { id: "v105", name: "VegetableStallsCarousel", Component: VegetableStallsCarousel },
-  { id: "v106", name: "DhabasCarousel", Component: DhabasCarousel },
-  { id: "v107", name: "MilkBoothsCarousel", Component: MilkBoothsCarousel },
-  { id: "v108", name: "PoojaStoresCarousel", Component: PoojaStoresCarousel },
 ];

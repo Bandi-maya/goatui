@@ -737,6 +737,13 @@
   animation-delay: calc(var(--i) * 70ms);
 }
 .tf-nc-item:last-child { border-bottom: 0; }
+button.tf-nc-item { width: 100%; text-align: left; background: transparent; border: 0; border-bottom: 1px solid #f1f3f6; font: inherit; color: inherit; cursor: pointer; transition: background-color 0.15s ease-out; }
+button.tf-nc-item:last-child { border-bottom: 0; }
+button.tf-nc-item:hover { background: #f6f8fb; }
+button.tf-nc-item:focus-visible { outline: 2px solid var(--tf-accent); outline-offset: -2px; }
+.tf-nc-empty { padding: 28px 16px; text-align: center; font-size: 13px; color: #6b7280; }
+.tf-nc-panel[data-closing="1"] { animation: tf-nc-out 0.18s ease-out both; }
+@keyframes tf-nc-out { to { opacity: 0; transform: translateY(8px) scale(0.98); } }
 .tf-nc-ic {
   flex: none;
   width: 34px;
@@ -1655,3 +1662,18 @@
   .tf-nc-list { max-height: 220px; }
   .tf-nc-item { gap: 8px; padding-left: 12px; padding-right: 12px; }
 }
+
+/* dark theme: follow theme variables */
+.dark .tf-root, .dark .tf-demo {
+  --tf-ink: hsl(var(--foreground));
+  --tf-ink-2: hsl(var(--muted-foreground));
+  --tf-ink-3: hsl(var(--muted-foreground) / 0.7);
+  --tf-bg: hsl(var(--popover));
+  --tf-line: hsl(var(--border));
+}
+.dark .tf-demo {
+  background:
+    radial-gradient(circle at 1px 1px, hsl(var(--border)) 1px, transparent 1.2px) 0 0 / 20px 20px,
+    hsl(var(--card));
+}
+.dark .tf-aurora-card { background: hsl(var(--popover) / 0.72); border-color: hsl(var(--border)); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 hsl(var(--foreground) / 0.08); }

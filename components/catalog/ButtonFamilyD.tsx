@@ -25,18 +25,6 @@ export function StatefulSubmitButton() {
   );
 }
 
-export function LikeCountButton() {
-  const [on, setOn] = useState(false);
-  const [n, setN] = useState(128);
-  return (
-    <div className="nb" style={{ display: "grid", placeItems: "center" }}>
-      <button className="nb-btn ghost nb-like" aria-pressed={on} aria-label={on ? "Unlike" : "Like"} data-on={on ? "1" : "0"} onClick={() => { setOn(!on); setN(n + (on ? -1 : 1)); }}>
-        <Ic i={FavouriteIcon} s={18} /><span data-testid="like-n">{n}</span>
-      </button>
-    </div>
-  );
-}
-
 export function NotificationBellButton() {
   const [n, setN] = useState(3);
   return (

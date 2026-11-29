@@ -4,10 +4,10 @@ import React, {useEffect, useRef, useState} from 'react';
 import {GlassSurface, sdfRR, sdfCirc, roundRectPath, CAP, CAP_STRIP, LIME, WHITE, Spring, REDUCED, paintProBackdrop} from './glass-engine';
 
 const DPR=2;
-const INK='#33363b';
-const MUT='#6a6e75';
-const OLIVE='#3f5116';
-const AMBER='#8a5a1e';
+const INK='#f5f7fa';
+const MUT='rgba(232,238,246,0.72)';
+const OLIVE='#7dd3fc';
+const AMBER='#fcd34d';
 const FONT='"Mont", "Montserrat", sans-serif';
 
 function useRaf(draw:(dt:number)=>void){
@@ -47,7 +47,7 @@ function useSurface(cssW:number,cssH:number){
   return {cvRef,surfRef};
 }
 function label(c:CanvasRenderingContext2D,text:string,x:number,y:number,font:string,col:string,alpha:number,align:CanvasTextAlign='left'){
-  c.save(); c.globalAlpha=Math.min(1,Math.max(0,alpha)); c.font=font; c.textAlign=align; c.textBaseline='middle'; c.fillStyle=col; c.fillText(text,x,y); c.restore();
+  c.save(); c.globalAlpha=Math.min(1,Math.max(0,alpha)); c.font=font; c.textAlign=align; c.textBaseline='middle'; c.shadowColor='rgba(0,0,0,0.85)'; c.shadowBlur=6*DPR; c.fillStyle=col; c.fillText(text,x,y); c.restore();
 }
 function useFit(maxW:number,minW=200){
   const ref=useRef<HTMLDivElement|null>(null);
@@ -103,7 +103,7 @@ export function GlassAccordion({sections=[
     sections.forEach((sec,i)=>{
       const k=st.current['s'+i].x;
       const hy=y+headH/2*DPR;
-      if(i>0){ ctx.save(); ctx.strokeStyle='rgba(106,110,117,0.20)'; ctx.lineWidth=1*DPR;
+      if(i>0){ ctx.save(); ctx.strokeStyle='rgba(232,238,246,0.20)'; ctx.lineWidth=1*DPR;
         ctx.beginPath(); ctx.moveTo(14*DPR,y); ctx.lineTo(W-14*DPR,y); ctx.stroke(); ctx.restore(); }
       label(ctx,sec.title,16*DPR,hy,`${k>0.5?'600':'500'} 12px ${FONT}`,INK,1);
       // chevron rotates down when open
@@ -282,7 +282,7 @@ export function GlassStatCard({label:fl='Gallery views',value='1,248',delta='+12
     // delta chip
     ctx.font=`600 9.5px ${FONT}`;
     const dw=ctx.measureText(delta).width/DPR+18;
-    ctx.save(); ctx.fillStyle=up?'rgba(63,81,22,0.14)':'rgba(138,90,30,0.14)';
+    ctx.save(); ctx.fillStyle=up?'rgba(56,189,248,0.14)':'rgba(138,90,30,0.14)';
     roundRectPath(ctx,16*DPR,62*DPR,dw*DPR,17*DPR,8.5*DPR); ctx.fill(); ctx.restore();
     label(ctx,delta,16*DPR+dw/2*DPR,70.5*DPR,`600 9.5px ${FONT}`,up?OLIVE:AMBER,1,'center');
     // sparkline
@@ -318,7 +318,7 @@ export function GlassTimeline({steps=[{t:'Booked',d:'Sep 12',done:true},{t:'Sess
     ctx.clearRect(0,0,W,H); ctx.drawImage(surf.sc,0,0);
     const lx=30*DPR;
     // connector
-    ctx.save(); ctx.strokeStyle='rgba(106,110,117,0.35)'; ctx.lineWidth=1.6*DPR;
+    ctx.save(); ctx.strokeStyle='rgba(232,238,246,0.35)'; ctx.lineWidth=1.6*DPR;
     ctx.beginPath(); ctx.moveTo(lx,24*DPR); ctx.lineTo(lx,(8+steps.length*rowH-14)*DPR); ctx.stroke(); ctx.restore();
     steps.forEach((sp,i)=>{
       const cy=(16+i*rowH+rowH/2)*DPR;
@@ -358,7 +358,7 @@ export function GlassKanbanColumn({title='Editing',cards=[{t:'Lakeside selects',
     // count chip
     ctx.font=`600 9.5px ${FONT}`;
     const ct=String(cards.length), cw=ctx.measureText(ct).width/DPR+12;
-    ctx.save(); ctx.fillStyle='rgba(106,110,117,0.22)';
+    ctx.save(); ctx.fillStyle='rgba(232,238,246,0.22)';
     roundRectPath(ctx,W-16*DPR-cw*DPR,15*DPR,cw*DPR,17*DPR,8.5*DPR); ctx.fill(); ctx.restore();
     label(ctx,ct,W-16*DPR-cw/2*DPR,23.5*DPR,`600 9.5px ${FONT}`,MUT,1,'center');
     cards.forEach((c,i)=>{
@@ -371,7 +371,7 @@ export function GlassKanbanColumn({title='Editing',cards=[{t:'Lakeside selects',
       // tag chip
       ctx.font=`500 9px ${FONT}`;
       const tw=ctx.measureText(c.tag).width/DPR+14;
-      ctx.save(); ctx.fillStyle='rgba(63,81,22,0.12)';
+      ctx.save(); ctx.fillStyle='rgba(56,189,248,0.12)';
       roundRectPath(ctx,22*DPR,y+32*DPR,tw*DPR,15*DPR,7.5*DPR); ctx.fill(); ctx.restore();
       label(ctx,c.tag,22*DPR+tw/2*DPR,y+39.5*DPR,`500 9px ${FONT}`,OLIVE,1,'center');
     });
@@ -412,7 +412,7 @@ export function GlassTagInput({label:fl='Tags',initial=['lakeside','golden hour'
     ctx.font=`500 10.5px ${FONT}`;
     tags.forEach((t,i)=>{
       const tw=ctx.measureText(t).width+26*DPR;
-      ctx.save(); ctx.fillStyle='rgba(63,81,22,0.12)';
+      ctx.save(); ctx.fillStyle='rgba(56,189,248,0.12)';
       roundRectPath(ctx,x,y,tw,22*DPR,11*DPR); ctx.fill(); ctx.restore();
       label(ctx,t,x+11*DPR,y+11*DPR,`500 10.5px ${FONT}`,OLIVE,1);
       // remove x
@@ -484,7 +484,7 @@ export function GlassBannerCarousel({banners=[{t:'Weekend slots open',s:'Two gol
     ctx.restore();
     // dots
     banners.forEach((_,i)=>{
-      ctx.save(); ctx.fillStyle=i===cur?OLIVE:'rgba(106,110,117,0.35)';
+      ctx.save(); ctx.fillStyle=i===cur?OLIVE:'rgba(232,238,246,0.35)';
       ctx.beginPath(); ctx.arc((cssW-20-(banners.length-1-i)*14)*DPR,62*DPR,(i===cur?3.4:2.6)*DPR,0,Math.PI*2); ctx.fill(); ctx.restore();
     });
     // prev/next chevrons

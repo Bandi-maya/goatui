@@ -36,7 +36,7 @@ function hashFor(s: Sel) {
 }
 
 export default function GlassPage() {
-  const [sel, setSel] = useState<Sel>({ kind: "demo", id: glassItems[0].id })
+  const [sel, setSel] = useState<Sel>({ kind: "demo", id: glassItems[0]?.id ?? "" })
   useEffect(() => {
     const h = window.location.hash.replace("#", "")
     if (glassItems.some((g) => g.id === h)) setSel({ kind: "demo", id: h })

@@ -66,20 +66,6 @@ export function DrawnCheckbox() {
 }
 
 /* v02 */
-export function RoundCheck() {
-  const [on, setOn] = React.useState(false);
-  const t = useT();
-  return (
-    <div className="cf">
-      <Line title="Mark as done" sub="Moves the task to Completed">
-        <button type="button" role="checkbox" aria-checked={on} onClick={() => setOn(!on)} className="cf-box cf-round" data-on={on}>
-          <motion.span className="cf-fill" initial={false} animate={{ scale: on ? 1 : 0 }} transition={t} />
-          <span className="cf-mark"><DrawTick on={on} /></span>
-        </button>
-      </Line>
-    </div>
-  );
-}
 
 /* v03 */
 export function IndeterminateTree() {
@@ -145,42 +131,8 @@ export function CardCheckbox() {
 }
 
 /* v05 */
-export function HeartCheck() {
-  const [on, setOn] = React.useState(false);
-  const reduce = useReducedMotion();
-  return (
-    <div className="cf">
-      <Line title="Save to favourites" sub="Shows up in your library">
-        <motion.button type="button" role="checkbox" aria-checked={on} aria-label="Favourite" onClick={() => setOn(!on)}
-          className="cf-icon cf-heart" data-on={on}
-          whileTap={reduce ? undefined : { scale: 0.86 }}
-          animate={reduce ? undefined : { scale: on ? [1, 1.22, 1] : 1 }}
-          transition={{ duration: 0.28, ease: "easeOut" }}>
-          <HugeiconsIcon icon={FavouriteIcon} size={20} strokeWidth={1.8} fill={on ? "currentColor" : "none"} />
-        </motion.button>
-      </Line>
-    </div>
-  );
-}
 
 /* v06 */
-export function BookmarkCheck() {
-  const [on, setOn] = React.useState(true);
-  const reduce = useReducedMotion();
-  return (
-    <div className="cf">
-      <Line title="Read later" sub="Adds to your reading list">
-        <motion.button type="button" role="checkbox" aria-checked={on} aria-label="Read later" onClick={() => setOn(!on)}
-          className="cf-icon cf-mark-amber" data-on={on}
-          whileTap={reduce ? undefined : { scale: 0.88 }}
-          animate={reduce ? undefined : { y: on ? [0, -3, 0] : 0 }}
-          transition={{ duration: 0.25, ease: "easeOut" }}>
-          <HugeiconsIcon icon={Bookmark02Icon} size={20} strokeWidth={1.8} fill={on ? "currentColor" : "none"} />
-        </motion.button>
-      </Line>
-    </div>
-  );
-}
 
 /* v07 */
 export function ChipCheckGroup() {
@@ -231,11 +183,8 @@ export function StrikeTodo() {
 
 export const CHECKBOX_FAMILY = [
   { id: "v01", name: "DrawnCheckbox", Component: DrawnCheckbox },
-  { id: "v02", name: "RoundCheck", Component: RoundCheck },
   { id: "v03", name: "IndeterminateTree", Component: IndeterminateTree },
   { id: "v04", name: "CardCheckbox", Component: CardCheckbox },
-  { id: "v05", name: "HeartCheck", Component: HeartCheck },
-  { id: "v06", name: "BookmarkCheck", Component: BookmarkCheck },
   { id: "v07", name: "ChipCheckGroup", Component: ChipCheckGroup },
   { id: "v08", name: "StrikeTodo", Component: StrikeTodo },
 ] as const;

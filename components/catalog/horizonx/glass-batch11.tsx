@@ -5,9 +5,9 @@ import {GlassSurface, sdfRR, sdfCirc, roundRectPath, CAP, CAP_SEL, CAP_STRIP, LI
 import {chevron} from './glass-tabs';
 
 const DPR=2;
-const INK='#33363b';
-const MUT='#6a6e75';
-const OLIVE='#3f5116';
+const INK='#f5f7fa';
+const MUT='rgba(232,238,246,0.72)';
+const OLIVE='#7dd3fc';
 const FONT='"Mont", "Montserrat", sans-serif';
 
 function useRaf(draw:(dt:number)=>void){
@@ -47,7 +47,7 @@ function useSurface(cssW:number,cssH:number){
   return {cvRef,surfRef};
 }
 function label(c:CanvasRenderingContext2D,text:string,x:number,y:number,font:string,col:string,alpha:number,align:CanvasTextAlign='left'){
-  c.save(); c.globalAlpha=Math.min(1,Math.max(0,alpha)); c.font=font; c.textAlign=align; c.textBaseline='middle'; c.fillStyle=col; c.fillText(text,x,y); c.restore();
+  c.save(); c.globalAlpha=Math.min(1,Math.max(0,alpha)); c.font=font; c.textAlign=align; c.textBaseline='middle'; c.shadowColor='rgba(0,0,0,0.85)'; c.shadowBlur=6*DPR; c.fillStyle=col; c.fillText(text,x,y); c.restore();
 }
 function useFit(maxW:number,minW=200){
   const ref=useRef<HTMLDivElement|null>(null);
@@ -97,12 +97,12 @@ export function GlassTable({columns=['Name','Status','Size'],rows,maxWidth=340,a
     ctx.clearRect(0,0,W,H); ctx.drawImage(surf.sc,0,0);
     // header
     columns.forEach((c,i)=>label(ctx,c,colX[i],headH*DPR/2+4*DPR,`600 10px ${FONT}`,MUT,1,i===2?'right':'left'));
-    ctx.save(); ctx.strokeStyle='rgba(106,110,117,0.35)'; ctx.lineWidth=1*DPR;
+    ctx.save(); ctx.strokeStyle='rgba(232,238,246,0.35)'; ctx.lineWidth=1*DPR;
     ctx.beginPath(); ctx.moveTo(12*DPR,(headH+4)*DPR); ctx.lineTo(W-12*DPR,(headH+4)*DPR); ctx.stroke(); ctx.restore();
     data.forEach((r,ri)=>{
       const ry=(headH+8)*DPR+ri*rowH*DPR+rowH*DPR/2;
       if(ri===hovRow){
-        ctx.save(); ctx.globalAlpha=0.55; ctx.fillStyle='rgba(219,242,93,0.35)';
+        ctx.save(); ctx.globalAlpha=0.55; ctx.fillStyle='rgba(125,211,252,0.35)';
         roundRectPath(ctx,8*DPR,ry-rowH*DPR/2+2*DPR,W-16*DPR,rowH*DPR-4*DPR,7*DPR); ctx.fill(); ctx.restore();
       }
       r.forEach((cell,ci)=>label(ctx,cell,colX[ci],ry,`${ci===0?'500':'400'} 11.5px ${FONT}`,ci===0?INK:(cell==='Edited'?OLIVE:MUT),1,ci===2?'right':'left'));
@@ -143,7 +143,7 @@ export function GlassSidebar({brand='GOAT',items=['Galleries','Favorites','Share
     items.forEach((it,i)=>{
       const iy=(56+i*itemH)*DPR+itemH*DPR/2;
       if(i===sel){
-        ctx.save(); ctx.fillStyle='rgba(219,242,93,0.6)';
+        ctx.save(); ctx.fillStyle='rgba(125,211,252,0.6)';
         roundRectPath(ctx,10*DPR,iy-itemH*DPR/2+3*DPR,W-20*DPR,itemH*DPR-6*DPR,8*DPR); ctx.fill(); ctx.restore();
         ctx.save(); ctx.fillStyle=OLIVE;
         roundRectPath(ctx,10*DPR,iy-itemH*DPR/2+3*DPR,3*DPR,itemH*DPR-6*DPR,1.5*DPR); ctx.fill(); ctx.restore();
@@ -208,7 +208,7 @@ export function GlassToolbar({tools=['grid','crop','tune','share'],maxWidth=280,
       const bx=(pad+i*(btn+gap))*DPR, by=pad*DPR;
       if(i===hovI||i===pressI){
         const p=i===pressI?st.current.press.x:0;
-        ctx.save(); ctx.globalAlpha=0.85; ctx.fillStyle=p>0.4?'rgba(219,242,93,0.6)':'rgba(246,247,248,0.75)';
+        ctx.save(); ctx.globalAlpha=0.85; ctx.fillStyle=p>0.4?'rgba(125,211,252,0.6)':'rgba(246,247,248,0.75)';
         roundRectPath(ctx,bx,by,btn*DPR,btn*DPR,9*DPR); ctx.fill(); ctx.restore();
       }
       glyph(ctx,t,bx+btn*DPR/2,by+btn*DPR/2,i===pressI?OLIVE:MUT);
@@ -273,7 +273,7 @@ export function GlassCarousel({slides=['Lakeside','Studio','Golden hour'],maxWid
     }
     // dots
     slides.forEach((_,i)=>{
-      ctx.save(); ctx.fillStyle=i===idx?OLIVE:'rgba(106,110,117,0.45)';
+      ctx.save(); ctx.fillStyle=i===idx?OLIVE:'rgba(232,238,246,0.45)';
       ctx.beginPath(); ctx.arc(W/2+(i-(slides.length-1)/2)*14*DPR,H-18*DPR,(i===idx?3.4:2.6)*DPR,0,Math.PI*2); ctx.fill(); ctx.restore();
     });
   });
@@ -319,7 +319,7 @@ export function GlassCalendar({month='June 2026',firstWeekday=1,days=30,selected
     for(let d=1;d<=days;d++){
       const p=firstWeekday+d-1, cx=(12+cellW*(p%7+0.5))*DPR, cy=(76+cellH*Math.floor(p/7)+cellH/2)*DPR;
       if(d===sel){
-        ctx.save(); ctx.fillStyle='rgba(219,242,93,0.85)';
+        ctx.save(); ctx.fillStyle='rgba(125,211,252,0.9)';
         ctx.beginPath(); ctx.arc(cx,cy,11*DPR,0,Math.PI*2); ctx.fill(); ctx.restore();
       } else if(d===hovD){
         ctx.save(); ctx.globalAlpha=0.6; ctx.fillStyle='rgba(246,247,248,0.8)';
@@ -364,7 +364,7 @@ export function GlassGauge({value=72,label='Storage',maxWidth=170,ariaLabel}:{
     ctx.clearRect(0,0,W,H); ctx.drawImage(surf.sc,0,0);
     const cx=W/2, cy=H*0.52, r=Math.min(W,H)*0.32, a0=Math.PI*0.85, a1=Math.PI*2.15;
     ctx.save(); ctx.lineCap='round'; ctx.lineWidth=9*DPR;
-    ctx.strokeStyle='rgba(106,110,117,0.28)';
+    ctx.strokeStyle='rgba(232,238,246,0.28)';
     ctx.beginPath(); ctx.arc(cx,cy,r,a0,a1); ctx.stroke();
     ctx.strokeStyle=OLIVE;
     ctx.beginPath(); ctx.arc(cx,cy,r,a0,a0+(a1-a0)*st.current.v.x); ctx.stroke();
@@ -401,7 +401,7 @@ export function GlassChatThread({messages,maxWidth=320,ariaLabel='chat thread'}:
       const bw=(cssW*0.72)*DPR, bh=(bubH-6)*DPR;
       const bx=m.from==='me'?W-pad*DPR-bw:pad*DPR, by=pad*DPR+i*(bubH+gapY)*DPR;
       ctx.save();
-      ctx.fillStyle=m.from==='me'?'rgba(219,242,93,0.75)':'rgba(246,247,248,0.8)';
+      ctx.fillStyle=m.from==='me'?'rgba(125,211,252,0.75)':'rgba(246,247,248,0.8)';
       roundRectPath(ctx,bx,by,bw,bh,12*DPR); ctx.fill();
       ctx.strokeStyle='rgba(255,255,255,0.65)'; ctx.lineWidth=1*DPR;
       roundRectPath(ctx,bx+0.5*DPR,by+0.5*DPR,bw-1*DPR,bh-1*DPR,11.5*DPR); ctx.stroke();
@@ -421,7 +421,7 @@ export function GlassChatThread({messages,maxWidth=320,ariaLabel='chat thread'}:
 }
 
 // ---------------------------------------------------------------- GlassColorPicker
-export function GlassColorPicker({swatches=['#3f5116','#6a6e75','#b7cee0','#dbddc9','#8a7a5e','#33363b'],defaultColor='#3f5116',maxWidth=280,onPick,ariaLabel='color picker'}:{
+export function GlassColorPicker({swatches=['#7dd3fc','rgba(232,238,246,0.72)','#b7cee0','#dbddc9','#8a7a5e','#f5f7fa'],defaultColor='#7dd3fc',maxWidth=280,onPick,ariaLabel='color picker'}:{
   swatches?:string[]; defaultColor?:string; maxWidth?:number; onPick?:(c:string)=>void; ariaLabel?:string;
 }){
   const [wrapRef,cssW]=useFit(maxWidth,220);

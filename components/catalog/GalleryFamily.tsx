@@ -582,7 +582,6 @@ export function JustifiedGallery() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* 10. HoverZoomGallery - tiles zoom, captions slide up                */
 /* ------------------------------------------------------------------ */
@@ -752,7 +751,6 @@ export function GridMorphGallery() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* v14 FilmstripGallery - drag the thumb strip to scrub the main image  */
 /* ------------------------------------------------------------------ */
@@ -879,7 +877,6 @@ export function DepthOfFieldGallery() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* v16 DiamondGallery - diamond-clipped grid, staggered scroll-in       */
 /* ------------------------------------------------------------------ */
@@ -959,7 +956,6 @@ export function MovingBentoGallery() {
     </section>
   );
 }
-
 
 /* ------------------------------------------------------------------ */
 /* v18 DynamicGridGallery - hovered photo grows its row and column     */
@@ -1053,7 +1049,6 @@ export function PolaroidFanGallery() {
     </section>
   );
 }
-
 
 /* ------------------------------------------------------------------ */
 /* v20 HedgerowParallaxGallery - columns drift at different speeds     */
@@ -1164,7 +1159,6 @@ export function AccordionGallery() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* v22 CurtainRevealGallery - scroll-into-view clip wipe + sheen       */
 /* ------------------------------------------------------------------ */
@@ -1261,7 +1255,6 @@ export function TriptychGallery() {
     </section>
   );
 }
-
 
 /* ------------------------------------------------------------------ */
 /* v24 CursorImageTrail - photos chase the cursor across a region      */
@@ -1678,7 +1671,6 @@ export function RadialOrbitGallery() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* v30 ScrollLinkedGallery - vertical scroll inside the frame drives  */
 /* horizontal pan of a wide photo row; reduced motion: plain snap row */
@@ -1810,7 +1802,6 @@ export function FluidExpandingGallery() {
     </section>
   );
 }
-
 
 /* ------------------------------------------------------------------ */
 /* v32 WalletStackGallery - photos fanned like cards in a wallet;     */
@@ -1955,7 +1946,6 @@ export function FilmRollGallery() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* v34 ProjectFilterGrid - portfolio cards with working category      */
 /* filter chips; layout springs reflow the grid                       */
@@ -2089,7 +2079,6 @@ export function SnapStoryGallery() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* v36 StickyStepsGallery - scrollytelling: sticky photo swaps as     */
 /* steps scroll past in the right rail                                */
@@ -2167,7 +2156,6 @@ export function StickyStepsGallery() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* v37 ExhibitWallGallery - museum wall: matted frames with placards  */
 /* ------------------------------------------------------------------ */
@@ -2237,7 +2225,6 @@ export function StickyDateGallery() {
     </section>
   );
 }
-
 
 /* ------------------------------------------------------------------ */
 /* v39 ListingCardsGallery - stay-listing cards; hover cycles each    */
@@ -2370,7 +2357,6 @@ export function PhotoEssayGallery() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* 41. ContactSheetGallery - film roll frames, click to mark picks     */
 /* ------------------------------------------------------------------ */
@@ -2498,7 +2484,6 @@ export function LookbookHotspotsGallery() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* 43. RouteStopsGallery - trip stops along a connector line           */
 /* ------------------------------------------------------------------ */
@@ -2577,7 +2562,6 @@ export function TicketStubGallery() {
     </section>
   );
 }
-
 
 /* ------------------------------------------------------------------ */
 /* 45. GearChecklistGallery - flat-lay photo with pack checklist       */
@@ -2669,7 +2653,6 @@ export function FramePickerGallery() {
     </section>
   );
 }
-
 
 /* ------------------------------------------------------------------ */
 /* 47. SeasonSwitcherGallery - one scene, four seasons                 */
@@ -2791,7 +2774,6 @@ export function PostcardFlipGallery() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* 49. GrowthScrubGallery - scrub through a plant's weeks              */
 /* ------------------------------------------------------------------ */
@@ -2888,7 +2870,6 @@ export function HerbariumGallery() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* 51. StampAlbumGallery - album rows of stamp cards                   */
 /* ------------------------------------------------------------------ */
@@ -2984,7 +2965,6 @@ export function PlantShelfGallery() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* 53. MatchboxLabelsGallery - retro matchbox label collection         */
 /* ------------------------------------------------------------------ */
@@ -3064,8 +3044,6 @@ export function HandloomWeavesGallery() {
     </section>
   );
 }
-
-
 
 /* ------------------------------------------------------------------ */
 /* SVG subject art for captioned entries (theme tokens are HSL         */
@@ -3336,29 +3314,6 @@ const BIRDS = [
   { name: "Demoiselle crane", latin: "Grus virgo", where: "Khichan", when: "Jan 2026" },
 ];
 
-export function BirdingLogGallery() {
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Birding log gallery">
-      <div className="mb-3">
-        <h3 className="text-sm font-bold text-foreground">Birding log</h3>
-        <p className="mt-0.5 text-[11px] text-muted-foreground">{BIRDS.length} lifers this year, newest first</p>
-      </div>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        {BIRDS.map((b, i) => (
-          <figure key={b.name} className="flex gap-3 rounded-md border border-border bg-card p-2.5 shadow-sm">
-            <span className="shrink-0 overflow-hidden rounded-sm"><BirdArt variant={i} /></span>
-            <figcaption className="min-w-0 flex-1 py-0.5">
-              <span className="block truncate text-xs font-bold text-foreground">{b.name}</span>
-              <span className="block truncate text-[10px] italic text-muted-foreground">{b.latin}</span>
-              <span className="mt-1.5 block text-[10px] text-muted-foreground">{b.where} · {b.when}</span>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 /* ------------------------------------------------------------------ */
 /* 56. KolamDesignsGallery - kolam patterns, one SVG design per tile   */
 /* ------------------------------------------------------------------ */
@@ -3436,31 +3391,6 @@ const KOLAMS: Kolam[] = [
   { name: "Freehand lotus", grid: "No grid", occasion: "Weddings", strokes: "Brush" },
   { name: "Star kolam", grid: "7 point star", occasion: "Karthigai", strokes: "Single loop" },
 ];
-
-export function KolamDesignsGallery() {
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Kolam designs gallery">
-      <div className="mb-3">
-        <h3 className="text-sm font-bold text-foreground">Kolam notebook</h3>
-        <p className="mt-0.5 text-[11px] text-muted-foreground">{KOLAMS.length} patterns copied from the doorway book</p>
-      </div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {KOLAMS.map((k, i) => (
-          <figure key={k.name} className="rounded-md border border-border bg-card p-3 shadow-sm">
-            <span className="block aspect-square w-full overflow-hidden rounded-sm border border-border bg-background p-2">
-              <KolamArt kind={i} />
-            </span>
-            <figcaption className="pt-2">
-              <span className="block truncate text-[11px] font-semibold text-foreground">{k.name}</span>
-              <span className="block text-[10px] text-muted-foreground">{k.grid} · {k.occasion}</span>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 
 /* ------------------------------------------------------------------ */
 /* 57. FolkGamesGallery - traditional games with board art             */
@@ -3611,7 +3541,6 @@ export function TeaEstatesGallery() {
     </section>
   );
 }
-
 
 /* ------------------------------------------------------------------ */
 /* 59. PickleShelfGallery - pickle jars with SVG jar art               */
@@ -3776,7 +3705,6 @@ export function CinemaPostersGallery() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* 61. BangleBoxGallery - bangle sets with SVG stack art               */
 /* ------------------------------------------------------------------ */
@@ -3807,31 +3735,6 @@ const BANGLES = [
   { name: "Steel kada", from: "Ludhiana", wear: "Always", note: "One, never taken off" },
   { name: "Shell set", from: "Puri beach", wear: "Trips", note: "Bought from a cart" },
 ];
-
-export function BangleBoxGallery() {
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Bangle box gallery">
-      <div className="mb-3">
-        <h3 className="text-sm font-bold text-foreground">The bangle box</h3>
-        <p className="mt-0.5 text-[11px] text-muted-foreground">{BANGLES.length} sets, sorted by occasion</p>
-      </div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {BANGLES.map((b, i) => (
-          <figure key={b.name} className="overflow-hidden rounded-md border border-border bg-card shadow-sm">
-            <BangleArt kind={i} />
-            <figcaption className="px-3 py-2.5">
-              <div className="flex items-baseline justify-between gap-2">
-                <span className="truncate text-xs font-bold text-foreground">{b.name}</span>
-                <span className="shrink-0 rounded-full bg-primary/10 px-1.5 py-px text-[9px] font-bold text-primary">{b.wear}</span>
-              </div>
-              <span className="mt-0.5 block truncate text-[10px] text-muted-foreground">{b.from} · {b.note}</span>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 /* 62. CoinAlbumGallery - old coins with SVG coin art                  */
@@ -3870,32 +3773,6 @@ const COINS = [
   { name: "Five rupees", era: "2001", cond: "Heavy", story: "Wave lines, thick" },
   { name: "Ten rupees", era: "2011", cond: "Bimetal", story: "Two-tone ring" },
 ];
-
-export function CoinAlbumGallery() {
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Coin album gallery">
-      <div className="mb-3">
-        <h3 className="text-sm font-bold text-foreground">Grandfather's coin album</h3>
-        <p className="mt-0.5 text-[11px] text-muted-foreground">{COINS.length} coins, each with a story</p>
-      </div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {COINS.map((c, i) => (
-          <figure key={c.name} className="overflow-hidden rounded-md border border-border bg-card shadow-sm">
-            <CoinArt kind={i} />
-            <figcaption className="px-3 py-2.5">
-              <div className="flex items-baseline justify-between gap-2">
-                <span className="truncate text-xs font-bold text-foreground">{c.name}</span>
-                <span className="shrink-0 text-[10px] tabular-nums text-muted-foreground">{c.era}</span>
-              </div>
-              <span className="mt-0.5 block truncate text-[10px] text-muted-foreground">{c.cond} · {c.story}</span>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 
 /* ------------------------------------------------------------------ */
 /* 63. SteelTrunksGallery - painted steel trunks with SVG art          */
@@ -4023,7 +3900,6 @@ export function WallClocksGallery() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* 65. TransistorRadiosGallery - old radios with SVG art               */
 /* ------------------------------------------------------------------ */
@@ -4063,31 +3939,6 @@ const RADIOS = [
   { name: "Sony pocket", era: "1994", spot: "School bag side pocket", note: "One earphone shared" },
   { name: "Old valve set", era: "1954", spot: "Attic, under cloth", note: "Warms up before it speaks" },
 ];
-
-export function TransistorRadiosGallery() {
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Transistor radios gallery">
-      <div className="mb-3">
-        <h3 className="text-sm font-bold text-foreground">Radios that still work</h3>
-        <p className="mt-0.5 text-[11px] text-muted-foreground">{RADIOS.length} sets, all with a regular station</p>
-      </div>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        {RADIOS.map((r, i) => (
-          <figure key={r.name} className="overflow-hidden rounded-md border border-border bg-card shadow-sm">
-            <RadioArt kind={i} />
-            <figcaption className="px-3 py-2.5">
-              <div className="flex items-baseline justify-between gap-2">
-                <span className="truncate text-xs font-bold text-foreground">{r.name}</span>
-                <span className="shrink-0 text-[10px] tabular-nums text-muted-foreground">{r.era}</span>
-              </div>
-              <span className="mt-0.5 block truncate text-[10px] text-muted-foreground">{r.spot} · {r.note}</span>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 /* 66. PressureCookerGallery - cookers with whistle-count art          */
@@ -4143,7 +3994,6 @@ export function PressureCookerGallery() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* 67. SewingMachinesGallery - sewing machines with SVG art            */
 /* ------------------------------------------------------------------ */
@@ -4183,31 +4033,6 @@ const MACHINES = [
   { name: "Mini hand machine", era: "2005", owner: "Hostel days", note: "Buttons and quick fixes" },
 ];
 
-export function SewingMachinesGallery() {
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Sewing machines gallery">
-      <div className="mb-3">
-        <h3 className="text-sm font-bold text-foreground">Machines that dressed us</h3>
-        <p className="mt-0.5 text-[11px] text-muted-foreground">{MACHINES.length} machines, all still running</p>
-      </div>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        {MACHINES.map((m, i) => (
-          <figure key={m.name} className="overflow-hidden rounded-md border border-border bg-card shadow-sm">
-            <MachineArt kind={i} />
-            <figcaption className="px-3 py-2.5">
-              <div className="flex items-baseline justify-between gap-2">
-                <span className="truncate text-xs font-bold text-foreground">{m.name}</span>
-                <span className="shrink-0 text-[10px] tabular-nums text-muted-foreground">{m.era}</span>
-              </div>
-              <span className="mt-0.5 block truncate text-[10px] text-muted-foreground">{m.owner} · {m.note}</span>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 /* ------------------------------------------------------------------ */
 /* 68. BrassLampsGallery - lamps with flame art                        */
 /* ------------------------------------------------------------------ */
@@ -4237,29 +4062,6 @@ const LAMPS = [
   { name: "Annapakshi lamp", from: "Antique shop, Jew Town", lit: "Guests only", note: "Bird holds the wick" },
   { name: "Tall samai", from: "Navratri set", lit: "Nine nights", note: "Borrowed ladder to light" },
 ];
-
-export function BrassLampsGallery() {
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Brass lamps gallery">
-      <div className="mb-3">
-        <h3 className="text-sm font-bold text-foreground">Lamps of the house</h3>
-        <p className="mt-0.5 text-[11px] text-muted-foreground">{LAMPS.length} brass lamps, each with its oil</p>
-      </div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {LAMPS.map((l, i) => (
-          <figure key={l.name} className="overflow-hidden rounded-md border border-border bg-card shadow-sm">
-            <LampArt kind={i} />
-            <figcaption className="px-3 py-2.5">
-              <span className="block truncate text-xs font-bold text-foreground">{l.name}</span>
-              <span className="block truncate text-[10px] text-muted-foreground">{l.from} · {l.lit} · {l.note}</span>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 
 /* ------------------------------------------------------------------ */
 /* 69. FilmCamerasGallery - old cameras with SVG art                   */
@@ -4342,31 +4144,6 @@ const CAMERAS = [
   { name: "Polaroid one-step", era: "1990", film: "Ten-costly-shots", note: "Shake it, watch it appear" },
 ];
 
-export function FilmCamerasGallery() {
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Film cameras gallery">
-      <div className="mb-3">
-        <h3 className="text-sm font-bold text-foreground">Cameras before screens</h3>
-        <p className="mt-0.5 text-[11px] text-muted-foreground">{CAMERAS.length} cameras, each with a waiting game</p>
-      </div>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        {CAMERAS.map((c, i) => (
-          <figure key={c.name} className="overflow-hidden rounded-md border border-border bg-card shadow-sm">
-            <CameraArt kind={i} />
-            <figcaption className="px-3 py-2.5">
-              <div className="flex items-baseline justify-between gap-2">
-                <span className="truncate text-xs font-bold text-foreground">{c.name}</span>
-                <span className="shrink-0 text-[10px] tabular-nums text-muted-foreground">{c.era}</span>
-              </div>
-              <span className="mt-0.5 block truncate text-[10px] text-muted-foreground">{c.film} · {c.note}</span>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 /* ------------------------------------------------------------------ */
 /* 70. TiffinCarriersGallery - dabba stacks with SVG art               */
 /* ------------------------------------------------------------------ */
@@ -4422,7 +4199,6 @@ export function TiffinCarriersGallery() {
     </section>
   );
 }
-
 
 /* ------------------------------------------------------------------ */
 /* 71. InkBottlesGallery - fountain pen inks with distinct SVG bottles */
@@ -4490,28 +4266,6 @@ const INKS = [
   { name: "Parker quink", shade: "Blue permanent", level: "Half bottle", note: "The good pen's ink" },
 ];
 
-export function InkBottlesGallery() {
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Ink bottles gallery">
-      <div className="mb-3">
-        <h3 className="text-sm font-bold text-foreground">Inks on the study table</h3>
-        <p className="mt-0.5 text-[11px] text-muted-foreground">{INKS.length} bottles, each with its own pen</p>
-      </div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {INKS.map((b, i) => (
-          <figure key={b.name} className="overflow-hidden rounded-md border border-border bg-card shadow-sm">
-            <InkArt kind={i} />
-            <figcaption className="px-3 py-2.5">
-              <span className="block truncate text-xs font-bold text-foreground">{b.name}</span>
-              <span className="block truncate text-[10px] text-muted-foreground">{b.level} · {b.note}</span>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 /* ------------------------------------------------------------------ */
 /* 72. TownBusesGallery - town buses with distinct liveries            */
 /* ------------------------------------------------------------------ */
@@ -4559,32 +4313,6 @@ const BUSES = [
   { name: "9D Old pet", runs: "Through the old lanes", seats: "Narrow road expert", note: "Mirrors folded in the bazaar" },
   { name: "31A College gate", runs: "New bus stand", seats: "Students own the back", note: "First bus at 6:10 sharp" },
 ];
-
-export function TownBusesGallery() {
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Town buses gallery">
-      <div className="mb-3">
-        <h3 className="text-sm font-bold text-foreground">Buses of the town</h3>
-        <p className="mt-0.5 text-[11px] text-muted-foreground">{BUSES.length} routes, each with its regulars</p>
-      </div>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        {BUSES.map((b, i) => (
-          <figure key={b.name} className="overflow-hidden rounded-md border border-border bg-card shadow-sm">
-            <BusArt kind={i} />
-            <figcaption className="px-3 py-2.5">
-              <div className="flex items-baseline justify-between gap-2">
-                <span className="truncate text-xs font-bold text-foreground">{b.name}</span>
-                <span className="shrink-0 text-[10px] text-muted-foreground">{b.seats}</span>
-              </div>
-              <span className="mt-0.5 block truncate text-[10px] text-muted-foreground">{b.runs} · {b.note}</span>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 
 /* ------------------------------------------------------------------ */
 /* 73. UmbrellasGallery - umbrellas with distinct SVG canopies         */
@@ -4761,7 +4489,6 @@ export function SchoolBagsGallery() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* 75. KitesGallery - terrace kites with distinct SVG shapes           */
 /* ------------------------------------------------------------------ */
@@ -4826,28 +4553,6 @@ const KITES = [
   { name: "Serpent kite", wind: "Steady wind", string: "Long line", note: "Twenty small diamonds" },
   { name: "Newspaper kite", wind: "Any wind", string: "Saved manja", note: "Flour-and-water glue" },
 ];
-
-export function KitesGallery() {
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Kites gallery">
-      <div className="mb-3">
-        <h3 className="text-sm font-bold text-foreground">Kites on the terrace</h3>
-        <p className="mt-0.5 text-[11px] text-muted-foreground">{KITES.length} kites, one broken manja spool</p>
-      </div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {KITES.map((k2, i) => (
-          <figure key={k2.name} className="overflow-hidden rounded-md border border-border bg-card shadow-sm">
-            <KiteArt kind={i} />
-            <figcaption className="px-3 py-2.5">
-              <span className="block truncate text-xs font-bold text-foreground">{k2.name}</span>
-              <span className="block truncate text-[10px] text-muted-foreground">{k2.wind} · {k2.note}</span>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 /* 76. GateDesignsGallery - house gates with distinct grill patterns   */
@@ -4920,29 +4625,6 @@ const GATES = [
   { name: "Sliding gate", house: "Godown lane", made: "Runs on wheels", note: "Wheels need oil" },
 ];
 
-export function GateDesignsGallery() {
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Gate designs gallery">
-      <div className="mb-3">
-        <h3 className="text-sm font-bold text-foreground">Gates of the lane</h3>
-        <p className="mt-0.5 text-[11px] text-muted-foreground">{GATES.length} gates, each with its own clang</p>
-      </div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {GATES.map((g, i) => (
-          <figure key={g.name} className="overflow-hidden rounded-md border border-border bg-card shadow-sm">
-            <GateArt kind={i} />
-            <figcaption className="px-3 py-2.5">
-              <span className="block truncate text-xs font-bold text-foreground">{g.name}</span>
-              <span className="block truncate text-[10px] text-muted-foreground">{g.house} · {g.note}</span>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-
 /* ------------------------------------------------------------------ */
 /* 77. DoorToransGallery - door torans with distinct SVG designs       */
 /* ------------------------------------------------------------------ */
@@ -5014,28 +4696,6 @@ const TORANS = [
   { name: "Wool pom-poms", home: "Kids' room", note: "Chinnu picked the colours" },
 ];
 
-export function DoorToransGallery() {
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Door torans gallery">
-      <div className="mb-3">
-        <h3 className="text-sm font-bold text-foreground">Torans on the doors</h3>
-        <p className="mt-0.5 text-[11px] text-muted-foreground">{TORANS.length} doorways, each dressed its own way</p>
-      </div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {TORANS.map((t, i) => (
-          <figure key={t.name} className="overflow-hidden rounded-md border border-border bg-card shadow-sm">
-            <ToranArt kind={i} />
-            <figcaption className="px-3 py-2.5">
-              <span className="block truncate text-xs font-bold text-foreground">{t.name}</span>
-              <span className="block truncate text-[10px] text-muted-foreground">{t.home} · {t.note}</span>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 /* ------------------------------------------------------------------ */
 /* 78. GrindingStonesGallery - grinding stones with distinct shapes    */
 /* ------------------------------------------------------------------ */
@@ -5093,29 +4753,6 @@ const STONES = [
   { name: "Sandal stone", use: "Sandal paste", note: "Kept in the pooja shelf" },
 ];
 
-export function GrindingStonesGallery() {
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Grinding stones gallery">
-      <div className="mb-3">
-        <h3 className="text-sm font-bold text-foreground">Stones of the kitchen</h3>
-        <p className="mt-0.5 text-[11px] text-muted-foreground">{STONES.length} stones, each older than the mixer</p>
-      </div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {STONES.map((s, i) => (
-          <figure key={s.name} className="overflow-hidden rounded-md border border-border bg-card shadow-sm">
-            <StoneArt kind={i} />
-            <figcaption className="px-3 py-2.5">
-              <span className="block truncate text-xs font-bold text-foreground">{s.name}</span>
-              <span className="block truncate text-[10px] text-muted-foreground">{s.use} · {s.note}</span>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-
 /* ------------------------------------------------------------------ */
 /* 79. WaterPotsGallery - water pots with distinct silhouettes         */
 /* ------------------------------------------------------------------ */
@@ -5170,28 +4807,6 @@ const POTS = [
   { name: "Handi", use: "Curd setting", note: "Sets thick by morning" },
   { name: "Kudam with lid", use: "Festival water", note: "Mango leaves on top" },
 ];
-
-export function WaterPotsGallery() {
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Water pots gallery">
-      <div className="mb-3">
-        <h3 className="text-sm font-bold text-foreground">Pots of the house</h3>
-        <p className="mt-0.5 text-[11px] text-muted-foreground">{POTS.length} pots, each with its own water</p>
-      </div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {POTS.map((p, i) => (
-          <figure key={p.name} className="overflow-hidden rounded-md border border-border bg-card shadow-sm">
-            <PotArt kind={i} />
-            <figcaption className="px-3 py-2.5">
-              <span className="block truncate text-xs font-bold text-foreground">{p.name}</span>
-              <span className="block truncate text-[10px] text-muted-foreground">{p.use} · {p.note}</span>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 /* 80. BroomsGallery - brooms with distinct silhouettes                */
@@ -5258,29 +4873,6 @@ const BROOMS = [
   { name: "Bathroom brush", use: "Floor scrub", note: "Monday with soapnut" },
   { name: "Terrace broom", use: "Drying yard", note: "Hard bristles, fast" },
 ];
-
-export function BroomsGallery() {
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Brooms gallery">
-      <div className="mb-3">
-        <h3 className="text-sm font-bold text-foreground">Brooms behind the door</h3>
-        <p className="mt-0.5 text-[11px] text-muted-foreground">{BROOMS.length} brooms, one for each floor</p>
-      </div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {BROOMS.map((b, i) => (
-          <figure key={b.name} className="overflow-hidden rounded-md border border-border bg-card shadow-sm">
-            <BroomArt kind={i} />
-            <figcaption className="px-3 py-2.5">
-              <span className="block truncate text-xs font-bold text-foreground">{b.name}</span>
-              <span className="block truncate text-[10px] text-muted-foreground">{b.use} · {b.note}</span>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 
 /* ------------------------------------------------------------------ */
 /* 81. HandFansGallery - hand fans with distinct silhouettes           */
@@ -5426,29 +5018,6 @@ const BASKETS = [
   { name: "Fish basket", use: "Coastal aunt's gift", note: "Conical, with lid" },
 ];
 
-export function BasketsGallery() {
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Baskets gallery">
-      <div className="mb-3">
-        <h3 className="text-sm font-bold text-foreground">Baskets of the house</h3>
-        <p className="mt-0.5 text-[11px] text-muted-foreground">{BASKETS.length} baskets, each with its errand</p>
-      </div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {BASKETS.map((b, i) => (
-          <figure key={b.name} className="overflow-hidden rounded-md border border-border bg-card shadow-sm">
-            <BasketArt kind={i} />
-            <figcaption className="px-3 py-2.5">
-              <span className="block truncate text-xs font-bold text-foreground">{b.name}</span>
-              <span className="block truncate text-[10px] text-muted-foreground">{b.use} · {b.note}</span>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-
 /* ------------------------------------------------------------------ */
 /* 83. LanternsGallery - lanterns with distinct silhouettes            */
 /* ------------------------------------------------------------------ */
@@ -5513,28 +5082,6 @@ const LANTERNS = [
   { name: "Barn lantern", home: "Godown shelf", note: "Square, with a vent" },
 ];
 
-export function LanternsGallery() {
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Lanterns gallery">
-      <div className="mb-3">
-        <h3 className="text-sm font-bold text-foreground">Lanterns in the loft</h3>
-        <p className="mt-0.5 text-[11px] text-muted-foreground">{LANTERNS.length} lanterns, each lit once a year</p>
-      </div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {LANTERNS.map((l, i) => (
-          <figure key={l.name} className="overflow-hidden rounded-md border border-border bg-card shadow-sm">
-            <LanternArt kind={i} />
-            <figcaption className="px-3 py-2.5">
-              <span className="block truncate text-xs font-bold text-foreground">{l.name}</span>
-              <span className="block truncate text-[10px] text-muted-foreground">{l.home} · {l.note}</span>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 /* ------------------------------------------------------------------ */
 /* 84. StovesGallery - stoves with distinct silhouettes                */
 /* ------------------------------------------------------------------ */
@@ -5594,29 +5141,6 @@ const STOVES = [
   { name: "Wood aduppu", use: "Village kitchen", note: "Smoke through the tiles" },
   { name: "Camping stove", use: "Trek bag", note: "Tea on the hill" },
 ];
-
-export function StovesGallery() {
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Stoves gallery">
-      <div className="mb-3">
-        <h3 className="text-sm font-bold text-foreground">Stoves across the family</h3>
-        <p className="mt-0.5 text-[11px] text-muted-foreground">{STOVES.length} ways to boil milk</p>
-      </div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {STOVES.map((s, i) => (
-          <figure key={s.name} className="overflow-hidden rounded-md border border-border bg-card shadow-sm">
-            <StoveArt kind={i} />
-            <figcaption className="px-3 py-2.5">
-              <span className="block truncate text-xs font-bold text-foreground">{s.name}</span>
-              <span className="block truncate text-[10px] text-muted-foreground">{s.use} · {s.note}</span>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 
 /* ------------------------------------------------------------------ */
 /* 85. TelephonesGallery - telephones with distinct silhouettes        */
@@ -5754,29 +5278,6 @@ const BELLS = [
   { name: "Cowbell", place: "Gowri's neck", note: "Heard from the field" },
 ];
 
-export function BellsGallery() {
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Bells gallery">
-      <div className="mb-3">
-        <h3 className="text-sm font-bold text-foreground">Bells with their own sound</h3>
-        <p className="mt-0.5 text-[11px] text-muted-foreground">{BELLS.length} bells, each one recognisable</p>
-      </div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {BELLS.map((b, i) => (
-          <figure key={b.name} className="overflow-hidden rounded-md border border-border bg-card shadow-sm">
-            <BellArt kind={i} />
-            <figcaption className="px-3 py-2.5">
-              <span className="block truncate text-xs font-bold text-foreground">{b.name}</span>
-              <span className="block truncate text-[10px] text-muted-foreground">{b.place} · {b.note}</span>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-
 /* ------------------------------------------------------------------ */
 /* 87. ChairsGallery - chairs and stools with distinct silhouettes     */
 /* ------------------------------------------------------------------ */
@@ -5839,28 +5340,6 @@ const CHAIRS = [
   { name: "Round stool", place: "Pooja shelf side", note: "Three legs, no wobble" },
 ];
 
-export function ChairsGallery() {
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Chairs gallery">
-      <div className="mb-3">
-        <h3 className="text-sm font-bold text-foreground">Seats of the house</h3>
-        <p className="mt-0.5 text-[11px] text-muted-foreground">{CHAIRS.length} seats, each with its person</p>
-      </div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {CHAIRS.map((c, i) => (
-          <figure key={c.name} className="overflow-hidden rounded-md border border-border bg-card shadow-sm">
-            <ChairArt kind={i} />
-            <figcaption className="px-3 py-2.5">
-              <span className="block truncate text-xs font-bold text-foreground">{c.name}</span>
-              <span className="block truncate text-[10px] text-muted-foreground">{c.place} · {c.note}</span>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 /* ------------------------------------------------------------------ */
 /* 88. LeafPlatesGallery - plates and leaves with distinct silhouettes */
 /* ------------------------------------------------------------------ */
@@ -5917,29 +5396,6 @@ const PLATES = [
   { name: "Brass plate", use: "Pathyam days", note: "Tinned inside" },
 ];
 
-export function LeafPlatesGallery() {
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Leaf plates gallery">
-      <div className="mb-3">
-        <h3 className="text-sm font-bold text-foreground">What the meal sits on</h3>
-        <p className="mt-0.5 text-[11px] text-muted-foreground">{PLATES.length} plates, each with its occasion</p>
-      </div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {PLATES.map((p, i) => (
-          <figure key={p.name} className="overflow-hidden rounded-md border border-border bg-card shadow-sm">
-            <PlateArt kind={i} />
-            <figcaption className="px-3 py-2.5">
-              <span className="block truncate text-xs font-bold text-foreground">{p.name}</span>
-              <span className="block truncate text-[10px] text-muted-foreground">{p.use} · {p.note}</span>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-
 /* ------------------------------------------------------------------ */
 /* 89. FootwearGallery - footwear with distinct silhouettes            */
 /* ------------------------------------------------------------------ */
@@ -5993,28 +5449,6 @@ const FOOTWEAR = [
   { name: "Leather sandal", owner: "Ajja", note: "Buckle half loose" },
   { name: "Canvas high-top", owner: "College", note: "Washed, drying" },
 ];
-
-export function FootwearGallery() {
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Footwear gallery">
-      <div className="mb-3">
-        <h3 className="text-sm font-bold text-foreground">Footwear at the door</h3>
-        <p className="mt-0.5 text-[11px] text-muted-foreground">{FOOTWEAR.length} pairs, one per person</p>
-      </div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {FOOTWEAR.map((f, i) => (
-          <figure key={f.name} className="overflow-hidden rounded-md border border-border bg-card shadow-sm">
-            <FootArt kind={i} />
-            <figcaption className="px-3 py-2.5">
-              <span className="block truncate text-xs font-bold text-foreground">{f.name}</span>
-              <span className="block truncate text-[10px] text-muted-foreground">{f.owner} · {f.note}</span>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 /* 90. LaddersGallery - ladders with distinct silhouettes              */
@@ -6081,29 +5515,6 @@ const LADDERS = [
   { name: "Bamboo ladder", use: "Village well", note: "Lashed tight" },
 ];
 
-export function LaddersGallery() {
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Ladders gallery">
-      <div className="mb-3">
-        <h3 className="text-sm font-bold text-foreground">Ladders for every height</h3>
-        <p className="mt-0.5 text-[11px] text-muted-foreground">{LADDERS.length} ladders, one shared with the lane</p>
-      </div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {LADDERS.map((l, i) => (
-          <figure key={l.name} className="overflow-hidden rounded-md border border-border bg-card shadow-sm">
-            <LadderArt kind={i} />
-            <figcaption className="px-3 py-2.5">
-              <span className="block truncate text-xs font-bold text-foreground">{l.name}</span>
-              <span className="block truncate text-[10px] text-muted-foreground">{l.use} · {l.note}</span>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-
 /* ------------------------------------------------------------------ */
 /* 91. BicyclesGallery - bicycles with distinct silhouettes            */
 /* ------------------------------------------------------------------ */
@@ -6163,28 +5574,6 @@ const BICYCLES = [
   { name: "Tandem", owner: "Rented", note: "Beach road, per hour" },
   { name: "BMX", owner: "Cousin's", note: "Jumps off the culvert" },
 ];
-
-export function BicyclesGallery() {
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Bicycles gallery">
-      <div className="mb-3">
-        <h3 className="text-sm font-bold text-foreground">Bicycles by the gate</h3>
-        <p className="mt-0.5 text-[11px] text-muted-foreground">{BICYCLES.length} cycles, one borrowed</p>
-      </div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {BICYCLES.map((b, i) => (
-          <figure key={b.name} className="overflow-hidden rounded-md border border-border bg-card shadow-sm">
-            <BicycleArt kind={i} />
-            <figcaption className="px-3 py-2.5">
-              <span className="block truncate text-xs font-bold text-foreground">{b.name}</span>
-              <span className="block truncate text-[10px] text-muted-foreground">{b.owner} · {b.note}</span>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 /* 92. CharpaiGallery - cots and seats with distinct silhouettes       */
@@ -6246,29 +5635,6 @@ const COTS = [
   { name: "Jhula", use: "Veranda", note: "Chains oiled" },
 ];
 
-export function CharpaiGallery() {
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Charpai gallery">
-      <div className="mb-3">
-        <h3 className="text-sm font-bold text-foreground">Places to sit a while</h3>
-        <p className="mt-0.5 text-[11px] text-muted-foreground">{COTS.length} seats, oldest one on the terrace</p>
-      </div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {COTS.map((c, i) => (
-          <figure key={c.name} className="overflow-hidden rounded-md border border-border bg-card shadow-sm">
-            <CotArt kind={i} />
-            <figcaption className="px-3 py-2.5">
-              <span className="block truncate text-xs font-bold text-foreground">{c.name}</span>
-              <span className="block truncate text-[10px] text-muted-foreground">{c.use} · {c.note}</span>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-
 /* ------------------------------------------------------------------ */
 /* 93. MosquitoNetsGallery - nets with distinct silhouettes            */
 /* ------------------------------------------------------------------ */
@@ -6326,28 +5692,6 @@ const NETS = [
   { name: "Food cover", use: "Dining table", note: "Umbrella fold" },
   { name: "Head net", use: "Terrace gardening", note: "Smells of citronella" },
 ];
-
-export function MosquitoNetsGallery() {
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Mosquito nets gallery">
-      <div className="mb-3">
-        <h3 className="text-sm font-bold text-foreground">Nets against the evening hum</h3>
-        <p className="mt-0.5 text-[11px] text-muted-foreground">{NETS.length} nets, counted after the first bite</p>
-      </div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {NETS.map((n, i) => (
-          <figure key={n.name} className="overflow-hidden rounded-md border border-border bg-card shadow-sm">
-            <NetArt kind={i} />
-            <figcaption className="px-3 py-2.5">
-              <span className="block truncate text-xs font-bold text-foreground">{n.name}</span>
-              <span className="block truncate text-[10px] text-muted-foreground">{n.use} · {n.note}</span>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 /* 94. AlmirahsGallery - storage furniture with distinct silhouettes   */
@@ -6417,29 +5761,6 @@ const ALMIRAHS = [
   { name: "Locker", use: "Inside the almirah", note: "Key with Ajja" },
 ];
 
-export function AlmirahsGallery() {
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Almirahs gallery">
-      <div className="mb-3">
-        <h3 className="text-sm font-bold text-foreground">Where things are put away</h3>
-        <p className="mt-0.5 text-[11px] text-muted-foreground">{ALMIRAHS.length} storage pieces, one lock that sticks</p>
-      </div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {ALMIRAHS.map((a, i) => (
-          <figure key={a.name} className="overflow-hidden rounded-md border border-border bg-card shadow-sm">
-            <AlmirahArt kind={i} />
-            <figcaption className="px-3 py-2.5">
-              <span className="block truncate text-xs font-bold text-foreground">{a.name}</span>
-              <span className="block truncate text-[10px] text-muted-foreground">{a.use} · {a.note}</span>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-
 /* ------------------------------------------------------------------ */
 /* 95. WalkingSticksGallery - walking sticks with distinct silhouettes */
 /* ------------------------------------------------------------------ */
@@ -6499,28 +5820,6 @@ const STICKS = [
   { name: "Underarm crutch", owner: "After the sprain", note: "Padding new" },
 ];
 
-export function WalkingSticksGallery() {
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Walking sticks gallery">
-      <div className="mb-3">
-        <h3 className="text-sm font-bold text-foreground">Sticks by the door frame</h3>
-        <p className="mt-0.5 text-[11px] text-muted-foreground">{STICKS.length} sticks, one borrowed and never returned</p>
-      </div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {STICKS.map((s, i) => (
-          <figure key={s.name} className="overflow-hidden rounded-md border border-border bg-card shadow-sm">
-            <StickArt kind={i} />
-            <figcaption className="px-3 py-2.5">
-              <span className="block truncate text-xs font-bold text-foreground">{s.name}</span>
-              <span className="block truncate text-[10px] text-muted-foreground">{s.owner} · {s.note}</span>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 /* ------------------------------------------------------------------ */
 /* 96. PadlocksGallery - locks with distinct silhouettes               */
 /* ------------------------------------------------------------------ */
@@ -6578,29 +5877,6 @@ const LOCKS = [
   { name: "Bar lock", use: "Main gate", note: "Slides both ways" },
 ];
 
-export function PadlocksGallery() {
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Padlocks gallery">
-      <div className="mb-3">
-        <h3 className="text-sm font-bold text-foreground">Locks and their keys</h3>
-        <p className="mt-0.5 text-[11px] text-muted-foreground">{LOCKS.length} locks, one key ring for all</p>
-      </div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {LOCKS.map((l, i) => (
-          <figure key={l.name} className="overflow-hidden rounded-md border border-border bg-card shadow-sm">
-            <LockArt kind={i} />
-            <figcaption className="px-3 py-2.5">
-              <span className="block truncate text-xs font-bold text-foreground">{l.name}</span>
-              <span className="block truncate text-[10px] text-muted-foreground">{l.use} · {l.note}</span>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-
 /* ------------------------------------------------------------------ */
 /* 97. SteelTumblersGallery - steel vessels with distinct silhouettes  */
 /* ------------------------------------------------------------------ */
@@ -6656,28 +5932,6 @@ const TUMBLERS = [
   { name: "Fridge bottle", place: "Summer shelf", note: "Steel, not plastic" },
   { name: "Travel flask", place: "Train journeys", note: "Tea stays hot" },
 ];
-
-export function SteelTumblersGallery() {
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Steel tumblers gallery">
-      <div className="mb-3">
-        <h3 className="text-sm font-bold text-foreground">Steel on the shelf</h3>
-        <p className="mt-0.5 text-[11px] text-muted-foreground">{TUMBLERS.length} vessels, older than the fridge</p>
-      </div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {TUMBLERS.map((t, i) => (
-          <figure key={t.name} className="overflow-hidden rounded-md border border-border bg-card shadow-sm">
-            <VesselArt kind={i} />
-            <figcaption className="px-3 py-2.5">
-              <span className="block truncate text-xs font-bold text-foreground">{t.name}</span>
-              <span className="block truncate text-[10px] text-muted-foreground">{t.place} · {t.note}</span>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 /* 98. SuitcasesGallery - bags with distinct silhouettes               */
@@ -6740,29 +5994,6 @@ const SUITCASES = [
   { name: "Canvas holdall", place: "Almirah top", note: "Surplus store find" },
 ];
 
-export function SuitcasesGallery() {
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Suitcases gallery">
-      <div className="mb-3">
-        <h3 className="text-sm font-bold text-foreground">Bags that have seen stations</h3>
-        <p className="mt-0.5 text-[11px] text-muted-foreground">{SUITCASES.length} suitcases, packed a hundred times</p>
-      </div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {SUITCASES.map((s, i) => (
-          <figure key={s.name} className="overflow-hidden rounded-md border border-border bg-card shadow-sm">
-            <CaseArt kind={i} />
-            <figcaption className="px-3 py-2.5">
-              <span className="block truncate text-xs font-bold text-foreground">{s.name}</span>
-              <span className="block truncate text-[10px] text-muted-foreground">{s.place} · {s.note}</span>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-
 /* ------------------------------------------------------------------ */
 /* 99. TorchLightsGallery - torches with distinct silhouettes          */
 /* ------------------------------------------------------------------ */
@@ -6822,28 +6053,6 @@ const TORCHES = [
   { name: "Keychain torch", place: "House keys", note: "Pinch to light" },
   { name: "Flat torch", place: "Kitchen drawer", note: "From the fair" },
 ];
-
-export function TorchLightsGallery() {
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Torch lights gallery">
-      <div className="mb-3">
-        <h3 className="text-sm font-bold text-foreground">For when the power goes</h3>
-        <p className="mt-0.5 text-[11px] text-muted-foreground">{TORCHES.length} torches, one in every room</p>
-      </div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {TORCHES.map((t, i) => (
-          <figure key={t.name} className="overflow-hidden rounded-md border border-border bg-card shadow-sm">
-            <TorchArt kind={i} />
-            <figcaption className="px-3 py-2.5">
-              <span className="block truncate text-xs font-bold text-foreground">{t.name}</span>
-              <span className="block truncate text-[10px] text-muted-foreground">{t.place} · {t.note}</span>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 /* 100. IronBoxesGallery - clothes irons with distinct silhouettes     */
@@ -6925,7 +6134,6 @@ export function IronBoxesGallery() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* 101. DoormatsGallery - doormats with distinct silhouettes           */
 /* ------------------------------------------------------------------ */
@@ -6978,28 +6186,6 @@ const MATS = [
   { name: "Loop mat", place: "Kitchen sink", note: "Catches the drips" },
   { name: "Braided oval", place: "Bedside", note: "Old sarees, re-spun" },
 ];
-
-export function DoormatsGallery() {
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Doormats gallery">
-      <div className="mb-3">
-        <h3 className="text-sm font-bold text-foreground">Wipe your feet</h3>
-        <p className="mt-0.5 text-[11px] text-muted-foreground">{MATS.length} mats, one at every door</p>
-      </div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {MATS.map((m, i) => (
-          <figure key={m.name} className="overflow-hidden rounded-md border border-border bg-card shadow-sm">
-            <MatArt kind={i} />
-            <figcaption className="px-3 py-2.5">
-              <span className="block truncate text-xs font-bold text-foreground">{m.name}</span>
-              <span className="block truncate text-[10px] text-muted-foreground">{m.place} · {m.note}</span>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 /* 102. RollingPinsGallery - rolling pins and boards, distinct shapes  */
@@ -7077,8 +6263,6 @@ export function RollingPinsGallery() {
     </section>
   );
 }
-
-
 
 /* ------------------------------------------------------------------ */
 /* 103. MixieJarsGallery - mixer grinder jars with distinct shapes     */
@@ -7212,29 +6396,6 @@ const BUCKETS = [
   { name: "Bucket and mug set", place: "Guest bathroom", note: "Matching pair" },
   { name: "Wide basin", place: "Soak whites", note: "Sunday laundry" },
 ];
-
-export function BucketsMugsGallery() {
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Buckets and mugs gallery">
-      <div className="mb-3">
-        <h3 className="text-sm font-bold text-foreground">Fill, pour, soak</h3>
-        <p className="mt-0.5 text-[11px] text-muted-foreground">{BUCKETS.length} buckets and mugs around the taps</p>
-      </div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {BUCKETS.map((b, i) => (
-          <figure key={b.name} className="overflow-hidden rounded-md border border-border bg-card shadow-sm">
-            <BucketArt kind={i} />
-            <figcaption className="px-3 py-2.5">
-              <span className="block truncate text-xs font-bold text-foreground">{b.name}</span>
-              <span className="block truncate text-[10px] text-muted-foreground">{b.place} · {b.note}</span>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 
 /* ------------------------------------------------------------------ */
 /* 105. WinterWoollensGallery - woollens with distinct silhouettes     */
@@ -7370,29 +6531,6 @@ const LINE_ITEMS = [
   { name: "Round drying ring", place: "Socks and hankies", note: "Sixteen clips on it" },
 ];
 
-export function ClotheslineGallery() {
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Clothesline gallery">
-      <div className="mb-3">
-        <h3 className="text-sm font-bold text-foreground">Sun does the drying</h3>
-        <p className="mt-0.5 text-[11px] text-muted-foreground">{LINE_ITEMS.length} things on the terrace line</p>
-      </div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {LINE_ITEMS.map((l, i) => (
-          <figure key={l.name} className="overflow-hidden rounded-md border border-border bg-card shadow-sm">
-            <LineArt kind={i} />
-            <figcaption className="px-3 py-2.5">
-              <span className="block truncate text-xs font-bold text-foreground">{l.name}</span>
-              <span className="block truncate text-[10px] text-muted-foreground">{l.place} · {l.note}</span>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-
 /* ------------------------------------------------------------------ */
 /* 107. MasalaDabbasGallery - masala dabbas with distinct silhouettes  */
 /* ------------------------------------------------------------------ */
@@ -7451,28 +6589,6 @@ const MASALA_DABBAS = [
   { name: "Plastic everyday", place: "Stove side", note: "Replaced yearly" },
 ];
 
-export function MasalaDabbasGallery() {
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Masala dabbas gallery">
-      <div className="mb-3">
-        <h3 className="text-sm font-bold text-foreground">Pinch, roast, temper</h3>
-        <p className="mt-0.5 text-[11px] text-muted-foreground">{MASALA_DABBAS.length} dabbas of masala by the stove</p>
-      </div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {MASALA_DABBAS.map((m, i) => (
-          <figure key={m.name} className="overflow-hidden rounded-md border border-border bg-card shadow-sm">
-            <MasalaArt kind={i} />
-            <figcaption className="px-3 py-2.5">
-              <span className="block truncate text-xs font-bold text-foreground">{m.name}</span>
-              <span className="block truncate text-[10px] text-muted-foreground">{m.place} · {m.note}</span>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 /* ------------------------------------------------------------------ */
 /* 108. FridgeMagnetsGallery - fridge magnets, distinct silhouettes    */
 /* ------------------------------------------------------------------ */
@@ -7527,28 +6643,6 @@ const MAGNETS = [
   { name: "Clip magnet", place: "Holds school notes", note: "Strongest of the lot" },
   { name: "Temple gopuram", place: "Tirupati trip", note: "Tiny but heavy" },
 ];
-
-export function FridgeMagnetsGallery() {
-  return (
-    <section className="w-full max-w-2xl select-none" aria-label="Fridge magnets gallery">
-      <div className="mb-3">
-        <h3 className="text-sm font-bold text-foreground">Every magnet is a trip</h3>
-        <p className="mt-0.5 text-[11px] text-muted-foreground">{MAGNETS.length} magnets holding the fridge door together</p>
-      </div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {MAGNETS.map((m, i) => (
-          <figure key={m.name} className="overflow-hidden rounded-md border border-border bg-card shadow-sm">
-            <MagnetArt kind={i} />
-            <figcaption className="px-3 py-2.5">
-              <span className="block truncate text-xs font-bold text-foreground">{m.name}</span>
-              <span className="block truncate text-[10px] text-muted-foreground">{m.place} · {m.note}</span>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-  );
-}
 
 export const GALLERY_FAMILY = [
   { id: "v01", name: "MasonryGallery", Component: MasonryGallery },
@@ -7605,58 +6699,20 @@ export const GALLERY_FAMILY = [
   { id: "v52", name: "PlantShelfGallery", Component: PlantShelfGallery },
   { id: "v53", name: "MatchboxLabelsGallery", Component: MatchboxLabelsGallery },
   { id: "v54", name: "HandloomWeavesGallery", Component: HandloomWeavesGallery },
-  { id: "v55", name: "BirdingLogGallery", Component: BirdingLogGallery },
-  { id: "v56", name: "KolamDesignsGallery", Component: KolamDesignsGallery },
   { id: "v57", name: "FolkGamesGallery", Component: FolkGamesGallery },
   { id: "v58", name: "TeaEstatesGallery", Component: TeaEstatesGallery },
   { id: "v59", name: "PickleShelfGallery", Component: PickleShelfGallery },
   { id: "v60", name: "CinemaPostersGallery", Component: CinemaPostersGallery },
-  { id: "v61", name: "BangleBoxGallery", Component: BangleBoxGallery },
-  { id: "v62", name: "CoinAlbumGallery", Component: CoinAlbumGallery },
   { id: "v63", name: "SteelTrunksGallery", Component: SteelTrunksGallery },
   { id: "v64", name: "WallClocksGallery", Component: WallClocksGallery },
-  { id: "v65", name: "TransistorRadiosGallery", Component: TransistorRadiosGallery },
   { id: "v66", name: "PressureCookerGallery", Component: PressureCookerGallery },
-  { id: "v67", name: "SewingMachinesGallery", Component: SewingMachinesGallery },
-  { id: "v68", name: "BrassLampsGallery", Component: BrassLampsGallery },
-  { id: "v69", name: "FilmCamerasGallery", Component: FilmCamerasGallery },
   { id: "v70", name: "TiffinCarriersGallery", Component: TiffinCarriersGallery },
-  { id: "v71", name: "InkBottlesGallery", Component: InkBottlesGallery },
-  { id: "v72", name: "TownBusesGallery", Component: TownBusesGallery },
   { id: "v73", name: "UmbrellasGallery", Component: UmbrellasGallery },
   { id: "v74", name: "SchoolBagsGallery", Component: SchoolBagsGallery },
-  { id: "v75", name: "KitesGallery", Component: KitesGallery },
-  { id: "v76", name: "GateDesignsGallery", Component: GateDesignsGallery },
-  { id: "v77", name: "DoorToransGallery", Component: DoorToransGallery },
-  { id: "v78", name: "GrindingStonesGallery", Component: GrindingStonesGallery },
-  { id: "v79", name: "WaterPotsGallery", Component: WaterPotsGallery },
-  { id: "v80", name: "BroomsGallery", Component: BroomsGallery },
   { id: "v81", name: "HandFansGallery", Component: HandFansGallery },
-  { id: "v82", name: "BasketsGallery", Component: BasketsGallery },
-  { id: "v83", name: "LanternsGallery", Component: LanternsGallery },
-  { id: "v84", name: "StovesGallery", Component: StovesGallery },
   { id: "v85", name: "TelephonesGallery", Component: TelephonesGallery },
-  { id: "v86", name: "BellsGallery", Component: BellsGallery },
-  { id: "v87", name: "ChairsGallery", Component: ChairsGallery },
-  { id: "v88", name: "LeafPlatesGallery", Component: LeafPlatesGallery },
-  { id: "v89", name: "FootwearGallery", Component: FootwearGallery },
-  { id: "v90", name: "LaddersGallery", Component: LaddersGallery },
-  { id: "v91", name: "BicyclesGallery", Component: BicyclesGallery },
-  { id: "v92", name: "CharpaiGallery", Component: CharpaiGallery },
-  { id: "v93", name: "MosquitoNetsGallery", Component: MosquitoNetsGallery },
-  { id: "v94", name: "AlmirahsGallery", Component: AlmirahsGallery },
-  { id: "v95", name: "WalkingSticksGallery", Component: WalkingSticksGallery },
-  { id: "v96", name: "PadlocksGallery", Component: PadlocksGallery },
-  { id: "v97", name: "SteelTumblersGallery", Component: SteelTumblersGallery },
-  { id: "v98", name: "SuitcasesGallery", Component: SuitcasesGallery },
-  { id: "v99", name: "TorchLightsGallery", Component: TorchLightsGallery },
   { id: "v100", name: "IronBoxesGallery", Component: IronBoxesGallery },
-  { id: "v101", name: "DoormatsGallery", Component: DoormatsGallery },
   { id: "v102", name: "RollingPinsGallery", Component: RollingPinsGallery },
   { id: "v103", name: "MixieJarsGallery", Component: MixieJarsGallery },
-  { id: "v104", name: "BucketsMugsGallery", Component: BucketsMugsGallery },
   { id: "v105", name: "WinterWoollensGallery", Component: WinterWoollensGallery },
-  { id: "v106", name: "ClotheslineGallery", Component: ClotheslineGallery },
-  { id: "v107", name: "MasalaDabbasGallery", Component: MasalaDabbasGallery },
-  { id: "v108", name: "FridgeMagnetsGallery", Component: FridgeMagnetsGallery },
 ];

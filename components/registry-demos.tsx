@@ -60,29 +60,40 @@ function StepperDemo() {
   const [s, setS] = useState(1)
   return <div className="w-full max-w-lg space-y-4"><Stepper currentStep={s} onStepClick={setS} steps={[{ label: "Account" }, { label: "Profile" }, { label: "Review" }]} /><div className="flex justify-center gap-2"><Button size="sm" variant="outline" onClick={() => setS(Math.max(0, s - 1))}>Back</Button><Button size="sm" onClick={() => setS(Math.min(2, s + 1))}>Next</Button></div></div>
 }
+function OpenView({ title, text, actions, align }: { title: string; text: string; actions: string[]; align?: "bottom" | "side" }) {
+  return (
+    <div className="flex w-full flex-col items-center gap-3">
+      <div className={"w-full rounded-xl border border-border bg-card p-4 text-left shadow-lg " + (align === "side" ? "max-w-[240px] self-end" : "max-w-xs")} aria-hidden="true">
+        <p className="text-sm font-semibold">{title}</p>
+        <p className="mt-1 text-xs text-muted-foreground">{text}</p>
+        <div className="mt-3 flex justify-end gap-2">{actions.map((a, i) => <span key={a} className={"rounded-md px-2.5 py-1 text-xs font-medium " + (i === actions.length - 1 ? "bg-primary text-primary-foreground" : "border border-border")}>{a}</span>)}</div>
+      </div>
+    </div>
+  )
+}
 function ModalDemo() {
   const [o, setO] = useState(false)
-  return <><Button onClick={() => setO(true)}>Open modal</Button><Modal isOpen={o} onClose={() => setO(false)} title="Delete project" description="This cannot be undone."><div className="flex justify-end gap-2"><Button variant="outline" onClick={() => setO(false)}>Cancel</Button><Button onClick={() => setO(false)}>Delete</Button></div></Modal></>
+  return <div className="flex flex-col items-center gap-4"><OpenView title="Delete project" text="This cannot be undone." actions={["Cancel","Delete"]} /><Button onClick={() => setO(true)}>Open modal</Button><Modal isOpen={o} onClose={() => setO(false)} title="Delete project" description="This cannot be undone."><div className="flex justify-end gap-2"><Button variant="outline" onClick={() => setO(false)}>Cancel</Button><Button onClick={() => setO(false)}>Delete</Button></div></Modal></div>
 }
 function AppModalDemo() {
   const [o, setO] = useState(false)
-  return <><Button onClick={() => setO(true)}>Open app modal</Button><AppModal isOpen={o} onClose={() => setO(false)}><div className="space-y-4 p-6"><h3 className="text-lg font-semibold">Invite your team</h3><p className="text-sm text-muted-foreground">Share the workspace link with up to 10 people.</p><div className="flex justify-end"><Button onClick={() => setO(false)}>Done</Button></div></div></AppModal></>
+  return <div className="flex flex-col items-center gap-4"><OpenView title="Invite your team" text="Share the workspace link with up to 10 people." actions={["Done"]} /><Button onClick={() => setO(true)}>Open app modal</Button><AppModal isOpen={o} onClose={() => setO(false)}><div className="space-y-4 p-6"><h3 className="text-lg font-semibold">Invite your team</h3><p className="text-sm text-muted-foreground">Share the workspace link with up to 10 people.</p><div className="flex justify-end"><Button onClick={() => setO(false)}>Done</Button></div></div></AppModal></div>
 }
 function SheetDemo() {
   const [o, setO] = useState(false)
-  return <><Button onClick={() => setO(true)}>Open sheet</Button><Sheet isOpen={o} onClose={() => setO(false)} side="right" title="Filters" description="Narrow the list."><div className="pt-2"><Button onClick={() => setO(false)}>Apply</Button></div></Sheet></>
+  return <div className="flex flex-col items-center gap-4"><OpenView title="Filters" text="Narrow the list." actions={["Apply"]} /><Button onClick={() => setO(true)}>Open sheet</Button><Sheet isOpen={o} onClose={() => setO(false)} side="right" title="Filters" description="Narrow the list."><div className="pt-2"><Button onClick={() => setO(false)}>Apply</Button></div></Sheet></div>
 }
 function DialogDemo() {
-  return <Dialog><DialogTrigger asChild><Button>Open dialog</Button></DialogTrigger><DialogContent><DialogHeader><DialogTitle>Rename file</DialogTitle><DialogDescription>Pick a new name for this file.</DialogDescription></DialogHeader><DialogFooter><DialogClose asChild><Button variant="outline">Cancel</Button></DialogClose><DialogClose asChild><Button>Save</Button></DialogClose></DialogFooter></DialogContent></Dialog>
+  return <div className="flex flex-col items-center gap-4"><OpenView title="Rename file" text="Pick a new name for this file." actions={["Cancel","Save"]} /><Dialog><DialogTrigger asChild><Button>Open dialog</Button></DialogTrigger><DialogContent><DialogHeader><DialogTitle>Rename file</DialogTitle><DialogDescription>Pick a new name for this file.</DialogDescription></DialogHeader><DialogFooter><DialogClose asChild><Button variant="outline">Cancel</Button></DialogClose><DialogClose asChild><Button>Save</Button></DialogClose></DialogFooter></DialogContent></Dialog></div>
 }
 function DrawerDemo() {
-  return <Drawer><DrawerTrigger asChild><Button>Open drawer</Button></DrawerTrigger><DrawerContent><DrawerHeader><DrawerTitle>Cart</DrawerTitle><DrawerDescription>2 items ready to check out.</DrawerDescription></DrawerHeader><DrawerFooter><DrawerClose asChild><Button>Checkout</Button></DrawerClose></DrawerFooter></DrawerContent></Drawer>
+  return <div className="flex flex-col items-center gap-4"><OpenView title="Cart" text="2 items ready to check out." actions={["Checkout"]} /><Drawer><DrawerTrigger asChild><Button>Open drawer</Button></DrawerTrigger><DrawerContent><DrawerHeader><DrawerTitle>Cart</DrawerTitle><DrawerDescription>2 items ready to check out.</DrawerDescription></DrawerHeader><DrawerFooter><DrawerClose asChild><Button>Checkout</Button></DrawerClose></DrawerFooter></DrawerContent></Drawer></div>
 }
 function PopoverDemo() {
-  return <Popover><PopoverTrigger asChild><Button variant="outline">Open popover</Button></PopoverTrigger><PopoverContent><div className="space-y-1 p-1"><p className="text-sm font-semibold">Dimensions</p><p className="text-xs text-muted-foreground">Set width and height for the layer.</p></div></PopoverContent></Popover>
+  return <div className="flex flex-col items-center gap-4"><OpenView title="Dimensions" text="Set width and height for the layer." actions={[]} /><Popover><PopoverTrigger asChild><Button variant="outline">Open popover</Button></PopoverTrigger><PopoverContent><div className="space-y-1 p-1"><p className="text-sm font-semibold">Dimensions</p><p className="text-xs text-muted-foreground">Set width and height for the layer.</p></div></PopoverContent></Popover></div>
 }
 function HoverCardDemo() {
-  return <HoverCard><HoverCardTrigger><Button variant="outline">Hover @goatui</Button></HoverCardTrigger><HoverCardContent><div className="space-y-1 p-1"><p className="text-sm font-semibold">GOAT UI</p><p className="text-xs text-muted-foreground">Copy-paste components for React.</p></div></HoverCardContent></HoverCard>
+  return <div className="flex flex-col items-center gap-4"><OpenView title="GOAT UI" text="Copy-paste components for React." actions={[]} /><HoverCard><HoverCardTrigger><Button variant="outline">Hover @goatui</Button></HoverCardTrigger><HoverCardContent><div className="space-y-1 p-1"><p className="text-sm font-semibold">GOAT UI</p><p className="text-xs text-muted-foreground">Copy-paste components for React.</p></div></HoverCardContent></HoverCard></div>
 }
 
 function StepsDemo() {

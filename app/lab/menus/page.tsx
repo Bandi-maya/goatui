@@ -6,10 +6,8 @@ import {
   SpringDropMenu,
   FrostSheetSelect,
   RingRadialMenu,
-  FlipPanelSelect,
   DockMagnifyMenu,
   CommandPalette,
-  ContextRippleMenu,
   ChipMultiSelect,
   CascadeSubMenu,
   DialRotarySelect,
@@ -28,11 +26,9 @@ import {
   MeterSelect,
   EmojiGridMenu,
   ToastStackMenu,
-  SearchMorphDropdown,
   StepBreadcrumbMenu,
   InkUnderlineMenu,
   OrbitalMenu,
-  SpotlightContextMenu,
 } from "@/components/catalog/MenuFamily";
 
 interface Def {
@@ -46,10 +42,8 @@ const VARIANTS: Def[] = [
   { n: 1, name: "SpringDropMenu", desc: "Origin-aware dropdown: damped spring scale + staggered item entrance, full keyboard nav.", el: (o) => <SpringDropMenu defaultOpen={o} /> },
   { n: 2, name: "FrostSheetSelect", desc: "Frosted-glass select: blur slide-down sheet with a spring-drawn check on selection.", el: (o) => <FrostSheetSelect defaultOpen={o} /> },
   { n: 3, name: "RingRadialMenu", desc: "True-circle radial FAB: satellites fly out on a 92px radius with bouncy stagger.", el: (o) => <RingRadialMenu defaultOpen={o} /> },
-  { n: 4, name: "FlipPanelSelect", desc: "3D flip-down select: panel unfolds on rotateX inside an 800px perspective stage.", el: (o) => <FlipPanelSelect defaultOpen={o} /> },
   { n: 5, name: "DockMagnifyMenu", desc: "macOS dock: cursor-proximity magnification driven by spring-interpolated size.", el: () => <DockMagnifyMenu /> },
   { n: 6, name: "CommandPalette", desc: "⌘K palette: fuzzy search, grouped results, roving highlight and run feedback.", el: (o) => <CommandPalette defaultOpen={o} /> },
-  { n: 7, name: "ContextRippleMenu", desc: "Right-click canvas: circular clip-path reveal anchored at the cursor.", el: (o) => <ContextRippleMenu defaultOpen={o} /> },
   { n: 8, name: "ChipMultiSelect", desc: "Multi-select with spring-animated chips and popLayout removal inside the control.", el: (o) => <ChipMultiSelect defaultOpen={o} /> },
   { n: 9, name: "CascadeSubMenu", desc: "Two-level cascade: submenus slide in from the right with hover-intent delay.", el: (o) => <CascadeSubMenu defaultOpen={o} /> },
   { n: 10, name: "DialRotarySelect", desc: "Rotary dial: pointer-drag rotation that snaps to five stops with a bouncy spring.", el: (o) => <DialRotarySelect defaultOpen={o} /> },
@@ -68,11 +62,9 @@ const VARIANTS: Def[] = [
   { n: 23, name: "MeterSelect", desc: "Vertical drag meter: fills, snaps to decile ticks, mono tabular value.", el: (o) => <MeterSelect defaultOpen={o} /> },
   { n: 24, name: "EmojiGridMenu", desc: "Emoji picker: category tabs with gliding pill, roving-tabindex grid, recent rail.", el: (o) => <EmojiGridMenu defaultOpen={o} /> },
   { n: 25, name: "ToastStackMenu", desc: "Notification stack: spring entrance, layout reflow, swipe-to-dismiss toasts.", el: (o) => <ToastStackMenu defaultOpen={o} /> },
-  { n: 26, name: "SearchMorphDropdown", desc: "Shared-layout morph: a pill input unfolds into a full results panel.", el: (o) => <SearchMorphDropdown defaultOpen={o} /> },
   { n: 27, name: "StepBreadcrumbMenu", desc: "Progress stepper dropdown: drawn checks, growing connectors, pulsing current.", el: (o) => <StepBreadcrumbMenu defaultOpen={o} /> },
   { n: 28, name: "InkUnderlineMenu", desc: "Sliding gradient ink bar under tabs with an attached reports dropdown.", el: (o) => <InkUnderlineMenu defaultOpen={o} /> },
   { n: 29, name: "OrbitalMenu", desc: "Satellites spiral out of the FAB over a rotating dashed orbit ring.", el: (o) => <OrbitalMenu defaultOpen={o} /> },
-  { n: 30, name: "SpotlightContextMenu", desc: "Right-click menu with a radial spotlight that follows the cursor.", el: (o) => <SpotlightContextMenu defaultOpen={o} /> },
 ];
 
 function Grid() {

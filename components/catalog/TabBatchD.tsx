@@ -433,77 +433,9 @@ export function WeatherTabs(){
 }
 
 /* 2. Place: map-pin dock — the active pin pops off the map strip */
-export function PlaceDetailsTabs(){
- const ids=['overview','photos','reviews'];
- const labels=['Overview','Photos','Reviews'];
- const badges=['','24','318'];
- const copy=[<><b>Terrace coffee house on 12th Main.</b>Open until 10:30 PM.</>,<><b>24 photos.</b>The bungalow, terrace and bakery case.</>,<><b>4.6 from 318 visits.</b>People mention the filter coffee.</>];
- const {active,setActive,refs,onKey}=useMiniTabs(ids);
- const ai=ids.indexOf(active);
- return <div className="tbd-mini tbd-mini-place">
-  <div className="tbd-dock" role="tablist" aria-label="Place information">
-   {ids.map((id,i)=><button key={id} ref={el=>{refs.current[i]=el}} role="tab" id={i===ai?`tbd-mini-place-tab`:undefined} aria-selected={ai===i} aria-controls={`tbd-mini-place-panel`} tabIndex={ai===i?0:-1} onClick={()=>setActive(id)} onKeyDown={e=>onKey(e,i)} className={`tbd-pin${ai===i?' tbd-on':''}`} style={{left:`${18+i*32}%`}}>
-    <span className="tbd-pin-chip">{labels[i]}{badges[i]?<b>{badges[i]}</b>:null}</span>
-    <svg viewBox="0 0 24 30" className="tbd-pin-drop" aria-hidden="true"><path d="M12 1C6 1 2 5.6 2 11c0 7.5 10 18 10 18s10-10.5 10-18C22 5.6 18 1 12 1z" fill="currentColor"/><circle cx="12" cy="11" r="3.4" fill="#f6f2e9"/></svg>
-   </button>)}
-  </div>
-  <MiniPanel scope="place"><MiniLine>{copy[ai]}</MiniLine></MiniPanel>
- </div>;
-}
 
 /* 3. Recipe: hanging bookmark index — ribbons on a rail, the active one pulls down */
-export function RecipeTabs(){
- const ids=['ingredients','method','nutrition'];
- const labels=['Ingredients','Method','Nutrition'];
- const marks=['10','5',''];
- const copy=[<><b>10 ingredients.</b>Mushrooms, butter, sage, parmesan and cream.</>,<><b>Five steps, one pan.</b>About 35 minutes.</>,<><b>562 kcal per serving.</b>18 g protein.</>];
- const {active,setActive,refs,onKey}=useMiniTabs(ids);
- const ai=ids.indexOf(active);
- return <div className="tbd-mini tbd-mini-recipe">
-  <div className="tbd-marks" role="tablist" aria-label="Recipe sections">
-   {ids.map((id,i)=><button key={id} ref={el=>{refs.current[i]=el}} role="tab" id={i===ai?`tbd-mini-recipe-tab`:undefined} aria-selected={ai===i} aria-controls={`tbd-mini-recipe-panel`} tabIndex={ai===i?0:-1} onClick={()=>setActive(id)} onKeyDown={e=>onKey(e,i)} className={`tbd-mark${ai===i?' tbd-on':''}`}>
-    {labels[i]}{marks[i]?<i>{marks[i]}</i>:null}
-   </button>)}
-  </div>
-  <MiniPanel scope="recipe"><MiniLine>{copy[ai]}</MiniLine></MiniPanel>
- </div>;
-}
 
 /* 4. Tokens: tool palette — tools in a tray, the active one lifts out */
-export function TokenInspectorTabs(){
- const ids=['palette','type','spacing'];
- const labels=['Palette','Type','Spacing'];
- const copy=[<><b>19 swatches.</b>Neutrals, accent and support.</>,<><b>Five type steps.</b>15px body base.</>,<><b>Nine spacing tokens.</b>4px to 96px.</>];
- const glyphs=[
-  <svg key="p" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="6" height="6" rx="1.5" fill="#b3543f"/><rect x="8.5" y="1.5" width="6" height="6" rx="1.5" fill="#3a78df"/><rect x="1.5" y="8.5" width="6" height="6" rx="1.5" fill="#5f8f5a"/><rect x="8.5" y="8.5" width="6" height="6" rx="1.5" fill="#e8a93a"/></svg>,
-  <svg key="t" viewBox="0 0 16 16" aria-hidden="true"><text x="2" y="12.5" fontSize="11" fontFamily="Georgia,serif" fill="#39424a">Aa</text></svg>,
-  <svg key="s" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="5" width="14" height="6" rx="1.5" fill="none" stroke="#39424a" strokeWidth="1.4"/><path d="M4 5v3M7 5v2M10 5v3M13 5v2" stroke="#39424a" strokeWidth="1.2"/></svg>,
- ];
- const {active,setActive,refs,onKey}=useMiniTabs(ids);
- const ai=ids.indexOf(active);
- return <div className="tbd-mini tbd-mini-tokens">
-  <div className="tbd-tools" role="tablist" aria-label="Token category">
-   {ids.map((id,i)=><button key={id} ref={el=>{refs.current[i]=el}} role="tab" id={i===ai?`tbd-mini-tokens-tab`:undefined} aria-selected={ai===i} aria-controls={`tbd-mini-tokens-panel`} tabIndex={ai===i?0:-1} onClick={()=>setActive(id)} onKeyDown={e=>onKey(e,i)} className={`tbd-tool${ai===i?' tbd-on':''}`}>
-    <span className="tbd-tool-glyph">{glyphs[i]}</span>{labels[i]}
-   </button>)}
-  </div>
-  <MiniPanel scope="tokens"><MiniLine>{copy[ai]}</MiniLine></MiniPanel>
- </div>;
-}
 
 /* 5. Home: physical rocker — a triple switch plate, the active rocker presses in */
-export function HomeControllerTabs(){
- const ids=['lighting','climate','scenes'];
- const labels=['Lighting','Climate','Scenes'];
- const copy=[<><b>4 of 5 lights on.</b>Across three rooms.</>,<><b>Holding 23.5°.</b>Humidity 47%.</>,<><b>Four scenes.</b>Morning, Focus, Movie night and Away.</>];
- const {active,setActive,refs,onKey}=useMiniTabs(ids);
- const ai=ids.indexOf(active);
- return <div className="tbd-mini tbd-mini-home">
-  <div className="tbd-rocker" role="tablist" aria-label="Home controls">
-   {ids.map((id,i)=><button key={id} ref={el=>{refs.current[i]=el}} role="tab" id={i===ai?`tbd-mini-home-tab`:undefined} aria-selected={ai===i} aria-controls={`tbd-mini-home-panel`} tabIndex={ai===i?0:-1} onClick={()=>setActive(id)} onKeyDown={e=>onKey(e,i)} className={`tbd-rock${ai===i?' tbd-on':''}`}>
-    <span className="tbd-rock-led" aria-hidden="true"/>{labels[i]}
-   </button>)}
-  </div>
-  <MiniPanel scope="home"><MiniLine>{copy[ai]}</MiniLine></MiniPanel>
- </div>;
-}

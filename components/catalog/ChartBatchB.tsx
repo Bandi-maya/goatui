@@ -91,37 +91,6 @@ const RANK0 = [
   { name: "Direct", v: 1210 },
 ];
 
-export function BarListRank() {
-  const [sortV, setSortV] = React.useState(true);
-  const [sel, setSel] = React.useState<string | null>(null);
-  const rows = [...RANK0].sort((a, b) => (sortV ? b.v - a.v : a.name.localeCompare(b.name)));
-  const max = Math.max(...RANK0.map((r) => r.v));
-  return (
-    <div className="ch2-stage">
-      <div className="ch2-card">
-        <header><h3>Traffic sources</h3>
-          <button type="button" className="ch2-chipbtn" onClick={() => setSortV((s) => !s)}>
-            Sort: {sortV ? "value" : "A–Z"}
-          </button>
-        </header>
-        <ul className="ch2-barlist">
-          {rows.map((r) => (
-            <li key={r.name}>
-              <button type="button" className={sel === r.name ? "on" : ""} aria-pressed={sel === r.name}
-                onClick={() => setSel((s) => (s === r.name ? null : r.name))}>
-                <span className="n">{r.name}</span>
-                <span className="track"><i style={{ width: (r.v / max) * 100 + "%" }} /></span>
-                <span className="v">{fmt(r.v)}</span>
-              </button>
-            </li>
-          ))}
-        </ul>
-        <p className="ch2-readout" aria-live="polite">{sel ? `${sel}: ${fmt(RANK0.find((r) => r.name === sel)!.v)} visits` : "Tap a row to pin it."}</p>
-      </div>
-    </div>
-  );
-}
-
 /* ============ 03 Uptime tracker ============ */
 
 const DAYS = Array.from({ length: 60 }, (_, i) => (i === 12 || i === 37 ? "down" : [4, 19, 26, 44, 51].includes(i) ? "degraded" : "up"));
@@ -155,44 +124,6 @@ export function TrackerUptime() {
 }
 
 /* ============ 04 Category marker bar ============ */
-
-export function CategoryMarkerBar() {
-  const [val, setVal] = React.useState(68);
-  const zones = [
-    { to: 40, cls: "z1", label: "Low" },
-    { to: 75, cls: "z2", label: "Healthy" },
-    { to: 100, cls: "z3", label: "High" },
-  ];
-  let from = 0;
-  return (
-    <div className="ch2-stage">
-      <div className="ch2-card">
-        <header><h3>Inventory level</h3><b className="ch2-pct">{val}%</b></header>
-        <div className="ch2-catbar" role="slider" aria-valuemin={0} aria-valuemax={100} aria-valuenow={val}
-          tabIndex={0} aria-label="Inventory level"
-          onKeyDown={(e) => { if (e.key === "ArrowRight") setVal((v) => Math.min(100, v + 2)); if (e.key === "ArrowLeft") setVal((v) => Math.max(0, v - 2)); }}
-          onPointerDown={(e) => {
-            const r = e.currentTarget.getBoundingClientRect();
-            const set = (cx: number) => setVal(Math.round(Math.max(0, Math.min(1, (cx - r.left) / r.width)) * 100));
-            set(e.clientX);
-            const mv = (ev: PointerEvent) => set(ev.clientX);
-            const upFn = () => { window.removeEventListener("pointermove", mv); window.removeEventListener("pointerup", upFn); };
-            window.addEventListener("pointermove", mv);
-            window.addEventListener("pointerup", upFn);
-          }}>
-          {zones.map((z) => { const w = z.to - from; const f = from; from = z.to; return <i key={z.cls} className={z.cls} style={{ left: f + "%", width: w + "%" }} />; })}
-          <span className="ch2-marker" style={{ left: val + "%" }} />
-        </div>
-        <div className="ch2-catlabels">
-          <span>Low</span><span>Healthy</span><span>High</span>
-        </div>
-        <p className="ch2-readout" aria-live="polite">
-          {val < 40 ? "Restock soon - below the healthy band." : val <= 75 ? "Stock level is healthy." : "Overstocked - hold new orders."}
-        </p>
-      </div>
-    </div>
-  );
-}
 
 /* ============ 05 Combo bars and line ============ */
 

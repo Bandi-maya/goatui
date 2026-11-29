@@ -188,66 +188,6 @@ export function PhotoEditorStudy(){
 const checkoutItems=[['Everyday notebook, dot grid ×2','₹640'],['Brass ballpoint pen','₹450'],['Washi tape set','₹210']];
 const pickupPoints=[['Indiranagar','12th Main Road','0.8 km','Open until 21:00'],['Koramangala','5th Block, near the park','3.1 km','Open until 20:30'],['Jayanagar','4th T Block complex','5.4 km','Open until 20:00']];
 
-export function CheckoutStudy(){
- const [method,setMethod]=useState('delivery');
- const [addr,setAddr]=useState({name:'Ananya Rao',street:'221, 8th Cross, Domlur',city:'Bengaluru',pin:'560071'});
- const [speed,setSpeed]=useState(0);const[point,setPoint]=useState(0);
- const [demail,setDemail]=useState('ananya@example.com');const[gift,setGift]=useState(false);
- const [reviewed,setReviewed]=useState(false);
- const fee=method==='digital'?0:method==='pickup'?0:speed===1?120:0;
- const total=1300+fee;
- const dirty=()=>setReviewed(false);
- return <section className="taba-study checkout-study" aria-label="Checkout delivery tabs study">
-  <div className="checkout-main">
-   <div className="checkout-head"><b>◈ papercup</b><span>Checkout · nothing is charged in this preview</span></div>
-   <h2>How should it reach you?</h2>
-   <PremiumTabs label="Fulfilment method" value={method} onValueChange={v=>{setMethod(v);dirty();}} items={[
-    {id:'delivery',label:'Delivery',content:<div className="checkout-panel">
-     <h3>Delivery address</h3>
-     <div className="checkout-grid">
-      <label>Full name<input value={addr.name} onChange={e=>{setAddr({...addr,name:e.target.value});dirty();}}/></label>
-      <label>Street and area<input value={addr.street} onChange={e=>{setAddr({...addr,street:e.target.value});dirty();}}/></label>
-      <label>City<input value={addr.city} onChange={e=>{setAddr({...addr,city:e.target.value});dirty();}}/></label>
-      <label>PIN code<input inputMode="numeric" value={addr.pin} onChange={e=>{setAddr({...addr,pin:e.target.value});dirty();}}/></label>
-     </div>
-     <h3>Speed</h3>
-     <div className="checkout-speed" role="radiogroup" aria-label="Delivery speed">
-      <button role="radio" aria-checked={speed===0} className={speed===0?'is-picked':''} onClick={()=>{setSpeed(0);dirty();}}><b>Standard</b><span>4–6 days · Free</span></button>
-      <button role="radio" aria-checked={speed===1} className={speed===1?'is-picked':''} onClick={()=>{setSpeed(1);dirty();}}><b>Express</b><span>2 days · ₹120</span></button>
-     </div>
-    </div>},
-    {id:'pickup',label:'Pickup',content:<div className="checkout-panel">
-     <h3>Pick a collection point</h3>
-     <div className="checkout-points" role="radiogroup" aria-label="Collection points">
-      {pickupPoints.map(([n,a,d,h],i)=><button role="radio" aria-checked={point===i} className={point===i?'is-picked':''} onClick={()=>{setPoint(i);dirty();}} key={n}>
-       <span className="checkout-radio"/><span className="checkout-point-copy"><b>{n}</b><small>{a}</small></span><span className="checkout-point-meta"><b>{d}</b><small>{h}</small></span>
-      </button>)}
-     </div>
-     <p className="checkout-note">Bring any ID and the order code we email you. Orders are held for five days.</p>
-    </div>},
-    {id:'digital',label:'Digital',content:<div className="checkout-panel">
-     <h3>Email delivery</h3>
-     <p className="checkout-note">Printables and templates land in your inbox as soon as the order is reviewed. No shipping, no waiting.</p>
-     <label className="checkout-email">Send files to<input type="email" value={demail} onChange={e=>{setDemail(e.target.value);dirty();}}/></label>
-     <label className="checkout-gift"><input type="checkbox" checked={gift} onChange={e=>{setGift(e.target.checked);dirty();}}/> This is a gift — send a nice note with the files.</label>
-    </div>},
-   ]}/>
-  </div>
-  <aside className="checkout-summary">
-   <h3>Order summary</h3>
-   <ul>{checkoutItems.map(([n,p])=><li key={n}><span>{n}</span><b>{p}</b></li>)}</ul>
-   <div className="checkout-totals">
-    <div><span>Subtotal</span><b>₹1,300</b></div>
-    <div><span>{method==='delivery'?'Delivery':method==='pickup'?'Pickup':'Email delivery'}</span><b>{fee===0?'Free':'₹'+fee}</b></div>
-    <div className="checkout-grand"><span>Total</span><b>₹{total.toLocaleString('en-IN')}</b></div>
-   </div>
-   {reviewed
-    ?<p className="checkout-reviewed" role="status">Reviewed — {method==='delivery'?`arriving by ${speed===1?'Express':'Standard'} post to ${addr.city}`:method==='pickup'?`collecting from ${pickupPoints[point][0]}`:`files go to ${demail||'your email'}`}. No payment is taken in this preview.</p>
-    :<button className="checkout-review" onClick={()=>setReviewed(true)}>Review order</button>}
-  </aside>
- </section>;
-}
-
 /* ---------- 5. Hiring pipeline ---------- */
 
 type Cand={ini:string;name:string;from:string;stage:number;match:number;when:string;note:string};
@@ -262,60 +202,6 @@ const interviews=[['25','Nov','Mira Iyer','Portfolio walkthrough','Sana (Design 
 const initialOffers=[{name:'Kabir Anand',level:'Senior Product Designer',comp:'₹38 LPA',status:1},{name:'Rhea D’Souza',level:'Product Designer II',comp:'₹26 LPA',status:2},{name:'Aditya Menon',level:'Design Intern',comp:'₹40k / month',status:0}];
 const offerStates=['Draft','Sent','Signed'];
 
-export function HiringPipelineStudy(){
- const [cands,setCands]=useState(initialCands);
- const [open,setOpen]=useState(-1);
- const [offers,setOffers]=useState(initialOffers);
- const [confirmed,setConfirmed]=useState<Record<number,boolean>>({});
- const counts=[cands.length,interviews.length,offers.length];
- return <section className="taba-study hiring-study" aria-label="Hiring pipeline tabs study">
-  <div className="hiring-top"><b>◧ talentdesk</b><span>⌕ <span>Search people, roles, notes</span></span><i>SK</i></div>
-  <div className="hiring-role">
-   <div><p>OPEN ROLE</p><h2>Product Designer</h2><span>Bengaluru · Full time · Posted 3 weeks ago</span></div>
-   <div className="hiring-stats"><span><b>24</b>in pipeline</span><span><b>6</b>interviews this week</span><span><b>3</b>offers out</span></div>
-  </div>
-  <PremiumTabs label="Pipeline stage" items={[
-   {id:'candidates',label:'Candidates',badge:String(counts[0]),content:<div className="hiring-panel">
-    {open<0?<div className="hiring-table">
-     <div className="hiring-row hiring-head"><span>Name</span><span>Stage</span><span>Match</span><span>Applied</span></div>
-     {cands.map((c,i)=><button className="hiring-row" key={c.name} onClick={()=>setOpen(i)}>
-      <span className="hiring-who"><i className={`hiring-ava av-${i}`}>{c.ini}</i><span><b>{c.name}</b><small>{c.from}</small></span></span>
-      <span className={`hiring-stage stage-${c.stage}`}>{stages[c.stage]}</span>
-      <span className="hiring-match"><svg viewBox="0 0 24 24" aria-hidden="true"><circle className="ring-bg" cx="12" cy="12" r="9"/><circle className="ring-fg" cx="12" cy="12" r="9" style={{'--d':`${(56.5487*c.match/100).toFixed(2)} 56.5487`} as React.CSSProperties}/></svg>{c.match}%</span>
-      <span className="hiring-when">{c.when}</span>
-     </button>)}
-    </div>
-    :<div className="hiring-open">
-     <button className="hiring-back" onClick={()=>setOpen(-1)}>← All candidates</button>
-     <div className="hiring-open-head"><i className={`hiring-ava av-${open}`}>{cands[open].ini}</i><div><h3>{cands[open].name}</h3><span>{cands[open].from} · applied {cands[open].when}</span></div></div>
-     <p className="hiring-note">{cands[open].note}</p>
-     <div className="hiring-stage-track" aria-label="Current stage">{stages.map((s,i)=><span key={s} className={i<=cands[open].stage?'is-reached':''}>{s}</span>)}</div>
-     <button className="hiring-advance" disabled={cands[open].stage>=3} onClick={()=>setCands(cs=>cs.map((c,i)=>i===open?{...c,stage:Math.min(3,c.stage+1)}:c))}>{cands[open].stage>=3?'At final stage':`Move to ${stages[cands[open].stage+1]}`}</button>
-    </div>}
-   </div>},
-   {id:'interviews',label:'Interviews',badge:String(counts[1]),content:<div className="hiring-panel">
-    {interviews.map(([d,m,who,what,withWhom,mode],i)=><div className="hiring-iv" key={who}>
-     <div className="hiring-date"><b>{d}</b><span>{m}</span></div>
-     <div className="hiring-iv-copy"><b>{who}</b><span>{what} · {withWhom}</span></div>
-     <span className="hiring-mode">{mode}</span>
-     <button className={confirmed[i]?'is-done':''} onClick={()=>setConfirmed(c=>({...c,[i]:!c[i]}))}>{confirmed[i]?'Confirmed ✓':'Confirm'}</button>
-    </div>)}
-    <p className="hiring-foot-note">Interview kits and scorecards are shared with the panel a day before.</p>
-   </div>},
-   {id:'offers',label:'Offers',badge:String(counts[2]),content:<div className="hiring-panel">
-    <div className="hiring-offers">
-     {offers.map((o,i)=><div className="hiring-offer" key={o.name}>
-      <div className="hiring-offer-top"><b>{o.name}</b><span>{o.level}</span></div>
-      <div className="hiring-offer-comp">{o.comp}</div>
-      <div className="hiring-offer-track">{offerStates.map((s,j)=><span key={s} className={j<=o.status?'is-reached':''}>{s}</span>)}</div>
-      <button disabled={o.status>=2} onClick={()=>setOffers(os=>os.map((x,j)=>j===i?{...x,status:x.status+1}:x))}>{o.status===0?'Send offer':o.status===1?'Mark as signed':'Signed ✓'}</button>
-     </div>)}
-    </div>
-   </div>},
-  ]}/>
- </section>;
-}
-
 /* ---------- 6. Travel planner ---------- */
 
 const routeDays=[
@@ -326,110 +212,13 @@ const routeDays=[
 const stays=[['Coconut Grove Homestay','Family-run, 6 rooms','₹3,200','4.7','sk'],['The Cliff House','Sea-facing, breakfast included','₹5,800','4.5','cl'],['Backwater Lodge','Quiet, on the river','₹4,100','4.8','bk']];
 const savedPlaces=[['Kudroli temple','Place','2 km from stay'],['Pabbas ice cream','Food','Book the evening slot'],['Surathkal lighthouse','Place','Windy, hold your hat'],['Pilikula artisan village','Day trip','Closed Mondays']];
 
-export function TravelPlannerStudy(){
- const [dayOpen,setDayOpen]=useState(0);const[stopOpen,setStopOpen]=useState(-1);
- const [stay,setStay]=useState(-1);
- const [saved,setSaved]=useState(savedPlaces.map(()=>true));
- const savedCount=saved.filter(Boolean).length;
- return <section className="taba-study travel-study" aria-label="Travel planner tabs study">
-  <div className="travel-hero">
-   <div className="travel-sky" role="img" aria-label="Illustrated view of a calm sea, a low sun and a distant headland"><i className="tv-sun"/><i className="tv-headland"/><i className="tv-sea"/><i className="tv-boat"/></div>
-   <div className="travel-hero-copy">
-    <p>WAYMARK · TRIP</p>
-    <h2>Coastal Karnataka</h2>
-    <span>25 – 29 November · 2 travelers · 1 car</span>
-   </div>
-  </div>
-  <PremiumTabs label="Trip sections" items={[
-   {id:'route',label:'Route',content:<div className="travel-route">
-    {routeDays.map((d,di)=><div className="travel-day" key={d.day}>
-     <button className="travel-day-head" aria-expanded={dayOpen===di} onClick={()=>{setDayOpen(dayOpen===di?-1:di);setStopOpen(-1);}}><span>{d.day}</span><b>{d.title}</b><i>{dayOpen===di?'−':'+'}</i></button>
-     {dayOpen===di&&<ol className="travel-stops">
-      {d.stops.map(([t,n,note],si)=><li key={t}>
-       <button className="travel-stop" aria-expanded={stopOpen===si} onClick={()=>setStopOpen(stopOpen===si?-1:si)}><time>{t}</time><b>{n}</b></button>
-       {stopOpen===si&&<p className="travel-note">{note}</p>}
-      </li>)}
-     </ol>}
-    </div>)}
-   </div>},
-   {id:'stays',label:'Stays',content:<div className="travel-stays">
-    {stays.map(([n,d,p,r,k],i)=><div className={`travel-stay ${stay===i?'is-picked':''}`} key={n}>
-     <div className={`travel-thumb ${k}`} aria-hidden="true"><i/><b/></div>
-     <div className="travel-stay-copy"><b>{n}</b><span>{d}</span><small><i>★</i> {r} · {p} / night</small></div>
-     <button aria-pressed={stay===i} onClick={()=>setStay(stay===i?-1:i)}>{stay===i?'Selected ✓':'Select'}</button>
-    </div>)}
-    <p className="travel-stay-total" role="status">{stay<0?'Pick a stay to see the trip estimate.':`${stays[stay][0]} · about ₹${(parseInt(stays[stay][2].replace(/[₹,]/g,''))*4).toLocaleString('en-IN')} for 4 nights`}</p>
-   </div>},
-   {id:'saved',label:'Saved',content:<div className="travel-saved">
-    {savedCount===0?<p className="travel-empty">Nothing saved. Tap the bookmark on any place and it will wait for you here.</p>
-    :<ul>{savedPlaces.map(([n,k,note],i)=>saved[i]&&<li key={n}>
-      <span className={`travel-kind k-${i%3}`}>{k==='Place'?'◉':k==='Food'?'♨':'◈'}</span>
-      <span className="travel-saved-copy"><b>{n}</b><small>{k} · {note}</small></span>
-      <button aria-label={`Remove ${n} from saved`} onClick={()=>setSaved(s=>s.map((v,j)=>j===i?false:v))}>Remove</button>
-     </li>)}</ul>}
-    <p className="travel-count" role="status">{savedCount} {savedCount===1?'place':'places'} saved for this trip</p>
-   </div>},
-  ]}/>
- </section>;
-}
-
 /* ---------- Compact tab navigations for the Tabs components page ---------- */
-
-export function ContactTabNav(){
- const[vertical,setVertical]=useState(false);useEffect(()=>{const media=matchMedia("(min-width:701px)");const update=()=>setVertical(media.matches);update();media.addEventListener("change",update);return()=>media.removeEventListener("change",update)},[]);
- return <div className="taba-study contact-study taba-nav"><PremiumTabs orientation={vertical?"vertical":"horizontal"} label="Ways to reach the studio" items={[
-  {id:'email',label:'Email',content:<p className="taba-nav-panel">Write to the studio. A person replies, usually within a day.</p>},
-  {id:'call',label:'Call',content:<p className="taba-nav-panel">Hold a twenty minute intro call. We phone you.</p>},
-  {id:'visit',label:'Visit',content:<p className="taba-nav-panel">14 Lavelle Road, Bengaluru. The green door beside the bookshop.</p>},
- ]}/></div>;
-}
-
-export function PreferenceTabNav(){
- return <div className="taba-study prefs-study taba-nav"><PremiumTabs label="Preference groups" items={[
-  {id:'interest',label:'Interest',content:<p className="taba-nav-panel">Pick the one subject you never get tired of.</p>},
-  {id:'skill',label:'Skill',content:<p className="taba-nav-panel">Say where you are starting from. Honest answers help.</p>},
-  {id:'availability',label:'Availability',content:<p className="taba-nav-panel">Short sessions. Consistency beats length.</p>},
- ]}/></div>;
-}
-
-export function PhotoEditorTabNav(){
- return <div className="taba-study photo-study taba-nav"><PremiumTabs label="Editing tools" items={[
-  {id:'adjust',label:'Adjust',content:<p className="taba-nav-panel">Exposure, contrast, warmth and fade, tuned by hand.</p>},
-  {id:'crop',label:'Crop',content:<p className="taba-nav-panel">Non-destructive crops. The original is never touched.</p>},
-  {id:'filters',label:'Filters',content:<p className="taba-nav-panel">Presets that stack with your own adjustments.</p>},
- ]}/></div>;
-}
-
-export function CheckoutTabNav(){
- const [method,setMethod]=useState('delivery');
- return <div className="taba-study checkout-study taba-nav"><PremiumTabs label="Fulfilment method" value={method} onValueChange={setMethod} items={[
-  {id:'delivery',label:'Delivery',content:<p className="taba-nav-panel">Standard post in 4–6 days, Express in 2.</p>},
-  {id:'pickup',label:'Pickup',content:<p className="taba-nav-panel">Collect from three points across the city.</p>},
-  {id:'digital',label:'Digital',content:<p className="taba-nav-panel">Files land in your inbox. No shipping, no waiting.</p>},
- ]}/></div>;
-}
-
-export function HiringTabNav(){
- return <div className="taba-study hiring-study taba-nav"><PremiumTabs label="Pipeline stage" items={[
-  {id:'candidates',label:'Candidates',badge:'4',content:<p className="taba-nav-panel">Everyone in the running, with stage and match.</p>},
-  {id:'interviews',label:'Interviews',badge:'3',content:<p className="taba-nav-panel">This week’s conversations, confirmed in one tap.</p>},
-  {id:'offers',label:'Offers',badge:'3',content:<p className="taba-nav-panel">Draft, sent, signed. See where each offer stands.</p>},
- ]}/></div>;
-}
-
-export function TravelTabNav(){
- return <div className="taba-study travel-study taba-nav"><PremiumTabs label="Trip sections" items={[
-  {id:'route',label:'Route',content:<p className="taba-nav-panel">Day by day, stop by stop, at your own pace.</p>},
-  {id:'stays',label:'Stays',content:<p className="taba-nav-panel">Three good beds near the water.</p>},
-  {id:'saved',label:'Saved',content:<p className="taba-nav-panel">Everything you bookmarked for later.</p>},
- ]}/></div>;
-}
 
 /* ---------- Batch ---------- */
 
 export default function TabBatchA(){
  return <>
-  <div className="taba-studies"><ContactFormStudy/><PreferenceBuilderStudy/><PhotoEditorStudy/><CheckoutStudy/><HiringPipelineStudy/><TravelPlannerStudy/></div>
-  <div className="taba-navs"><ContactTabNav/><PreferenceTabNav/><PhotoEditorTabNav/><CheckoutTabNav/><HiringTabNav/><TravelTabNav/></div>
+  <div className="taba-studies"><ContactFormStudy/><PreferenceBuilderStudy/><PhotoEditorStudy/></div>
+  
  </>;
 }

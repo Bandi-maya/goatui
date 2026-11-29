@@ -5,9 +5,9 @@ import {GlassSurface, sdfRR, roundRectPath, CAP, CAP_SEL, CAP_STRIP, LIME, WHITE
 import {chevron} from './glass-tabs';
 
 const DPR=2;
-const INK='#33363b';
-const MUT='#6a6e75';
-const OLIVE='#3f5116';
+const INK='#f5f7fa';
+const MUT='rgba(232,238,246,0.72)';
+const OLIVE='#7dd3fc';
 const FONT='"Mont", "Montserrat", sans-serif';
 
 function useRaf(draw:(dt:number)=>void){
@@ -47,7 +47,7 @@ function useSurface(cssW:number,cssH:number){
   return {cvRef,surfRef};
 }
 function label(c:CanvasRenderingContext2D,text:string,x:number,y:number,font:string,col:string,alpha:number,align:CanvasTextAlign='left'){
-  c.save(); c.globalAlpha=Math.min(1,Math.max(0,alpha)); c.font=font; c.textAlign=align; c.textBaseline='middle'; c.fillStyle=col; c.fillText(text,x,y); c.restore();
+  c.save(); c.globalAlpha=Math.min(1,Math.max(0,alpha)); c.font=font; c.textAlign=align; c.textBaseline='middle'; c.shadowColor='rgba(0,0,0,0.85)'; c.shadowBlur=6*DPR; c.fillStyle=col; c.fillText(text,x,y); c.restore();
 }
 const meas=(t:string,f:string)=>{ const c=document.createElement('canvas').getContext('2d')!; c.font=f; return c.measureText(t).width; };
 

@@ -7,6 +7,8 @@ import { useTheme } from "@/components/theme-provider"
 import { Search, Sun, Moon, Laptop, Menu, X, Sparkles,  } from "lucide-react"
 import Button from "../app/components/ui/button"
 import GoatMark from "@/components/GoatMark"
+import { HugeiconsIcon } from "@hugeicons/react"
+import { GithubIcon } from "@hugeicons/core-free-icons"
 
 export default function Navbar() {
   const pathname = usePathname()
@@ -90,9 +92,10 @@ export default function Navbar() {
             href="https://github.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="p-2 rounded-lg border border-border bg-card/40 text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-all hidden sm:inline-block"
+            className="p-2 rounded-lg border border-border bg-card/40 text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-all hidden sm:inline-flex items-center"
+            aria-label="GitHub repository"
           >
-            
+            <HugeiconsIcon icon={GithubIcon} size={16} />
           </a>
 
           {/* Get Started button */}
@@ -157,7 +160,7 @@ export default function Navbar() {
               rel="noopener noreferrer"
               className="flex items-center gap-2 text-xs font-bold text-muted-foreground hover:text-foreground"
             >
-              
+              <HugeiconsIcon icon={GithubIcon} size={16} />
               <span>GitHub Repository</span>
             </a>
             <Link href="/components" onClick={() => setMobileMenuOpen(false)}>

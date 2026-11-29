@@ -110,19 +110,6 @@ export function TiltWrap() {
 /* v04 · GlowBorder — a conic highlight travels around the frame       */
 /* ------------------------------------------------------------------ */
 
-export function GlowBorder() {
-  return (
-    <div className="gu-fx-pad">
-      <div className="gu-fx-glowborder">
-        <div className="gu-fx-glowborder-inner">
-          <p className="gu-fx-title">Travelling border</p>
-          <p className="gu-fx-sub">One highlight lap every four seconds.</p>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 /* ------------------------------------------------------------------ */
 /* v05 · MarqueeRow — infinite row, pauses under the pointer           */
 /* ------------------------------------------------------------------ */
@@ -414,17 +401,6 @@ export function StickyStackCards() {
 /* v14 · HoverRaiseCard — lifts and deepens its shadow on hover        */
 /* ------------------------------------------------------------------ */
 
-export function HoverRaiseCard() {
-  return (
-    <div className="gu-fx-pad">
-      <div className="gu-fx-raisecard" tabIndex={0}>
-        <p className="gu-fx-title">Hover to raise</p>
-        <p className="gu-fx-sub">A 160ms lift with a deeper shadow. Keyboard focus gets it too.</p>
-      </div>
-    </div>
-  );
-}
-
 /* ------------------------------------------------------------------ */
 /* v15 · FieldDots — a dot grid that swells near the pointer           */
 /* ------------------------------------------------------------------ */
@@ -520,57 +496,11 @@ interface Burst {
   x: number;
   y: number;
 }
-export function ClickBurst({ count = 10 }: { count?: number }) {
-  const [bursts, setBursts] = useState<Burst[]>([]);
-  const idRef = useRef(0);
-  const fire = (e: React.PointerEvent<HTMLDivElement>) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    const b = { id: ++idRef.current, x: e.clientX - r.left, y: e.clientY - r.top };
-    setBursts((v) => [...v.slice(-5), b]);
-    setTimeout(() => setBursts((v) => v.filter((q) => q.id !== b.id)), 700);
-  };
-  return (
-    <div className="gu-fx-burst" onPointerDown={fire} role="button" tabIndex={0}>
-      <span className="gu-fx-burst-hint">Click anywhere in this box</span>
-      {bursts.map((b) => (
-        <span key={b.id} className="gu-fx-burst-ring" style={{ left: b.x, top: b.y }}>
-          {Array.from({ length: count }, (_, i) => (
-            <i key={i} style={{ ['--gu-burst-a' as string]: `${(360 / count) * i}deg` }} />
-          ))}
-        </span>
-      ))}
-    </div>
-  );
-}
 
 /* =========================================================
    SpotlightCard
    Pointer-tracked highlight inside a card, edge glow on hover.
    ========================================================= */
-export function SpotlightCard({
-  title = "Spotlight card",
-  body = "A soft light follows your pointer across the surface.",
-}: {
-  title?: string;
-  body?: string;
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-  const move = (e: React.PointerEvent<HTMLDivElement>) => {
-    const el = ref.current;
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    el.style.setProperty("--gu-spot-x", `${e.clientX - r.left}px`);
-    el.style.setProperty("--gu-spot-y", `${e.clientY - r.top}px`);
-  };
-  return (
-    <div ref={ref} className="gu-fx-spotcard" onPointerMove={move}>
-      <div className="gu-fx-spotcard-inner">
-        <p className="gu-fx-spotcard-title">{title}</p>
-        <p className="gu-fx-spotcard-body">{body}</p>
-      </div>
-    </div>
-  );
-}
 
 /* =========================================================
    ScrollVelocitySkew

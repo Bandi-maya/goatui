@@ -5,9 +5,9 @@ import {GlassSurface, sdfRR, sdfCirc, roundRectPath, CAP, CAP_SEL, CAP_STRIP, LI
 import {chevron} from './glass-tabs';
 
 const DPR=2;
-const INK='#33363b';
-const MUT='#6a6e75';
-const OLIVE='#3f5116';
+const INK='#f5f7fa';
+const MUT='rgba(232,238,246,0.72)';
+const OLIVE='#7dd3fc';
 const FONT='"Mont", "Montserrat", sans-serif';
 
 function useRaf(draw:(dt:number)=>void){
@@ -47,7 +47,7 @@ function useSurface(cssW:number,cssH:number){
   return {cvRef,surfRef};
 }
 function label(c:CanvasRenderingContext2D,text:string,x:number,y:number,font:string,col:string,alpha:number,align:CanvasTextAlign='left'){
-  c.save(); c.globalAlpha=Math.min(1,Math.max(0,alpha)); c.font=font; c.textAlign=align; c.textBaseline='middle'; c.fillStyle=col; c.fillText(text,x,y); c.restore();
+  c.save(); c.globalAlpha=Math.min(1,Math.max(0,alpha)); c.font=font; c.textAlign=align; c.textBaseline='middle'; c.shadowColor='rgba(0,0,0,0.85)'; c.shadowBlur=6*DPR; c.fillStyle=col; c.fillText(text,x,y); c.restore();
 }
 
 // ---------------------------------------------------------------- GlassSkeleton (shimmer placeholder)
@@ -236,7 +236,7 @@ export function GlassEmptyState({title,body,actionLabel,onAction,maxWidth=300,ar
       const tw=ctx.measureText(actionLabel).width+30*DPR;
       ctx.save(); ctx.globalAlpha=a;
       roundRectPath(ctx,W/2-tw/2,ay-15*DPR,tw,30*DPR,15*DPR);
-      ctx.fillStyle=st.current.hovA.x>0.02?`rgba(63,81,22,${0.85+0.15*st.current.hovA.x})`:'rgba(63,81,22,0.85)';
+      ctx.fillStyle=st.current.hovA.x>0.02?`rgba(56,189,248,${0.85+0.15*st.current.hovA.x})`:'rgba(56,189,248,0.85)';
       ctx.fill(); ctx.strokeStyle='rgba(255,255,255,0.4)'; ctx.lineWidth=DPR; ctx.stroke();
       label(ctx,actionLabel,W/2,ay,`500 12px ${FONT}`,LIME,a,'center');
       ctx.restore();

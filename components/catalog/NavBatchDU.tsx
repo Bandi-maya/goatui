@@ -125,12 +125,12 @@ function Nav({
               )}
               {drawer === "drop" && (
                 <motion.div
-                  initial={{ opacity: 0, y: -6, scale: 0.97 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: -6, scale: 0.97 }}
-                  style={{ transformOrigin: "top right" }}
+                  initial={{ opacity: 0, scaleY: 0.6 }}
+                  animate={{ opacity: 1, scaleY: 1 }}
+                  exit={{ opacity: 0, scaleY: 0.6 }}
+                  style={{ transformOrigin: "top" }}
                   transition={{ duration: 0.18, ease: EASE_OUT }}
-                  className="absolute right-2 top-full z-10 mt-1 w-28 rounded-lg border border-border bg-popover p-1 shadow-lg"
+                  className="absolute inset-x-0 top-full z-10 -mt-px rounded-b-xl border border-t-0 border-border bg-card p-1"
                 >
                   {links.map((l) => (
                     <button
@@ -197,90 +197,6 @@ export function WebDesignNav() {
         Menu: "Shop site, catalogue, booking page.",
         Rates: "Shop site from ₹8,000.",
         Contact: "Free demo on request.",
-      }} />
-    </Stage>
-  );
-}
-export function AppDevNav() {
-  return (
-    <Stage hint="Chip rail hamburger; pill chips toggle the active section.">
-      <Nav brand="Tap Apps Lab" icon={CodeIcon} drawer="rail" sections={{
-        Home: "Mobile apps for small businesses.",
-        Menu: "Order app, booking app, billing app.",
-        Rates: "Basic app from ₹40,000.",
-        Contact: "Two months to launch.",
-      }} />
-    </Stage>
-  );
-}
-export function SeoAgencyNav() {
-  return (
-    <Stage hint="Floating drop hamburger; links update the panel below.">
-      <Nav brand="Rank Up Digital" icon={Search01Icon} drawer="drop" sections={{
-        Home: "Get found on local search.",
-        Menu: "Maps listing, SEO, ads.",
-        Rates: "Maps setup ₹2,000, SEO ₹6,000 per month.",
-        Contact: "Monthly report included.",
-      }} />
-    </Stage>
-  );
-}
-export function CyberCafeNav() {
-  return (
-    <Stage hint="Spring circle hamburger; bubbles pick the section.">
-      <Nav brand="Net Point Cyber Cafe" icon={ComputerIcon} drawer="circle" sections={{
-        Home: "Browsing, printing and form help.",
-        Menu: "Browsing, print, scan, forms.",
-        Rates: "Browsing ₹30 per hour, print ₹3.",
-        Contact: "Open 9 AM to 9 PM.",
-      }} />
-    </Stage>
-  );
-}
-export function DataRecoveryNav() {
-  return (
-    <Stage hint="Staggered list hamburger; every link swaps the section text.">
-      <Nav brand="Safe Data Recovery" icon={HardDriveIcon} drawer="full" sections={{
-        Home: "Recover files from dead drives.",
-        Menu: "Hard disk, pen drive, memory card.",
-        Rates: "Pen drive ₹800, hard disk ₹3,000.",
-        Contact: "No data, no charge.",
-      }} />
-    </Stage>
-  );
-}
-export function ComputerClassNav() {
-  return (
-    <Stage hint="Chip rail hamburger; pill chips toggle the active section.">
-      <Nav brand="Bright Computer Classes" icon={Book01Icon} drawer="rail" sections={{
-        Home: "Basic to advanced computer courses.",
-        Menu: "MS Office, Tally, web basics.",
-        Rates: "Office course ₹3,500.",
-        Contact: "Morning and evening batches.",
-      }} />
-    </Stage>
-  );
-}
-export function GamingCafeNav() {
-  return (
-    <Stage hint="Floating drop hamburger; links update the panel below.">
-      <Nav brand="Level Up Gaming Cafe" icon={GameController01Icon} drawer="drop" sections={{
-        Home: "PC and console gaming by the hour.",
-        Menu: "PC, console, tournaments.",
-        Rates: "PC ₹60 per hour, console ₹100.",
-        Contact: "Open until midnight.",
-      }} />
-    </Stage>
-  );
-}
-export function CctvSecurityNav() {
-  return (
-    <Stage hint="Spring circle hamburger; bubbles pick the section.">
-      <Nav brand="Secure Eye CCTV" icon={Camera01Icon} drawer="circle" sections={{
-        Home: "CCTV for homes and shops.",
-        Menu: "2, 4 and 8 camera kits.",
-        Rates: "4 camera kit ₹12,500.",
-        Contact: "Installation within 2 days.",
       }} />
     </Stage>
   );

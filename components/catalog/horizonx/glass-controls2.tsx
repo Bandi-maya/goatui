@@ -4,7 +4,7 @@ import React, {useEffect, useRef, useState} from 'react';
 import {GlassSurface, sdfRR, sdfCirc, CAP, CAP_SEL, CAP_STRIP, LIME, WHITE, Spring, REDUCED, paintProBackdrop} from './glass-engine';
 
 const DPR=2;
-const INK='#33363b';
+const INK='#f5f7fa';
 const FONT='"Mont", "Montserrat", sans-serif';
 const sstep=(x:number)=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x);};
 
@@ -141,7 +141,7 @@ export function GlassBadge({text,tone='lime'}:{text:string; tone?:'lime'|'neutra
     const hw=W/2-4*DPR, hh=H/2-4*DPR;
     surf.glass4({sdf:sdfRR(W/2,H/2,hw,hh,hh),x0:W/2-hw-20,y0:H/2-hh-20,x1:W/2+hw+20,y1:H/2+hh+20,
       et:7*DPR,...CAP,...CAP_STRIP,
-      tint:tone==='lime'?[183,226,90]:[150,155,165],tintMix:tone==='lime'?0.22:0.14});
+      tint:tone==='lime'?[56,189,248]:[150,155,165],tintMix:tone==='lime'?0.22:0.14});
     const ctx=baseRef.current!.getContext('2d')!;
     ctx.drawImage(surf.sc,0,0);
     ctx.font=`500 ${11*DPR}px ${FONT}`; ctx.textAlign='center'; ctx.textBaseline='middle';
@@ -183,7 +183,7 @@ export function GlassChip({label,active,defaultActive=false,onChange}:{
     if(p>0.01){ // lime wash over the capsule when active
       ctx.save();
       ctx.globalAlpha=0.22*p;
-      ctx.fillStyle='rgb(183,226,90)';
+      ctx.fillStyle='#38bdf8';
       ctx.beginPath();
       const r=(H/2-4*DPR);
       (ctx as any).roundRect(4*DPR,4*DPR,W-8*DPR,H-8*DPR,r);
@@ -229,7 +229,7 @@ export function GlassProgressBar({value=40,max=100,ariaLabel='progress'}:{
       const x0=CX-trackHW;
       ctx.save();
       ctx.beginPath(); (ctx as any).roundRect(x0,CY-trackHH,fw,2*trackHH,trackHH); ctx.clip();
-      ctx.globalAlpha=0.5; ctx.fillStyle='rgb(183,226,90)';
+      ctx.globalAlpha=0.5; ctx.fillStyle='#38bdf8';
       ctx.fillRect(x0,CY-trackHH,fw,2*trackHH);
       ctx.globalAlpha=1; ctx.fillStyle='rgba(255,255,255,0.35)';
       ctx.fillRect(x0,CY-trackHH,fw,trackHH*0.55);

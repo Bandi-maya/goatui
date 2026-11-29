@@ -191,32 +191,6 @@ const CONST_NODES = [
 ];
 const CONST_LINKS = [[0, 1], [0, 2], [1, 3], [2, 3], [2, 4], [3, 5], [4, 6], [3, 7], [5, 8], [6, 8]];
 
-export function ConstellationBackground() {
-  return (
-    <Stage label="Constellation background" dark>
-      <svg className="gu-bg-const" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        {CONST_LINKS.map(([a, b], i) => (
-          <line
-            key={i}
-            x1={CONST_NODES[a].x} y1={CONST_NODES[a].y}
-            x2={CONST_NODES[b].x} y2={CONST_NODES[b].y}
-            className="gu-bg-const-line"
-          />
-        ))}
-        {CONST_NODES.map((n, i) => (
-          <circle
-            key={i}
-            cx={n.x} cy={n.y} r={0.9}
-            className="gu-bg-const-node"
-            style={{ animationDelay: `${(i % 5) * 0.6}s` }}
-          />
-        ))}
-      </svg>
-      <Sample title="Constellation" sub="Nine stars, ten quiet links, one night sky." />
-    </Stage>
-  );
-}
-
 /* ------------------------------------------------------------------ */
 /* v10 · TopographyBackground — layered contour rings                  */
 /* ------------------------------------------------------------------ */
@@ -263,28 +237,6 @@ const RAIN_DROPS = Array.from({ length: 26 }, (_, i) => ({
   dur: 1.1 + ((i * 13) % 9) / 10,
   h: 26 + ((i * 17) % 30),
 }));
-
-export function RainfallBackground() {
-  return (
-    <Stage label="Rainfall background" dark>
-      <div className="gu-bg-rain" aria-hidden="true">
-        {RAIN_DROPS.map((d, i) => (
-          <span
-            key={i}
-            className="gu-bg-raindrop"
-            style={{
-              left: `${d.left}%`,
-              height: d.h,
-              animationDelay: `${d.delay}s`,
-              animationDuration: `${d.dur}s`,
-            }}
-          />
-        ))}
-      </div>
-      <Sample title="Night rain" sub="Twenty-six threads of rain, all CSS." />
-    </Stage>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 /* v13 · HorizonLinesBackground — lines running to a vanishing point   */
@@ -475,26 +427,6 @@ export interface CrosshatchBackgroundProps {
   opacity?: number;
   className?: string;
 }
-export function CrosshatchBackground({
-  color = 'var(--goat-ink, #0f172a)',
-  size = 14,
-  opacity = 0.07,
-  className = '',
-}: CrosshatchBackgroundProps) {
-  return (
-    <Stage label="Crosshatch background">
-      <div
-        className={`goat-crosshatch ${className}`}
-        aria-hidden="true"
-        style={{
-          backgroundImage: `repeating-linear-gradient(45deg, ${color} 0, ${color} 1px, transparent 1px, transparent ${size}px), repeating-linear-gradient(-45deg, ${color} 0, ${color} 1px, transparent 1px, transparent ${size}px)`,
-          opacity,
-        }}
-      />
-      <Sample title="Crosshatch" sub="Two sets of hairlines, drawn at forty-five degrees." />
-    </Stage>
-  );
-}
 
 /* =========================================================
    NoiseTextureBackground — fine paper grain, zero images
@@ -552,11 +484,3 @@ export function PlusGridBackground() {
 /* =========================================================
    IsometricGridBackground — three-axis iso linework
    ========================================================= */
-export function IsometricGridBackground() {
-  return (
-    <Stage label="Isometric grid background">
-      <div className="gu-bg-isogrid" aria-hidden="true" />
-      <Sample title="Isometric grid" sub="Three-axis linework with quiet engineering energy." />
-    </Stage>
-  );
-}

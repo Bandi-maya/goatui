@@ -109,70 +109,6 @@ export function BadgeTabs() {
 
 const LONG_TABS = ["Overview", "Specs", "Reviews", "Gallery", "Pricing", "Support", "Compare", "Downloads"];
 
-export function ScrollArrowTabs() {
-  const [tab, setTab] = useState("Overview");
-  const [start, setStart] = useState(0);
-  const window = 2;
-  const visible = LONG_TABS.slice(start, start + window);
-  return (
-    <Stage hint="Arrow buttons page the strip; tabs still switch content.">
-      <div className="w-[300px] max-w-full rounded-xl border border-border bg-card p-3.5 shadow-sm">
-        <div className="flex items-center gap-1">
-          <button onClick={() => setStart(Math.max(0, start - 1))} disabled={start === 0} aria-label="Scroll left" className="shrink-0 rounded-md border border-border p-1 text-muted-foreground transition-all hover:bg-muted hover:text-foreground active:scale-90 disabled:opacity-35">
-            <HugeiconsIcon icon={ChevronLeftIcon} size={12} />
-          </button>
-          <div className="flex min-w-0 flex-1 justify-center gap-0.5 overflow-hidden">
-            <AnimatePresence mode="popLayout" initial={false}>
-              {visible.map((t) => {
-                const on = tab === t;
-                return (
-                  <motion.button
-                    key={t}
-                    layout
-                    initial={{ opacity: 0, x: 10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -10 }}
-                    transition={{ duration: 0.18, ease: EASE_OUT }}
-                    onClick={() => setTab(t)}
-                    className={`relative shrink-0 rounded-md px-2.5 py-1.5 text-[11.5px] font-medium transition-colors ${on ? "text-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground"}`}
-                  >
-                    {t}
-                    {on && (
-                      <motion.span
-                        layoutId="scroll-line"
-                        className="absolute inset-x-2 bottom-0 h-0.5 rounded-full bg-primary"
-                        transition={{ duration: 0.22, ease: EASE_OUT }}
-                      />
-                    )}
-                  </motion.button>
-                );
-              })}
-            </AnimatePresence>
-          </div>
-          <button onClick={() => setStart(Math.min(LONG_TABS.length - window, start + 1))} disabled={start >= LONG_TABS.length - window} aria-label="Scroll right" className="shrink-0 rounded-md border border-border p-1 text-muted-foreground transition-all hover:bg-muted hover:text-foreground active:scale-90 disabled:opacity-35">
-            <HugeiconsIcon icon={ChevronRightIcon} size={12} />
-          </button>
-        </div>
-        <div className="flex items-center justify-between pt-1.5">
-          <span className="text-[9.5px] tabular-nums text-muted-foreground">{start + 1}-{start + window} of {LONG_TABS.length}</span>
-          <span className="flex gap-0.5">
-            {LONG_TABS.map((t, i) => (
-              <span key={t} className={`h-1 w-1 rounded-full ${i >= start && i < start + window ? "bg-primary/60" : "bg-muted-foreground/25"}`} />
-            ))}
-          </span>
-        </div>
-        <div className="pt-2">
-          <Swap id={tab}>
-            <p className="rounded-lg bg-muted/60 p-2.5 text-[11.5px] text-muted-foreground">
-              <b className="font-semibold text-foreground">{tab}</b> tab, one of {LONG_TABS.length} in the strip.
-            </p>
-          </Swap>
-        </div>
-      </div>
-    </Stage>
-  );
-}
-
 /* 3 ----------------------------------------------------------------- */
 /* PricingTabs: monthly/yearly switch repricing the plan cards           */
 
@@ -181,50 +117,6 @@ const PLANS = [
   { id: "Team", m: 20, y: 16 },
   { id: "Scale", m: 48, y: 39 },
 ] as const;
-
-export function PricingTabs() {
-  const [cycle, setCycle] = useState<"m" | "y">("m");
-  return (
-    <Stage hint="Flip the billing cycle; every price animates to match.">
-      <div className="w-full max-w-[420px] rounded-xl border border-border bg-card p-3.5 shadow-sm">
-        <div className="mx-auto mb-3 flex w-fit rounded-lg border border-border bg-muted/60 p-0.5">
-          {(["m", "y"] as const).map((c) => (
-            <button
-              key={c}
-              onClick={() => setCycle(c)}
-              className={`relative rounded-md px-3 py-1 text-[11.5px] font-medium transition-colors ${cycle === c ? "text-foreground" : "text-muted-foreground hover:text-foreground"}`}
-            >
-              {cycle === c && (
-                <motion.span
-                  layoutId="cycle-pill"
-                  className="absolute inset-0 rounded-md bg-background shadow-sm"
-                  transition={{ duration: 0.2, ease: EASE_OUT }}
-                />
-              )}
-              <span className="relative">{c === "m" ? "Monthly" : "Yearly -20%"}</span>
-            </button>
-          ))}
-        </div>
-        <div className="grid grid-cols-3 gap-2">
-          {PLANS.map((p) => (
-            <div key={p.id} className="rounded-lg border border-border bg-background p-2 text-center">
-              <p className="text-[10.5px] font-semibold text-muted-foreground">{p.id}</p>
-              <Swap id={`${p.id}-${cycle}`}>
-                <p className="text-[16px] font-bold tabular-nums text-foreground">
-                  ${cycle === "m" ? p.m : p.y}
-                  <span className="text-[9.5px] font-medium text-muted-foreground">/mo</span>
-                </p>
-              </Swap>
-            </div>
-          ))}
-        </div>
-        <p className="mt-2 text-center text-[10.5px] text-muted-foreground">
-          {cycle === "y" ? "Billed yearly, two months free." : "Billed monthly, cancel any time."}
-        </p>
-      </div>
-    </Stage>
-  );
-}
 
 /* 4 ----------------------------------------------------------------- */
 /* MediaTabs: Photos/Videos/Audio filter a mixed media grid              */
@@ -307,57 +199,6 @@ const STATS = [
   { id: "Churn", value: "1.8%", delta: "-0.3%", bars: [60, 52, 48, 40, 34] },
 ] as const;
 
-export function StatsTabs() {
-  const [tab, setTab] = useState<(typeof STATS)[number]["id"]>("Revenue");
-  const s = STATS.find((x) => x.id === tab)!;
-  return (
-    <Stage hint="Switch metric; the big number and bars swap over.">
-      <div className="w-full max-w-[380px] rounded-xl border border-border bg-card p-3.5 shadow-sm">
-        <div className="flex gap-1 border-b border-border pb-px">
-          {STATS.map((x) => {
-            const on = tab === x.id;
-            return (
-              <button
-                key={x.id}
-                onClick={() => setTab(x.id)}
-                className={`relative px-2.5 py-1.5 text-[12px] font-medium transition-colors ${on ? "text-foreground" : "text-muted-foreground hover:text-foreground"}`}
-              >
-                {x.id}
-                {on && (
-                  <motion.span
-                    layoutId="stats-line"
-                    className="absolute inset-x-1 -bottom-px h-0.5 rounded-full bg-primary"
-                    transition={{ duration: 0.22, ease: EASE_OUT }}
-                  />
-                )}
-              </button>
-            );
-          })}
-        </div>
-        <Swap id={tab}>
-          <div className="pt-3">
-            <div className="flex items-baseline gap-2">
-              <p className="text-[22px] font-bold tabular-nums text-foreground">{s.value}</p>
-              <span className={`text-[11px] font-semibold ${s.delta.startsWith("-") ? "text-emerald-600 dark:text-emerald-400" : "text-emerald-600 dark:text-emerald-400"}`}>{s.delta}</span>
-            </div>
-            <div className="mt-2 flex h-14 items-end gap-1.5">
-              {s.bars.map((b, i) => (
-                <motion.div
-                  key={`${tab}-${i}`}
-                  initial={{ height: 0 }}
-                  animate={{ height: `${b}%` }}
-                  transition={{ duration: 0.3, delay: i * 0.04, ease: EASE_OUT }}
-                  className={`flex-1 rounded-t ${i === s.bars.length - 1 ? "bg-primary" : "bg-primary/25"}`}
-                />
-              ))}
-            </div>
-          </div>
-        </Swap>
-      </div>
-    </Stage>
-  );
-}
-
 /* 6 ----------------------------------------------------------------- */
 /* NotificationTabs: Inbox/Mentions/Unread filter a message list         */
 
@@ -375,70 +216,6 @@ const NOTE_TABS = [
   { id: "unread", label: "Unread" },
 ] as const;
 
-export function NotificationTabs() {
-  const [tab, setTab] = useState<(typeof NOTE_TABS)[number]["id"]>("inbox");
-  const [read, setRead] = useState<number[]>([]);
-  const items = NOTES.filter((n) =>
-    tab === "inbox" ? true : tab === "mentions" ? n.kind === "mention" : !read.includes(n.id) && n.unread,
-  );
-  return (
-    <Stage hint="Filter the inbox; tap a row to mark it read.">
-      <div className="w-full max-w-[400px] rounded-xl border border-border bg-card p-3.5 shadow-sm">
-        <div className="mb-2 flex gap-1 rounded-lg bg-muted/60 p-0.5">
-          {NOTE_TABS.map((t) => {
-            const on = tab === t.id;
-            return (
-              <button
-                key={t.id}
-                onClick={() => setTab(t.id)}
-                className={`relative flex-1 rounded-md px-2 py-1 text-[11px] font-medium transition-colors ${on ? "text-foreground" : "text-muted-foreground hover:text-foreground"}`}
-              >
-                {on && (
-                  <motion.span
-                    layoutId="note-pill"
-                    className="absolute inset-0 rounded-md bg-background shadow-sm"
-                    transition={{ duration: 0.2, ease: EASE_OUT }}
-                  />
-                )}
-                <span className="relative">{t.label}</span>
-              </button>
-            );
-          })}
-        </div>
-        <motion.ul layout className="max-h-[210px] space-y-1 overflow-y-auto">
-          <AnimatePresence initial={false}>
-            {items.map((n) => {
-              const isUnread = n.unread && !read.includes(n.id);
-              return (
-                <motion.li
-                  key={n.id}
-                  layout
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.15 }}
-                >
-                  <button
-                    onClick={() => setRead([...read, n.id])}
-                    className="flex w-full items-center gap-2 rounded-lg bg-muted/60 px-2.5 py-2 text-left transition-colors hover:bg-muted"
-                  >
-                    <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${isUnread ? "bg-primary" : "bg-transparent"}`} />
-                    <span className={`flex-1 truncate text-[11.5px] ${isUnread ? "font-semibold text-foreground" : "text-muted-foreground"}`}>{n.t}</span>
-                    {isUnread && <span className="text-[9px] font-medium text-primary">mark read</span>}
-                  </button>
-                </motion.li>
-              );
-            })}
-          </AnimatePresence>
-          {items.length === 0 && (
-            <li className="py-4 text-center text-[11.5px] text-muted-foreground">All caught up.</li>
-          )}
-        </motion.ul>
-      </div>
-    </Stage>
-  );
-}
-
 /* 7 ----------------------------------------------------------------- */
 /* AccentColorTabs: swatch tabs recolor the preview card                 */
 
@@ -449,107 +226,8 @@ const ACCENTS = [
   { id: "Rose", cls: "bg-rose-500", text: "text-rose-600 dark:text-rose-400", soft: "bg-rose-500/10", ring: "ring-rose-500" },
 ] as const;
 
-export function AccentColorTabs() {
-  const [accent, setAccent] = useState<(typeof ACCENTS)[number]["id"]>("Blue");
-  const a = ACCENTS.find((x) => x.id === accent)!;
-  return (
-    <Stage hint="Pick an accent; the preview card recolors around it.">
-      <div className="w-full max-w-[380px] rounded-xl border border-border bg-card p-3.5 shadow-sm">
-        <div className="mb-3 flex gap-1.5">
-          {ACCENTS.map((x) => (
-            <button
-              key={x.id}
-              onClick={() => setAccent(x.id)}
-              aria-label={`${x.id} accent`}
-              aria-pressed={accent === x.id}
-              className={`flex h-7 flex-1 items-center justify-center rounded-lg transition-all active:scale-95 ${accent === x.id ? `ring-2 ring-offset-2 ring-offset-card ${x.ring}` : "hover:bg-muted"}`}
-            >
-              <span className={`h-4 w-4 rounded-full ${x.cls}`} />
-            </button>
-          ))}
-        </div>
-        <div className={`rounded-xl p-3 transition-colors duration-300 ${a.soft}`}>
-          <p className={`text-[12.5px] font-semibold transition-colors duration-300 ${a.text}`}>Weekly report</p>
-          <p className="mt-0.5 text-[11px] text-muted-foreground">Your {accent.toLowerCase()} theme preview.</p>
-          <div className="mt-2.5 flex items-center gap-2">
-            <span className={`rounded-md px-2.5 py-1 text-[11px] font-semibold text-white transition-colors duration-300 ${a.cls}`}>
-              Primary action
-            </span>
-            <span className={`flex items-center gap-1 text-[10.5px] font-medium ${a.text}`}>
-              <HugeiconsIcon icon={Tick01Icon} size={11} /> Looks right
-            </span>
-          </div>
-        </div>
-      </div>
-    </Stage>
-  );
-}
-
 /* 8 ----------------------------------------------------------------- */
 /* FileTabs: editor tab bar with close buttons and an add tab            */
 
 let fileSeq = 4;
 
-export function FileTabs() {
-  const [files, setFiles] = useState(["index.tsx", "nav.tsx", "theme.css"]);
-  const [active, setActive] = useState("index.tsx");
-  const close = (f: string) => {
-    const rest = files.filter((x) => x !== f);
-    setFiles(rest);
-    if (active === f) setActive(rest[rest.length - 1] ?? "");
-  };
-  const add = () => {
-    const n = `draft-${fileSeq++}.tsx`;
-    setFiles([...files, n]);
-    setActive(n);
-  };
-  return (
-    <Stage hint="Close tabs, add new ones, and switch the active file.">
-      <div className="w-full max-w-[420px] overflow-hidden rounded-xl border border-border bg-card shadow-sm">
-        <div className="flex items-center overflow-x-auto border-b border-border bg-muted/40 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          <AnimatePresence initial={false}>
-            {files.map((f) => {
-              const on = active === f;
-              return (
-                <motion.span
-                  key={f}
-                  layout
-                  initial={{ opacity: 0, width: 0 }}
-                  animate={{ opacity: 1, width: "auto" }}
-                  exit={{ opacity: 0, width: 0 }}
-                  transition={{ duration: 0.18, ease: EASE_OUT }}
-                  className={`flex shrink-0 items-center gap-1 border-r border-border px-2.5 py-1.5 ${on ? "bg-card" : "hover:bg-muted"}`}
-                >
-                  <button onClick={() => setActive(f)} className="flex items-center gap-1.5 text-[11px] font-medium text-foreground">
-                    <HugeiconsIcon icon={File01Icon} size={10} className={on ? "text-primary" : "text-muted-foreground"} />
-                    <span className="max-w-[80px] truncate font-mono">{f}</span>
-                  </button>
-                  <button onClick={() => close(f)} aria-label={`Close ${f}`} className="rounded p-0.5 text-muted-foreground transition-all hover:bg-muted hover:text-foreground active:scale-90">
-                    <HugeiconsIcon icon={Cancel01Icon} size={9} />
-                  </button>
-                </motion.span>
-              );
-            })}
-          </AnimatePresence>
-          <button onClick={add} aria-label="New file" className="shrink-0 rounded-md p-1.5 text-muted-foreground transition-all hover:bg-muted hover:text-foreground active:scale-90">
-            <HugeiconsIcon icon={Add01Icon} size={12} />
-          </button>
-        </div>
-        <div className="p-3.5">
-          <Swap id={active || "empty"}>
-            {active ? (
-              <p className="font-mono text-[11px] text-muted-foreground">
-                <span className="text-foreground">// {active}</span>
-                <br />1&nbsp;&nbsp;export default function {active.replace(/[^a-z0-9]/gi, "")}() {"{"}
-                <br />2&nbsp;&nbsp;&nbsp;&nbsp;return null;
-                <br />3&nbsp;&nbsp;{"}"}
-              </p>
-            ) : (
-              <p className="text-[11.5px] text-muted-foreground">No files open. Use + to start one.</p>
-            )}
-          </Swap>
-        </div>
-      </div>
-    </Stage>
-  );
-}

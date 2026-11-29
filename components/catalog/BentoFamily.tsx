@@ -466,7 +466,6 @@ export function BentoSocial() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* 8. BentoPricing - plan tiles with a billing toggle                  */
 /* ------------------------------------------------------------------ */
@@ -658,7 +657,6 @@ export function BentoTimeline() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* v11 BentoCountUp - stats that count up when they scroll into view    */
 /* ------------------------------------------------------------------ */
@@ -767,7 +765,6 @@ export function BentoFAQ() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* v13 MovingBento - fixed tiles whose content cycles on a timer        */
 /* ------------------------------------------------------------------ */
@@ -825,7 +822,6 @@ export function MovingBento() {
     </section>
   );
 }
-
 
 /* ------------------------------------------------------------------ */
 /* v14 MagnifiedBento - drag a lens over the scrolling chip wall       */
@@ -976,7 +972,6 @@ export function TabbedBentoCard() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* v16 LiveCellsBento - status board whose cells light in sequence     */
 /* ------------------------------------------------------------------ */
@@ -1094,7 +1089,6 @@ export function IntegrationsHubBento() {
     </section>
   );
 }
-
 
 /* ------------------------------------------------------------------ */
 /* 18. MockupBento - a real library page window + supporting data      */
@@ -1226,7 +1220,6 @@ export function MockupBento() {
     </section>
   );
 }
-
 
 /* ------------------------------------------------------------------ */
 /* 19. DotFieldBento - canvas dot grid that bends toward the cursor    */
@@ -1501,7 +1494,6 @@ export function WaveformPlayerBento() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* v22 BentoMosaicGrid - every cell declares its own span via data;   */
 /* a travel journal mosaic mixing photos, a field note and a route    */
@@ -1576,7 +1568,6 @@ export function BentoMosaicGrid() {
     </section>
   );
 }
-
 
 /* ------------------------------------------------------------------ */
 /* v23 BentoHeatmap - contributions heatmap with streak and best-day  */
@@ -1654,7 +1645,6 @@ export function BentoHeatmap() {
     </section>
   );
 }
-
 
 /* ------------------------------------------------------------------ */
 /* v24 WeatherBento - current conditions, hourly strip and 5-day row  */
@@ -1760,7 +1750,6 @@ export function WeatherBento() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* v25 ScheduleBento - mini month calendar with event dots plus an    */
 /* upcoming-events tile                                               */
@@ -1840,7 +1829,6 @@ export function ScheduleBento() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* v26 StatusBento - service status page: uptime strips per service   */
 /* plus an overall health tile                                        */
@@ -1895,7 +1883,6 @@ export function StatusBento() {
     </section>
   );
 }
-
 
 /* ------------------------------------------------------------------ */
 /* v27 FocusTimerBento - pomodoro tile: circular countdown,           */
@@ -1978,7 +1965,6 @@ export function FocusTimerBento() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* 28. PackageTrackerBento - shipment status, route checkpoints        */
 /* ------------------------------------------------------------------ */
@@ -2059,7 +2045,6 @@ export function PackageTrackerBento() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* 29. TransitBoardBento - next departures from a saved stop           */
 /* ------------------------------------------------------------------ */
@@ -2129,7 +2114,6 @@ export function TransitBoardBento() {
     </section>
   );
 }
-
 
 /* ------------------------------------------------------------------ */
 /* 30. HydrationBento - tap a glass to log water                       */
@@ -2202,7 +2186,6 @@ export function HydrationBento() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* 31. LibraryLoansBento - borrowed books, due dates, renew            */
 /* ------------------------------------------------------------------ */
@@ -2273,7 +2256,6 @@ export function LibraryLoansBento() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* 32. EnvelopeBudgetBento - monthly envelopes with spent bars         */
 /* ------------------------------------------------------------------ */
@@ -2340,7 +2322,6 @@ export function EnvelopeBudgetBento() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* 33. PowerUsageBento - electricity month at a glance                 */
 /* ------------------------------------------------------------------ */
@@ -2396,7 +2377,6 @@ export function PowerUsageBento() {
     </section>
   );
 }
-
 
 /* ------------------------------------------------------------------ */
 /* 34. StudyPlanBento - exam prep week at a glance                     */
@@ -2468,7 +2448,6 @@ export function StudyPlanBento() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* 35. GroceryRunBento - grocery run list and estimate                 */
 /* ------------------------------------------------------------------ */
@@ -2515,7 +2494,6 @@ export function GroceryRunBento() {
     </section>
   );
 }
-
 
 /* ------------------------------------------------------------------ */
 /* 36. WaterScheduleBento - supply days and tank level                 */
@@ -2568,7 +2546,6 @@ export function WaterScheduleBento() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* 37. GasBookingBento - LPG cylinder status                           */
 /* ------------------------------------------------------------------ */
@@ -2616,7 +2593,6 @@ export function GasBookingBento() {
     </section>
   );
 }
-
 
 /* ------------------------------------------------------------------ */
 /* 38. MilkDeliveryBento - daily milk delivery                         */
@@ -2666,7 +2642,6 @@ export function MilkDeliveryBento() {
     </section>
   );
 }
-
 
 /* ------------------------------------------------------------------ */
 /* 39. SocietyDuesBento - apartment maintenance dues                   */
@@ -2722,7 +2697,6 @@ export function SocietyDuesBento() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* 40. PrepaidPlanBento - prepaid mobile plan status                   */
 /* ------------------------------------------------------------------ */
@@ -2774,7 +2748,6 @@ export function PrepaidPlanBento() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* 41. BroadbandBillBento - home broadband status                      */
 /* ------------------------------------------------------------------ */
@@ -2825,7 +2798,6 @@ export function BroadbandBillBento() {
     </section>
   );
 }
-
 
 /* ------------------------------------------------------------------ */
 /* 42. ScooterPapersBento - scooter documents and due dates            */
@@ -2883,7 +2855,6 @@ export function ScooterPapersBento() {
     </section>
   );
 }
-
 
 /* ------------------------------------------------------------------ */
 /* 43. CableTVBento - cable TV bill, packs and operator                */
@@ -2947,7 +2918,6 @@ export function CableTVBento() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* 44. PensionCreditBento - pension credits and life certificate       */
 /* ------------------------------------------------------------------ */
@@ -3004,7 +2974,6 @@ export function PensionCreditBento() {
     </section>
   );
 }
-
 
 /* ------------------------------------------------------------------ */
 /* 45. PassportRenewalBento - passport renewal appointment             */
@@ -3063,7 +3032,6 @@ export function PassportRenewalBento() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* 46. AadhaarUpdateBento - Aadhaar address update errand              */
 /* ------------------------------------------------------------------ */
@@ -3121,122 +3089,13 @@ export function AadhaarUpdateBento() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* 47. VoterIdBento - voter ID enrolment errand                        */
 /* ------------------------------------------------------------------ */
 
-export function VoterIdBento() {
-  return (
-    <section className="grid w-full max-w-2xl select-none grid-cols-1 gap-3 sm:grid-cols-2" aria-label="Voter ID bento">
-      <div className={`${TILE} flex min-w-0 items-center justify-between gap-3 p-4 sm:col-span-2`}>
-        <div className="flex min-w-0 items-center gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <HugeiconsIcon icon={VoteIcon} size={18} />
-          </span>
-          <span className="min-w-0">
-            <span className="block text-sm font-bold text-foreground">Voter ID enrolment Form 6 submitted</span>
-            <span className="block truncate text-[11px] text-muted-foreground">Filled online Nov 28, acknowledgement saved</span>
-          </span>
-        </div>
-        <span className="shrink-0 rounded-full bg-primary/10 px-2.5 py-1 text-[10px] font-bold text-primary">Under review</span>
-      </div>
-
-      <div className={`${TILE} min-w-0 p-4`}>
-        <span className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Submitted</span>
-        <div className="mt-2.5 space-y-1.5">
-          {[
-            ["Age proof", "Class 10 marks card"],
-            ["Address proof", "EB bill, November"],
-            ["Photo", "Uploaded, plain background"],
-            ["Declaration", "Signed and scanned"],
-          ].map(([k, v]) => (
-            <div key={k} className="flex items-baseline justify-between gap-2 text-[11px]">
-              <span className="truncate text-muted-foreground">{k}</span>
-              <span className="shrink-0 font-semibold tabular-nums text-foreground">{v}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div className={`${TILE} min-w-0 p-4`}>
-        <span className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">What happens next</span>
-        <div className="mt-2.5 space-y-1.5">
-          {[
-            ["BLO visit", "Done, verified"],
-            ["EPIC number", "In about 2 weeks"],
-            ["Booth", "Govt school, 6th Cross"],
-          ].map(([k, v]) => (
-            <div key={k} className="flex items-baseline justify-between gap-2 text-[11px]">
-              <span className="truncate text-muted-foreground">{k}</span>
-              <span className="shrink-0 font-semibold tabular-nums text-foreground">{v}</span>
-            </div>
-          ))}
-        </div>
-        <p className="mt-2 border-t border-border pt-2 text-[10px] text-muted-foreground">Check the name spelling on the draft roll</p>
-      </div>
-    </section>
-  );
-}
-
-
 /* ------------------------------------------------------------------ */
 /* 48. LICPolicyBento - LIC premium reminder                           */
 /* ------------------------------------------------------------------ */
-
-export function LICPolicyBento() {
-  return (
-    <section className="grid w-full max-w-2xl select-none grid-cols-1 gap-3 sm:grid-cols-2" aria-label="LIC policy bento">
-      <div className={`${TILE} flex min-w-0 items-center justify-between gap-3 p-4 sm:col-span-2`}>
-        <div className="flex min-w-0 items-center gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <HugeiconsIcon icon={Shield01Icon} size={18} />
-          </span>
-          <span className="min-w-0">
-            <span className="block text-sm font-bold text-foreground">LIC premium due Dec 12 ₹18,240</span>
-            <span className="block truncate text-[11px] text-muted-foreground">Yearly mode, Appa's policy, pay at the branch or online</span>
-          </span>
-        </div>
-        <span className="shrink-0 rounded-full bg-primary/10 px-2.5 py-1 text-[10px] font-bold text-primary">Reminder set</span>
-      </div>
-
-      <div className={`${TILE} min-w-0 p-4`}>
-        <span className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Policy</span>
-        <div className="mt-2.5 space-y-1.5">
-          {[
-            ["Premium", "₹18,240 yearly"],
-            ["Sum assured", "₹5,00,000"],
-            ["Maturity", "March 2031"],
-            ["Nominee", "Amma, updated"],
-          ].map(([k, v]) => (
-            <div key={k} className="flex items-baseline justify-between gap-2 text-[11px]">
-              <span className="truncate text-muted-foreground">{k}</span>
-              <span className="shrink-0 font-semibold tabular-nums text-foreground">{v}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div className={`${TILE} min-w-0 p-4`}>
-        <span className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Paid so far</span>
-        <div className="mt-2.5 space-y-1.5">
-          {[
-            ["Last paid", "Dec 2024"],
-            ["Receipt", "In the brown file"],
-            ["Agent", "Murthy uncle, 6th Cross"],
-          ].map(([k, v]) => (
-            <div key={k} className="flex items-baseline justify-between gap-2 text-[11px]">
-              <span className="truncate text-muted-foreground">{k}</span>
-              <span className="shrink-0 font-semibold tabular-nums text-foreground">{v}</span>
-            </div>
-          ))}
-        </div>
-        <p className="mt-2 border-t border-border pt-2 text-[10px] text-muted-foreground">Pay before the 12th to skip the late fee</p>
-      </div>
-    </section>
-  );
-}
-
 
 /* ------------------------------------------------------------------ */
 /* 49. LoanEMIBento - tractor loan EMI tracker                         */
@@ -3295,180 +3154,17 @@ export function LoanEMIBento() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* 50. ElectricityBillBento - BESCOM bill tracker                      */
 /* ------------------------------------------------------------------ */
-
-export function ElectricityBillBento() {
-  return (
-    <section className="grid w-full max-w-2xl select-none grid-cols-1 gap-3 sm:grid-cols-2" aria-label="Electricity bill bento">
-      <div className={`${TILE} flex min-w-0 items-center justify-between gap-3 p-4 sm:col-span-2`}>
-        <div className="flex min-w-0 items-center gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <HugeiconsIcon icon={Invoice01Icon} size={18} />
-          </span>
-          <span className="min-w-0">
-            <span className="block text-sm font-bold text-foreground">BESCOM bill Dec 8 ₹1,340</span>
-            <span className="block truncate text-[11px] text-muted-foreground">186 units this month, paid Dec 3 by UPI</span>
-          </span>
-        </div>
-        <span className="shrink-0 rounded-full bg-primary/10 px-2.5 py-1 text-[10px] font-bold text-primary">Paid</span>
-      </div>
-
-      <div className={`${TILE} min-w-0 p-4`}>
-        <span className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">This month</span>
-        <div className="mt-2.5 space-y-1.5">
-          {[
-            ["Units", "186"],
-            ["Amount", "₹1,340"],
-            ["Due date", "Dec 8"],
-            ["Paid", "Dec 3, UPI"],
-          ].map(([k, v]) => (
-            <div key={k} className="flex items-baseline justify-between gap-2 text-[11px]">
-              <span className="truncate text-muted-foreground">{k}</span>
-              <span className="shrink-0 font-semibold tabular-nums text-foreground">{v}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div className={`${TILE} min-w-0 p-4`}>
-        <span className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Meter</span>
-        <div className="mt-2.5 space-y-1.5">
-          {[
-            ["Last reading", "12,436"],
-            ["Monthly average", "170 units"],
-            ["Subsidy", "Gruha Jyothi applied"],
-          ].map(([k, v]) => (
-            <div key={k} className="flex items-baseline justify-between gap-2 text-[11px]">
-              <span className="truncate text-muted-foreground">{k}</span>
-              <span className="shrink-0 font-semibold tabular-nums text-foreground">{v}</span>
-            </div>
-          ))}
-        </div>
-        <p className="mt-2 border-t border-border pt-2 text-[10px] text-muted-foreground">SMS receipt saved, meter photo in the gallery</p>
-      </div>
-    </section>
-  );
-}
-
 
 /* ------------------------------------------------------------------ */
 /* 51. SchoolFeesBento - school term fees                              */
 /* ------------------------------------------------------------------ */
 
-export function SchoolFeesBento() {
-  return (
-    <section className="grid w-full max-w-2xl select-none grid-cols-1 gap-3 sm:grid-cols-2" aria-label="School fees bento">
-      <div className={`${TILE} flex min-w-0 items-center justify-between gap-3 p-4 sm:col-span-2`}>
-        <div className="flex min-w-0 items-center gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <HugeiconsIcon icon={BookOpen01Icon} size={18} />
-          </span>
-          <span className="min-w-0">
-            <span className="block text-sm font-bold text-foreground">Term 2 fees due Dec 10 ₹14,500</span>
-            <span className="block truncate text-[11px] text-muted-foreground">Chinnu, 4th standard, pay on the school app</span>
-          </span>
-        </div>
-        <span className="shrink-0 rounded-full bg-primary/10 px-2.5 py-1 text-[10px] font-bold text-primary">Receipt needed</span>
-      </div>
-
-      <div className={`${TILE} min-w-0 p-4`}>
-        <span className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Breakup</span>
-        <div className="mt-2.5 space-y-1.5">
-          {[
-            ["Tuition", "₹11,000"],
-            ["Transport", "₹2,200"],
-            ["Activity", "₹1,300"],
-            ["Sibling discount", "-5% applied"],
-          ].map(([k, v]) => (
-            <div key={k} className="flex items-baseline justify-between gap-2 text-[11px]">
-              <span className="truncate text-muted-foreground">{k}</span>
-              <span className="shrink-0 font-semibold tabular-nums text-foreground">{v}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div className={`${TILE} min-w-0 p-4`}>
-        <span className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Payment</span>
-        <div className="mt-2.5 space-y-1.5">
-          {[
-            ["Mode", "School app, UPI"],
-            ["Term 1", "Paid Jun 12"],
-            ["Books", "Covered in Term 1"],
-          ].map(([k, v]) => (
-            <div key={k} className="flex items-baseline justify-between gap-2 text-[11px]">
-              <span className="truncate text-muted-foreground">{k}</span>
-              <span className="shrink-0 font-semibold tabular-nums text-foreground">{v}</span>
-            </div>
-          ))}
-        </div>
-        <p className="mt-2 border-t border-border pt-2 text-[10px] text-muted-foreground">Pay by the 10th; the van list needs the receipt</p>
-      </div>
-    </section>
-  );
-}
-
-
 /* ------------------------------------------------------------------ */
 /* 52. VehicleInsuranceBento - car insurance renewal                   */
 /* ------------------------------------------------------------------ */
-
-export function VehicleInsuranceBento() {
-  return (
-    <section className="grid w-full max-w-2xl select-none grid-cols-1 gap-3 sm:grid-cols-2" aria-label="Vehicle insurance bento">
-      <div className={`${TILE} flex min-w-0 items-center justify-between gap-3 p-4 sm:col-span-2`}>
-        <div className="flex min-w-0 items-center gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <HugeiconsIcon icon={Car01Icon} size={18} />
-          </span>
-          <span className="min-w-0">
-            <span className="block text-sm font-bold text-foreground">Car insurance renews Dec 20 ₹11,800</span>
-            <span className="block truncate text-[11px] text-muted-foreground">The silver hatchback, comprehensive with zero dep</span>
-          </span>
-        </div>
-        <span className="shrink-0 rounded-full bg-primary/10 px-2.5 py-1 text-[10px] font-bold text-primary">Quote ready</span>
-      </div>
-
-      <div className={`${TILE} min-w-0 p-4`}>
-        <span className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Policy</span>
-        <div className="mt-2.5 space-y-1.5">
-          {[
-            ["IDV", "₹4.1 lakh"],
-            ["NCB", "35%, 4 years"],
-            ["Zero dep", "Added"],
-            ["Last year", "₹12,400"],
-          ].map(([k, v]) => (
-            <div key={k} className="flex items-baseline justify-between gap-2 text-[11px]">
-              <span className="truncate text-muted-foreground">{k}</span>
-              <span className="shrink-0 font-semibold tabular-nums text-foreground">{v}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div className={`${TILE} min-w-0 p-4`}>
-        <span className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Checks</span>
-        <div className="mt-2.5 space-y-1.5">
-          {[
-            ["Inspection", "Not needed"],
-            ["PUC", "Valid till March"],
-            ["Old policy", "In the mail"],
-          ].map(([k, v]) => (
-            <div key={k} className="flex items-baseline justify-between gap-2 text-[11px]">
-              <span className="truncate text-muted-foreground">{k}</span>
-              <span className="shrink-0 font-semibold tabular-nums text-foreground">{v}</span>
-            </div>
-          ))}
-        </div>
-        <p className="mt-2 border-t border-border pt-2 text-[10px] text-muted-foreground">Renew before the 20th; a lapse needs inspection</p>
-      </div>
-    </section>
-  );
-}
-
 
 /* ------------------------------------------------------------------ */
 /* 53. RationCardBento - ration card monthly draw                      */
@@ -3528,65 +3224,9 @@ export function RationCardBento() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* 54. BusPassBento - monthly bus pass renewal                         */
 /* ------------------------------------------------------------------ */
-
-export function BusPassBento() {
-  return (
-    <section className="grid w-full max-w-2xl select-none grid-cols-1 gap-3 sm:grid-cols-2" aria-label="Bus pass bento">
-      <div className={`${TILE} flex min-w-0 items-center justify-between gap-3 p-4 sm:col-span-2`}>
-        <div className="flex min-w-0 items-center gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <HugeiconsIcon icon={Bus01Icon} size={18} />
-          </span>
-          <span className="min-w-0">
-            <span className="block text-sm font-bold text-foreground">Bus pass renews on the 1st ₹1,050</span>
-            <span className="block truncate text-[11px] text-muted-foreground">Ordinary monthly, route 276 both ways</span>
-          </span>
-        </div>
-        <span className="shrink-0 rounded-full bg-primary/10 px-2.5 py-1 text-[10px] font-bold text-primary">Apply by 28th</span>
-      </div>
-
-      <div className={`${TILE} min-w-0 p-4`}>
-        <span className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Pass</span>
-        <div className="mt-2.5 space-y-1.5">
-          {[
-            ["Route", "276, daily"],
-            ["Type", "Ordinary, monthly"],
-            ["Last month", "₹1,050"],
-            ["Deposit", "Paid, 2022"],
-          ].map(([k, v]) => (
-            <div key={k} className="flex items-baseline justify-between gap-2 text-[11px]">
-              <span className="truncate text-muted-foreground">{k}</span>
-              <span className="shrink-0 font-semibold tabular-nums text-foreground">{v}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div className={`${TILE} min-w-0 p-4`}>
-        <span className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Steps</span>
-        <div className="mt-2.5 space-y-1.5">
-          {[
-            ["Photo", "On phone, works"],
-            ["ID proof", "Aadhaar copy"],
-            ["Counter", "Majestic, window 4"],
-            ["Collection", "From the 30th"],
-          ].map(([k, v]) => (
-            <div key={k} className="flex items-baseline justify-between gap-2 text-[11px]">
-              <span className="truncate text-muted-foreground">{k}</span>
-              <span className="shrink-0 font-semibold tabular-nums text-foreground">{v}</span>
-            </div>
-          ))}
-        </div>
-        <p className="mt-2 border-t border-border pt-2 text-[10px] text-muted-foreground">Student pass needs the college seal, renews in July</p>
-      </div>
-    </section>
-  );
-}
-
 
 /* ------------------------------------------------------------------ */
 /* 55. LpgBookingBento - LPG cylinder booking                          */
@@ -3646,7 +3286,6 @@ export function LpgBookingBento() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* 56. PropertyTaxBento - property tax record                          */
 /* ------------------------------------------------------------------ */
@@ -3705,65 +3344,9 @@ export function PropertyTaxBento() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* 57. WaterBillBento - water supply bill record                       */
 /* ------------------------------------------------------------------ */
-
-export function WaterBillBento() {
-  return (
-    <section className="grid w-full max-w-2xl select-none grid-cols-1 gap-3 sm:grid-cols-2" aria-label="Water bill bento">
-      <div className={`${TILE} flex min-w-0 items-center justify-between gap-3 p-4 sm:col-span-2`}>
-        <div className="flex min-w-0 items-center gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <HugeiconsIcon icon={DropletIcon} size={18} />
-          </span>
-          <span className="min-w-0">
-            <span className="block text-sm font-bold text-foreground">Water bill paid ₹412</span>
-            <span className="block truncate text-[11px] text-muted-foreground">BWSSB, meter at the gate · reading comes by SMS</span>
-          </span>
-        </div>
-        <span className="shrink-0 rounded-full bg-primary/10 px-2.5 py-1 text-[10px] font-bold text-primary">Nil arrears</span>
-      </div>
-
-      <div className={`${TILE} min-w-0 p-4`}>
-        <span className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">This bill</span>
-        <div className="mt-2.5 space-y-1.5">
-          {[
-            ["Consumption", "18 kL"],
-            ["Amount", "₹412"],
-            ["Paid", "5th, UPI"],
-            ["Due date", "15th monthly"],
-          ].map(([k, v]) => (
-            <div key={k} className="flex items-baseline justify-between gap-2 text-[11px]">
-              <span className="truncate text-muted-foreground">{k}</span>
-              <span className="shrink-0 font-semibold tabular-nums text-foreground">{v}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div className={`${TILE} min-w-0 p-4`}>
-        <span className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Meter</span>
-        <div className="mt-2.5 space-y-1.5">
-          {[
-            ["Meter", "Gate wall"],
-            ["Last reading", "41,208"],
-            ["Average", "15 kL"],
-            ["Connection", "25 mm, domestic"],
-          ].map(([k, v]) => (
-            <div key={k} className="flex items-baseline justify-between gap-2 text-[11px]">
-              <span className="truncate text-muted-foreground">{k}</span>
-              <span className="shrink-0 font-semibold tabular-nums text-foreground">{v}</span>
-            </div>
-          ))}
-        </div>
-        <p className="mt-2 border-t border-border pt-2 text-[10px] text-muted-foreground">Keep the RR number; complaints go by SMS</p>
-      </div>
-    </section>
-  );
-}
-
 
 /* ------------------------------------------------------------------ */
 /* 58. FixedDepositBento - fixed deposit maturity                      */
@@ -3823,9 +3406,6 @@ export function FixedDepositBento() {
   );
 }
 
-
-
-
 /* ------------------------------------------------------------------ */
 /* 59. ChitFundBento - chit fund month and auction                     */
 /* ------------------------------------------------------------------ */
@@ -3883,7 +3463,6 @@ export function ChitFundBento() {
     </section>
   );
 }
-
 
 /* ------------------------------------------------------------------ */
 /* 60. GoldSchemeBento - jeweller gold savings scheme                  */
@@ -3943,64 +3522,9 @@ export function GoldSchemeBento() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* 61. PostOfficeRDBento - post office recurring deposit               */
 /* ------------------------------------------------------------------ */
-
-export function PostOfficeRDBento() {
-  return (
-    <section className="grid w-full max-w-2xl select-none grid-cols-1 gap-3 sm:grid-cols-2" aria-label="Post office RD bento">
-      <div className={`${TILE} flex min-w-0 items-center justify-between gap-3 p-4 sm:col-span-2`}>
-        <div className="flex min-w-0 items-center gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <HugeiconsIcon icon={Building01Icon} size={18} />
-          </span>
-          <span className="min-w-0">
-            <span className="block text-sm font-bold text-foreground">Post office RD · ₹3,000 a month</span>
-            <span className="block truncate text-[11px] text-muted-foreground">Jayanagar head post office · five years, matures Aug 2027</span>
-          </span>
-        </div>
-        <span className="shrink-0 rounded-full bg-primary/10 px-2.5 py-1 text-[10px] font-bold text-primary">Deposit due</span>
-      </div>
-
-      <div className={`${TILE} min-w-0 p-4`}>
-        <span className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">The account</span>
-        <div className="mt-2.5 space-y-1.5">
-          {[
-            ["Monthly", "₹3,000"],
-            ["Started", "August 2022"],
-            ["Rate", "6.7%, quarterly"],
-            ["Maturity value", "About ₹2.1 lakh"],
-          ].map(([k, v]) => (
-            <div key={k} className="flex items-baseline justify-between gap-2 text-[11px]">
-              <span className="truncate text-muted-foreground">{k}</span>
-              <span className="shrink-0 font-semibold tabular-nums text-foreground">{v}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div className={`${TILE} min-w-0 p-4`}>
-        <span className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Running notes</span>
-        <div className="mt-2.5 space-y-1.5">
-          {[
-            ["Passbook", "Updated monthly"],
-            ["Standing instruction", "From SB account"],
-            ["Missed once", "March 2024"],
-            ["Nominee", "Appa"],
-          ].map(([k, v]) => (
-            <div key={k} className="flex items-baseline justify-between gap-2 text-[11px]">
-              <span className="truncate text-muted-foreground">{k}</span>
-              <span className="shrink-0 font-semibold tabular-nums text-foreground">{v}</span>
-            </div>
-          ))}
-        </div>
-        <p className="mt-2 border-t border-border pt-2 text-[10px] text-muted-foreground">Miss two months and it turns into a regular account; keep the standing instruction alive</p>
-      </div>
-    </section>
-  );
-}
 
 export const BENTO_FAMILY = [
   { id: "v01", name: "BentoFeatures", Component: BentoFeatures },
@@ -4049,19 +3573,11 @@ export const BENTO_FAMILY = [
   { id: "v44", name: "PensionCreditBento", Component: PensionCreditBento },
   { id: "v45", name: "PassportRenewalBento", Component: PassportRenewalBento },
   { id: "v46", name: "AadhaarUpdateBento", Component: AadhaarUpdateBento },
-  { id: "v47", name: "VoterIdBento", Component: VoterIdBento },
-  { id: "v48", name: "LICPolicyBento", Component: LICPolicyBento },
   { id: "v49", name: "LoanEMIBento", Component: LoanEMIBento },
-  { id: "v50", name: "ElectricityBillBento", Component: ElectricityBillBento },
-  { id: "v51", name: "SchoolFeesBento", Component: SchoolFeesBento },
-  { id: "v52", name: "VehicleInsuranceBento", Component: VehicleInsuranceBento },
   { id: "v53", name: "RationCardBento", Component: RationCardBento },
-  { id: "v54", name: "BusPassBento", Component: BusPassBento },
   { id: "v55", name: "LpgBookingBento", Component: LpgBookingBento },
   { id: "v56", name: "PropertyTaxBento", Component: PropertyTaxBento },
-  { id: "v57", name: "WaterBillBento", Component: WaterBillBento },
   { id: "v58", name: "FixedDepositBento", Component: FixedDepositBento },
   { id: "v59", name: "ChitFundBento", Component: ChitFundBento },
   { id: "v60", name: "GoldSchemeBento", Component: GoldSchemeBento },
-  { id: "v61", name: "PostOfficeRDBento", Component: PostOfficeRDBento },
 ];

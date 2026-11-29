@@ -54,16 +54,16 @@ export function DetailView(p: Props) {
       {/* Header */}
       <div className="mb-5 flex flex-wrap items-start gap-3">
         <div className="min-w-0 flex-1">
-          <button onClick={p.onBack} className="mb-2 flex items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-foreground">
+          <button onClick={p.onBack} className="relative mb-2 flex items-center gap-1 text-xs text-muted-foreground after:absolute after:inset-x-0 after:-inset-y-[14px] after:content-[''] transition-colors hover:text-foreground">
             <ChevronRight className="h-3.5 w-3.5 rotate-180" />
             {p.backLabel || "All components"}
           </button>
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="min-w-0 max-w-full break-words text-2xl font-bold tracking-tight sm:text-3xl">{p.title}</h2>
+            <h2 className="min-w-0 max-w-full break-words text-[26px] font-semibold leading-tight tracking-[-0.02em] sm:text-[32px]">{p.title}</h2>
             {p.category && <span className="rounded-full border border-border px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground">{p.category}</span>}
             {p.status && <span className="rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-500">{p.status}</span>}
           </div>
-          <p className="mt-1.5 max-w-2xl text-sm text-muted-foreground">{p.description}</p>
+          <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-muted-foreground">{p.description}</p>
         </div>
       </div>
 
@@ -74,7 +74,7 @@ export function DetailView(p: Props) {
             <button
               key={id}
               onClick={() => setTab(id)}
-              className={`flex items-center gap-1.5 rounded-md px-2.5 py-1.5 font-medium sm:px-3 transition-colors ${tab === id ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"}`}
+              className={`relative flex items-center gap-1.5 rounded-md px-2.5 py-1.5 font-medium after:absolute after:inset-x-0 after:-inset-y-[6px] after:content-[''] sm:px-3 transition-colors ${tab === id ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"}`}
             >
               <Icon className="hidden h-3.5 w-3.5 sm:block" />
               {label}
@@ -107,17 +107,17 @@ export function DetailView(p: Props) {
           {tab === "preview" && !p.fillPreview && (
             <div className="hidden items-center gap-1 sm:flex">
               {([["desktop", Monitor], ["tablet", Tablet], ["mobile", Smartphone]] as const).map(([id, Icon]) => (
-                <button key={id} onClick={() => setVp(id)} aria-label={id} className={`rounded-md p-2 transition-colors ${vp === id ? "bg-muted text-foreground" : "text-muted-foreground hover:text-foreground"}`}>
+                <button key={id} onClick={() => setVp(id)} aria-label={id} className={`relative rounded-md p-2 after:absolute after:-inset-x-[2px] after:-inset-y-[6px] after:content-[''] transition-colors ${vp === id ? "bg-muted text-foreground" : "text-muted-foreground hover:text-foreground"}`}>
                   <Icon className="h-4 w-4" />
                 </button>
               ))}
             </div>
           )}
-          <button onClick={() => copy("prompt", prompt)} aria-label="Copy prompt" className="flex h-9 items-center justify-center gap-1.5 rounded-lg border border-border bg-card px-2.5 text-sm font-medium transition-colors hover:bg-muted active:scale-[0.97] sm:px-3.5">
+          <button onClick={() => copy("prompt", prompt)} aria-label="Copy prompt" className="relative after:absolute after:inset-x-0 after:-inset-y-[2px] after:content-[''] flex h-10 items-center justify-center gap-1.5 rounded-[10px] border border-border bg-card px-3 text-sm font-medium transition-colors duration-150 hover:bg-muted active:scale-[0.97] sm:px-4">
             {done === "prompt" ? <Check className="h-4 w-4 text-emerald-500" /> : <Sparkles className="h-4 w-4" />}
             <span className="text-[13px] sm:text-sm"><span className="sm:hidden">{done === "prompt" ? "Copied" : "Prompt"}</span><span className="hidden sm:inline">{done === "prompt" ? "Copied" : "Copy prompt"}</span></span>
           </button>
-          <button onClick={() => copy("code", mainFile)} aria-label="Copy code" className="flex h-9 items-center justify-center gap-1.5 rounded-lg bg-foreground px-2.5 text-sm font-semibold text-background transition-all hover:opacity-90 active:scale-[0.97] sm:px-3.5">
+          <button onClick={() => copy("code", mainFile)} aria-label="Copy code" className="relative after:absolute after:inset-x-0 after:-inset-y-[2px] after:content-[''] flex h-10 items-center justify-center gap-1.5 rounded-[10px] bg-foreground px-3 text-sm font-medium text-background transition-all duration-150 hover:opacity-90 active:scale-[0.97] sm:px-4">
             {done === "code" ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
             <span className="text-[13px] sm:text-sm"><span className="sm:hidden">{done === "code" ? "Copied" : "Copy"}</span><span className="hidden sm:inline">{done === "code" ? "Copied" : "Copy code"}</span></span>
           </button>
@@ -127,10 +127,10 @@ export function DetailView(p: Props) {
       {/* Canvas / code */}
       {tab === "preview" ? (
         p.fillPreview ? (
-          <div className="flex justify-center overflow-hidden rounded-xl border border-border bg-muted/20"><div className="w-full">{p.preview}</div></div>
+          <div className="flex justify-center overflow-hidden rounded-xl bg-muted/20 shadow-[0_0_0_1px_rgba(0,0,0,0.07),0_25px_50px_-12px_rgba(0,0,0,0.18)]"><div className="w-full">{p.preview}</div></div>
         ) : (
           <div
-            className="flex min-h-[260px] justify-center overflow-auto rounded-xl border border-border bg-muted/20 p-2 sm:min-h-[460px] sm:p-8"
+            className="flex min-h-[260px] justify-center overflow-auto rounded-xl bg-muted/20 p-0 shadow-[0_0_0_1px_rgba(0,0,0,0.07),0_25px_50px_-12px_rgba(0,0,0,0.18)] sm:min-h-[460px] sm:p-8"
             style={{ backgroundImage: "radial-gradient(hsl(var(--border)) 1px, transparent 1px)", backgroundSize: "18px 18px" }}
           >
             <div className="flex w-full items-center justify-center transition-all duration-300" style={{ maxWidth: vpW }}>
@@ -139,8 +139,8 @@ export function DetailView(p: Props) {
           </div>
         )
       ) : (
-        <div className="overflow-hidden rounded-xl border border-border bg-card">
-          <div className="flex items-center justify-between border-b border-border px-3 py-2">
+        <div className="overflow-hidden rounded-xl bg-card shadow-[0_0_0_1px_rgba(0,0,0,0.07),0_25px_50px_-12px_rgba(0,0,0,0.18)]">
+          <div className="flex items-center justify-between border-b border-border px-4 py-2">
             <span className="flex items-center gap-2"><span className="font-mono text-xs text-muted-foreground">{cur.name}</span>
               {hasLang && base.alt && (
                 <span className="inline-flex rounded-md border border-border p-0.5 text-[11px]">
@@ -151,7 +151,7 @@ export function DetailView(p: Props) {
               )}
             </span>
           </div>
-          <div className="max-h-[560px] overflow-auto py-3 font-mono text-[12.5px] leading-[1.65] text-foreground/90">
+          <div className="max-h-[560px] overflow-auto py-3 font-mono text-[13px] leading-[1.6] text-foreground/90">
             {lines.map((l, i) => (
               <div key={i} className="flex min-w-max">
                 <span className="w-12 shrink-0 select-none pr-4 text-right text-muted-foreground/50">{i + 1}</span>

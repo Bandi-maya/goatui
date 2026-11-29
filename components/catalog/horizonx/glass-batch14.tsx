@@ -4,9 +4,9 @@ import React, {useEffect, useRef, useState} from 'react';
 import {GlassSurface, sdfRR, sdfCirc, roundRectPath, CAP, CAP_STRIP, LIME, WHITE, Spring, REDUCED, paintProBackdrop} from './glass-engine';
 
 const DPR=2;
-const INK='#33363b';
-const MUT='#6a6e75';
-const OLIVE='#3f5116';
+const INK='#f5f7fa';
+const MUT='rgba(232,238,246,0.72)';
+const OLIVE='#7dd3fc';
 const FONT='"Mont", "Montserrat", sans-serif';
 
 function useRaf(draw:(dt:number)=>void){
@@ -46,7 +46,7 @@ function useSurface(cssW:number,cssH:number){
   return {cvRef,surfRef};
 }
 function label(c:CanvasRenderingContext2D,text:string,x:number,y:number,font:string,col:string,alpha:number,align:CanvasTextAlign='left'){
-  c.save(); c.globalAlpha=Math.min(1,Math.max(0,alpha)); c.font=font; c.textAlign=align; c.textBaseline='middle'; c.fillStyle=col; c.fillText(text,x,y); c.restore();
+  c.save(); c.globalAlpha=Math.min(1,Math.max(0,alpha)); c.font=font; c.textAlign=align; c.textBaseline='middle'; c.shadowColor='rgba(0,0,0,0.85)'; c.shadowBlur=6*DPR; c.fillStyle=col; c.fillText(text,x,y); c.restore();
 }
 function useFit(maxW:number,minW=200){
   const ref=useRef<HTMLDivElement|null>(null);
@@ -190,7 +190,7 @@ export function GlassUploadDropzone({files=[{name:'lakeside-04.raw',pct:72},{nam
     const ctx=cv.getContext('2d')!;
     ctx.clearRect(0,0,W,H); ctx.drawImage(surf.sc,0,0);
     // dashed inner zone
-    ctx.save(); ctx.strokeStyle=`rgba(106,110,117,${0.5+0.3*d})`; ctx.lineWidth=1.4*DPR; ctx.setLineDash([6*DPR,5*DPR]);
+    ctx.save(); ctx.strokeStyle=`rgba(232,238,246,${0.5+0.3*d})`; ctx.lineWidth=1.4*DPR; ctx.setLineDash([6*DPR,5*DPR]);
     roundRectPath(ctx,10*DPR,10*DPR,W-20*DPR,68*DPR,8*DPR); ctx.stroke(); ctx.restore();
     // upload glyph
     ctx.save(); ctx.strokeStyle=d>0.5?OLIVE:MUT; ctx.lineWidth=1.8*DPR; ctx.lineCap='round'; ctx.lineJoin='round';
@@ -204,9 +204,9 @@ export function GlassUploadDropzone({files=[{name:'lakeside-04.raw',pct:72},{nam
       const y=(88+i*rowH)*DPR;
       label(ctx,f.name,14*DPR,y+12*DPR,`500 11px ${FONT}`,INK,1);
       label(ctx,f.pct>=100?'Done':f.pct+'%',W-14*DPR,y+12*DPR,`500 10px ${FONT}`,f.pct>=100?OLIVE:MUT,1,'right');
-      ctx.save(); ctx.fillStyle='rgba(106,110,117,0.22)';
+      ctx.save(); ctx.fillStyle='rgba(232,238,246,0.22)';
       roundRectPath(ctx,14*DPR,y+22*DPR,(cssW-28)*DPR,3.5*DPR,1.75*DPR); ctx.fill();
-      ctx.fillStyle=f.pct>=100?OLIVE:'#8a5a1e';
+      ctx.fillStyle=f.pct>=100?OLIVE:'#fcd34d';
       roundRectPath(ctx,14*DPR,y+22*DPR,(cssW-28)*DPR*Math.min(1,f.pct/100),3.5*DPR,1.75*DPR); ctx.fill(); ctx.restore();
     });
   });
@@ -244,7 +244,7 @@ export function GlassDateRangePicker({month='November 2026',firstWeekday=0,days=
       const cx=(12+c*cell+cell/2)*DPR, cy=(64+r*cell+cell/2)*DPR;
       const inRange=d>lo&&d<hi, edge=d===lo||d===hi;
       if(inRange){
-        ctx.save(); ctx.fillStyle='rgba(63,81,22,0.12)';
+        ctx.save(); ctx.fillStyle='rgba(56,189,248,0.12)';
         ctx.fillRect(cx-cell/2*DPR,cy-(cell/2-7)*DPR,cell*DPR,(cell-14)*DPR); ctx.restore();
       }
       if(edge){
@@ -299,7 +299,7 @@ export function GlassNotificationCenter({items=[
     }
     list.forEach((it,i)=>{
       const y=(44+i*rowH)*DPR;
-      if(i>0){ ctx.save(); ctx.strokeStyle='rgba(106,110,117,0.22)'; ctx.lineWidth=1*DPR;
+      if(i>0){ ctx.save(); ctx.strokeStyle='rgba(232,238,246,0.22)'; ctx.lineWidth=1*DPR;
         ctx.beginPath(); ctx.moveTo(16*DPR,y); ctx.lineTo(W-16*DPR,y); ctx.stroke(); ctx.restore(); }
       if(it.unread){ ctx.save(); ctx.fillStyle=OLIVE;
         ctx.beginPath(); ctx.arc(24*DPR,y+26*DPR,3*DPR,0,Math.PI*2); ctx.fill(); ctx.restore(); }
@@ -373,7 +373,7 @@ export function GlassContextMenu({label:tr='Right-click area',items=['Rename','D
       items.forEach((it,i)=>{
         const y=(my+8+i*rowH+rowH/2)*DPR;
         const danger=i===items.length-1;
-        label(ctx,it,(mx+12)*DPR,y,`500 11px ${FONT}`,danger?'#8a5a1e':INK,1);
+        label(ctx,it,(mx+12)*DPR,y,`500 11px ${FONT}`,danger?'#fcd34d':INK,1);
         if(i===2){
           ctx.save(); ctx.strokeStyle=MUT; ctx.lineWidth=1.3*DPR; ctx.lineCap='round'; ctx.lineJoin='round';
           chevronPath(ctx,(mx+mw-14)*DPR,y,3.5*DPR,1); ctx.restore();
@@ -485,7 +485,7 @@ export function GlassSkeleton({maxWidth=320,ariaLabel='loading placeholder'}:{
     const ctx=cv.getContext('2d')!;
     ctx.clearRect(0,0,W,H); ctx.drawImage(surf.sc,0,0);
     const shim=(x:number,y:number,w:number,h:number,r:number)=>{
-      ctx.save(); ctx.fillStyle='rgba(106,110,117,0.24)';
+      ctx.save(); ctx.fillStyle='rgba(232,238,246,0.24)';
       roundRectPath(ctx,x,y,w,h,r); ctx.fill();
       const gx=x-ph*(w+120*DPR)+60*DPR;
       const g=ctx.createLinearGradient(gx,0,gx+90*DPR,0);

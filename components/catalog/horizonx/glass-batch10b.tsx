@@ -5,9 +5,9 @@ import {GlassSurface, sdfRR, sdfCirc, roundRectPath, CAP, CAP_SEL, CAP_STRIP, LI
 import {chevron} from './glass-tabs';
 
 const DPR=2;
-const INK='#33363b';
-const MUT='#6a6e75';
-const OLIVE='#3f5116';
+const INK='#f5f7fa';
+const MUT='rgba(232,238,246,0.72)';
+const OLIVE='#7dd3fc';
 const FONT='"Mont", "Montserrat", sans-serif';
 
 function useRaf(draw:(dt:number)=>void){
@@ -47,7 +47,7 @@ function useSurface(cssW:number,cssH:number){
   return {cvRef,surfRef};
 }
 function label(c:CanvasRenderingContext2D,text:string,x:number,y:number,font:string,col:string,alpha:number,align:CanvasTextAlign='left'){
-  c.save(); c.globalAlpha=Math.min(1,Math.max(0,alpha)); c.font=font; c.textAlign=align; c.textBaseline='middle'; c.fillStyle=col; c.fillText(text,x,y); c.restore();
+  c.save(); c.globalAlpha=Math.min(1,Math.max(0,alpha)); c.font=font; c.textAlign=align; c.textBaseline='middle'; c.shadowColor='rgba(0,0,0,0.85)'; c.shadowBlur=6*DPR; c.fillStyle=col; c.fillText(text,x,y); c.restore();
 }
 function useFit(maxW:number,minW=200){
   const ref=useRef<HTMLDivElement|null>(null);
@@ -83,7 +83,7 @@ export function GlassDropzone({hint='Drop photos here',sub='or click to browse',
       et:11*DPR,...CAP,...CAP_STRIP,tint:[128+(183-128)*t,132+(226-132)*t,140+(90-140)*t] as [number,number,number],tintMix:0.10+0.16*t});
     ctx.clearRect(0,0,W,H); ctx.drawImage(surf.sc,0,0);
     // dashed inner boundary
-    ctx.save(); ctx.setLineDash([5*DPR,5*DPR]); ctx.strokeStyle=`rgba(106,110,117,${0.5+0.3*t})`;
+    ctx.save(); ctx.setLineDash([5*DPR,5*DPR]); ctx.strokeStyle=`rgba(232,238,246,${0.5+0.3*t})`;
     ctx.lineWidth=1.4*DPR; roundRectPath(ctx,10*DPR,10*DPR,W-20*DPR,H-20*DPR,(R-4*DPR)); ctx.stroke(); ctx.restore();
     // upload glyph: tray + chevron up
     const ix=W/2, iy=H/2-16*DPR;
@@ -132,7 +132,7 @@ export function GlassKanbanCard({title,tag,tagTone='lime',members=[],comments=0,
       const tw=ctx.measureText(tag).width+16*DPR;
       ctx.save();
       roundRectPath(ctx,14*DPR,12*DPR,tw,18*DPR,9*DPR);
-      ctx.fillStyle=tagTone==='lime'?'rgba(63,81,22,0.85)':'rgba(255,255,255,0.4)'; ctx.fill();
+      ctx.fillStyle=tagTone==='lime'?'rgba(56,189,248,0.85)':'rgba(255,255,255,0.4)'; ctx.fill();
       ctx.restore();
       label(ctx,tag,14*DPR+tw/2,21*DPR,`500 10px ${FONT}`,tagTone==='lime'?LIME:INK,1,'center');
     }

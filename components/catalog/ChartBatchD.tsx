@@ -109,34 +109,3 @@ const QUAD_POINTS = [
 ];
 const QUADS = ["Focus", "Keep", "Watch", "Drop"];
 
-export function ScatterQuadrantChart() {
-  const [sel, setSel] = React.useState<string | null>(null);
-  const p = QUAD_POINTS.find((q) => q.n === sel);
-  const quad = p ? (p.x >= 50 ? (p.y >= 50 ? "Keep" : "Watch") : (p.y >= 50 ? "Focus" : "Drop")) : null;
-  return (
-    <div className="ch4-stage">
-      <div className="ch4-card">
-        <header>
-          <h3>Effort vs impact</h3>
-          <span className="ch4-muted">9 bets</span>
-        </header>
-        <div className="ch4-quad" role="img" aria-label="Scatter plot of nine bets across four quadrants">
-          <span className="ch4-quad-lbl tl">{QUADS[0]}</span>
-          <span className="ch4-quad-lbl tr">{QUADS[1]}</span>
-          <span className="ch4-quad-lbl bl">{QUADS[3]}</span>
-          <span className="ch4-quad-lbl br">{QUADS[2]}</span>
-          {QUAD_POINTS.map((q) => (
-            <button key={q.n} type="button" aria-pressed={sel === q.n}
-              aria-label={`${q.n}: effort ${q.x}, impact ${q.y}`}
-              className={"ch4-qp" + (sel === q.n ? " on" : "")}
-              style={{ left: q.x + "%", bottom: q.y + "%" }}
-              onClick={() => setSel(sel === q.n ? null : q.n)} />
-          ))}
-        </div>
-        <p className="ch4-readout" aria-live="polite">
-          {p ? `${p.n}: effort ${p.x}, impact ${p.y} - ${quad}.` : "Tap a point to read it."}
-        </p>
-      </div>
-    </div>
-  );
-}

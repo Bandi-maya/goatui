@@ -5,8 +5,8 @@ import {GlassSurface, sdfRR, sdfCirc, roundRectPath, CAP, CAP_SEL, CAP_STRIP, LI
 import {chevron} from './glass-tabs';
 
 const DPR=2;
-const INK='#33363b';
-const MUT='#6a6e75';
+const INK='#f5f7fa';
+const MUT='rgba(232,238,246,0.72)';
 const FONT='"Mont", "Montserrat", sans-serif';
 
 function useRaf(draw:(dt:number)=>void){
@@ -23,7 +23,7 @@ function useRaf(draw:(dt:number)=>void){
   },[]);
 }
 function label(c:CanvasRenderingContext2D,text:string,x:number,y:number,font:string,col:string,alpha:number,align:CanvasTextAlign='left'){
-  c.save(); c.globalAlpha=Math.min(1,Math.max(0,alpha)); c.font=font; c.textAlign=align; c.textBaseline='middle'; c.fillStyle=col; c.fillText(text,x,y); c.restore();
+  c.save(); c.globalAlpha=Math.min(1,Math.max(0,alpha)); c.font=font; c.textAlign=align; c.textBaseline='middle'; c.shadowColor='rgba(0,0,0,0.85)'; c.shadowBlur=6*DPR; c.fillStyle=col; c.fillText(text,x,y); c.restore();
 }
 
 // ---------------------------------------------------------------- GlassCommandPalette
@@ -72,7 +72,7 @@ export function GlassCommandPalette({open,commands,onPick,onClose,placeholder='T
     if(rows.length===0) label(ctx,'No matches',16*DPR,HEADH*DPR+ROWH*DPR/2+dy,`400 12px ${FONT}`,MUT,a);
     rows.forEach((c,i)=>{
       const ry=HEADH*DPR+i*ROWH*DPR+ROWH*DPR/2+dy;
-      label(ctx,c.label,16*DPR,ry,`500 12.5px ${FONT}`,i===hi?'#3f5116':INK,a);
+      label(ctx,c.label,16*DPR,ry,`500 12.5px ${FONT}`,i===hi?'#7dd3fc':INK,a);
       if(c.hint) label(ctx,c.hint,W-16*DPR,ry,`400 10.5px ${FONT}`,MUT,a*0.85,'right');
     });
     // divider under input

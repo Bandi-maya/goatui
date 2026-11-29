@@ -497,37 +497,3 @@ const TXNS = [
   { id: 4, what: "Salary advance", when: "Mon", amt: 5000 },
 ];
 
-export function WalletCard() {
-  const [hidden, setHidden] = React.useState(false);
-  const inr = (n: number) => (n < 0 ? "−" : "+") + " ₹" + Math.abs(n).toLocaleString("en-IN");
-  const balance = 8218;
-  return (
-    <div className="cb2-stage">
-      <div className="cb2-card cb2-wallet">
-        <header>
-          <div>
-            <span className="cb2-muted">Wallet balance</span>
-            <h3>{hidden ? "₹ •••••" : "₹" + balance.toLocaleString("en-IN")}</h3>
-          </div>
-          <button type="button" className="cb2-iconbtn" aria-label={hidden ? "Show balance" : "Hide balance"}
-            aria-pressed={hidden} onClick={() => setHidden((h) => !h)}>
-            {hidden ? <H icon={ViewOffSlashIcon} /> : <H icon={ViewIcon} />}
-          </button>
-        </header>
-        <div className="cb2-wallet-actions">
-          <button type="button" className="cb2-primary">Add money</button>
-          <button type="button" className="cb2-outline">Send</button>
-        </div>
-        <ul>
-          {TXNS.map((t) => (
-            <li key={t.id}>
-              <span className={"cb2-txn " + (t.amt < 0 ? "out" : "in")} aria-hidden>{t.amt < 0 ? "↑" : "↓"}</span>
-              <div><strong>{t.what}</strong><span>{t.when}</span></div>
-              <b className={t.amt < 0 ? "" : "pos"}>{hidden ? "•••" : inr(t.amt)}</b>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
-  );
-}

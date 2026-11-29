@@ -20,6 +20,7 @@ export class GlassSurface {
     this.W=w; this.H=h;
     this.sc=document.createElement('canvas'); this.sc.width=w; this.sc.height=h;
     this.s=this.sc.getContext('2d')!;
+    Spring.version++; // a new surface means the visible canvas was just resized/cleared: wake painters
   }
   resize(w:number,h:number){ this.W=w; this.H=h; this.sc.width=w; this.sc.height=h; }
   blurred(img:HTMLCanvasElement,down:number){
@@ -125,13 +126,15 @@ export function sdfCirc(cx:number,cy:number,r:number){ return function(px:number
 export function roundRectPath(c:CanvasRenderingContext2D,x:number,y:number,w:number,h:number,r:number){ c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
 
 // Drive material recipes (verbatim from GOAT UI Liquid Glass, camera-toolbar_v6.html)
-export const CAP={tint:[196,200,208] as [number,number,number],tintMix:0.08,frost:1.5,frostMix:0.18,et:12,rimPow:2.1,refrRim:40,refrBase:6,
-  fresPow:2.6,fresK:0.10,sp1K:0.9,sp2K:0.5,
-  rimT:110,rimB:42,rimL:40,rimR:50,rimW:1.0,menK:-6,menD0:2,menD1:6,
-  shadowK:0.24,shadowDX:0,shadowDY:10,shadowBlur:28};
-export const CAP_SEL={...CAP,tint:[150,155,165] as [number,number,number],tintMix:0.28,frostMix:0.12,rimT:150,rimB:56,rimW:1.4};
-export const CAP_STRIP={rimT:12,rimL:8,rimR:10,rimB:38,rimW:0.9,sp1K:0.25,sp2K:0.2,fresK:0.02,menK:-16,menD0:1,menD1:3.5,tint:[128,132,140] as [number,number,number],tintMix:0.10};
-export const LIME='rgb(219,242,93)';
+// Reference-lens recipes (Bandi 2026-11-29): near-clear lens over a black stage, sharp bright rim,
+// strong edge refraction, inner highlight, soft drop shadow.
+export const CAP={tint:[14,16,22] as [number,number,number],tintMix:0.10,frost:1.5,frostMix:0.10,et:14,rimPow:1.8,refrRim:52,refrBase:5,
+  fresPow:2.2,fresK:0.22,sp1K:1.1,sp2K:0.7,bezelK:1.25,innerGlowK:0.30,
+  rimT:200,rimB:120,rimL:110,rimR:120,rimW:1.2,menK:-2,menD0:2,menD1:6,
+  shadowK:0.5,shadowDX:0,shadowDY:10,shadowBlur:28};
+export const CAP_SEL={...CAP,tint:[255,255,255] as [number,number,number],tintMix:0.06,frostMix:0.04,refrRim:62,rimT:255,rimB:170,rimL:150,rimR:160,rimW:1.5,innerGlowK:0.38};
+export const CAP_STRIP={...CAP,tint:[6,7,10] as [number,number,number],tintMix:0.82,frostMix:0.7,frost:3,refrRim:18,refrBase:2,rimT:150,rimB:70,rimL:60,rimR:70,rimW:1.0,sp1K:0.35,sp2K:0.25,fresK:0.08,innerGlowK:0.12,bezelK:0.9,menK:-4,menD0:1,menD1:3.5,shadowK:0.35};
+export const LIME='rgb(125,211,252)';
 export const WHITE='rgb(246,247,248)';
 
 // Spring (semi-implicit Euler), same feel as the camera toolbar (Kowalski gesture rules).
@@ -148,19 +151,57 @@ export class Spring {
 }
 export const REDUCED=typeof window!=='undefined'&&window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)').matches:false;
 
-// Professional backdrop (muted, own art, no purple): soft neutral gradient + quiet accent blobs + diagonal sheen.
-export function paintProBackdrop(c:CanvasRenderingContext2D,W:number,H:number){
-  const g=c.createLinearGradient(0,0,W,H);
-  g.addColorStop(0,'#ece7df'); g.addColorStop(0.55,'#ddd6cb'); g.addColorStop(1,'#cfc8bc');
-  c.fillStyle=g; c.fillRect(0,0,W,H);
-  const blob=(x:number,y:number,r:number,col:string)=>{
-    const rg=c.createRadialGradient(x,y,r*0.1,x,y,r);
-    rg.addColorStop(0,col); rg.addColorStop(1,'rgba(255,255,255,0)');
-    c.fillStyle=rg; c.beginPath(); c.arc(x,y,r,0,7); c.fill();
+// Black graphic stage (Bandi 2026-11-29): black field + bold colourful shapes so the lens refracts something real. No purple.
+export function paintProBackdrop(s:CanvasRenderingContext2D,W:number,H:number){
+  // Black graphic stage (Bandi 2026-11-29 reference): a black field with bold
+  // colourful line and flat shapes so the lens refracts something real.
+  // Same stage in every theme; no purple or violet.
+  s.fillStyle = "#050506"; s.fillRect(0, 0, W, H);
+  const sz = Math.max(70, Math.min(190, H * 0.95));
+  const lw = Math.max(4, sz * 0.045);
+  s.lineCap = "round"; s.lineJoin = "round";
+  const arch = (cx: number, cy: number, r: number, col: string) => {
+    s.strokeStyle = col; s.lineWidth = lw;
+    s.beginPath(); s.moveTo(cx - r, cy + r * 1.4); s.lineTo(cx - r, cy); s.arc(cx, cy, r, Math.PI, 0); s.lineTo(cx + r, cy + r * 1.4); s.stroke();
   };
-  blob(W*0.22,H*0.30,Math.max(W,H)*0.42,'rgba(146,168,196,0.55)'); // soft steel blue
-  blob(W*0.85,H*0.75,Math.max(W,H)*0.40,'rgba(224,196,140,0.45)'); // warm sand
-  blob(W*0.65,H*0.15,Math.max(W,H)*0.30,'rgba(178,200,170,0.35)'); // faint sage
-  c.strokeStyle='rgba(255,255,255,0.10)'; c.lineWidth=Math.max(4,H*0.02);
-  for(let i=-1;i<4;i++){ c.beginPath(); c.moveTo(-40+i*W*0.35,H+30); c.lineTo(W*0.25+i*W*0.35,-30); c.stroke(); }
+  const bolt = (cx: number, cy: number, k: number) => {
+    const pts = [[-0.5, -0.1], [0.05, -1], [0.1, -0.4], [0.55, -0.55], [0.05, 0.9], [-0.02, 0.2]];
+    s.beginPath(); pts.forEach(([x, y], i) => (i ? s.lineTo(cx + x * k, cy + y * k) : s.moveTo(cx + x * k, cy + y * k))); s.closePath();
+    s.fillStyle = "#ffffff"; s.fill(); s.strokeStyle = "#38bdf8"; s.lineWidth = lw * 0.9; s.stroke();
+  };
+  const wedge = (cx: number, cy: number, k: number) => {
+    const cols = ["#f97316", "#facc15", "#fb923c"];
+    cols.forEach((c, i) => {
+      s.beginPath(); s.moveTo(cx - k * 0.1 + i * k * 0.22, cy + k * 0.8); s.lineTo(cx + k * 0.25 + i * k * 0.22, cy - k * 0.7); s.lineTo(cx + k * 0.55 + i * k * 0.22, cy + k * 0.8); s.closePath();
+      s.fillStyle = c; s.fill();
+    });
+  };
+  const rainbow = (cx: number, cy: number, r: number) => {
+    ["#facc15", "#fb7185", "#22d3ee", "#f97316"].forEach((c, i) => { s.strokeStyle = c; s.lineWidth = lw * 1.4; s.beginPath(); s.arc(cx, cy, r - i * lw * 1.7, Math.PI, 0); s.stroke(); });
+  };
+  const wave = (cx: number, cy: number, k: number) => {
+    s.strokeStyle = "#34d399"; s.lineWidth = lw; s.beginPath();
+    for (let i = 0; i <= 24; i++) { const x = cx - k + (i / 24) * k * 2, y = cy + Math.sin(i * 0.9) * k * 0.18; i ? s.lineTo(x, y) : s.moveTo(x, y); }
+    s.stroke();
+  };
+  let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  const step = sz * 1.15;
+  let kind = 0;
+  for (let x = -sz * 0.2; x < W + sz * 0.5; x += step, kind++) {
+    const cy = H * (0.25 + rnd() * 0.55);
+    const cx = x + rnd() * sz * 0.4;
+    switch (kind % 6) {
+      case 0: arch(cx, cy - sz * 0.15, sz * 0.5, "#fb7185"); arch(cx, cy - sz * 0.15, sz * 0.34, "#fb7185"); arch(cx, cy - sz * 0.15, sz * 0.18, "#fb7185"); break;
+      case 1: bolt(cx, cy, sz * 0.55); break;
+      case 2: wedge(cx, cy, sz * 0.7); break;
+      case 3: rainbow(cx, cy + sz * 0.3, sz * 0.5); break;
+      case 4: wave(cx, cy, sz * 0.55); bolt(cx + sz * 0.5, cy - sz * 0.1, sz * 0.3); break;
+      default: arch(cx, cy, sz * 0.4, "#38bdf8"); arch(cx, cy, sz * 0.26, "#ffffff"); break;
+    }
+  }
+  // fade the artwork to the stage black at the canvas edges so no rectangle shows on the black stage
+  const fx=Math.min(W*0.2,60), fy=Math.min(H*0.3,40);
+  const lg=(x0:number,y0:number,x1:number,y1:number,rx:number,ry:number,rw:number,rh:number)=>{const g=s.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,'#050506');g.addColorStop(1,'rgba(5,5,6,0)');s.fillStyle=g;s.fillRect(rx,ry,rw,rh);};
+  lg(0,0,fx,0,0,0,fx,H); lg(W,0,W-fx,0,W-fx,0,fx,H); lg(0,0,0,fy,0,0,W,fy); lg(0,H,0,H-fy,0,H-fy,W,fy);
 }
+

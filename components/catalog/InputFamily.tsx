@@ -391,44 +391,6 @@ export function BudgetRange() {
 /* ------------------------------------------------------------------ */
 /* 6 · Quantity stepper — cart line with live total                    */
 /* ------------------------------------------------------------------ */
-export function QtyStepper() {
-  const PRICE = 48;
-  const [qty, setQty] = useState(2);
-  const [removed, setRemoved] = useState(false);
-  const total = useCountUp(qty * PRICE);
-
-  if (removed) return (
-    <div className="ifx-cart ifx-stack" style={{ display: "grid", gap: 10 }}>
-      <p className="ifx-sub" role="status">Terracotta vase removed from your bag.</p>
-      <button className="ifx-btn ghost" style={{ height: 34, fontSize: 12 }} onClick={() => { setRemoved(false); setQty(2); }}>Undo</button>
-    </div>
-  );
-
-  return (
-    <div className="ifx-cart ifx-stack" style={{ display: "grid", gap: 13 }}>
-      <div className="ifx-cart-row">
-        <div className="ifx-cart-thumb" role="img" aria-label="Terracotta vase" />
-        <div className="ifx-cart-info">
-          <b>Terracotta vase</b>
-          <span>Hand-thrown · Sand</span>
-        </div>
-        <span className="ifx-cart-price">${fmtMoney(PRICE)}</span>
-      </div>
-      <div className="ifx-cart-foot">
-        <div className="ifx-step" role="group" aria-label="Quantity">
-          <button aria-label="Decrease quantity" disabled={qty <= 1} onClick={() => setQty((q) => Math.max(1, q - 1))}>−</button>
-          <output key={qty} aria-live="polite" aria-label={`Quantity ${qty}`}>{qty}</output>
-          <button aria-label="Increase quantity" disabled={qty >= 9} onClick={() => setQty((q) => Math.min(9, q + 1))}>+</button>
-        </div>
-        <span className="ifx-cart-total"><b>${fmtMoney(Math.round(total * 100) / 100)}</b></span>
-      </div>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-        <span className="ifx-sub" style={{ fontSize: 12 }}>Free returns for 30 days</span>
-        <button className="ifx-remove" onClick={() => setRemoved(true)}>Remove</button>
-      </div>
-    </div>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 /* 7 · Date picker — popover calendar with full keyboard support       */
@@ -1268,35 +1230,6 @@ export function NotificationToggles() {
 /* ------------------------------------------------------------------ */
 /* 21 · Billing segmented control — sliding pill, price swap           */
 /* ------------------------------------------------------------------ */
-export function BillingSegmented() {
-  const [yearly, setYearly] = useState(true);
-  const wrap = useRef<HTMLDivElement>(null);
-  const btnM = useRef<HTMLButtonElement>(null);
-  const btnY = useRef<HTMLButtonElement>(null);
-  const [pill, setPill] = useState({ left: 3, width: 0 });
-
-  useLayoutEffect(() => {
-    const b = yearly ? btnY.current : btnM.current;
-    if (b) setPill({ left: b.offsetLeft, width: b.offsetWidth });
-  }, [yearly]);
-
-  const price = useCountUp(yearly ? 9 : 12);
-  return (
-    <div className="ifx-bill ifx-stack" style={{ display: "grid", gap: 13, justifyItems: "center" }}>
-      <div className="ifx-seg" role="radiogroup" aria-label="Billing period" ref={wrap}>
-        <span className="ifx-seg-pill" style={{ left: pill.left, width: pill.width }} aria-hidden />
-        <button ref={btnM} role="radio" aria-checked={!yearly} onClick={() => setYearly(false)}>Monthly</button>
-        <button ref={btnY} role="radio" aria-checked={yearly} onClick={() => setYearly(true)}>
-          Yearly <span className="ifx-save">−25%</span>
-        </button>
-      </div>
-      <div>
-        <div className="ifx-bill-price"><span key={price}>${Math.round(price)}</span><small> / seat / month</small></div>
-        <p className="ifx-bill-note" role="status">{yearly ? "Billed yearly · $108 per seat" : "Billed monthly · switch to yearly to save"}</p>
-      </div>
-    </div>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 /* 22 · Reply composer — autogrow, char ring, send into thread         */
@@ -1768,7 +1701,6 @@ export const INPUT_FAMILY: { id: string; name: string; note: string; span?: 2 | 
   { id: "price-slider", name: "Price slider", note: "Histogram behind the track, spring bubble", span: 2, Component: PriceSlider },
   { id: "search", name: "Search with suggestions", note: "Combobox with recents and ⌘K", span: 3, Component: SearchSuggest },
   { id: "budget-range", name: "Budget range", note: "Two thumbs, one track, typed values stay in sync", span: 3, Component: BudgetRange },
-  { id: "cart-stepper", name: "Cart quantity", note: "Stepper with a total that counts up", span: 3, Component: QtyStepper },
   { id: "size-chips", name: "Size & colour picker", note: "Radio chips, low-stock flags, live CTA", span: 3, Component: SizeChips },
   { id: "date-picker", name: "Delivery date picker", note: "Calendar popover, arrows move the day", span: 2, Component: DeliveryDatePicker },
   { id: "country", name: "Country select", note: "Listbox with flags and dial codes", span: 2, Component: CountrySelect },
@@ -1783,7 +1715,6 @@ export const INPUT_FAMILY: { id: string; name: string; note: string; span?: 2 | 
   { id: "url", name: "Website URL", note: "Scheme prefix with a format check", span: 2, Component: UrlField },
   { id: "time-picker", name: "Time picker", note: "Half-hour slots in a listbox", span: 2, Component: TimePicker },
   { id: "toggles", name: "Notification switches", note: "Master pause dims the whole group", span: 2, Component: NotificationToggles },
-  { id: "billing", name: "Billing period", note: "Sliding pill, price follows", span: 2, Component: BillingSegmented },
   { id: "composer", name: "Reply composer", note: "Autogrowing text, character ring, send", span: 4, Component: ReplyComposer },
   { id: "card-number", name: "Card number", note: "Live mini card, brand detect, Luhn check", span: 3, Component: CardNumberField },
   { id: "expiry-cvc", name: "Expiry & CVC", note: "Auto-slash MM/YY, past dates rejected", span: 3, Component: ExpiryCvcFields },

@@ -4,7 +4,7 @@ import React, {useEffect, useRef, useState} from 'react';
 import {GlassSurface, sdfRR, CAP, CAP_SEL, CAP_STRIP, LIME, WHITE, Spring, REDUCED, paintProBackdrop} from './glass-engine';
 
 const DPR=2;
-const INK='#33363b';
+const INK='#f5f7fa';
 const FONT='"Mont", "Montserrat", sans-serif';
 const sstep=(x:number)=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x);};
 
@@ -69,7 +69,7 @@ export function GlassTextInput({value,defaultValue='',placeholder='Type here',on
     ctx.clearRect(0,0,W,H); ctx.drawImage(base,0,0);
     if(f.x>0.02){ // lime focus ring, springs in
       ctx.save(); ctx.globalAlpha=0.55*sstep(f.x);
-      ctx.strokeStyle='rgb(183,226,90)'; ctx.lineWidth=2*DPR;
+      ctx.strokeStyle='#38bdf8'; ctx.lineWidth=2*DPR;
       ctx.beginPath(); (ctx as any).roundRect(5*DPR,5*DPR,W-10*DPR,H-10*DPR,(H/2-5*DPR)); ctx.stroke();
       ctx.restore();
     }
@@ -123,7 +123,7 @@ export function GlassTextarea({value,defaultValue='',placeholder='Write a note',
     ctx.clearRect(0,0,W,H); ctx.drawImage(base,0,0);
     if(f.x>0.02){
       ctx.save(); ctx.globalAlpha=0.55*sstep(f.x);
-      ctx.strokeStyle='rgb(183,226,90)'; ctx.lineWidth=2*DPR;
+      ctx.strokeStyle='#38bdf8'; ctx.lineWidth=2*DPR;
       ctx.beginPath(); (ctx as any).roundRect(5*DPR,5*DPR,W-10*DPR,H-10*DPR,12*DPR); ctx.stroke();
       ctx.restore();
     }

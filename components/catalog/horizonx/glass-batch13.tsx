@@ -5,9 +5,9 @@ import {GlassSurface, sdfRR, sdfCirc, roundRectPath, CAP, CAP_STRIP, LIME, WHITE
 import {chevron} from './glass-tabs';
 
 const DPR=2;
-const INK='#33363b';
-const MUT='#6a6e75';
-const OLIVE='#3f5116';
+const INK='#f5f7fa';
+const MUT='rgba(232,238,246,0.72)';
+const OLIVE='#7dd3fc';
 const FONT='"Mont", "Montserrat", sans-serif';
 
 function useRaf(draw:(dt:number)=>void){
@@ -47,7 +47,7 @@ function useSurface(cssW:number,cssH:number){
   return {cvRef,surfRef};
 }
 function label(c:CanvasRenderingContext2D,text:string,x:number,y:number,font:string,col:string,alpha:number,align:CanvasTextAlign='left'){
-  c.save(); c.globalAlpha=Math.min(1,Math.max(0,alpha)); c.font=font; c.textAlign=align; c.textBaseline='middle'; c.fillStyle=col; c.fillText(text,x,y); c.restore();
+  c.save(); c.globalAlpha=Math.min(1,Math.max(0,alpha)); c.font=font; c.textAlign=align; c.textBaseline='middle'; c.shadowColor='rgba(0,0,0,0.85)'; c.shadowBlur=6*DPR; c.fillStyle=col; c.fillText(text,x,y); c.restore();
 }
 function useFit(maxW:number,minW=200){
   const ref=useRef<HTMLDivElement|null>(null);
@@ -160,7 +160,7 @@ export function GlassTabBar({tabs=['Home','Gallery','Bookings','Profile'],active
       const on=i===sel;
       // glyph dot + label
       ctx.save();
-      if(on){ ctx.fillStyle=OLIVE; } else { ctx.fillStyle='rgba(106,110,117,0.55)'; }
+      if(on){ ctx.fillStyle=OLIVE; } else { ctx.fillStyle='rgba(232,238,246,0.55)'; }
       ctx.beginPath(); ctx.arc(cx,20*DPR,(on?4.4:3.4)*DPR,0,Math.PI*2); ctx.fill(); ctx.restore();
       label(ctx,t,cx,40*DPR,`${on?'600':'400'} 10.5px ${FONT}`,on?OLIVE:MUT,i===hovI&&!on?0.95:1,'center');
     });
@@ -205,19 +205,19 @@ export function GlassBottomSheet({title='Share gallery',options=['Copy link','Em
     const ctx=cv.getContext('2d')!;
     ctx.clearRect(0,0,W,H); ctx.drawImage(surf.sc,0,0);
     if(t<=0.01){
-      ctx.save(); ctx.fillStyle='rgba(106,110,117,0.55)';
+      ctx.save(); ctx.fillStyle='rgba(232,238,246,0.55)';
       roundRectPath(ctx,W/2-18*DPR,H-16*DPR,36*DPR,4*DPR,2*DPR); ctx.fill(); ctx.restore();
       label(ctx,'Tap to open',W/2,H-34*DPR,`500 10px ${FONT}`,MUT,0.85,'center');
     }
     if(t>0.01){
       const sh=H*t, top=H-sh;
       // grab handle
-      ctx.save(); ctx.fillStyle='rgba(106,110,117,0.5)';
+      ctx.save(); ctx.fillStyle='rgba(232,238,246,0.5)';
       roundRectPath(ctx,W/2-18*DPR,top+10*DPR,36*DPR,4*DPR,2*DPR); ctx.fill(); ctx.restore();
       label(ctx,title,W/2,top+32*DPR,`600 13px ${FONT}`,INK,Math.min(1,t*1.6),'center');
       options.forEach((o,i)=>{
         const oy=top+(64+i*rowH)*DPR;
-        if(i>0){ ctx.save(); ctx.strokeStyle='rgba(106,110,117,0.25)'; ctx.lineWidth=1*DPR;
+        if(i>0){ ctx.save(); ctx.strokeStyle='rgba(232,238,246,0.25)'; ctx.lineWidth=1*DPR;
           ctx.beginPath(); ctx.moveTo(16*DPR,oy-rowH*DPR/2); ctx.lineTo(W-16*DPR,oy-rowH*DPR/2); ctx.stroke(); ctx.restore(); }
         label(ctx,o,20*DPR,oy,`500 12px ${FONT}`,INK,Math.min(1,t*1.6));
         chevron(ctx,W-24*DPR,oy,4*DPR,0,MUT,Math.min(1,t*1.6));
@@ -318,13 +318,13 @@ export function GlassTourCard({step=2,total=4,title='Client proofing',body='Clie
     if(l2) label(ctx,l2,16*DPR,82*DPR,`400 11px ${FONT}`,MUT,0.95);
     // dots
     for(let i=0;i<total;i++){
-      ctx.save(); ctx.fillStyle=i+1===n?OLIVE:'rgba(106,110,117,0.4)';
+      ctx.save(); ctx.fillStyle=i+1===n?OLIVE:'rgba(232,238,246,0.4)';
       ctx.beginPath(); ctx.arc((16+i*12)*DPR,106*DPR,(i+1===n?3.2:2.4)*DPR,0,Math.PI*2); ctx.fill(); ctx.restore();
     }
     // actions
     label(ctx,'Skip',W-24*DPR,106*DPR,`500 11px ${FONT}`,MUT,0.9,'right');
     const bw=84*DPR, bx=W-24*DPR-bw, by=118*DPR;
-    ctx.save(); ctx.fillStyle='rgba(219,242,93,0.8)';
+    ctx.save(); ctx.fillStyle='rgba(125,211,252,0.8)';
     roundRectPath(ctx,bx,by,bw,22*DPR,11*DPR); ctx.fill(); ctx.restore();
     label(ctx,n===total?'Done':'Next',bx+bw/2-6*DPR,by+11*DPR,`600 11px ${FONT}`,OLIVE,1,'center');
     chevron(ctx,bx+bw-14*DPR,by+11*DPR,3.5*DPR,0,OLIVE,1);
@@ -364,10 +364,10 @@ export function GlassConsentBanner({text='Cookies keep your galleries loading fa
     label(ctx,'Manage preferences',46*DPR,H/2+10*DPR,`500 10px ${FONT}`,MUT,0.9);
     // buttons
     const bw=64*DPR, bh=24*DPR;
-    ctx.save(); ctx.fillStyle='rgba(219,242,93,0.85)';
+    ctx.save(); ctx.fillStyle='rgba(125,211,252,0.9)';
     roundRectPath(ctx,W-12*DPR-bw,H/2-bh/2,bw,bh,12*DPR); ctx.fill(); ctx.restore();
     label(ctx,acceptLabel,W-12*DPR-bw/2,H/2,`600 10.5px ${FONT}`,OLIVE,1,'center');
-    ctx.save(); ctx.strokeStyle='rgba(106,110,117,0.5)'; ctx.lineWidth=1*DPR;
+    ctx.save(); ctx.strokeStyle='rgba(232,238,246,0.5)'; ctx.lineWidth=1*DPR;
     roundRectPath(ctx,W-20*DPR-bw*2,H/2-bh/2,bw,bh,12*DPR); ctx.stroke(); ctx.restore();
     label(ctx,declineLabel,W-20*DPR-bw*1.5,H/2,`500 10.5px ${FONT}`,MUT,1,'center');
   });
@@ -415,7 +415,7 @@ export function GlassKbdHint({keys=['⌘','K'],action='Quick search',maxWidth=22
       const cw=chips[i]*DPR;
       ctx.save(); ctx.fillStyle='rgba(246,247,248,0.85)';
       roundRectPath(ctx,x,7*DPR,cw,20*DPR,6*DPR); ctx.fill();
-      ctx.strokeStyle='rgba(106,110,117,0.4)'; ctx.lineWidth=1*DPR;
+      ctx.strokeStyle='rgba(232,238,246,0.4)'; ctx.lineWidth=1*DPR;
       roundRectPath(ctx,x+0.5*DPR,7.5*DPR,cw-1*DPR,19*DPR,5.5*DPR); ctx.stroke(); ctx.restore();
       label(ctx,k,x+cw/2,17*DPR,`600 11px ${FONT}`,INK,1,'center');
       x+=cw+6*DPR;
@@ -448,7 +448,7 @@ export function GlassPasswordField({label:fl='Password',maxWidth=280,onChange,ar
     return sc; // 0-4
   };
   const names=['Too short','Weak','Fair','Good','Strong'];
-  const tones=['#8a5a1e','#8a5a1e','#6a6e75','#3f5116','#3f5116'];
+  const tones=['#fcd34d','#fcd34d','rgba(232,238,246,0.72)','#7dd3fc','#7dd3fc'];
   useRaf((dt)=>{
     const surf=surfRef.current, cv=cvRef.current; if(!surf||!cv) return;
     stepAll(st.current,dt);
@@ -477,7 +477,7 @@ export function GlassPasswordField({label:fl='Password',maxWidth=280,onChange,ar
     // strength meter
     const sc=strength(val);
     for(let i=0;i<4;i++){
-      ctx.save(); ctx.fillStyle=i<sc?tones[sc]:'rgba(106,110,117,0.25)';
+      ctx.save(); ctx.fillStyle=i<sc?tones[sc]:'rgba(232,238,246,0.25)';
       roundRectPath(ctx,(16+i*((cssW-90)/4+6))*DPR,74*DPR,((cssW-90)/4)*DPR,4*DPR,2*DPR); ctx.fill(); ctx.restore();
     }
     label(ctx,val?names[sc]:'8+ chars, mixed case, number, symbol',16*DPR,86*DPR,`500 9.5px ${FONT}`,val?tones[sc]:MUT,0.95);

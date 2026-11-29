@@ -16,32 +16,6 @@ const WEEK = [
 ];
 const GOAL = 75;
 
-export function GoalProgressBars() {
-  const [sel, setSel] = React.useState<number | null>(null);
-  const hit = WEEK.filter((w) => w.v >= GOAL).length;
-  return (
-    <div className="ch3-stage">
-      <div className="ch3-card">
-        <header><h3>Daily focus goal</h3><span className="ch3-muted">target {GOAL} min · hit {hit}/7</span></header>
-        <div className="ch3-goalchart">
-          <span className="ch3-goalline" style={{ bottom: GOAL + "%" }} aria-hidden><b>{GOAL}</b></span>
-          {WEEK.map((w, i) => (
-            <button key={w.d} type="button" className={sel === i ? "on" : ""} aria-pressed={sel === i}
-              aria-label={w.d + ": " + w.v + " minutes"}
-              onClick={() => setSel((s) => (s === i ? null : i))}>
-              <i className={w.v >= GOAL ? "met" : ""} style={{ height: w.v + "%" }} />
-              <span>{w.d}</span>
-            </button>
-          ))}
-        </div>
-        <p className="ch3-readout" aria-live="polite">
-          {sel === null ? "Tap a day." : `${WEEK[sel].d}: ${WEEK[sel].v} min - ${WEEK[sel].v >= GOAL ? "goal met" : GOAL - WEEK[sel].v + " min short"}.`}
-        </p>
-      </div>
-    </div>
-  );
-}
-
 /* ============ 02 Sparkline KPI matrix ============ */
 
 const KPIS = [

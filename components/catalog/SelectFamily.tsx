@@ -124,33 +124,6 @@ const VIS: Opt[] = [
 ];
 
 /* v02 */
-export function IconSelect() {
-  const s = useListbox(VIS, "team");
-  const cur = VIS.find((o) => o.value === s.value)!;
-  return (
-    <div className="sf" ref={s.root}>
-      <span className="sf-label" id="sf2">Visibility</span>
-      <button type="button" className="sf-trigger" aria-haspopup="listbox" aria-expanded={s.open} aria-labelledby="sf2"
-        onClick={() => s.setOpen(!s.open)} onKeyDown={s.onKey}>
-        <span className="sf-ico"><HugeiconsIcon icon={cur.icon} size={16} strokeWidth={1.9} /></span>
-        <span className="sf-value">{cur.label}</span>
-        <Chevron open={s.open} />
-      </button>
-      <Panel open={s.open}>
-        <SearchBox s={s} label="visibility" />
-        {s.list.length === 0 ? <Empty q={s.q} /> : null}
-        {s.list.map((o, i) => (
-          <div key={o.value} role="option" aria-selected={o.value === s.value} data-active={i === s.active}
-            className="sf-opt" onMouseEnter={() => s.setActive(i)} onClick={() => s.pick(o.value)}>
-            <span className="sf-ico"><HugeiconsIcon icon={o.icon} size={16} strokeWidth={1.9} /></span>
-            <span className="sf-opt-text"><span className="sf-opt-name">{o.label}</span><span className="sf-opt-hint">{o.hint}</span></span>
-            {o.value === s.value ? <HugeiconsIcon icon={Tick02Icon} size={16} strokeWidth={2.4} /> : null}
-          </div>
-        ))}
-      </Panel>
-    </div>
-  );
-}
 
 const ZONES: Opt[] = [
   { value: "ist", label: "India Standard Time", hint: "UTC+5:30", group: "Asia" },
@@ -203,33 +176,6 @@ const CYCLES: Opt[] = [
   { value: "biennial", label: "Every 2 years", hint: "Save 30%" },
 ];
 
-export function CompactSelect() {
-  const s = useListbox(CYCLES, "monthly");
-  const cur = CYCLES.find((o) => o.value === s.value)!;
-  return (
-    <div className="sf" ref={s.root}>
-      <span className="sf-label" id="sf4">Billing cycle</span>
-      <button type="button" className="sf-trigger sf-compact" aria-haspopup="listbox" aria-expanded={s.open} aria-labelledby="sf4"
-        onClick={() => s.setOpen(!s.open)} onKeyDown={s.onKey}>
-        <span className="sf-value">{cur.label}</span>
-        <span className="sf-tag">{cur.hint}</span>
-        <Chevron open={s.open} />
-      </button>
-      <Panel open={s.open}>
-        <SearchBox s={s} label="cycles" />
-        {s.list.length === 0 ? <Empty q={s.q} /> : null}
-        {s.list.map((o, i) => (
-          <div key={o.value} role="option" aria-selected={o.value === s.value} data-active={i === s.active}
-            className="sf-opt" onMouseEnter={() => s.setActive(i)} onClick={() => s.pick(o.value)}>
-            <span className="sf-opt-name">{o.label}</span>
-            <span className="sf-tag">{o.hint}</span>
-          </div>
-        ))}
-      </Panel>
-    </div>
-  );
-}
-
 const THEMES: Opt[] = [
   { value: "light", label: "Light", icon: Sun03Icon },
   { value: "dark", label: "Dark", icon: Moon02Icon },
@@ -262,8 +208,6 @@ export function SegmentPicker() {
 
 export const SELECT_FAMILY = [
   { id: "v01", name: "BasicSelect", Component: BasicSelect },
-  { id: "v02", name: "IconSelect", Component: IconSelect },
   { id: "v03", name: "GroupedSelect", Component: GroupedSelect },
-  { id: "v04", name: "CompactSelect", Component: CompactSelect },
   { id: "v05", name: "SegmentPicker", Component: SegmentPicker },
 ] as const;

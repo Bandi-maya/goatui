@@ -183,92 +183,10 @@ const SORTS = [
   { id: "copies", label: "Most copied" },
 ];
 
-export function SortRadioMenu() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [open, setOpen] = useMenu(ref);
-  const [sort, setSort] = useState("new");
-  const [asc, setAsc] = useState(false);
-  const cur = SORTS.find((s) => s.id === sort)!;
-  return (
-    <div className="flex h-[340px] w-full flex-col items-center justify-start gap-4 rounded-xl border border-border bg-background p-4 pt-10">
-      <div className="relative" ref={ref}>
-        <button onClick={() => setOpen(!open)} className={triggerBtn}>
-          <HugeiconsIcon icon={SortByDown02Icon} size={15} strokeWidth={1.8} /> Sort: {cur.label}
-        </button>
-        <AnimatePresence>
-          {open && (
-            <motion.div {...panelAnim} className={menuPanel}>
-              {SORTS.map((s) => (
-                <button key={s.id} onClick={() => setSort(s.id)} className={rowCls}>
-                  <span className={`flex h-4 w-4 items-center justify-center rounded-full border transition-colors ${sort === s.id ? "border-primary" : "border-border"}`}>
-                    {sort === s.id && <span className="h-2 w-2 rounded-full bg-primary" />}
-                  </span>
-                  {s.label}
-                </button>
-              ))}
-              <div className="my-1 border-t border-border" />
-              <button onClick={() => setAsc(!asc)} className={rowCls}>
-                <HugeiconsIcon icon={asc ? ArrowUp01Icon : ArrowDown01Icon} size={15} className="text-muted-foreground" />
-                {asc ? "Ascending" : "Descending"}
-                <span className="ml-auto text-[10px] text-muted-foreground">toggle</span>
-              </button>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-      <p className="text-xs text-muted-foreground">{cur.label}, <b className="font-semibold text-foreground">{asc ? "ascending" : "descending"}</b></p>
-    </div>
-  );
-}
-
 /* 4 ----------------------------------------------------------------- */
 /* SearchableSelectMenu: type to filter, click to pick                  */
 
 const LANGS = ["English", "Telugu", "Hindi", "Tamil", "Kannada", "Malayalam", "Spanish", "Japanese"];
-
-export function SearchableSelectMenu() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [open, setOpen] = useMenu(ref);
-  const [q, setQ] = useState("");
-  const [lang, setLang] = useState("English");
-  const results = LANGS.filter((l) => l.toLowerCase().includes(q.toLowerCase()));
-  return (
-    <div className="flex h-[360px] w-full flex-col items-center justify-start gap-4 rounded-xl border border-border bg-background p-4 pt-10">
-      <div className="relative" ref={ref}>
-        <button onClick={() => setOpen(!open)} className={triggerBtn}>
-          <HugeiconsIcon icon={TranslateIcon} size={15} strokeWidth={1.8} /> {lang}
-          <HugeiconsIcon icon={ArrowDown01Icon} size={13} strokeWidth={2} className="text-muted-foreground" />
-        </button>
-        <AnimatePresence>
-          {open && (
-            <motion.div {...panelAnim} className={menuPanel}>
-              <div className="relative m-1">
-                <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground"><HugeiconsIcon icon={Search01Icon} size={13} strokeWidth={2} /></span>
-                <input
-                  autoFocus
-                  value={q}
-                  onChange={(e) => setQ(e.target.value)}
-                  placeholder="Search language..."
-                  className="h-8 w-full rounded-lg border border-input bg-background pl-7 pr-2 text-[12.5px] outline-none focus:ring-2 focus:ring-ring/40"
-                />
-              </div>
-              <div className="max-h-40 overflow-y-auto">
-                {results.map((l) => (
-                  <button key={l} onClick={() => { setLang(l); setOpen(false); setQ(""); }} className={rowCls}>
-                    {l}
-                    {lang === l && <HugeiconsIcon icon={CheckmarkCircle02Icon} size={14} className="ml-auto text-primary" />}
-                  </button>
-                ))}
-                {results.length === 0 && <p className="px-2.5 py-3 text-center text-xs text-muted-foreground">No match for "{q}".</p>}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-      <p className="text-xs text-muted-foreground">Selected: <b className="font-semibold text-foreground">{lang}</b></p>
-    </div>
-  );
-}
 
 /* 5 ----------------------------------------------------------------- */
 /* RowActionsMenu: table row hover actions                              */

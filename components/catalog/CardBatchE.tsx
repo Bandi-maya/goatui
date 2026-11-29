@@ -14,48 +14,6 @@ import "./CardBatchE.css";
 
 const TIERS = ["Silver", "Gold", "Platinum"];
 
-export function LoyaltyPointsCard() {
-  const [pts, setPts] = React.useState(620);
-  const [redeemed, setRedeemed] = React.useState(false);
-  const tier = pts >= 900 ? 2 : pts >= 500 ? 1 : 0;
-  const next = tier === 2 ? 1500 : tier === 1 ? 900 : 500;
-  const pct = Math.min(100, (pts / next) * 100);
-  const redeem = () => {
-    if (pts < 200 || redeemed) return;
-    setPts((p) => p - 200);
-    setRedeemed(true);
-  };
-  return (
-    <div className="cb5-stage">
-      <div className="cb5-card">
-        <header>
-          <h3>Rewards</h3>
-          <span className="cb5-tier"><HugeiconsIcon icon={CrownIcon} size={13} /> {TIERS[tier]}</span>
-        </header>
-        <div className="cb5-pts">
-          <strong>{pts.toLocaleString("en-IN")}</strong>
-          <span className="cb5-muted">points</span>
-        </div>
-        <div className="cb5-barwrap" role="img" aria-label={`${Math.round(pct)} percent to ${tier === 2 ? "top reward" : TIERS[tier + 1]}`}>
-          <span className="cb5-bar"><span style={{ width: pct + "%" }} /></span>
-          <span className="cb5-bar-lbl"><span>{tier === 2 ? "Top tier" : "Next: " + TIERS[tier + 1]}</span><span>{next.toLocaleString("en-IN")}</span></span>
-        </div>
-        <div className="cb5-row">
-          <button type="button" className="cb5-outline" onClick={() => { setPts((p) => p + 40); setRedeemed(false); }}>
-            <HugeiconsIcon icon={GiftIcon} size={14} /> Earn 40
-          </button>
-          <button type="button" className="cb5-primary" disabled={pts < 200 || redeemed} onClick={redeem}>
-            {redeemed ? "Voucher sent" : "Redeem 200"}
-          </button>
-        </div>
-        <p className="cb5-readout" aria-live="polite">
-          {redeemed ? "₹200 voucher is in your inbox." : pts >= 200 ? "You can redeem a ₹200 voucher." : "Earn " + (200 - pts) + " more to redeem."}
-        </p>
-      </div>
-    </div>
-  );
-}
-
 /* ============ 02 Referral card ============ */
 
 export function ReferralCard() {

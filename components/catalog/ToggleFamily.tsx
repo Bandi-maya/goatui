@@ -131,57 +131,9 @@ export function ClassicSwitch() {
 /* v02 · Sun/moon icon swap inside the thumb                           */
 /* ------------------------------------------------------------------ */
 
-export function IconSwitch() {
-  const [on, setOn] = React.useState(false);
-  const x = useThumbX(on, 21);
-  return (
-    <div className="tf">
-      <Row title="Dark mode" sub="Easier on the eyes at night">
-        <button
-          type="button"
-          role="switch"
-          aria-checked={on}
-          aria-label="Dark mode"
-          className="tf-switch"
-          data-on={on}
-          onClick={() => setOn((v) => !v)}
-        >
-          <motion.span className="tf-thumb" style={{ x }}>
-            <IconSwap on={on} a={Sun03Icon} b={Moon02Icon} />
-          </motion.span>
-        </button>
-      </Row>
-    </div>
-  );
-}
-
 /* ------------------------------------------------------------------ */
 /* v03 · ON/OFF words sliding inside the track                         */
 /* ------------------------------------------------------------------ */
-
-export function TextSwitch() {
-  const [on, setOn] = React.useState(true);
-  const x = useThumbX(on, 45);
-  return (
-    <div className="tf">
-      <Row title="Public profile" sub="Anyone can find you">
-        <button
-          type="button"
-          role="switch"
-          aria-checked={on}
-          aria-label="Public profile"
-          className="tf-switch tf-text-track"
-          data-on={on}
-          onClick={() => setOn((v) => !v)}
-        >
-          <span className="tf-text-word off" style={{ opacity: on ? 0.4 : 1 }}>OFF</span>
-          <span className="tf-text-word on" style={{ opacity: on ? 1 : 0.4 }}>ON</span>
-          <motion.span className="tf-thumb" style={{ x }} />
-        </button>
-      </Row>
-    </div>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 /* v04 · Thumb squishes and stretches with velocity                    */
@@ -226,55 +178,9 @@ export function SquishSwitch() {
 /* v05 · Tick and cross morph in the thumb                             */
 /* ------------------------------------------------------------------ */
 
-export function TickCrossSwitch() {
-  const [on, setOn] = React.useState(true);
-  const x = useThumbX(on, 21);
-  return (
-    <div className="tf">
-      <Row title="Two-factor auth" sub="Extra security at sign in">
-        <button
-          type="button"
-          role="switch"
-          aria-checked={on}
-          aria-label="Two-factor auth"
-          className="tf-switch"
-          data-on={on}
-          onClick={() => setOn((v) => !v)}
-        >
-          <motion.span className="tf-thumb" style={{ x }}>
-            <IconSwap on={on} a={Cancel01Icon} b={Tick01Icon} />
-          </motion.span>
-        </button>
-      </Row>
-    </div>
-  );
-}
-
 /* ------------------------------------------------------------------ */
 /* v06 · Soft primary glow when enabled                                */
 /* ------------------------------------------------------------------ */
-
-export function GlowSwitch() {
-  const [on, setOn] = React.useState(true);
-  const x = useThumbX(on, 21);
-  return (
-    <div className="tf">
-      <Row title="Smart suggestions" sub="Show ideas while you work">
-        <button
-          type="button"
-          role="switch"
-          aria-checked={on}
-          aria-label="Smart suggestions"
-          className="tf-switch tf-glow"
-          data-on={on}
-          onClick={() => setOn((v) => !v)}
-        >
-          <motion.span className="tf-thumb" style={{ x }} />
-        </button>
-      </Row>
-    </div>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 /* v07 · Slide to confirm, springs back when released early            */
@@ -396,129 +302,13 @@ export function TriStateSegment() {
 /* v09 · Bell gently swings when notifications turn on                 */
 /* ------------------------------------------------------------------ */
 
-export function NotifyBellSwitch() {
-  const [on, setOn] = React.useState(false);
-  const x = useThumbX(on, 21);
-  const reduce = useReducedMotion();
-  const [swing, setSwing] = React.useState(false);
-  React.useEffect(() => {
-    if (on && !reduce) {
-      setSwing(true);
-      const id = setTimeout(() => setSwing(false), 700);
-      return () => clearTimeout(id);
-    }
-  }, [on, reduce]);
-  return (
-    <div className="tf">
-      <Row title="Notifications" sub="Push, email and SMS">
-        <button
-          type="button"
-          role="switch"
-          aria-checked={on}
-          aria-label="Notifications"
-          className="tf-switch"
-          data-on={on}
-          onClick={() => setOn((v) => !v)}
-        >
-          <motion.span className="tf-thumb" style={{ x }}>
-            <motion.span
-              className="tf-ic-wrap"
-              animate={swing ? { rotate: [0, -18, 14, -8, 4, 0] } : { rotate: 0 }}
-              transition={{ duration: 0.65, ease: "easeInOut" }}
-              style={{ transformOrigin: "50% 10%" }}
-            >
-              <HugeiconsIcon icon={on ? BellRingIcon : BellOffIcon} size={15} strokeWidth={1.8} />
-            </motion.span>
-          </motion.span>
-        </button>
-      </Row>
-    </div>
-  );
-}
-
 /* ------------------------------------------------------------------ */
 /* v10 · Eye blinks open for private mode                              */
 /* ------------------------------------------------------------------ */
 
-export function PrivacyEyeSwitch() {
-  const [on, setOn] = React.useState(false);
-  const x = useThumbX(on, 21);
-  const t = useT({ duration: 0.2, ease: "easeOut" });
-  return (
-    <div className="tf">
-      <Row title="Private browsing" sub="History is never saved">
-        <button
-          type="button"
-          role="switch"
-          aria-checked={on}
-          aria-label="Private browsing"
-          className="tf-switch"
-          data-on={on}
-          onClick={() => setOn((v) => !v)}
-        >
-          <motion.span className="tf-thumb" style={{ x }}>
-            <motion.span
-              className="tf-ic-wrap"
-              key={String(on)}
-              initial={{ scaleY: 0.2, opacity: 0 }}
-              animate={{ scaleY: 1, opacity: 1 }}
-              transition={t}
-            >
-              <HugeiconsIcon icon={on ? ViewOffIcon : ViewIcon} size={15} strokeWidth={1.8} />
-            </motion.span>
-          </motion.span>
-        </button>
-      </Row>
-    </div>
-  );
-}
-
 /* ------------------------------------------------------------------ */
 /* v11 · Status dot and label cross-fade with the switch               */
 /* ------------------------------------------------------------------ */
-
-export function StatusSwitch() {
-  const [on, setOn] = React.useState(true);
-  const x = useThumbX(on, 21);
-  const t = useT({ duration: 0.16, ease: "easeOut" });
-  return (
-    <div className="tf">
-      <div className="tf-row tf-status" data-on={on}>
-        <div className="tf-row-text">
-          <span className="tf-row-title" style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <span className="tf-status-dot" />
-            Sync
-          </span>
-          <span style={{ position: "relative", height: 17, display: "block", width: "100%", minWidth: 0 }} className="tf-row-sub">
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.span
-                key={on ? "on" : "off"}
-                style={{ position: "absolute", left: 0, top: 0, whiteSpace: "nowrap", maxWidth: "100%", overflow: "hidden", textOverflow: "ellipsis" }}
-                initial={{ opacity: 0, y: 4 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -4 }}
-                transition={t}
-              >
-                {on ? "Enabled, everything up to date" : "Paused, nothing syncs"}
-              </motion.span>
-            </AnimatePresence>
-          </span>
-        </div>
-        <button
-          type="button"
-          role="switch"
-          aria-checked={on}
-          aria-label="Sync"
-          className="tf-switch"
-          data-on={on}
-          onClick={() => setOn((v) => !v)}
-        >
-          <motion.span className="tf-thumb" style={{ x }} />
-        </button>
-      </div>
-    </div>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 /* v12 · Star pops with a tiny sparkle burst                           */
@@ -526,73 +316,11 @@ export function StatusSwitch() {
 
 const SPARKS = [-140, -95, -45, 0, 45, 95, 140, 180];
 
-export function FavStarSwitch() {
-  const [on, setOn] = React.useState(false);
-  const x = useThumbX(on, 21);
-  const t = useT({ type: "spring", stiffness: 600, damping: 20 });
-  const reduce = useReducedMotion();
-  return (
-    <div className="tf">
-      <Row title="Favourite contact" sub="Pins to the top of your list">
-        <button
-          type="button"
-          role="switch"
-          aria-checked={on}
-          aria-label="Favourite contact"
-          className="tf-switch"
-          data-on={on}
-          onClick={() => setOn((v) => !v)}
-        >
-          <motion.span className="tf-thumb" style={{ x }}>
-            <motion.span
-              className="tf-ic-wrap"
-              key={String(on)}
-              initial={false}
-              animate={on && !reduce ? { scale: [1, 1.35, 1], rotate: [0, 18, 0] } : { scale: 1, rotate: 0 }}
-              transition={{ duration: 0.35, ease: "easeOut" }}
-            >
-              <HugeiconsIcon
-                icon={StarIcon}
-                size={15}
-                strokeWidth={1.8}
-                color={on ? "var(--tf-amber)" : "currentColor"}
-              />
-            </motion.span>
-            {on && !reduce &&
-              SPARKS.map((deg) => (
-                <motion.span
-                  key={deg}
-                  className="tf-spark"
-                  initial={{ x: 0, y: 0, opacity: 1, scale: 1 }}
-                  animate={{
-                    x: Math.cos((deg * Math.PI) / 180) * 15,
-                    y: Math.sin((deg * Math.PI) / 180) * 15,
-                    opacity: 0,
-                    scale: 0.3,
-                  }}
-                  transition={{ duration: 0.45, ease: "easeOut" }}
-                />
-              ))}
-          </motion.span>
-        </button>
-      </Row>
-    </div>
-  );
-}
-
 /* ------------------------------------------------------------------ */
 
 export const TOGGLE_FAMILY = [
   { id: "v01", name: "ClassicSwitch", Component: ClassicSwitch },
-  { id: "v02", name: "IconSwitch", Component: IconSwitch },
-  { id: "v03", name: "TextSwitch", Component: TextSwitch },
   { id: "v04", name: "SquishSwitch", Component: SquishSwitch },
-  { id: "v05", name: "TickCrossSwitch", Component: TickCrossSwitch },
-  { id: "v06", name: "GlowSwitch", Component: GlowSwitch },
   { id: "v07", name: "SlideConfirm", Component: SlideConfirm },
   { id: "v08", name: "TriStateSegment", Component: TriStateSegment },
-  { id: "v09", name: "NotifyBellSwitch", Component: NotifyBellSwitch },
-  { id: "v10", name: "PrivacyEyeSwitch", Component: PrivacyEyeSwitch },
-  { id: "v11", name: "StatusSwitch", Component: StatusSwitch },
-  { id: "v12", name: "FavStarSwitch", Component: FavStarSwitch },
 ] as const;

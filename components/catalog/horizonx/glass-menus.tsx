@@ -16,7 +16,7 @@ function useTextWidth(text:string,font:string,fallback:number){
 import {GlassSurface, sdfRR, CAP, CAP_SEL, CAP_STRIP, LIME, WHITE, Spring, REDUCED, paintProBackdrop} from './glass-engine';
 
 const DPR=2;
-const INK='#33363b';
+const INK='#f5f7fa';
 const FONT='"Mont", "Montserrat", sans-serif';
 const sstep=(x:number)=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x);};
 
@@ -113,7 +113,7 @@ export function GlassDropdownMenu({buttonLabel='Menu',items,onSelect,width=200}:
           st.current.hover=(st.current.hover+d+items.length)%items.length; }
         if(open&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); if(st.current.hover>=0) pick(st.current.hover); }
       }}
-      style={{font:`500 13px ${FONT}`,color:INK,background:'rgba(255,255,255,0.55)',border:'1px solid rgba(60,60,60,0.18)',
+      style={{font:`500 13px ${FONT}`,color:INK,background:'rgba(255,255,255,0.10)',border:'1px solid rgba(255,255,255,0.28)',
         borderRadius:999,padding:'8px 18px',cursor:'pointer'}}>{buttonLabel} {'\u25BE'}</button>
     <canvas ref={cvRef} role="menu" aria-label={buttonLabel} aria-hidden={!open}
       style={{position:'absolute',left:0,top:'calc(100% + 6px)',width:cssW,height:cssH,

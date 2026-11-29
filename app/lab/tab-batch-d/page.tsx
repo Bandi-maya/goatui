@@ -1,9 +1,9 @@
 import TabBatchD, {
   WeatherTabs,
-  PlaceDetailsTabs,
-  RecipeTabs,
-  TokenInspectorTabs,
-  HomeControllerTabs,
+  PlaceDetailsStudy,
+  RecipeStudy,
+  TokenInspectorStudy,
+  HomeControllerStudy,
 } from "@/components/catalog/TabBatchD";
 
 export default function Page() {
@@ -21,10 +21,10 @@ export default function Page() {
         }}
       >
         <WeatherTabs />
-        <PlaceDetailsTabs />
-        <RecipeTabs />
-        <TokenInspectorTabs />
-        <HomeControllerTabs />
+        <PlaceDetailsStudy />
+        <RecipeStudy />
+        <TokenInspectorStudy />
+        <HomeControllerStudy />
       </section>
     </div>
   );

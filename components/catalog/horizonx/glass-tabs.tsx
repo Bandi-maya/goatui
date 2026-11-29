@@ -4,8 +4,8 @@ import React, {useEffect, useRef, useCallback, useState} from 'react';
 import {GlassSurface, sdfRR, roundRectPath, CAP, CAP_SEL, CAP_STRIP, LIME, WHITE, Spring, REDUCED, paintProBackdrop} from './glass-engine';
 
 const DPR=2;
-const INK='#33363b';
-const MUT='#6a6e75';
+const INK='#f5f7fa';
+const MUT='rgba(232,238,246,0.72)';
 const FONT='"Mont", "Montserrat", sans-serif';
 
 function useRaf(draw:(dt:number)=>void){
@@ -25,16 +25,17 @@ function useSurface(cssW:number,cssH:number){
   const cvRef=useRef<HTMLCanvasElement>(null);
   const surfRef=useRef<GlassSurface|null>(null);
   const baseRef=useRef<HTMLCanvasElement|null>(null);
+  const artRef=useRef<HTMLCanvasElement|null>(null);
   useEffect(()=>{
     const cv=cvRef.current!; cv.width=cssW*DPR; cv.height=cssH*DPR;
     surfRef.current=new GlassSurface(cssW*DPR,cssH*DPR);
     baseRef.current=document.createElement('canvas'); baseRef.current.width=cssW*DPR; baseRef.current.height=cssH*DPR;
     Spring.version++; // canvas was cleared by the resize: wake painters
   },[cssW,cssH]);
-  return {cvRef,surfRef,baseRef};
+  return {cvRef,surfRef,baseRef,artRef};
 }
 function label(c:CanvasRenderingContext2D,text:string,x:number,y:number,font:string,col:string,alpha:number,align:CanvasTextAlign='center'){
-  c.save(); c.globalAlpha=Math.min(1,Math.max(0,alpha)); c.font=font; c.textAlign=align; c.textBaseline='middle'; c.fillStyle=col; c.fillText(text,x,y); c.restore();
+  c.save(); c.globalAlpha=Math.min(1,Math.max(0,alpha)); c.font=font; c.textAlign=align; c.textBaseline='middle'; c.shadowColor='rgba(0,0,0,0.85)'; c.shadowBlur=6*DPR; c.fillStyle=col; c.fillText(text,x,y); c.restore();
 }
 // chevron (never an arrow): a two-segment ">" stroke, rot in radians
 export function chevron(c:CanvasRenderingContext2D,x:number,y:number,s:number,rot:number,col:string,a:number){
@@ -61,9 +62,10 @@ export function GlassTabs({tabs,active,defaultActive=0,onChange,ariaLabel='tabs'
   const tabW=metrics.map(w=>Math.ceil(w)+HPAD*2);
   const cssW=tabW.reduce((a,b)=>a+b+GAP,-GAP)+PAD*2;
   const W=cssW*DPR, H=cssH*DPR;
-  const {cvRef,surfRef,baseRef}=useSurface(cssW,cssH);
-  const act=active!==undefined?active:defaultActive;
-  const st=useRef({x:new Spring(0),w:new Spring(0),hov:-1,hovA:new Spring(0),init:false});
+  const {cvRef,surfRef,baseRef,artRef}=useSurface(cssW,cssH);
+  const [cur,setCur]=useState(defaultActive);
+  const act=active!==undefined?active:cur;
+  const st=useRef({x:new Spring(0),w:new Spring(0),hov:-1,hovA:new Spring(0),prs:new Spring(0),drag:false,init:false});
   const posOf=(i:number)=>{ let x=PAD; for(let k=0;k<i;k++) x+=tabW[k]+GAP; return x; };
   useEffect(()=>{
     const x=posOf(act)*DPR, w=tabW[act]*DPR;
@@ -74,6 +76,7 @@ export function GlassTabs({tabs,active,defaultActive=0,onChange,ariaLabel='tabs'
     const surf=surfRef.current!, base=baseRef.current!.getContext('2d')!;
     const s=surf.s; s.setTransform(1,0,0,1,0,0); s.clearRect(0,0,W,H);
     paintProBackdrop(s,W,H);
+    if(!artRef.current){ artRef.current=document.createElement('canvas'); } artRef.current.width=W; artRef.current.height=H; artRef.current.getContext('2d')!.drawImage(surf.sc,0,0);
     surf.glass4({sdf:sdfRR(W/2,H/2,W/2-PAD,H/2-PAD,(H/2-PAD)),x0:0,y0:0,x1:W,y1:H,et:12*DPR,...CAP,...CAP_STRIP});
     base.drawImage(surf.sc,0,0);
   },[W,H]);
@@ -81,11 +84,12 @@ export function GlassTabs({tabs,active,defaultActive=0,onChange,ariaLabel='tabs'
   useRaf((dt)=>{
     const surf=surfRef.current, base=baseRef.current, cv=cvRef.current; if(!surf||!base||!cv) return;
     const s=surf.s, ctx=cv.getContext('2d')!;
-    if(!REDUCED){ st.current.x.step(dt); st.current.w.step(dt); st.current.hovA.step(dt); }
+    if(!REDUCED){ st.current.x.step(dt); st.current.w.step(dt); st.current.hovA.step(dt); st.current.prs.step(dt); }
     else { st.current.x.x=st.current.x.target; st.current.w.x=st.current.w.target; st.current.hovA.x=st.current.hovA.target; }
     s.setTransform(1,0,0,1,0,0); s.clearRect(0,0,W,H); s.drawImage(base,0,0);
-    const ix=st.current.x.x, iw=st.current.w.x, ih=H-PAD*2*DPR;
-    surf.glass4({sdf:sdfRR(ix+iw/2,H/2,iw/2,ih/2,ih/2),x0:ix-20,y0:PAD*DPR-20,x1:ix+iw+20,y1:H-PAD*DPR+20,et:10*DPR,...CAP_SEL});
+    const pr=st.current.prs.x; const iw0=st.current.w.x, ih0=H-PAD*2*DPR; const iw=iw0*(1+0.10*pr), ih=ih0*(1+0.04*pr); const ix=st.current.x.x-(iw-iw0)/2;
+    if(artRef.current){ s.save(); roundRectPath(s,ix,H/2-ih/2,iw,ih,ih/2); s.clip(); s.drawImage(artRef.current,0,0); s.restore(); }
+    surf.glass4({sdf:sdfRR(ix+iw/2,H/2,iw/2,ih/2,ih/2),x0:ix-20,y0:0,x1:ix+iw+20,y1:H,et:10*DPR,...CAP_SEL,refrRim:CAP_SEL.refrRim*(1+0.35*pr)});
     ctx.clearRect(0,0,W,H); ctx.drawImage(surf.sc,0,0);
     // labels
     let x=PAD*DPR;
@@ -94,15 +98,28 @@ export function GlassTabs({tabs,active,defaultActive=0,onChange,ariaLabel='tabs'
       if(i===st.current.hov&&i!==act){ ctx.save(); ctx.globalAlpha=0.10*st.current.hovA.x; ctx.fillStyle='#ffffff';
         roundRectPath(ctx,x,H/2-ih/2,tw,ih,ih/2); ctx.fill(); ctx.restore(); }
       const selA=Math.max(0,Math.min(1,1-Math.abs((x+tw/2)-(ix+iw/2))/(tw)));
-      label(ctx,t,x+tw/2,H/2,`500 13px ${FONT}`,i===act?'#3f5116':INK,1);
+      label(ctx,t,x+tw/2,H/2,`500 13px ${FONT}`,i===act?'#ffffff':INK,1);
       x+=tw+GAP*DPR;
     });
   });
+  const tabAt=(px:number)=>{ let x=PAD; for(let i=0;i<tabs.length;i++){ if(px>=x&&px<x+tabW[i]+GAP) return i; x+=tabW[i]+GAP; } return tabs.length-1; };
+  const commit=(i:number)=>{ setCur(i); st.current.x.set(posOf(i)*DPR); st.current.w.set(tabW[i]*DPR); if(onChange) onChange(i); };
   const pick=(e:React.PointerEvent)=>{
-    const r=(e.currentTarget as HTMLCanvasElement).getBoundingClientRect();
-    const px=e.clientX-r.left; let x=PAD;
-    for(let i=0;i<tabs.length;i++){ if(px>=x&&px<x+tabW[i]){ onChange?onChange(i):(st.current.x.set(posOf(i)*DPR),st.current.w.set(tabW[i]*DPR)); (st.current as any).cur=i; break; } x+=tabW[i]+GAP; }
-    if(active===undefined){ /* uncontrolled */ }
+    const cv=e.currentTarget as HTMLCanvasElement; cv.setPointerCapture?.(e.pointerId);
+    const px=e.clientX-cv.getBoundingClientRect().left;
+    st.current.drag=true; st.current.prs.set(1); (st.current as any).cur=tabAt(px); commit(tabAt(px));
+  };
+  const move=(e:React.PointerEvent)=>{
+    hover(e);
+    if(!st.current.drag) return;
+    const px=e.clientX-(e.currentTarget as HTMLCanvasElement).getBoundingClientRect().left;
+    const i=tabAt(Math.max(PAD,Math.min(cssW-PAD,px)));
+    const w=tabW[i]; const x=Math.max(PAD,Math.min(cssW-PAD-w,px-w/2));
+    st.current.x.set(x*DPR); st.current.w.set(w*DPR); (st.current as any).cur=i;
+  };
+  const release=(e:React.PointerEvent)=>{
+    if(!st.current.drag) return; st.current.drag=false; st.current.prs.set(0);
+    const i=(st.current as any).cur; commit(typeof i==='number'?i:act);
   };
   const hover=(e:React.PointerEvent)=>{
     const r=(e.currentTarget as HTMLCanvasElement).getBoundingClientRect();
@@ -111,7 +128,7 @@ export function GlassTabs({tabs,active,defaultActive=0,onChange,ariaLabel='tabs'
     if(idx!==st.current.hov){ st.current.hov=idx; st.current.hovA.set(idx>=0?1:0); }
   };
   return <canvas ref={cvRef} role="tablist" aria-label={ariaLabel} style={{width:cssW,height:cssH,display:'block',cursor:'pointer',touchAction:'manipulation'}}
-    onPointerMove={hover} onPointerLeave={()=>{st.current.hov=-1; st.current.hovA.set(0);}} onPointerDown={pick}/>;
+    onPointerMove={move} onPointerUp={release} onPointerCancel={release} onPointerLeave={()=>{st.current.hov=-1; st.current.hovA.set(0);}} onPointerDown={pick}/>;
 }
 
 // ---------------------------------------------------------------- GlassAccordion

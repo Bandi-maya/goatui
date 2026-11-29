@@ -4,7 +4,7 @@ import React, {useEffect, useRef, useCallback, useState} from 'react';
 import {GlassSurface, sdfRR, sdfCirc, roundRectPath, CAP, CAP_SEL, CAP_STRIP, LIME, WHITE, Spring, REDUCED, paintProBackdrop} from './glass-engine';
 
 const DPR=2;
-const INK='#33363b';
+const INK='#f5f7fa';
 const FONT='"Mont", "Montserrat", sans-serif';
 
 function useRaf(draw:(dt:number)=>void){
@@ -43,7 +43,7 @@ function useFitWidth(maxW:number){
   return [ref,w] as const;
 }
 function label(c:CanvasRenderingContext2D,text:string,x:number,y:number,font:string,col:string,alpha:number){
-  c.save(); c.globalAlpha=Math.min(1,Math.max(0,alpha)); c.font=font; c.textAlign='center'; c.textBaseline='middle'; c.fillStyle=col; c.fillText(text,x,y); c.restore();
+  c.save(); c.globalAlpha=Math.min(1,Math.max(0,alpha)); c.font=font; c.textAlign='center'; c.textBaseline='middle'; c.shadowColor='rgba(0,0,0,0.85)'; c.shadowBlur=6*DPR; c.fillStyle=col; c.fillText(text,x,y); c.restore();
 }
 const sstep=(x:number)=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x);};
 
@@ -64,7 +64,7 @@ export function GlassSwitch({checked,defaultChecked=false,onChange,ariaLabel='sw
     s.setTransform(1,0,0,1,0,0); s.clearRect(0,0,W,H);
     paintProBackdrop(s,W,H);
     const t=st.current.t.x;
-    const tint:[number,number,number]=[128+(183-128)*t,132+(226-132)*t,140+(90-140)*t]; // quiet gray -> lime when on
+    const tint:[number,number,number]=[20+(56-20)*t,24+(189-24)*t,32+(248-32)*t]; // dark -> sky blue when on
     surf.glass4({sdf:sdfRR(CX,CY,trackHW,trackHH,trackHH),x0:CX-trackHW-30,y0:CY-trackHH-30,x1:CX+trackHW+30,y1:CY+trackHH+30,
       et:12*DPR,...CAP,...CAP_STRIP,tint,tintMix:0.10+0.18*t});
     base.drawImage(surf.sc,0,0);

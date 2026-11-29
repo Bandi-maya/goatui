@@ -28,46 +28,6 @@ const CHANGELOG: { month: string; entries: LogEntry[] }[] = [
 
 const TAG_CLASS: Record<LogEntry["tag"], string> = { New: "new", Fix: "fix", Tune: "tune" };
 
-export function ChangelogList() {
-  const [filter, setFilter] = React.useState("All");
-  const tags = ["All", "New", "Fix", "Tune"];
-  return (
-    <div className="dd4-stage">
-      <div className="dd4-card">
-        <header><h3>Changelog</h3><span className="dd4-muted">{CHANGELOG.reduce((n, m) => n + m.entries.length, 0)} entries</span></header>
-        <div className="dd4-chips" role="tablist" aria-label="Filter by type">
-          {tags.map((t) => (
-            <button key={t} type="button" role="tab" aria-selected={filter === t}
-              className={filter === t ? "on" : ""} onClick={() => setFilter(t)}>{t}</button>
-          ))}
-        </div>
-        {CHANGELOG.map((m) => {
-          const shown = m.entries.filter((e) => filter === "All" || e.tag === filter);
-          if (!shown.length) return null;
-          return (
-            <section key={m.month}>
-              <h4>{m.month}</h4>
-              <ul className="dd4-log">
-                {shown.map((e) => (
-                  <li key={e.v}>
-                    <span className={"dd4-tag " + TAG_CLASS[e.tag]}>{e.tag}</span>
-                    <span className="dd4-log-body">
-                      <strong>{e.v}</strong>
-                      <span className="dd4-muted">{e.date}</span>
-                      <p>{e.text}</p>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          );
-        })}
-        <p className="dd4-readout" aria-live="polite">Showing {filter === "All" ? "everything" : "only " + filter.toLowerCase() + " entries"}.</p>
-      </div>
-    </div>
-  );
-}
-
 /* ============ 02 Color swatch grid ============ */
 
 const SWATCHES = [
@@ -122,40 +82,3 @@ const VERSIONS = [
   { id: "v6", who: "Kabir", when: "Yesterday", note: "Copy review on empty states", size: "16 KB", current: false },
 ];
 
-export function VersionHistoryList() {
-  const [open, setOpen] = React.useState(true);
-  const [restored, setRestored] = React.useState<string | null>(null);
-  return (
-    <div className="dd4-stage">
-      <div className="dd4-card">
-        <header>
-          <h3>Version history</h3>
-          <button type="button" className="dd4-mini" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
-            <HugeiconsIcon icon={open ? ArrowDown01Icon : ArrowRight01Icon} size={12} /> {open ? "Hide" : "Show"}
-          </button>
-        </header>
-        {open && (
-          <ul className="dd4-versions">
-            {VERSIONS.map((v) => (
-              <li key={v.id} className={restored === v.id ? "restored" : ""}>
-                <span className="dd4-ver-dot" aria-hidden />
-                <span className="dd4-ver-body">
-                  <strong>{v.id}{v.current ? " - current" : ""}</strong>
-                  <span className="dd4-muted"><HugeiconsIcon icon={Clock01Icon} size={11} /> {v.who} - {v.when} - {v.size}</span>
-                  <span className="dd4-ver-note">{v.note}</span>
-                </span>
-                {!v.current && (
-                  <button type="button" className="dd4-mini" disabled={restored === v.id}
-                    onClick={() => setRestored(v.id)}>{restored === v.id ? "Restored" : "Restore"}</button>
-                )}
-              </li>
-            ))}
-          </ul>
-        )}
-        <p className="dd4-readout" aria-live="polite">
-          {restored ? "Restored " + restored + " as the working copy." : VERSIONS.length + " versions kept."}
-        </p>
-      </div>
-    </div>
-  );
-}

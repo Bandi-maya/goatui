@@ -5,8 +5,8 @@ import {GlassSurface, sdfRR, sdfCirc, roundRectPath, CAP, CAP_SEL, CAP_STRIP, LI
 import {chevron} from './glass-tabs';
 
 const DPR=2;
-const INK='#33363b';
-const MUT='#6a6e75';
+const INK='#f5f7fa';
+const MUT='rgba(232,238,246,0.72)';
 const FONT='"Mont", "Montserrat", sans-serif';
 
 function useRaf(draw:(dt:number)=>void){
@@ -46,7 +46,7 @@ function useSurface(cssW:number,cssH:number){
   return {cvRef,surfRef};
 }
 function label(c:CanvasRenderingContext2D,text:string,x:number,y:number,font:string,col:string,alpha:number,align:CanvasTextAlign='left'){
-  c.save(); c.globalAlpha=Math.min(1,Math.max(0,alpha)); c.font=font; c.textAlign=align; c.textBaseline='middle'; c.fillStyle=col; c.fillText(text,x,y); c.restore();
+  c.save(); c.globalAlpha=Math.min(1,Math.max(0,alpha)); c.font=font; c.textAlign=align; c.textBaseline='middle'; c.shadowColor='rgba(0,0,0,0.85)'; c.shadowBlur=6*DPR; c.fillStyle=col; c.fillText(text,x,y); c.restore();
 }
 const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const DOW=['M','T','W','T','F','S','S'];
@@ -119,7 +119,7 @@ export function GlassDatePicker({value,defaultValue,onChange,ariaLabel='date pic
         const isSel=d===sel.getDate()&&vm.m===sel.getMonth()&&vm.y===sel.getFullYear();
         const isToday=d===today.getDate()&&vm.m===today.getMonth()&&vm.y===today.getFullYear();
         if(isSel){
-          ctx.save(); ctx.fillStyle='rgba(63,81,22,0.85)';
+          ctx.save(); ctx.fillStyle='rgba(56,189,248,0.85)';
           ctx.beginPath(); ctx.arc(cx,cy,11*DPR,0,7); ctx.fill(); ctx.restore();
           label(ctx,String(d),cx,cy,`500 11.5px ${FONT}`,LIME,1,'center');
         } else {
@@ -214,7 +214,7 @@ export function GlassTagInput({tags,defaultTags=[],onChange,placeholder='Add tag
     }
     ctx.clearRect(0,0,W,H); ctx.drawImage(surf.sc,0,0);
     for(const row of L.rows) for(const c0 of row){
-      label(ctx,c0.t,(c0.x+12)*DPR,(c0.y+L.ch/2)*DPR,CHIPF,'#3f5116',1);
+      label(ctx,c0.t,(c0.x+12)*DPR,(c0.y+L.ch/2)*DPR,CHIPF,'#7dd3fc',1);
       label(ctx,'×',(c0.x+c0.w-13)*DPR,(c0.y+L.ch/2)*DPR,`400 13px ${FONT}`,MUT,0.9,'center');
     }
   });

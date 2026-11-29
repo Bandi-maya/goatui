@@ -14,37 +14,6 @@ import "./DataBatchC.css";
 
 const PEOPLE = ["Anita K", "Rohit S", "Tara V", "Manav J", "Sana P", "Irfan M", "Lena D", "Kunal B"];
 
-export function AvatarGroup() {
-  const [open, setOpen] = React.useState(false);
-  const shown = PEOPLE.slice(0, 4);
-  const rest = PEOPLE.slice(4);
-  const initials = (n: string) => n.split(" ").map((w) => w[0]).join("");
-  return (
-    <div className="dd3-stage">
-      <div className="dd3-card">
-        <header><h3>Shared with</h3><span className="dd3-muted">{PEOPLE.length} people</span></header>
-        <div className="dd3-avgwrap">
-          <div className="dd3-avg" role="button" tabIndex={0} aria-expanded={open}
-            onClick={() => setOpen((o) => !o)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") setOpen((o) => !o); }}>
-            {shown.map((p, i) => (
-              <span key={p} className="dd3-face" style={{ ["--h" as string]: 200 + i * 18 }} title={p}>{initials(p)}</span>
-            ))}
-            <span className="dd3-face more">+{rest.length}</span>
-          </div>
-          {open && (
-            <ul className="dd3-avgpop">
-              {rest.map((p) => (
-                <li key={p}><span className="dd3-face sm" style={{ ["--h" as string]: 260 }}>{initials(p)}</span>{p}</li>
-              ))}
-            </ul>
-          )}
-        </div>
-        <p className="dd3-readout" aria-live="polite">{open ? "Everyone beyond the first four." : "Tap the stack to see everyone."}</p>
-      </div>
-    </div>
-  );
-}
-
 /* ============ 02 Comment thread ============ */
 
 type Cmt = { id: number; who: string; when: string; text: string; kids?: Cmt[] };

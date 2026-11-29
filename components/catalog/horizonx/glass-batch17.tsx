@@ -4,10 +4,10 @@ import React, {useEffect, useRef, useState} from 'react';
 import {GlassSurface, sdfRR, sdfCirc, roundRectPath, CAP, CAP_STRIP, LIME, WHITE, Spring, REDUCED, paintProBackdrop} from './glass-engine';
 
 const DPR=2;
-const INK='#33363b';
-const MUT='#6a6e75';
-const OLIVE='#3f5116';
-const AMBER='#8a5a1e';
+const INK='#f5f7fa';
+const MUT='rgba(232,238,246,0.72)';
+const OLIVE='#7dd3fc';
+const AMBER='#fcd34d';
 const FONT='"Mont", "Montserrat", sans-serif';
 
 function useRaf(draw:(dt:number)=>void){
@@ -47,7 +47,7 @@ function useSurface(cssW:number,cssH:number){
   return {cvRef,surfRef};
 }
 function label(c:CanvasRenderingContext2D,text:string,x:number,y:number,font:string,col:string,alpha:number,align:CanvasTextAlign='left'){
-  c.save(); c.globalAlpha=Math.min(1,Math.max(0,alpha)); c.font=font; c.textAlign=align; c.textBaseline='middle'; c.fillStyle=col; c.fillText(text,x,y); c.restore();
+  c.save(); c.globalAlpha=Math.min(1,Math.max(0,alpha)); c.font=font; c.textAlign=align; c.textBaseline='middle'; c.shadowColor='rgba(0,0,0,0.85)'; c.shadowBlur=6*DPR; c.fillStyle=col; c.fillText(text,x,y); c.restore();
 }
 function useFit(maxW:number,minW=200){
   const ref=useRef<HTMLDivElement|null>(null);
@@ -96,8 +96,8 @@ export function GlassBookingSlots({day='Fri, Dec 12',slots=[{t:'9:00',free:true}
       const on=i===sel;
       ctx.save();
       if(on){ ctx.fillStyle=LIME; roundRectPath(ctx,cx*DPR,cy*DPR,gw*DPR,34*DPR,9*DPR); ctx.fill(); }
-      else if(s2.free){ ctx.strokeStyle='rgba(106,110,117,0.4)'; ctx.lineWidth=1*DPR; roundRectPath(ctx,cx*DPR+0.5*DPR,cy*DPR+0.5*DPR,(gw-1)*DPR,33*DPR,8.5*DPR); ctx.stroke(); }
-      else { ctx.fillStyle='rgba(106,110,117,0.12)'; roundRectPath(ctx,cx*DPR,cy*DPR,gw*DPR,34*DPR,9*DPR); ctx.fill(); }
+      else if(s2.free){ ctx.strokeStyle='rgba(232,238,246,0.4)'; ctx.lineWidth=1*DPR; roundRectPath(ctx,cx*DPR+0.5*DPR,cy*DPR+0.5*DPR,(gw-1)*DPR,33*DPR,8.5*DPR); ctx.stroke(); }
+      else { ctx.fillStyle='rgba(232,238,246,0.12)'; roundRectPath(ctx,cx*DPR,cy*DPR,gw*DPR,34*DPR,9*DPR); ctx.fill(); }
       ctx.restore();
       label(ctx,s2.t,(cx+gw/2)*DPR,(cy+17)*DPR,`${on?'600':'500'} 11px ${FONT}`,on?OLIVE:(s2.free?INK:MUT),s2.free?1:0.55,'center');
     });
@@ -182,10 +182,10 @@ export function GlassVersionHistory({versions=[{v:'v12',d:'Color grade B',t:'Tod
     label(ctx,'Version history',16*DPR,24*DPR,`600 12px ${FONT}`,INK,1);
     versions.forEach((v,i)=>{
       const y=(44+i*rowH)*DPR, cy=y+rowH/2*DPR;
-      if(i>0){ ctx.save(); ctx.strokeStyle='rgba(106,110,117,0.20)'; ctx.lineWidth=1*DPR;
+      if(i>0){ ctx.save(); ctx.strokeStyle='rgba(232,238,246,0.20)'; ctx.lineWidth=1*DPR;
         ctx.beginPath(); ctx.moveTo(14*DPR,y); ctx.lineTo(W-14*DPR,y); ctx.stroke(); ctx.restore(); }
       // version badge
-      ctx.save(); ctx.fillStyle=v.cur?OLIVE:'rgba(106,110,117,0.20)';
+      ctx.save(); ctx.fillStyle=v.cur?OLIVE:'rgba(232,238,246,0.20)';
       roundRectPath(ctx,16*DPR,cy-10*DPR,30*DPR,20*DPR,6*DPR); ctx.fill(); ctx.restore();
       label(ctx,v.v,31*DPR,cy,`600 10px ${FONT}`,v.cur?WHITE:INK,1,'center');
       label(ctx,v.d,56*DPR,cy-7*DPR,`500 11px ${FONT}`,INK,1);
@@ -230,7 +230,7 @@ export function GlassImageCropper({ratio='4:5',onApply,maxWidth=300,ariaLabel='c
     const ix=12*DPR, iy=12*DPR, iw=(cssW-24)*DPR, ih=(cssH-56)*DPR;
     // photo stand-in: soft diagonal gradient (own art)
     const g=ctx.createLinearGradient(ix,iy,ix+iw,iy+ih);
-    g.addColorStop(0,'#b8c4c9'); g.addColorStop(0.5,'#d8cfc0'); g.addColorStop(1,'#a8b39a');
+    g.addColorStop(0,'#b8c4c9'); g.addColorStop(0.5,'#d8cfc0'); g.addColorStop(1,'#9fb6cc');
     ctx.save(); roundRectPath(ctx,ix,iy,iw,ih,6*DPR); ctx.clip();
     ctx.fillStyle=g; ctx.fillRect(ix,iy,iw,ih);
     // dim outside crop
@@ -368,7 +368,7 @@ export function GlassStorageMeter({used=68,total=100,unit='GB',segments=[{l:'RAW
     label(ctx,'Storage',16*DPR,22*DPR,`500 10.5px ${FONT}`,MUT,0.95);
     label(ctx,`${used} of ${total} ${unit}`,W-16*DPR,22*DPR,`600 11.5px ${FONT}`,INK,1,'right');
     const bx=16*DPR, bw=(cssW-32)*DPR, by=38*DPR, bh=12*DPR;
-    ctx.save(); ctx.fillStyle='rgba(106,110,117,0.18)';
+    ctx.save(); ctx.fillStyle='rgba(232,238,246,0.18)';
     roundRectPath(ctx,bx,by,bw,bh,bh/2); ctx.fill();
     roundRectPath(ctx,bx,by,bw,bh,bh/2); ctx.clip();
     let acc=0;
@@ -412,7 +412,7 @@ export function GlassPaymentMethodRow({methods=[{brand:'Visa',last:'4242',def:tr
     ctx.clearRect(0,0,W,H); ctx.drawImage(surf.sc,0,0);
     methods.forEach((m,i)=>{
       const y=(12+i*rowH)*DPR, cy=y+rowH/2*DPR;
-      if(i>0){ ctx.save(); ctx.strokeStyle='rgba(106,110,117,0.20)'; ctx.lineWidth=1*DPR;
+      if(i>0){ ctx.save(); ctx.strokeStyle='rgba(232,238,246,0.20)'; ctx.lineWidth=1*DPR;
         ctx.beginPath(); ctx.moveTo(14*DPR,y); ctx.lineTo(W-14*DPR,y); ctx.stroke(); ctx.restore(); }
       // card glyph
       ctx.save(); ctx.fillStyle='rgba(246,247,248,0.9)'; ctx.strokeStyle='rgba(60,60,60,0.15)'; ctx.lineWidth=1*DPR;
@@ -453,7 +453,7 @@ export function GlassStatusBadges({badges=[{t:'Delivered',k:'ok'},{t:'In retouch
   const [wrapRef,cssW]=useFit(maxWidth,220);
   const cssH=44, W=cssW*DPR, H=cssH*DPR;
   const {cvRef,surfRef}=useSurface(cssW,cssH);
-  const tones:{[k:string]:[string,string]}={ok:['rgba(63,81,22,0.14)',OLIVE],busy:['rgba(122,106,83,0.18)','#6b5c40'],warn:['rgba(138,90,30,0.14)',AMBER],idle:['rgba(106,110,117,0.14)',MUT]};
+  const tones:{[k:string]:[string,string]}={ok:['rgba(56,189,248,0.14)',OLIVE],busy:['rgba(122,106,83,0.18)','#6b5c40'],warn:['rgba(138,90,30,0.14)',AMBER],idle:['rgba(232,238,246,0.14)',MUT]};
   useRaf(()=>{
     const surf=surfRef.current, cv=cvRef.current; if(!surf||!cv) return;
     baseCard(surf,W,H,H/2-3*DPR,0);

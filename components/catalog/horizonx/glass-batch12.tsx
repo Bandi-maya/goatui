@@ -5,9 +5,9 @@ import {GlassSurface, sdfRR, sdfCirc, roundRectPath, CAP, CAP_STRIP, LIME, WHITE
 import {chevron} from './glass-tabs';
 
 const DPR=2;
-const INK='#33363b';
-const MUT='#6a6e75';
-const OLIVE='#3f5116';
+const INK='#f5f7fa';
+const MUT='rgba(232,238,246,0.72)';
+const OLIVE='#7dd3fc';
 const FONT='"Mont", "Montserrat", sans-serif';
 
 function useRaf(draw:(dt:number)=>void){
@@ -47,7 +47,7 @@ function useSurface(cssW:number,cssH:number){
   return {cvRef,surfRef};
 }
 function label(c:CanvasRenderingContext2D,text:string,x:number,y:number,font:string,col:string,alpha:number,align:CanvasTextAlign='left'){
-  c.save(); c.globalAlpha=Math.min(1,Math.max(0,alpha)); c.font=font; c.textAlign=align; c.textBaseline='middle'; c.fillStyle=col; c.fillText(text,x,y); c.restore();
+  c.save(); c.globalAlpha=Math.min(1,Math.max(0,alpha)); c.font=font; c.textAlign=align; c.textBaseline='middle'; c.shadowColor='rgba(0,0,0,0.85)'; c.shadowBlur=6*DPR; c.fillStyle=col; c.fillText(text,x,y); c.restore();
 }
 function useFit(maxW:number,minW=200){
   const ref=useRef<HTMLDivElement|null>(null);
@@ -109,14 +109,14 @@ export function GlassTreeView({root,maxWidth=280,ariaLabel='tree view'}:{
       const ry=(pad+i*rowH)*DPR+rowH*DPR/2;
       const tx=(pad+8+r.depth*16)*DPR;
       if(r.path===sel){
-        ctx.save(); ctx.fillStyle='rgba(219,242,93,0.55)';
+        ctx.save(); ctx.fillStyle='rgba(125,211,252,0.55)';
         roundRectPath(ctx,6*DPR,ry-rowH*DPR/2+2*DPR,W-12*DPR,rowH*DPR-4*DPR,7*DPR); ctx.fill(); ctx.restore();
       } else if(r.label===hovL){
         ctx.save(); ctx.globalAlpha=0.5; ctx.fillStyle='rgba(246,247,248,0.7)';
         roundRectPath(ctx,6*DPR,ry-rowH*DPR/2+2*DPR,W-12*DPR,rowH*DPR-4*DPR,7*DPR); ctx.fill(); ctx.restore();
       }
       if(r.hasKids) chevron(ctx,tx,ry,4*DPR,open.has(r.path)?Math.PI/2:0,MUT,1);
-      else { ctx.save(); ctx.fillStyle='rgba(106,110,117,0.5)'; ctx.beginPath(); ctx.arc(tx,ry,2.2*DPR,0,Math.PI*2); ctx.fill(); ctx.restore(); }
+      else { ctx.save(); ctx.fillStyle='rgba(232,238,246,0.5)'; ctx.beginPath(); ctx.arc(tx,ry,2.2*DPR,0,Math.PI*2); ctx.fill(); ctx.restore(); }
       label(ctx,r.label,tx+10*DPR,ry,`${r.hasKids?'500':'400'} 11.5px ${FONT}`,r.path===sel?OLIVE:INK,1);
     });
   });
@@ -177,11 +177,11 @@ export function GlassAudioPlayer({title='Lakeside ambience',artist='Field record
     // progress bar
     const px0=64*DPR, px1=W-52*DPR, py=68*DPR;
     ctx.save(); ctx.lineCap='round'; ctx.lineWidth=4*DPR;
-    ctx.strokeStyle='rgba(106,110,117,0.3)';
+    ctx.strokeStyle='rgba(232,238,246,0.3)';
     ctx.beginPath(); ctx.moveTo(px0,py); ctx.lineTo(px1,py); ctx.stroke();
     ctx.strokeStyle=OLIVE;
     ctx.beginPath(); ctx.moveTo(px0,py); ctx.lineTo(px0+(px1-px0)*posRef.current,py); ctx.stroke();
-    ctx.fillStyle=WHITE; ctx.strokeStyle='rgba(63,81,22,0.6)'; ctx.lineWidth=1.2*DPR;
+    ctx.fillStyle=WHITE; ctx.strokeStyle='rgba(56,189,248,0.6)'; ctx.lineWidth=1.2*DPR;
     ctx.beginPath(); ctx.arc(px0+(px1-px0)*posRef.current,py,5*DPR,0,Math.PI*2); ctx.fill(); ctx.stroke();
     ctx.restore();
     label(ctx,fmt(duration*posRef.current),px1+8*DPR,py,`400 9.5px ${FONT}`,MUT,0.9);
@@ -259,7 +259,7 @@ export function GlassAlertBanner({tone='info',title='Gallery expires soon',body=
   const cssH=78, W=cssW*DPR, H=cssH*DPR, R=10*DPR;
   const {cvRef,surfRef}=useSurface(cssW,cssH);
   const [gone,setGone]=useState(false);
-  const accent=tone==='warn'?'#8a5a1e':OLIVE;
+  const accent=tone==='warn'?'#fcd34d':OLIVE;
   useRaf(()=>{
     const surf=surfRef.current, cv=cvRef.current; if(!surf||!cv) return;
     baseCard(surf,W,H,R,0);
@@ -278,7 +278,7 @@ export function GlassAlertBanner({tone='info',title='Gallery expires soon',body=
     if(actionLabel){
       ctx.font=`600 11px ${FONT}`;
       const aw=ctx.measureText(actionLabel).width+18*DPR;
-      ctx.save(); ctx.fillStyle='rgba(219,242,93,0.6)';
+      ctx.save(); ctx.fillStyle='rgba(125,211,252,0.6)';
       roundRectPath(ctx,42*DPR,54*DPR,aw,17*DPR,8.5*DPR); ctx.fill(); ctx.restore();
       label(ctx,actionLabel,42*DPR+aw/2,54*DPR+8.5*DPR,`600 11px ${FONT}`,OLIVE,1,'center');
     }
@@ -319,7 +319,7 @@ export function GlassPricingCard({plan='Studio',price='$12',period='per month',f
     if(featured){
       ctx.font=`600 9px ${FONT}`;
       const fw=ctx.measureText('POPULAR').width+14*DPR;
-      ctx.save(); ctx.fillStyle='rgba(219,242,93,0.85)';
+      ctx.save(); ctx.fillStyle='rgba(125,211,252,0.9)';
       roundRectPath(ctx,W/2-fw/2,10*DPR,fw,15*DPR,7.5*DPR); ctx.fill(); ctx.restore();
       label(ctx,'POPULAR',W/2,17.5*DPR,`600 9px ${FONT}`,OLIVE,1,'center');
     }
@@ -334,7 +334,7 @@ export function GlassPricingCard({plan='Studio',price='$12',period='per month',f
     });
     // CTA
     const cy=H-38*DPR;
-    ctx.save(); ctx.fillStyle=st.current.hov.x>0.4?'rgba(219,242,93,0.95)':'rgba(219,242,93,0.7)';
+    ctx.save(); ctx.fillStyle=st.current.hov.x>0.4?'rgba(125,211,252,0.95)':'rgba(125,211,252,0.7)';
     roundRectPath(ctx,16*DPR,cy,W-32*DPR,26*DPR,13*DPR); ctx.fill(); ctx.restore();
     label(ctx,ctaLabel,W/2,cy+13*DPR,`600 12px ${FONT}`,OLIVE,1,'center');
   });
@@ -369,7 +369,7 @@ export function GlassCodeSnippet({code='npx goat-ui add glass-card',lang='bash',
     label(ctx,`$ ${code}`,14*DPR,40*DPR,`500 11.5px ui-monospace, monospace`,INK,1);
     // copy chip
     const cw=52*DPR, ch=22*DPR, cx=W-cw-12*DPR, cy=10*DPR;
-    ctx.save(); ctx.fillStyle=copied?'rgba(219,242,93,0.85)':'rgba(246,247,248,0.75)';
+    ctx.save(); ctx.fillStyle=copied?'rgba(125,211,252,0.9)':'rgba(246,247,248,0.75)';
     roundRectPath(ctx,cx,cy,cw,ch,11*DPR); ctx.fill();
     ctx.strokeStyle='rgba(255,255,255,0.7)'; ctx.lineWidth=1*DPR;
     roundRectPath(ctx,cx+0.5*DPR,cy+0.5*DPR,cw-1*DPR,ch-1*DPR,10.5*DPR); ctx.stroke(); ctx.restore();
@@ -439,7 +439,7 @@ export function GlassDock({items=['Gallery','Camera','Edits','Share'],maxWidth=3
       const cx=(pad+icon/2+i*(icon+gap))*DPR, cy=(pad+icon/2)*DPR;
       const grow=i===hovI?1.12:1;
       if(i===selI){
-        ctx.save(); ctx.fillStyle='rgba(219,242,93,0.5)';
+        ctx.save(); ctx.fillStyle='rgba(125,211,252,0.5)';
         ctx.beginPath(); ctx.arc(cx,cy,icon*DPR/2*grow,0,Math.PI*2); ctx.fill(); ctx.restore();
       } else if(i===hovI){
         ctx.save(); ctx.globalAlpha=0.6; ctx.fillStyle='rgba(246,247,248,0.75)';
@@ -498,7 +498,7 @@ export function GlassChatComposer({placeholder='Message...',maxWidth=320,onSend,
     }
     // send button
     const live=val.length>0;
-    ctx.save(); ctx.fillStyle=live?'rgba(219,242,93,0.9)':'rgba(246,247,248,0.6)';
+    ctx.save(); ctx.fillStyle=live?'rgba(125,211,252,0.9)':'rgba(246,247,248,0.6)';
     ctx.beginPath(); ctx.arc(sendCx*DPR,sendCy*DPR,sendR*DPR,0,Math.PI*2); ctx.fill(); ctx.restore();
     ctx.save(); ctx.strokeStyle=live?OLIVE:MUT; ctx.lineWidth=1.7*DPR; ctx.lineCap='round'; ctx.lineJoin='round';
     const sx=sendCx*DPR, sy=sendCy*DPR;

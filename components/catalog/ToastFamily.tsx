@@ -497,23 +497,41 @@ const NC_SEED = [
 ];
 export function NotificationCenterToast() {
   const [open, setOpen] = useState(true);
+  const [closing, setClosing] = useState(false);
   const [items, setItems] = useState(NC_SEED);
+  const rootRef = useRef<HTMLDivElement>(null);
   const unread = items.filter((i) => !i.read).length;
+  const closePanel = useCallback(() => {
+    setClosing(true);
+    window.setTimeout(() => { setOpen(false); setClosing(false); }, 180);
+  }, []);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") closePanel(); };
+    const onDown = (e: MouseEvent) => { if (rootRef.current && !rootRef.current.contains(e.target as Node)) closePanel(); };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("mousedown", onDown);
+    return () => { document.removeEventListener("keydown", onKey); document.removeEventListener("mousedown", onDown); };
+  }, [open, closePanel]);
+  const dismiss = (id: number) => {
+    setItems((list) => list.filter((i) => i.id !== id));
+    closePanel();
+  };
   return (
     <Stage index={12} name="Notification Center" tall>
-      <div className="tf-nc">
+      <div className="tf-nc" ref={rootRef}>
         <button
           type="button"
           className="tf-iconbtn tf-nc-bell"
           aria-expanded={open}
-          aria-label={open ? "Close notification center" : `Open notification center, ${unread} unread`}
-          onClick={() => setOpen((v) => !v)}
+          aria-label={open ? "Collapse notification center" : `Open notification center, ${unread} unread`}
+          onClick={() => (open ? closePanel() : setOpen(true))}
         >
           {I.bell}
           {unread > 0 && <span className="tf-nc-count">{unread}</span>}
         </button>
         {open && (
-          <div className="tf-nc-panel" role="log" aria-label="Notifications">
+          <div className="tf-nc-panel" data-closing={closing ? 1 : 0} role="log" aria-label="Notifications">
             <div className="tf-nc-head">
               <b>Notifications</b>
               <button
@@ -525,8 +543,17 @@ export function NotificationCenterToast() {
               </button>
             </div>
             <div className="tf-nc-list">
+              {items.length === 0 && <div className="tf-nc-empty">You are all caught up.</div>}
               {items.map((item, idx) => (
-                <div className="tf-nc-item" data-read={item.read ? 1 : 0} key={item.id} style={{ ["--i" as string]: idx }}>
+                <button
+                  type="button"
+                  className="tf-nc-item"
+                  data-read={item.read ? 1 : 0}
+                  key={item.id}
+                  style={{ ["--i" as string]: idx }}
+                  aria-label={`Remove ${item.title}. ${item.text}`}
+                  onClick={() => dismiss(item.id)}
+                >
                   <span className="tf-nc-ic" style={{ background: item.bg, color: item.color }}>{item.icon}</span>
                   <div className="tf-nc-itembody">
                     <div className="tf-nc-itemtitle">{item.title}</div>
@@ -534,7 +561,7 @@ export function NotificationCenterToast() {
                   </div>
                   <span className="tf-nc-itemtime">{item.time}</span>
                   <span className="tf-nc-unread" aria-hidden="true" />
-                </div>
+                </button>
               ))}
             </div>
           </div>

@@ -23,7 +23,7 @@ export default function ShowcasePage() {
           {pieces.map((p) => (
             <li key={p.file} className="flex flex-col overflow-hidden rounded-md border border-border bg-card">
               <WhenVisible className="min-h-40 border-b border-border bg-secondary">
-                <ScaledFrame src={`/goat-extras/${p.file}.html`} title={p.name} w={p.w} h={p.h} maxScale={1.4} lazy />
+                <ScaledFrame src={`/goat-extras/${p.file}`} title={p.name} w={p.w} h={p.h} maxScale={1.4} lazy />
               </WhenVisible>
               <div className="p-4 text-left">
                 <h2 className="text-base font-semibold text-foreground">{p.name}</h2>

@@ -67,45 +67,6 @@ const MILES0: Mile[] = [
   { id: "m4", t: "Public launch", d: "Due 12 Dec", state: "next" },
 ];
 
-export function MilestoneList() {
-  const [miles, setMiles] = React.useState<Mile[]>(MILES0);
-  const complete = (id: string) =>
-    setMiles((list) => {
-      const idx = list.findIndex((m) => m.id === id);
-      return list.map((m, i) =>
-        m.id === id ? { ...m, state: "done", d: "Done today" }
-        : i === idx + 1 && m.state === "next" ? { ...m, state: "now" }
-        : m);
-    });
-  const doneCount = miles.filter((m) => m.state === "done").length;
-  return (
-    <div className="dd5-stage">
-      <div className="dd5-card">
-        <header><h3>Launch plan</h3><span className="dd5-muted">{doneCount} of {miles.length} done</span></header>
-        <ul className="dd5-miles">
-          {miles.map((m) => (
-            <li key={m.id} className={"st-" + m.state}>
-              <span className="dd5-m-dot" aria-hidden>
-                {m.state === "done" ? <HugeiconsIcon icon={Tick02Icon} size={11} /> : m.state === "now" ? <HugeiconsIcon icon={Clock01Icon} size={11} /> : null}
-              </span>
-              <span className="dd5-m-body">
-                <strong>{m.t}</strong>
-                <span className="dd5-muted">{m.d}</span>
-              </span>
-              {m.state === "now" && (
-                <button type="button" className="dd5-mini" onClick={() => complete(m.id)}>Complete</button>
-              )}
-            </li>
-          ))}
-        </ul>
-        <p className="dd5-readout" aria-live="polite">
-          {doneCount === miles.length ? "All milestones done. Ready to launch." : "Next up: " + (miles.find((m) => m.state !== "done")?.t || "none") + "."}
-        </p>
-      </div>
-    </div>
-  );
-}
-
 /* ============ 03 Spec sheet table ============ */
 
 const SPEC_GROUPS = [
@@ -113,32 +74,3 @@ const SPEC_GROUPS = [
   { g: "Battery", rows: [["Capacity", "5,100 mAh"], ["Charging", "80 W wired"]] },
 ];
 
-export function SpecSheetTable() {
-  const [highlight, setHighlight] = React.useState<string | null>(null);
-  return (
-    <div className="dd5-stage">
-      <div className="dd5-card">
-        <header><h3>Spec sheet</h3><span className="dd5-muted">tap a row to pin it</span></header>
-        {SPEC_GROUPS.map((g) => (
-          <section key={g.g}>
-            <h4>{g.g}</h4>
-            <dl className="dd5-specs">
-              {g.rows.map(([k, v]) => (
-                <div key={k} role="button" tabIndex={0} aria-pressed={highlight === k}
-                  className={"dd5-specrow" + (highlight === k ? " on" : "")}
-                  onClick={() => setHighlight(highlight === k ? null : k)}
-                  onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") setHighlight(highlight === k ? null : k); }}>
-                  <dt>{k}</dt>
-                  <dd>{v}</dd>
-                </div>
-              ))}
-            </dl>
-          </section>
-        ))}
-        <p className="dd5-readout" aria-live="polite">
-          {highlight ? "Pinned: " + highlight + ". Tap again to unpin." : "5 specs in 2 groups."}
-        </p>
-      </div>
-    </div>
-  );
-}

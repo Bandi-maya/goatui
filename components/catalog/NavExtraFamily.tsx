@@ -95,67 +95,8 @@ function SpyBody({ tint }: { tint: string }) {
 /* 1 ----------------------------------------------------------------- */
 /* ScrollSpyToc: sticky table of contents that tracks scroll            */
 
-export function ScrollSpyToc() {
-  const ref = useRef<HTMLDivElement>(null);
-  const ids = SPY_SECTIONS.map((s) => s.id);
-  const { active, jump } = useSpy(ref, ids);
-  return (
-    <Stage hint="Scroll the article; the side nav highlights the section in view.">
-      <div className="flex h-full max-h-[300px] w-full max-w-[420px] overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-sm">
-        <div ref={ref} className="flex-1 overflow-y-auto">
-          <SpyBody tint="This rail never loses your place." />
-        </div>
-        <nav aria-label="Table of contents" className="w-[104px] flex-none space-y-0.5 border-l border-border p-2.5">
-          {SPY_SECTIONS.map((s) => (
-            <button
-              key={s.id}
-              onClick={() => jump(s.id)}
-              aria-current={active === s.id}
-              className={`relative block w-full rounded-md px-2 py-1.5 text-left text-[11.5px] transition-colors ${active === s.id ? "font-semibold text-foreground" : "text-muted-foreground hover:text-foreground"}`}
-            >
-              {active === s.id && (
-                <motion.span layoutId="spy-pill" transition={{ duration: 0.22, ease: EASE_OUT }} className="absolute inset-0 rounded-md bg-muted" />
-              )}
-              <span className="relative z-10">{s.label}</span>
-            </button>
-          ))}
-        </nav>
-      </div>
-    </Stage>
-  );
-}
-
 /* 2 ----------------------------------------------------------------- */
 /* DotSectionNav: right-edge dots with label tooltips                   */
-
-export function DotSectionNav() {
-  const ref = useRef<HTMLDivElement>(null);
-  const ids = SPY_SECTIONS.map((s) => s.id);
-  const { active, jump } = useSpy(ref, ids);
-  return (
-    <Stage hint="Dots follow the scroll; hover a dot for its label, click to jump.">
-      <div className="relative h-full max-h-[300px] w-full max-w-[420px] overflow-hidden rounded-xl border border-border bg-card shadow-sm">
-        <div ref={ref} className="h-full overflow-y-auto">
-          <SpyBody tint="The dots on the right track you." />
-        </div>
-        <nav aria-label="Sections" className="absolute right-2 top-1/2 z-10 flex -translate-y-1/2 flex-col items-center gap-2.5">
-          {SPY_SECTIONS.map((s) => (
-            <span key={s.id} className="group relative flex items-center">
-              <span className="pointer-events-none absolute right-full mr-2 whitespace-nowrap rounded-md border border-border bg-popover px-2 py-1 text-[10.5px] font-medium text-popover-foreground opacity-0 shadow-md transition-all duration-200 group-hover:opacity-100">
-                {s.label}
-              </span>
-              <button
-                aria-label={s.label}
-                onClick={() => jump(s.id)}
-                className={`rounded-full transition-all duration-200 ${active === s.id ? "h-2.5 w-2.5 bg-primary" : "h-1.5 w-1.5 bg-muted-foreground/40 hover:bg-muted-foreground"}`}
-              />
-            </span>
-          ))}
-        </nav>
-      </div>
-    </Stage>
-  );
-}
 
 /* 3 ----------------------------------------------------------------- */
 /* BreadcrumbOverflow: middle items collapse into a working "..." menu  */

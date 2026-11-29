@@ -4,10 +4,10 @@ import React, {useEffect, useRef, useState} from 'react';
 import {GlassSurface, sdfRR, sdfCirc, roundRectPath, CAP, CAP_STRIP, LIME, WHITE, Spring, REDUCED, paintProBackdrop} from './glass-engine';
 
 const DPR=2;
-const INK='#33363b';
-const MUT='#6a6e75';
-const OLIVE='#3f5116';
-const AMBER='#8a5a1e';
+const INK='#f5f7fa';
+const MUT='rgba(232,238,246,0.72)';
+const OLIVE='#7dd3fc';
+const AMBER='#fcd34d';
 const FONT='"Mont", "Montserrat", sans-serif';
 
 function useRaf(draw:(dt:number)=>void){
@@ -47,7 +47,7 @@ function useSurface(cssW:number,cssH:number){
   return {cvRef,surfRef};
 }
 function label(c:CanvasRenderingContext2D,text:string,x:number,y:number,font:string,col:string,alpha:number,align:CanvasTextAlign='left'){
-  c.save(); c.globalAlpha=Math.min(1,Math.max(0,alpha)); c.font=font; c.textAlign=align; c.textBaseline='middle'; c.fillStyle=col; c.fillText(text,x,y); c.restore();
+  c.save(); c.globalAlpha=Math.min(1,Math.max(0,alpha)); c.font=font; c.textAlign=align; c.textBaseline='middle'; c.shadowColor='rgba(0,0,0,0.85)'; c.shadowBlur=6*DPR; c.fillStyle=col; c.fillText(text,x,y); c.restore();
 }
 function useFit(maxW:number,minW=200){
   const ref=useRef<HTMLDivElement|null>(null);
@@ -141,7 +141,7 @@ export function GlassDateField({label:fl='Session date',initial='Dec 12, 2026',o
 }
 
 // ---------------------------------------------------------------- GlassSwatchRow
-export function GlassSwatchRow({label:fl='Album linen',swatches=[{n:'Oat',c:'#d8cfc0'},{n:'Sage',c:'#a8b39a'},{n:'Slate',c:'#8a97a0'},{n:'Clay',c:'#c0a488'},{n:'Charcoal',c:'#5a5e63'}],initial=1,onPick,ariaLabel='color swatches'}:{
+export function GlassSwatchRow({label:fl='Album linen',swatches=[{n:'Oat',c:'#d8cfc0'},{n:'Sage',c:'#9fb6cc'},{n:'Slate',c:'#8a97a0'},{n:'Clay',c:'#c0a488'},{n:'Charcoal',c:'#5a5e63'}],initial=1,onPick,ariaLabel='color swatches'}:{
   label?:string; swatches?:{n:string;c:string}[]; initial?:number; onPick?:(i:number)=>void; ariaLabel?:string;
 }){
   const [sel,setSel]=useState(initial);
@@ -201,7 +201,7 @@ export function GlassShippingTracker({carrier='UPS',tracking='1Z 8842 03',steps=
     label(ctx,steps[done-1]?.t||'Pending',W-16*DPR,22*DPR,`600 11px ${FONT}`,OLIVE,1,'right');
     // horizontal stepper
     const x0=24*DPR, x1=W-24*DPR, sy=56*DPR;
-    ctx.save(); ctx.strokeStyle='rgba(106,110,117,0.3)'; ctx.lineWidth=2*DPR; ctx.lineCap='round';
+    ctx.save(); ctx.strokeStyle='rgba(232,238,246,0.3)'; ctx.lineWidth=2*DPR; ctx.lineCap='round';
     ctx.beginPath(); ctx.moveTo(x0,sy); ctx.lineTo(x1,sy); ctx.stroke();
     const prog=(done-1)/(steps.length-1);
     ctx.strokeStyle=OLIVE; ctx.beginPath(); ctx.moveTo(x0,sy); ctx.lineTo(x0+(x1-x0)*prog,sy); ctx.stroke(); ctx.restore();
@@ -243,7 +243,7 @@ export function GlassReferralCard({code='ELENA50',reward='$50 credit',onShare,ma
     label(ctx,'Give $50, get $50',16*DPR,24*DPR,`600 13px ${FONT}`,INK,1);
     label(ctx,'Your code earns '+reward+' per booking.',16*DPR,42*DPR,`400 10.5px ${FONT}`,MUT,1);
     // code plate
-    ctx.save(); ctx.setLineDash([5*DPR,4*DPR]); ctx.strokeStyle='rgba(106,110,117,0.55)'; ctx.lineWidth=1.3*DPR;
+    ctx.save(); ctx.setLineDash([5*DPR,4*DPR]); ctx.strokeStyle='rgba(232,238,246,0.55)'; ctx.lineWidth=1.3*DPR;
     roundRectPath(ctx,16*DPR,58*DPR,110*DPR,32*DPR,8*DPR); ctx.stroke(); ctx.restore();
     label(ctx,code,71*DPR,74*DPR,`600 13px ${FONT}`,OLIVE,1,'center');
     // share button
@@ -286,7 +286,7 @@ export function GlassChecklist({title='Setup checklist',items=[{t:'Connect Strip
     label(ctx,title,16*DPR,24*DPR,`600 12px ${FONT}`,INK,1);
     label(ctx,doneN+'/'+list.length,W-16*DPR,24*DPR,`600 11px ${FONT}`,OLIVE,1,'right');
     // progress bar
-    ctx.save(); ctx.fillStyle='rgba(106,110,117,0.2)';
+    ctx.save(); ctx.fillStyle='rgba(232,238,246,0.2)';
     roundRectPath(ctx,16*DPR,36*DPR,(cssW-32)*DPR,4*DPR,2*DPR); ctx.fill();
     ctx.fillStyle=OLIVE;
     roundRectPath(ctx,16*DPR,36*DPR,(cssW-32)*DPR*doneN/list.length,4*DPR,2*DPR); ctx.fill(); ctx.restore();
@@ -335,7 +335,7 @@ export function GlassShortcutList({title='Shortcuts',rows=[{a:'New gallery',k:['
     label(ctx,title,16*DPR,23*DPR,`600 12px ${FONT}`,INK,1);
     rows.forEach((r,i)=>{
       const cy=(42+i*rowH+rowH/2)*DPR;
-      if(i>0){ ctx.save(); ctx.strokeStyle='rgba(106,110,117,0.20)'; ctx.lineWidth=1*DPR;
+      if(i>0){ ctx.save(); ctx.strokeStyle='rgba(232,238,246,0.20)'; ctx.lineWidth=1*DPR;
         ctx.beginPath(); ctx.moveTo(14*DPR,(42+i*rowH)*DPR); ctx.lineTo(W-14*DPR,(42+i*rowH)*DPR); ctx.stroke(); ctx.restore(); }
       label(ctx,r.a,16*DPR,cy,`500 11.5px ${FONT}`,INK,1);
       // keycaps right-aligned
@@ -346,7 +346,7 @@ export function GlassShortcutList({title='Shortcuts',rows=[{a:'New gallery',k:['
         x-=kw;
         ctx.save(); ctx.fillStyle='rgba(246,247,248,0.85)';
         roundRectPath(ctx,x,cy-10*DPR,kw,20*DPR,5*DPR); ctx.fill();
-        ctx.strokeStyle='rgba(106,110,117,0.4)'; ctx.lineWidth=1*DPR;
+        ctx.strokeStyle='rgba(232,238,246,0.4)'; ctx.lineWidth=1*DPR;
         roundRectPath(ctx,x+0.5*DPR,cy-9.5*DPR,kw-1*DPR,19*DPR,4.5*DPR); ctx.stroke(); ctx.restore();
         label(ctx,r.k[k2],x+kw/2,cy,`600 10.5px ${FONT}`,INK,1,'center');
         x-=6*DPR;
@@ -377,14 +377,14 @@ export function GlassAttachmentRow({files=[{n:'contract.pdf',s:'1.2 MB',k:'doc'}
       ctx.save();
       if(f.k==='img'){
         const g=ctx.createLinearGradient(14*DPR,y,58*DPR,y+36*DPR);
-        g.addColorStop(0,'#b8c4c9'); g.addColorStop(1,'#a8b39a');
+        g.addColorStop(0,'#b8c4c9'); g.addColorStop(1,'#9fb6cc');
         ctx.fillStyle=g;
       } else ctx.fillStyle='rgba(122,106,83,0.25)';
       roundRectPath(ctx,14*DPR,y+4*DPR,34*DPR,34*DPR,6*DPR); ctx.fill(); ctx.restore();
       if(f.k!=='img') label(ctx,'PDF',31*DPR,cy,`600 8.5px ${FONT}`,'#6b5c40',1,'center');
       label(ctx,f.n,58*DPR,cy-7*DPR,`500 11px ${FONT}`,INK,1);
       if(f.p!==undefined&&f.p<100){
-        ctx.save(); ctx.fillStyle='rgba(106,110,117,0.22)';
+        ctx.save(); ctx.fillStyle='rgba(232,238,246,0.22)';
         roundRectPath(ctx,58*DPR,cy+4*DPR,(cssW-130)*DPR,3.5*DPR,1.75*DPR); ctx.fill();
         ctx.fillStyle=AMBER;
         roundRectPath(ctx,58*DPR,cy+4*DPR,(cssW-130)*DPR*f.p/100,3.5*DPR,1.75*DPR); ctx.fill(); ctx.restore();

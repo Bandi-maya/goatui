@@ -4,10 +4,10 @@ import React, {useEffect, useRef, useState} from 'react';
 import {GlassSurface, sdfRR, sdfCirc, roundRectPath, CAP, CAP_STRIP, LIME, WHITE, Spring, REDUCED, paintProBackdrop} from './glass-engine';
 
 const DPR=2;
-const INK='#33363b';
-const MUT='#6a6e75';
-const OLIVE='#3f5116';
-const AMBER='#8a5a1e';
+const INK='#f5f7fa';
+const MUT='rgba(232,238,246,0.72)';
+const OLIVE='#7dd3fc';
+const AMBER='#fcd34d';
 const FONT='"Mont", "Montserrat", sans-serif';
 
 function useRaf(draw:(dt:number)=>void){
@@ -47,7 +47,7 @@ function useSurface(cssW:number,cssH:number){
   return {cvRef,surfRef};
 }
 function label(c:CanvasRenderingContext2D,text:string,x:number,y:number,font:string,col:string,alpha:number,align:CanvasTextAlign='left'){
-  c.save(); c.globalAlpha=Math.min(1,Math.max(0,alpha)); c.font=font; c.textAlign=align; c.textBaseline='middle'; c.fillStyle=col; c.fillText(text,x,y); c.restore();
+  c.save(); c.globalAlpha=Math.min(1,Math.max(0,alpha)); c.font=font; c.textAlign=align; c.textBaseline='middle'; c.shadowColor='rgba(0,0,0,0.85)'; c.shadowBlur=6*DPR; c.fillStyle=col; c.fillText(text,x,y); c.restore();
 }
 function useFit(maxW:number,minW=200){
   const ref=useRef<HTMLDivElement|null>(null);
@@ -112,7 +112,7 @@ export function GlassRsvpSummary({event='Mehta sangeet',groups=[{n:'Accepted',v:
     });
     s.save();
     roundRectPath(s,16*DPR,by,bw,bh,5*DPR);
-    s.strokeStyle='rgba(106,110,117,0.4)'; s.lineWidth=1*DPR; s.stroke();
+    s.strokeStyle='rgba(232,238,246,0.4)'; s.lineWidth=1*DPR; s.stroke();
     s.restore();
     groups.forEach((g,i)=>{
       const y=58*DPR+i*16*DPR;
@@ -225,7 +225,7 @@ export function GlassSpreadApproval({album=' heirloom album',spread=12,total=24,
       const px=16*DPR+i*(pw+10*DPR);
       s.save();
       roundRectPath(s,px,28*DPR,pw,ph,6*DPR);
-      s.fillStyle=i===0?'#a8b39a':'#8a97a0'; s.fill();
+      s.fillStyle=i===0?'#9fb6cc':'#8a97a0'; s.fill();
       s.strokeStyle='rgba(51,54,59,0.25)'; s.lineWidth=1*DPR; s.stroke();
       // photo block hints
       s.fillStyle='rgba(255,255,255,0.35)';
@@ -340,7 +340,7 @@ export function GlassReferralRank({rank=2,name='You',count=9,nextAt=12,maxWidth=
     const pw=90*DPR, px=W-16*DPR-pw, py=52*DPR;
     s.save();
     roundRectPath(s,px,py,pw,6*DPR,3*DPR);
-    s.fillStyle='rgba(106,110,117,0.25)'; s.fill();
+    s.fillStyle='rgba(232,238,246,0.25)'; s.fill();
     roundRectPath(s,px,py,pw*Math.min(1,n/nextAt),6*DPR,3*DPR);
     s.fillStyle=OLIVE; s.fill();
     s.restore();
@@ -379,7 +379,7 @@ export function GlassGallerySwitcher({galleries=['Wedding','Rehearsal','Portrait
   const st=useRef({s:new Spring(initial)});
   const hits=useRef<Hit[]>([]);
   useEffect(()=>{ st.current.s.set(sel); Spring.version++; onPick?.(sel); },[sel]);
-  const cols=['#a8b39a','#8a97a0','#c0a488'];
+  const cols=['#9fb6cc','#8a97a0','#c0a488'];
   useRaf((dt)=>{
     const surf=surfRef.current, cv=cvRef.current; if(!surf||!cv) return;
     stepAll(st.current,dt);
@@ -394,7 +394,7 @@ export function GlassGallerySwitcher({galleries=['Wedding','Rehearsal','Portrait
       s.save();
       roundRectPath(s,bx,by,bw,bh,10*DPR);
       s.fillStyle=cols[i%cols.length]; s.globalAlpha=0.4+0.5*on; s.fill(); s.globalAlpha=1;
-      s.strokeStyle=on>0.5?OLIVE:'rgba(106,110,117,0.4)'; s.lineWidth=(1+on)*DPR; s.stroke();
+      s.strokeStyle=on>0.5?OLIVE:'rgba(232,238,246,0.4)'; s.lineWidth=(1+on)*DPR; s.stroke();
       // thumb hint
       s.fillStyle='rgba(255,255,255,0.4)';
       roundRectPath(s,bx+6*DPR,by+6*DPR,bw-12*DPR,16*DPR,4*DPR); s.fill();
@@ -446,7 +446,7 @@ export function GlassProofingRow({done=127,total=300,maxWidth=320,ariaLabel='pro
     for(let i=0;i<segs;i++){
       s.save();
       roundRectPath(s,16*DPR+i*sw+1*DPR,50*DPR,sw-2*DPR,8*DPR,2*DPR);
-      s.fillStyle=i<Math.round(segs*done/total)?OLIVE:'rgba(106,110,117,0.22)'; s.fill();
+      s.fillStyle=i<Math.round(segs*done/total)?OLIVE:'rgba(232,238,246,0.22)'; s.fill();
       s.restore();
     }
     const bw=104*DPR, bh=26*DPR, bx=W-14*DPR-bw, by=(cssH/2)*DPR-bh/2;
@@ -499,7 +499,7 @@ export function GlassSocialRow({links=[{n:'Instagram',h:'@mara.studio'},{n:'Webs
       s.save();
       roundRectPath(s,bx,by,bw,bh,bh/2);
       if(on){ s.fillStyle=OLIVE; s.fill(); }
-      else{ s.fillStyle='rgba(255,255,255,0.35)'; s.fill(); s.strokeStyle='rgba(106,110,117,0.5)'; s.lineWidth=1.1*DPR; s.stroke(); }
+      else{ s.fillStyle='rgba(255,255,255,0.35)'; s.fill(); s.strokeStyle='rgba(232,238,246,0.5)'; s.lineWidth=1.1*DPR; s.stroke(); }
       s.restore();
       label(s,on?'Copied':l.n,bx+bw/2,by+bh/2+0.5*DPR,`600 ${10*DPR}px ${FONT}`,on?'#f2f5ea':INK,1,'center');
       hs.push({id:String(i),x:bx,y:by,w:bw,h:bh});

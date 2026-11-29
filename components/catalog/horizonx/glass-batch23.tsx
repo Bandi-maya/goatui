@@ -4,10 +4,10 @@ import React, {useEffect, useRef, useState} from 'react';
 import {GlassSurface, sdfRR, sdfCirc, roundRectPath, CAP, CAP_STRIP, LIME, WHITE, Spring, REDUCED, paintProBackdrop} from './glass-engine';
 
 const DPR=2;
-const INK='#33363b';
-const MUT='#6a6e75';
-const OLIVE='#3f5116';
-const AMBER='#8a5a1e';
+const INK='#f5f7fa';
+const MUT='rgba(232,238,246,0.72)';
+const OLIVE='#7dd3fc';
+const AMBER='#fcd34d';
 const FONT='"Mont", "Montserrat", sans-serif';
 
 function useRaf(draw:(dt:number)=>void){
@@ -47,7 +47,7 @@ function useSurface(cssW:number,cssH:number){
   return {cvRef,surfRef};
 }
 function label(c:CanvasRenderingContext2D,text:string,x:number,y:number,font:string,col:string,alpha:number,align:CanvasTextAlign='left'){
-  c.save(); c.globalAlpha=Math.min(1,Math.max(0,alpha)); c.font=font; c.textAlign=align; c.textBaseline='middle'; c.fillStyle=col; c.fillText(text,x,y); c.restore();
+  c.save(); c.globalAlpha=Math.min(1,Math.max(0,alpha)); c.font=font; c.textAlign=align; c.textBaseline='middle'; c.shadowColor='rgba(0,0,0,0.85)'; c.shadowBlur=6*DPR; c.fillStyle=col; c.fillText(text,x,y); c.restore();
 }
 function useFit(maxW:number,minW=200){
   const ref=useRef<HTMLDivElement|null>(null);
@@ -102,8 +102,8 @@ export function GlassShooterRow({name='Priya Nair',role='Second shooter',initial
     // drawn placeholder avatar (initials monogram)
     s.save();
     s.beginPath(); s.arc(32*DPR,32*DPR,18*DPR,0,Math.PI*2);
-    s.fillStyle='#a8b39a'; s.fill();
-    s.strokeStyle='rgba(63,81,22,0.4)'; s.lineWidth=1.2*DPR; s.stroke();
+    s.fillStyle='#9fb6cc'; s.fill();
+    s.strokeStyle='rgba(56,189,248,0.4)'; s.lineWidth=1.2*DPR; s.stroke();
     s.restore();
     label(s,initials,32*DPR,33*DPR,`600 ${12*DPR}px ${FONT}`,OLIVE,1,'center');
     label(s,name,60*DPR,24*DPR,`600 ${11.5*DPR}px ${FONT}`,INK,1);
@@ -166,7 +166,7 @@ export function GlassMoodTags({tags=['Airy','Moody','Editorial','Film','Candid']
       s.save();
       roundRectPath(s,x,y,pw,ph,ph/2);
       if(on){ s.fillStyle=LIME; s.fill(); s.strokeStyle=OLIVE; }
-      else{ s.fillStyle='rgba(255,255,255,0.3)'; s.fill(); s.strokeStyle='rgba(106,110,117,0.5)'; }
+      else{ s.fillStyle='rgba(255,255,255,0.3)'; s.fill(); s.strokeStyle='rgba(232,238,246,0.5)'; }
       s.lineWidth=1.2*DPR; s.stroke();
       s.restore();
       label(s,t,x+pw/2,y+ph/2+0.5*DPR,f,INK,on?1:0.7,'center');
@@ -219,7 +219,7 @@ export function GlassDeliveryPicker({options=[{n:'Standard',d:'4 weeks',p:'Inclu
       roundRectPath(s,bx,by,bw,bh,10*DPR);
       if(on>0.02){ s.globalAlpha=on; s.fillStyle=LIME; s.fill(); s.globalAlpha=1; }
       else{ s.fillStyle='rgba(255,255,255,0.35)'; s.fill(); }
-      s.strokeStyle=on>0.5?OLIVE:'rgba(106,110,117,0.5)'; s.lineWidth=(1.1+0.5*on)*DPR; s.stroke();
+      s.strokeStyle=on>0.5?OLIVE:'rgba(232,238,246,0.5)'; s.lineWidth=(1.1+0.5*on)*DPR; s.stroke();
       s.restore();
       label(s,op.n,bx+bw/2,by+15*DPR,`600 ${10.5*DPR}px ${FONT}`,INK,0.6+0.4*on,'center');
       label(s,op.d,bx+bw/2,by+31*DPR,`500 ${9.5*DPR}px ${FONT}`,on>0.5?OLIVE:MUT,1,'center');
@@ -272,7 +272,7 @@ export function GlassPermitCard({venue='Rancho Bernardo Park',maxWidth=300,ariaL
       s.beginPath(); s.arc(cx,cy,6*DPR,0,Math.PI*2);
       if(i<st_){ s.fillStyle=OLIVE; s.fill(); }
       else if(i===st_){ s.fillStyle=i===0?AMBER:LIME; s.fill(); s.strokeStyle=i===0?AMBER:OLIVE; s.lineWidth=1.2*DPR; s.stroke(); }
-      else{ s.fillStyle='rgba(106,110,117,0.25)'; s.fill(); }
+      else{ s.fillStyle='rgba(232,238,246,0.25)'; s.fill(); }
       s.restore();
     }
     label(s,names[st_],92*DPR,60*DPR,`600 ${10.5*DPR}px ${FONT}`,st_===0?AMBER:OLIVE,1);
@@ -329,7 +329,7 @@ export function GlassTravelFeeRow({rate=0.67,initial=24,onChange,maxWidth=320,ar
     s.save();
     roundRectPath(s,mx,cy-bs/2,bs,bs,7*DPR);
     s.fillStyle='rgba(255,255,255,0.4)'; s.fill();
-    s.strokeStyle=mi>0?INK:'rgba(106,110,117,0.4)'; s.lineWidth=1.2*DPR; s.stroke();
+    s.strokeStyle=mi>0?INK:'rgba(232,238,246,0.4)'; s.lineWidth=1.2*DPR; s.stroke();
     s.restore();
     label(s,'−',mx+bs/2,cy+0.5*DPR,`600 ${13*DPR}px ${FONT}`,mi>0?INK:MUT,1,'center');
     hs.push({id:'minus',x:mx,y:cy-bs/2,w:bs,h:bs});
@@ -393,7 +393,7 @@ export function GlassGalleryHint({hint='Their first dance song',password='maveri
     s.save();
     roundRectPath(s,16*DPR,58*DPR,140*DPR,28*DPR,8*DPR);
     s.fillStyle='rgba(255,255,255,0.4)'; s.fill();
-    s.strokeStyle='rgba(106,110,117,0.45)'; s.lineWidth=1*DPR; s.stroke();
+    s.strokeStyle='rgba(232,238,246,0.45)'; s.lineWidth=1*DPR; s.stroke();
     s.restore();
     label(s,shown?password:'•'.repeat(password.length),86*DPR,72*DPR+0.5*DPR,`600 ${11*DPR}px ${FONT}`,INK,1,'center');
     const bw=104*DPR, bh=28*DPR, bx=W-16*DPR-bw, by=58*DPR;
@@ -449,7 +449,7 @@ export function GlassGearRow({kit=['R6 Mk II','RF 35 1.4','RF 85 1.2','Flash'],m
       s.save();
       roundRectPath(s,x,30*DPR,pw,22*DPR,11*DPR);
       s.fillStyle='rgba(255,255,255,0.35)'; s.fill();
-      s.strokeStyle='rgba(106,110,117,0.5)'; s.lineWidth=1*DPR; s.stroke();
+      s.strokeStyle='rgba(232,238,246,0.5)'; s.lineWidth=1*DPR; s.stroke();
       s.restore();
       label(s,k,x+pw/2,41*DPR+0.5*DPR,f,INK,0.9,'center');
       x+=pw+6*DPR;

@@ -4,13 +4,15 @@
    ============================================================ */
 
 .gmf {
+  --wr: 255, 255, 255;
+  --scrim: 5, 6, 10;
   /* surface + ink */
   --bg: #0a0c11;
   --surface: #10131b;
   --surface-2: #161a25;
   --surface-3: #1d2230;
-  --hairline: rgba(255, 255, 255, 0.08);
-  --hairline-2: rgba(255, 255, 255, 0.14);
+  --hairline: rgba(var(--wr), 0.08);
+  --hairline-2: rgba(var(--wr), 0.14);
   --ink: #f3f5fa;
   --ink-2: #a7b0c3;
   --ink-3: #68738a;
@@ -66,7 +68,7 @@
 
 .gmf-backdrop {
   position: absolute; inset: 0;
-  background: rgba(5, 6, 10, 0.6);
+  background: rgba(var(--scrim), 0.6);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   animation: gmf-fade 280ms var(--out-expo) both;
@@ -275,7 +277,7 @@
 .gmf-overlay.is-contained.gmf-cmd { padding-top: 12%; }
 .gmf-cmd-panel {
   position: relative; width: min(560px, calc(100% - 32px));
-  background: rgba(20, 24, 35, 0.92);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
   backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
   border: 1px solid var(--hairline-2);
   border-radius: var(--r3);
@@ -343,7 +345,7 @@
   position: absolute; top: 50%; transform: translateY(-50%);
   width: 44px; height: 44px; border-radius: var(--rpill);
   display: grid; place-items: center;
-  background: rgba(16, 19, 27, 0.8); border: 1px solid var(--hairline-2);
+  background: color-mix(in srgb, var(--surface) 80%, transparent); border: 1px solid var(--hairline-2);
   color: var(--ink); backdrop-filter: blur(8px);
   transition: transform 200ms var(--spring), background 150ms ease;
   z-index: 3;
@@ -402,10 +404,10 @@
 .gmf-ios-panel {
   position: relative; width: min(300px, 100%);
   border-radius: 22px; overflow: hidden;
-  background: rgba(30, 35, 44, 0.72);
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
   backdrop-filter: blur(28px) saturate(1.6);
   -webkit-backdrop-filter: blur(28px) saturate(1.6);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(var(--wr), 0.12);
   box-shadow: var(--sh-3);
   text-align: center;
   animation: gmf-ios-in 280ms var(--spring) both;
@@ -414,15 +416,15 @@
 .gmf-ios-body { padding: 22px 20px 18px; }
 .gmf-ios-title { font-size: 15.5px; font-weight: 700; margin-bottom: 4px; }
 .gmf-ios-sub { font-size: 13px; color: rgba(235, 240, 248, 0.75); }
-.gmf-ios-actions { border-top: 0.5px solid rgba(255, 255, 255, 0.18); display: grid; }
+.gmf-ios-actions { border-top: 0.5px solid rgba(var(--wr), 0.18); display: grid; }
 .gmf-ios-action {
   padding: 12px; font-size: 15px; font-weight: 500; color: #7aa8ff;
   transition: background 120ms ease;
-  border-top: 0.5px solid rgba(255, 255, 255, 0.12);
+  border-top: 0.5px solid rgba(var(--wr), 0.12);
 }
 .gmf-ios-action:first-child { border-top: 0; }
-.gmf-ios-action:hover { background: rgba(255, 255, 255, 0.08); }
-.gmf-ios-action:active { background: rgba(255, 255, 255, 0.14); }
+.gmf-ios-action:hover { background: rgba(var(--wr), 0.08); }
+.gmf-ios-action:active { background: rgba(var(--wr), 0.14); }
 .gmf-ios-action.bold { font-weight: 700; }
 .gmf-ios-action.red { color: #ff6b81; }
 
@@ -496,12 +498,12 @@
 .gmf-fst-feat {
   display: flex; align-items: center; gap: 8px;
   padding: 10px 16px; border-radius: var(--rpill);
-  background: rgba(255, 255, 255, 0.05); border: 1px solid var(--hairline);
+  background: rgba(var(--wr), 0.05); border: 1px solid var(--hairline);
   font-size: 13px; font-weight: 550;
   animation: gmf-rise 280ms var(--out-expo) both;
   transition: transform 200ms var(--spring), background 150ms ease;
 }
-.gmf-fst-feat:hover { transform: translateY(-3px); background: rgba(255,255,255,0.09); }
+.gmf-fst-feat:hover { transform: translateY(-3px); background: rgba(var(--wr), 0.09); }
 .gmf-fst-feat:nth-child(1) { animation-delay: 340ms; }
 .gmf-fst-feat:nth-child(2) { animation-delay: 420ms; }
 .gmf-fst-feat:nth-child(3) { animation-delay: 500ms; }
@@ -592,7 +594,7 @@
 /* ============================================================
    13 - FanContextMenu (radial fan from a point)
    ============================================================ */
-.gmf-fan-ov { background: rgba(5, 6, 10, 0.45); }
+.gmf-fan-ov { background: rgba(var(--scrim), 0.45); }
 .gmf-fan-root { position: absolute; left: 50%; top: 50%; }
 .gmf-fan-item {
   position: absolute; left: 0; top: 0;
@@ -686,7 +688,7 @@
 .gmf-cck { align-items: end; }
 .gmf-cck-panel {
   position: relative; width: 100%;
-  background: rgba(16, 19, 27, 0.92);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
   backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
   border-top: 1px solid var(--hairline-2);
   box-shadow: 0 -16px 48px rgba(0, 0, 0, 0.5);
@@ -736,7 +738,7 @@
 .gmf-pay-inner { background: #12161d; border-radius: 24px; padding: 28px; position: relative; overflow: hidden; }
 .gmf-pay-inner::before {
   content: ""; position: absolute; top: -60%; left: -40%; width: 70%; height: 220%;
-  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.06), transparent);
+  background: linear-gradient(100deg, transparent, rgba(var(--wr), 0.06), transparent);
   transform: rotate(12deg);
   animation: gmf-shimmer 4.5s ease-in-out infinite;
 }
@@ -818,7 +820,7 @@
 .gmf-spt-field {
   display: flex; align-items: center; gap: 14px;
   padding: 18px 22px;
-  background: rgba(20, 24, 35, 0.9);
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
   backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
   border: 1px solid var(--hairline-2);
   border-radius: var(--r4);
@@ -843,7 +845,7 @@
    ============================================================ */
 .gmf-shr { align-items: end; justify-items: center; }
 .gmf-shr-wrap { width: min(480px, 100%); padding: 0 8px 8px; display: grid; gap: 8px; animation: gmf-bs-in 280ms var(--spring-soft) both; }
-.gmf-shr-card { background: rgba(24, 28, 40, 0.94); backdrop-filter: blur(20px); border: 1px solid var(--hairline-2); border-radius: var(--r4); padding: 18px 16px; }
+.gmf-shr-card { background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: blur(20px); border: 1px solid var(--hairline-2); border-radius: var(--r4); padding: 18px 16px; }
 .gmf-shr-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 8px; }
 .gmf-shr-app { display: grid; justify-items: center; gap: 6px; font-size: 11px; color: var(--ink-2); animation: gmf-pop 280ms var(--spring) both; transition: transform 200ms var(--spring); }
 .gmf-shr-app:hover { transform: translateY(-3px) scale(1.05); }
@@ -861,15 +863,15 @@
   transition: background 120ms ease;
 }
 .gmf-shr-action:first-child { border-top: 0; }
-.gmf-shr-action:hover { background: rgba(255, 255, 255, 0.05); }
-.gmf-shr-cancel { background: rgba(24, 28, 40, 0.94); backdrop-filter: blur(20px); border: 1px solid var(--hairline-2); border-radius: var(--r4); padding: 15px; text-align: center; font-weight: 650; font-size: 14.5px; color: #7aa8ff; transition: transform 180ms var(--spring), background 140ms ease; }
+.gmf-shr-action:hover { background: rgba(var(--wr), 0.05); }
+.gmf-shr-cancel { background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: blur(20px); border: 1px solid var(--hairline-2); border-radius: var(--r4); padding: 15px; text-align: center; font-weight: 650; font-size: 14.5px; color: #7aa8ff; transition: transform 180ms var(--spring), background 140ms ease; }
 .gmf-shr-cancel:hover { background: rgba(34, 39, 55, 0.94); }
 .gmf-shr-cancel:active { transform: scale(0.97); }
 
 /* ============================================================
    20 - CoachmarkTour (spotlight ring + pointing tooltip)
    ============================================================ */
-.gmf-coa-ov { background: rgba(5, 6, 10, 0.66); }
+.gmf-coa-ov { background: rgba(var(--scrim), 0.66); }
 .gmf-coa-ring {
   position: absolute; left: 50%; top: 30%; translate: -50% -50%;
   width: 120px; height: 56px; border-radius: var(--r3);
@@ -904,7 +906,7 @@
 /* ============================================================
    21 - NeoBrutalistModal (hard shadow, flat color, stamp in)
    ============================================================ */
-.gmf-bru { place-items: center; padding: 24px; background: rgba(20, 18, 8, 0.55); }
+.gmf-bru { place-items: center; padding: 24px; background: color-mix(in srgb, var(--surface) 55%, transparent); }
 .gmf-bru-panel {
   position: relative; width: min(400px, 100%);
   background: #ffe066;
@@ -1050,7 +1052,7 @@
 .gmf-ntc { justify-items: end; }
 .gmf-ntc-panel {
   position: relative; height: 100%; width: min(380px, 92%);
-  background: rgba(14, 17, 25, 0.96);
+  background: color-mix(in srgb, var(--surface) 96%, transparent);
   backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
   border-left: 1px solid var(--hairline-2);
   box-shadow: -24px 0 64px rgba(0, 0, 0, 0.5);
@@ -1223,7 +1225,7 @@
   display: flex; align-items: center; gap: 12px;
   width: min(400px, calc(100% - 32px));
   padding: 10px 14px 10px 10px;
-  background: rgba(18, 23, 31, 0.9);
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
   backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
   border: 1px solid var(--hairline-2);
   border-radius: var(--rpill);
@@ -1395,3 +1397,42 @@
 @media (prefers-reduced-motion: reduce) {
   .gmf-overlay > :not(.gmf-backdrop), .gmf-overlay.is-closing > :not(.gmf-backdrop) { animation-duration: 1ms !important; }
 }
+
+/* Contained stage for card/detail previews: a real, full-size jet-black stage so the dialog and its backdrop fill it (no partial strip). */
+.gmf-stagewrap { position: relative; width: 100%; min-height: 420px; overflow: hidden; border-radius: 10px; background: var(--bg); display: grid; }
+
+/* Light theme: panels, surfaces and stages follow the theme. Media viewers (lightbox, cinema) and the liquid glass dialog keep their black graphic stage. */
+html.light .gmf {
+  --wr: 0, 0, 0;
+  --scrim: 20, 24, 34;
+  --bg: #f4f5f8;
+  --surface: #ffffff;
+  --surface-2: #f3f4f7;
+  --surface-3: #e9ebf0;
+  --hairline: rgba(0, 0, 0, 0.09);
+  --hairline-2: rgba(0, 0, 0, 0.16);
+  --ink: #12151c;
+  --ink-2: #4a5263;
+  --ink-3: #7a8294;
+  --acc: #2f6df6;
+  --acc-2: #2457d6;
+  --acc-soft: rgba(47, 109, 246, 0.12);
+  --ok: #138a5b;
+  --warn: #b7791f;
+  --danger: #d6264a;
+  --danger-soft: rgba(214, 38, 74, 0.1);
+  --sh-1: 0 1px 2px rgba(20, 24, 34, 0.08);
+  --sh-2: 0 8px 24px rgba(20, 24, 34, 0.12);
+  --sh-3: 0 24px 64px rgba(20, 24, 34, 0.18), 0 4px 16px rgba(20, 24, 34, 0.1);
+}
+html.light .gmf-backdrop { background: rgba(var(--scrim), 0.22); }
+html.light .gmf-stagewrap { background: var(--bg); }
+html.light .gmf-btn.primary { box-shadow: 0 4px 16px rgba(47, 109, 246, 0.28); }
+html.light .gmf-btn.danger { box-shadow: 0 4px 16px rgba(214, 38, 74, 0.25); }
+html.light .gmf-tile-banner, html.light .gmf-tb-panel { background: var(--surface); }
+html.light .gmf-fst { background: radial-gradient(120% 120% at 80% -10%, #dbe7ff 0%, #f4f5f8 55%); }
+html.light .gmf-pay-inner { background: var(--surface); }
+html.light .gmf-td-panel { background: var(--surface); }
+html.light .gmf-cck-panel, html.light .gmf-ntc-panel { background: var(--surface); }
+html.light .gmf-fst-title { background: linear-gradient(120deg, #12151c 20%, #2f6df6 80%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+html.light .gmf-stagewrap .gmf-cck-panel { box-shadow: 0 -16px 48px rgba(20, 24, 34, 0.12); }

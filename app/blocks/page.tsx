@@ -27,7 +27,7 @@ export default function BlocksPage() {
           {shown.map((b) => (
             <li key={b.file} className="flex flex-col overflow-hidden rounded-md border border-border bg-card">
               <WhenVisible className="min-h-40 border-b border-border bg-secondary">
-                <ScaledFrame src={`/goat-blocks/${b.file}.html`} title={b.name} w={1280} h={720} interactive={false} lazy />
+                <ScaledFrame src={`/goat-blocks/${b.file}`} title={b.name} w={1280} h={720} interactive={false} lazy />
               </WhenVisible>
               <div className="flex flex-1 flex-col gap-1 p-4 text-left">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-2">
@@ -35,7 +35,7 @@ export default function BlocksPage() {
                   <span className="text-xs text-muted-foreground">{b.group}</span>
                 </div>
                 <p className="text-xs leading-relaxed text-muted-foreground break-words">{b.note}</p>
-                <Link href={`/goat-blocks/${b.file}.html`} className="mt-2 inline-flex w-fit min-h-8 items-center whitespace-nowrap rounded-md border border-border px-3 text-xs font-medium text-foreground transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-secondary active:scale-[0.97] motion-reduce:transition-none">Open full size</Link>
+                <Link href={`/goat-blocks/${b.file}`} className="mt-2 inline-flex w-fit min-h-8 items-center whitespace-nowrap rounded-md border border-border px-3 text-xs font-medium text-foreground transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-secondary active:scale-[0.97] motion-reduce:transition-none">Open full size</Link>
               </div>
             </li>
           ))}

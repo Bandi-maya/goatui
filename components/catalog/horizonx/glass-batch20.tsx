@@ -4,10 +4,10 @@ import React, {useEffect, useRef, useState} from 'react';
 import {GlassSurface, sdfRR, sdfCirc, roundRectPath, CAP, CAP_STRIP, LIME, WHITE, Spring, REDUCED, paintProBackdrop} from './glass-engine';
 
 const DPR=2;
-const INK='#33363b';
-const MUT='#6a6e75';
-const OLIVE='#3f5116';
-const AMBER='#8a5a1e';
+const INK='#f5f7fa';
+const MUT='rgba(232,238,246,0.72)';
+const OLIVE='#7dd3fc';
+const AMBER='#fcd34d';
 const FONT='"Mont", "Montserrat", sans-serif';
 
 function useRaf(draw:(dt:number)=>void){
@@ -47,7 +47,7 @@ function useSurface(cssW:number,cssH:number){
   return {cvRef,surfRef};
 }
 function label(c:CanvasRenderingContext2D,text:string,x:number,y:number,font:string,col:string,alpha:number,align:CanvasTextAlign='left'){
-  c.save(); c.globalAlpha=Math.min(1,Math.max(0,alpha)); c.font=font; c.textAlign=align; c.textBaseline='middle'; c.fillStyle=col; c.fillText(text,x,y); c.restore();
+  c.save(); c.globalAlpha=Math.min(1,Math.max(0,alpha)); c.font=font; c.textAlign=align; c.textBaseline='middle'; c.shadowColor='rgba(0,0,0,0.85)'; c.shadowBlur=6*DPR; c.fillStyle=col; c.fillText(text,x,y); c.restore();
 }
 function useFit(maxW:number,minW=200){
   const ref=useRef<HTMLDivElement|null>(null);
@@ -226,8 +226,8 @@ export function GlassAvailabilityStrip({week='Week of Dec 7',maxWidth=340,ariaLa
         s.save();
         roundRectPath(s,bx,by,bw,ch,5*DPR);
         if(isS){ s.fillStyle=LIME; s.fill(); s.strokeStyle=OLIVE; s.lineWidth=1.6*DPR; s.stroke(); }
-        else if(isB){ s.fillStyle='rgba(63,81,22,0.55)'; s.fill(); }
-        else{ s.fillStyle='rgba(255,255,255,0.35)'; s.fill(); s.strokeStyle='rgba(106,110,117,0.5)'; s.lineWidth=1*DPR; s.stroke(); }
+        else if(isB){ s.fillStyle='rgba(56,189,248,0.55)'; s.fill(); }
+        else{ s.fillStyle='rgba(255,255,255,0.35)'; s.fill(); s.strokeStyle='rgba(232,238,246,0.5)'; s.lineWidth=1*DPR; s.stroke(); }
         s.restore();
         if(!isB) hs.push({id:key,x:bx,y:by,w:bw,h:ch});
       }
@@ -339,7 +339,7 @@ export function GlassSessionChips({options=['Wedding','Portrait','Family','Edito
       s.save();
       roundRectPath(s,x,cy-ph/2,pw,ph,ph/2);
       if(on>0.02){ s.globalAlpha=on; s.fillStyle=LIME; s.fill(); s.globalAlpha=1; }
-      s.strokeStyle=on>0.5?OLIVE:'rgba(106,110,117,0.55)'; s.lineWidth=1.2*DPR; s.stroke();
+      s.strokeStyle=on>0.5?OLIVE:'rgba(232,238,246,0.55)'; s.lineWidth=1.2*DPR; s.stroke();
       s.restore();
       label(s,op,x+pw/2,cy+0.5*DPR,f,INK,0.55+0.45*on,'center');
       hs.push({id:String(i),x,y:cy-ph/2,w:pw,h:ph});
@@ -410,7 +410,7 @@ export function GlassOrderTotals({subtotal=450,taxRate=0.08,maxWidth=280,ariaLab
     });
     if(p<0.98) y+=(1-p)*0; // rows shift naturally
     s.save();
-    s.strokeStyle='rgba(106,110,117,0.4)'; s.lineWidth=1*DPR;
+    s.strokeStyle='rgba(232,238,246,0.4)'; s.lineWidth=1*DPR;
     s.beginPath(); s.moveTo(16*DPR,y); s.lineTo(W-16*DPR,y); s.stroke();
     s.restore();
     label(s,'Total',16*DPR,y+18*DPR,`600 ${12.5*DPR}px ${FONT}`,INK,1);
@@ -512,7 +512,7 @@ export function GlassWatermarkToggle({options=['None','Text','Logo'],initial=1,o
     s.strokeStyle=OLIVE; s.lineWidth=1.2*DPR; s.stroke();
     s.restore();
     s.save();
-    s.strokeStyle='rgba(106,110,117,0.4)'; s.lineWidth=1*DPR;
+    s.strokeStyle='rgba(232,238,246,0.4)'; s.lineWidth=1*DPR;
     roundRectPath(s,sx,sy,W-28*DPR,sh,sh/2); s.stroke();
     s.restore();
     options.forEach((op,i)=>{

@@ -392,7 +392,6 @@ export function StepsMarquee() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* 9. PerspectiveMarquee - quote rows leaning back in 3D               */
 /* ------------------------------------------------------------------ */
@@ -490,7 +489,6 @@ export function OutlineTextMarquee() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* v12 SkewVelocityMarquee - track skews with scroll velocity           */
 /* ------------------------------------------------------------------ */
@@ -566,7 +564,6 @@ export function RevealMarquee() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* v14 CircularTextBadge - rotating ring of text around a centre icon   */
 /* ------------------------------------------------------------------ */
@@ -595,7 +592,6 @@ export function CircularTextBadge() {
     </section>
   );
 }
-
 
 /* ------------------------------------------------------------------ */
 /* v15 FocusMarquee - items swell as they cross the centre             */
@@ -652,7 +648,6 @@ export function FocusMarquee() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* v16 WaveMarquee - pills bob on a sine wave as they travel           */
 /* ------------------------------------------------------------------ */
@@ -701,7 +696,6 @@ export function WaveMarquee() {
     </section>
   );
 }
-
 
 /* ------------------------------------------------------------------ */
 /* v17 ScrollFlipMarquee - direction + speed follow page scroll        */
@@ -754,7 +748,6 @@ export function ScrollFlipMarquee() {
     </section>
   );
 }
-
 
 /* ------------------------------------------------------------------ */
 /* v18 LiveFeedMarquee - fresh events push in at the top with a spring */
@@ -909,7 +902,6 @@ export function DiagonalImageMarquee() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* 21. StatTickerMarquee - stat tiles looping; values count up in view */
 /* ------------------------------------------------------------------ */
@@ -981,7 +973,6 @@ export function StatTickerMarquee() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* 22. TestimonialCardsMarquee - two rows of review cards drifting    */
 /* opposite ways; hover holds a row                                   */
@@ -1035,7 +1026,6 @@ export function TestimonialCardsMarquee() {
     </section>
   );
 }
-
 
 /* ------------------------------------------------------------------ */
 /* 23. ScoreTickerMarquee - live match scores drifting by; hover hold */
@@ -1091,7 +1081,6 @@ export function ScoreTickerMarquee() {
     </section>
   );
 }
-
 
 /* ------------------------------------------------------------------ */
 /* 24. AnnouncementRotator - slim bar cycling announcements with a    */
@@ -1152,7 +1141,6 @@ export function AnnouncementRotator() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* 25. CryptoTickerMarquee - coin prices with up/down change chips    */
 /* ------------------------------------------------------------------ */
@@ -1182,27 +1170,6 @@ function CoinChip({ c }: { c: (typeof COINS)[number] }) {
     </span>
   );
 }
-
-export function CryptoTickerMarquee() {
-  const row = (hidden?: boolean) => (
-    <div aria-hidden={hidden} className="mf-track flex shrink-0 items-stretch py-1.5">
-      {COINS.map((c) => (
-        <CoinChip key={c.sym} c={c} />
-      ))}
-    </div>
-  );
-  return (
-    <section className="w-full max-w-3xl select-none" aria-label="Market ticker">
-      <div className="mf-run mf-pause mf-fade overflow-hidden rounded-md border border-border bg-muted/40 py-1" style={{ ["--mf-dur" as never]: "30s" }}>
-        <div className="mf-track-x flex w-max">
-          {row()}
-          {row(true)}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 
 /* ------------------------------------------------------------------ */
 /* 26. ShortcutsMarquee - keyboard shortcut chips with kbd styling    */
@@ -1251,7 +1218,6 @@ export function ShortcutsMarquee() {
     </section>
   );
 }
-
 
 /* ------------------------------------------------------------------ */
 /* 27. WorldClockMarquee - live city times on a drifting track         */
@@ -1313,7 +1279,6 @@ export function WorldClockMarquee() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* 28. JobCardsMarquee - open roles drifting on the track              */
 /* ------------------------------------------------------------------ */
@@ -1357,7 +1322,6 @@ export function JobCardsMarquee() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* 29. CafeMenuMarquee - menu items with dotted leaders and prices     */
 /* ------------------------------------------------------------------ */
@@ -1398,7 +1362,6 @@ export function CafeMenuMarquee() {
     </section>
   );
 }
-
 
 /* ------------------------------------------------------------------ */
 /* 30. DonationTickerMarquee - latest supporters drifting by           */
@@ -1444,7 +1407,6 @@ export function DonationTickerMarquee() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* 31. WordOfDayMarquee - dictionary cards drifting by                 */
 /* ------------------------------------------------------------------ */
@@ -1487,7 +1449,6 @@ export function WordOfDayMarquee() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* 32. ArrivalsBoardMarquee - station arrivals drifting by             */
 /* ------------------------------------------------------------------ */
@@ -1527,7 +1488,6 @@ export function ArrivalsBoardMarquee() {
     </section>
   );
 }
-
 
 /* ------------------------------------------------------------------ */
 /* 33. MandiPricesMarquee - mandi crop prices drifting by              */
@@ -1572,7 +1532,6 @@ export function MandiPricesMarquee() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* 34. FestivalDatesMarquee - upcoming festival dates drifting by      */
 /* ------------------------------------------------------------------ */
@@ -1586,34 +1545,6 @@ const FESTIVALS = [
   { name: "Holi", date: "4 Mar", where: "North India" },
   { name: "Ugadi", date: "19 Mar", where: "Karnataka, Andhra" },
 ];
-
-export function FestivalDatesMarquee() {
-  const row = (key: string, hidden?: boolean) => (
-    <div key={key} aria-hidden={hidden} className="mf-track flex shrink-0 items-center">
-      {FESTIVALS.map((f) => (
-        <span
-          key={f.name}
-          className="mx-2 flex items-center gap-2.5 rounded-md border border-border bg-card px-3 py-2 shadow-sm sm:mx-2.5"
-        >
-          <HugeiconsIcon icon={MoonStarIcon} size={13} className="shrink-0 text-primary" />
-          <span className="text-xs font-semibold text-foreground">{f.name}</span>
-          <span className="text-[11px] font-bold tabular-nums text-primary">{f.date}</span>
-          <span className="text-[10px] text-muted-foreground">{f.where}</span>
-        </span>
-      ))}
-    </div>
-  );
-  return (
-    <section className="w-full max-w-3xl select-none" aria-label="Festival dates marquee">
-      <div className="mf-run mf-pause mf-fade flex overflow-hidden">
-        {row("a")}
-        {row("b", true)}
-      </div>
-      <p className="mt-2 text-center text-[10px] text-muted-foreground">Upcoming festival dates · hover to hold</p>
-    </section>
-  );
-}
-
 
 /* ------------------------------------------------------------------ */
 /* 35. DistrictAlertsMarquee - weather alerts drifting by              */
@@ -1655,7 +1586,6 @@ export function DistrictAlertsMarquee() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* 36. SchoolCircularsMarquee - school notices drifting by             */
 /* ------------------------------------------------------------------ */
@@ -1669,34 +1599,6 @@ const CIRCULARS = [
   { school: "Baldwin Boys", note: "Carol auditions after lunch break", date: "Dec 5" },
 ];
 
-export function SchoolCircularsMarquee() {
-  const row = (key: string, hidden?: boolean) => (
-    <div key={key} aria-hidden={hidden} className="mf-track flex shrink-0 items-center">
-      {CIRCULARS.map((c) => (
-        <span
-          key={c.school}
-          className="mx-2 flex items-center gap-2.5 rounded-md border border-border bg-card px-3 py-2 shadow-sm sm:mx-2.5"
-        >
-          <HugeiconsIcon icon={Megaphone01Icon} size={13} className="shrink-0 text-primary" />
-          <span className="text-xs font-semibold text-foreground">{c.school}</span>
-          <span className="text-[10px] text-muted-foreground">{c.note}</span>
-          <span className="rounded-full bg-muted px-1.5 py-px text-[9px] font-bold tabular-nums text-foreground">{c.date}</span>
-        </span>
-      ))}
-    </div>
-  );
-  return (
-    <section className="w-full max-w-3xl select-none" aria-label="School circulars marquee">
-      <div className="mf-run mf-pause mf-fade flex overflow-hidden">
-        {row("a")}
-        {row("b", true)}
-      </div>
-      <p className="mt-2 text-center text-[10px] text-muted-foreground">This week's circulars · hover to hold</p>
-    </section>
-  );
-}
-
-
 /* ------------------------------------------------------------------ */
 /* 37. BullionRatesMarquee - gold and silver rates drifting            */
 /* ------------------------------------------------------------------ */
@@ -1708,35 +1610,6 @@ const RATES = [
   { metal: "Gold 18K", unit: "10 g", price: "₹58,815", move: "+₹230" },
   { metal: "Silver coin", unit: "50 g", price: "₹4,730", move: "-₹20" },
 ];
-
-export function BullionRatesMarquee() {
-  const row = (key: string, hidden?: boolean) => (
-    <div key={key} aria-hidden={hidden} className="mf-track flex shrink-0 items-center">
-      {RATES.map((r) => (
-        <span
-          key={r.metal}
-          className="mx-2 flex items-center gap-2.5 rounded-md border border-border bg-card px-3 py-2 shadow-sm sm:mx-2.5"
-        >
-          <HugeiconsIcon icon={GoldIcon} size={13} className="shrink-0 text-primary" />
-          <span className="text-xs font-semibold text-foreground">{r.metal}</span>
-          <span className="text-[9px] text-muted-foreground">{r.unit}</span>
-          <span className="text-xs font-bold tabular-nums text-foreground">{r.price}</span>
-          <span className={`rounded-full px-1.5 py-px text-[9px] font-bold tabular-nums ${r.move.startsWith("+") ? "bg-primary/10 text-primary" : "bg-destructive/10 text-destructive"}`}>{r.move}</span>
-        </span>
-      ))}
-    </div>
-  );
-  return (
-    <section className="w-full max-w-3xl select-none" aria-label="Gold and silver rates marquee">
-      <div className="mf-run mf-pause mf-fade flex overflow-hidden">
-        {row("a")}
-        {row("b", true)}
-      </div>
-      <p className="mt-2 text-center text-[10px] text-muted-foreground">Today's bullion rates, jeweller board · hover to hold</p>
-    </section>
-  );
-}
-
 
 /* ------------------------------------------------------------------ */
 /* 38. LostFoundMarquee - apartment lost and found notices             */
@@ -1779,7 +1652,6 @@ export function LostFoundMarquee() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* 39. FlatmateWantedMarquee - PG and flatmate posts                   */
 /* ------------------------------------------------------------------ */
@@ -1793,35 +1665,6 @@ const POSTS = [
   { area: "Electronic City Ph 1", room: "2BHK needs third", rent: "₹7,200", note: "Balcony, washing machine" },
 ];
 
-export function FlatmateWantedMarquee() {
-  const row = (key: string, hidden?: boolean) => (
-    <div key={key} aria-hidden={hidden} className="mf-track flex shrink-0 items-center">
-      {POSTS.map((p) => (
-        <span
-          key={p.area}
-          className="mx-2 flex items-center gap-2.5 rounded-md border border-border bg-card px-3 py-2 shadow-sm sm:mx-2.5"
-        >
-          <HugeiconsIcon icon={Home01Icon} size={13} className="shrink-0 text-primary" />
-          <span className="text-xs font-semibold text-foreground">{p.area}</span>
-          <span className="text-[10px] text-muted-foreground">{p.room}</span>
-          <span className="text-xs font-bold tabular-nums text-foreground">{p.rent}</span>
-          <span className="rounded-full bg-muted px-1.5 py-px text-[9px] font-semibold text-foreground">{p.note}</span>
-        </span>
-      ))}
-    </div>
-  );
-  return (
-    <section className="w-full max-w-3xl select-none" aria-label="Flatmate wanted marquee">
-      <div className="mf-run mf-pause mf-fade flex overflow-hidden">
-        {row("a")}
-        {row("b", true)}
-      </div>
-      <p className="mt-2 text-center text-[10px] text-muted-foreground">This week's posts, rents per month · hover to hold</p>
-    </section>
-  );
-}
-
-
 /* ------------------------------------------------------------------ */
 /* 40. RationStockMarquee - ration shop stock arrivals                 */
 /* ------------------------------------------------------------------ */
@@ -1834,34 +1677,6 @@ const STOCK = [
   { item: "Wheat, whole", qty: "10 kg bags", status: "Arrives Tuesday" },
   { item: "Ragi flour", qty: "2 kg", status: "Low stock" },
 ];
-
-export function RationStockMarquee() {
-  const row = (key: string, hidden?: boolean) => (
-    <div key={key} aria-hidden={hidden} className="mf-track flex shrink-0 items-center">
-      {STOCK.map((s) => (
-        <span
-          key={s.item}
-          className="mx-2 flex items-center gap-2.5 rounded-md border border-border bg-card px-3 py-2 shadow-sm sm:mx-2.5"
-        >
-          <HugeiconsIcon icon={WheatIcon} size={13} className="shrink-0 text-primary" />
-          <span className="text-xs font-semibold text-foreground">{s.item}</span>
-          <span className="text-[10px] text-muted-foreground">{s.qty}</span>
-          <span className={`rounded-full px-1.5 py-px text-[9px] font-bold ${s.status === "In stock" ? "bg-primary/10 text-primary" : s.status === "Low stock" ? "bg-destructive/10 text-destructive" : "bg-muted text-foreground"}`}>{s.status}</span>
-        </span>
-      ))}
-    </div>
-  );
-  return (
-    <section className="w-full max-w-3xl select-none" aria-label="Ration shop stock marquee">
-      <div className="mf-run mf-pause mf-fade flex overflow-hidden">
-        {row("a")}
-        {row("b", true)}
-      </div>
-      <p className="mt-2 text-center text-[10px] text-muted-foreground">Fair price shop no. 214, this week · hover to hold</p>
-    </section>
-  );
-}
-
 
 /* ------------------------------------------------------------------ */
 /* 41. FuelPriceMarquee - fuel prices by city                          */
@@ -1904,7 +1719,6 @@ export function FuelPriceMarquee() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* 42. PanchangMarquee - weekly panchangam ticker                      */
 /* ------------------------------------------------------------------ */
@@ -1946,7 +1760,6 @@ export function PanchangMarquee() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* 43. TempleDarshanMarquee - temple darshan timings ticker            */
 /* ------------------------------------------------------------------ */
@@ -1987,7 +1800,6 @@ export function TempleDarshanMarquee() {
   );
 }
 
-
 /* ------------------------------------------------------------------ */
 /* 44. LocalTrainsMarquee - morning local trains ticker                */
 /* ------------------------------------------------------------------ */
@@ -2000,35 +1812,6 @@ const LOCALS = [
   { time: "7:18 AM", kind: "Slow", dest: "Hosur", plat: "PF 3" },
   { time: "7:40 AM", kind: "MEMU", dest: "Tumakuru", plat: "PF 4" },
 ];
-
-export function LocalTrainsMarquee() {
-  const row = (key: string, hidden?: boolean) => (
-    <div key={key} aria-hidden={hidden} className="mf-track flex shrink-0 items-center">
-      {LOCALS.map((t) => (
-        <span
-          key={t.time}
-          className="mx-2 flex items-center gap-2.5 rounded-md border border-border bg-card px-3 py-2 shadow-sm sm:mx-2.5"
-        >
-          <HugeiconsIcon icon={Train01Icon} size={13} className="shrink-0 text-primary" />
-          <span className="text-xs font-semibold tabular-nums text-foreground">{t.time}</span>
-          <span className="text-[10px] text-muted-foreground">{t.dest}</span>
-          <span className={`rounded-full px-1.5 py-px text-[9px] font-bold ${t.kind === "Fast" ? "bg-primary/10 text-primary" : "bg-muted text-foreground"}`}>{t.kind}</span>
-          <span className="text-[10px] tabular-nums text-muted-foreground">{t.plat}</span>
-        </span>
-      ))}
-    </div>
-  );
-  return (
-    <section className="w-full max-w-3xl select-none" aria-label="Local trains marquee">
-      <div className="mf-run mf-pause mf-fade flex overflow-hidden">
-        {row("a")}
-        {row("b", true)}
-      </div>
-      <p className="mt-2 text-center text-[10px] text-muted-foreground">Morning locals from the home station · hover to hold</p>
-    </section>
-  );
-}
-
 
 /* ------------------------------------------------------------------ */
 /* 45. PowerCutsMarquee - scheduled power shutdown ticker              */
@@ -2043,34 +1826,6 @@ const CUTS = [
   { area: "Lake View", window: "3-5 PM", work: "Load balancing" },
 ];
 
-export function PowerCutsMarquee() {
-  const row = (key: string, hidden?: boolean) => (
-    <div key={key} aria-hidden={hidden} className="mf-track flex shrink-0 items-center">
-      {CUTS.map((c) => (
-        <span
-          key={c.area}
-          className="mx-2 flex items-center gap-2.5 rounded-md border border-border bg-card px-3 py-2 shadow-sm sm:mx-2.5"
-        >
-          <HugeiconsIcon icon={EnergyIcon} size={13} className="shrink-0 text-primary" />
-          <span className="text-xs font-semibold text-foreground">{c.area}</span>
-          <span className="text-[10px] tabular-nums text-muted-foreground">{c.window}</span>
-          <span className="rounded-full bg-muted px-1.5 py-px text-[9px] font-bold text-foreground">{c.work}</span>
-        </span>
-      ))}
-    </div>
-  );
-  return (
-    <section className="w-full max-w-3xl select-none" aria-label="Power cuts marquee">
-      <div className="mf-run mf-pause mf-fade flex overflow-hidden">
-        {row("a")}
-        {row("b", true)}
-      </div>
-      <p className="mt-2 text-center text-[10px] text-muted-foreground">Tomorrow's maintenance shutdowns · charge everything tonight</p>
-    </section>
-  );
-}
-
-
 /* ------------------------------------------------------------------ */
 /* 46. KabadiRatesMarquee - scrap buyer rates ticker                   */
 /* ------------------------------------------------------------------ */
@@ -2083,33 +1838,6 @@ const RADDI = [
   { item: "Bottles", rate: "₹2 / pc" },
   { item: "Copper", rate: "₹420 / kg" },
 ];
-
-export function KabadiRatesMarquee() {
-  const row = (key: string, hidden?: boolean) => (
-    <div key={key} aria-hidden={hidden} className="mf-track flex shrink-0 items-center">
-      {RADDI.map((r) => (
-        <span
-          key={r.item}
-          className="mx-2 flex items-center gap-2.5 rounded-md border border-border bg-card px-3 py-2 shadow-sm sm:mx-2.5"
-        >
-          <HugeiconsIcon icon={Recycle01Icon} size={13} className="shrink-0 text-primary" />
-          <span className="text-xs font-semibold text-foreground">{r.item}</span>
-          <span className="rounded-full bg-primary/10 px-1.5 py-px text-[9px] font-bold tabular-nums text-primary">{r.rate}</span>
-        </span>
-      ))}
-    </div>
-  );
-  return (
-    <section className="w-full max-w-3xl select-none" aria-label="Kabadi rates marquee">
-      <div className="mf-run mf-pause mf-fade flex overflow-hidden">
-        {row("a")}
-        {row("b", true)}
-      </div>
-      <p className="mt-2 text-center text-[10px] text-muted-foreground">Saturday kabadiwala rates · pile the papers by the gate</p>
-    </section>
-  );
-}
-
 
 /* ------------------------------------------------------------------ */
 /* 47. ClinicTimingsMarquee - doctor OP hours ticker                   */
@@ -2124,34 +1852,6 @@ const OPDS = [
   { doc: "Dr. Shobha", spec: "Dental", time: "10 AM - 8 PM" },
 ];
 
-export function ClinicTimingsMarquee() {
-  const row = (key: string, hidden?: boolean) => (
-    <div key={key} aria-hidden={hidden} className="mf-track flex shrink-0 items-center">
-      {OPDS.map((d) => (
-        <span
-          key={d.doc}
-          className="mx-2 flex items-center gap-2.5 rounded-md border border-border bg-card px-3 py-2 shadow-sm sm:mx-2.5"
-        >
-          <HugeiconsIcon icon={Stethoscope02Icon} size={13} className="shrink-0 text-primary" />
-          <span className="text-xs font-semibold text-foreground">{d.doc}</span>
-          <span className="rounded-full bg-muted px-1.5 py-px text-[9px] font-bold text-foreground">{d.spec}</span>
-          <span className="text-[10px] tabular-nums text-muted-foreground">{d.time}</span>
-        </span>
-      ))}
-    </div>
-  );
-  return (
-    <section className="w-full max-w-3xl select-none" aria-label="Clinic timings marquee">
-      <div className="mf-run mf-pause mf-fade flex overflow-hidden">
-        {row("a")}
-        {row("b", true)}
-      </div>
-      <p className="mt-2 text-center text-[10px] text-muted-foreground">This week's OP hours at the clinic · tokens from half an hour before</p>
-    </section>
-  );
-}
-
-
 /* ------------------------------------------------------------------ */
 /* 48. TankerTimingsMarquee - water tanker rounds ticker               */
 /* ------------------------------------------------------------------ */
@@ -2164,33 +1864,6 @@ const TANKERS = [
   { street: "Market Road", time: "12:00 PM" },
   { street: "Lake View", time: "2:15 PM" },
 ];
-
-export function TankerTimingsMarquee() {
-  const row = (key: string, hidden?: boolean) => (
-    <div key={key} aria-hidden={hidden} className="mf-track flex shrink-0 items-center">
-      {TANKERS.map((t) => (
-        <span
-          key={t.street}
-          className="mx-2 flex items-center gap-2.5 rounded-md border border-border bg-card px-3 py-2 shadow-sm sm:mx-2.5"
-        >
-          <HugeiconsIcon icon={DropletIcon} size={13} className="shrink-0 text-primary" />
-          <span className="text-xs font-semibold text-foreground">{t.street}</span>
-          <span className="rounded-full bg-primary/10 px-1.5 py-px text-[9px] font-bold tabular-nums text-primary">{t.time}</span>
-        </span>
-      ))}
-    </div>
-  );
-  return (
-    <section className="w-full max-w-3xl select-none" aria-label="Tanker timings marquee">
-      <div className="mf-run mf-pause mf-fade flex overflow-hidden">
-        {row("a")}
-        {row("b", true)}
-      </div>
-      <p className="mt-2 text-center text-[10px] text-muted-foreground">Thursday water-tanker rounds · keep the pots out by the gate</p>
-    </section>
-  );
-}
-
 
 /* ------------------------------------------------------------------ */
 /* 49. MaidScheduleMarquee - household help timings ticker             */
@@ -2205,33 +1878,6 @@ const HELP = [
   { who: "Ravi (car wash)", slot: "Daily 6 AM" },
 ];
 
-export function MaidScheduleMarquee() {
-  const row = (key: string, hidden?: boolean) => (
-    <div key={key} aria-hidden={hidden} className="mf-track flex shrink-0 items-center">
-      {HELP.map((h) => (
-        <span
-          key={h.who}
-          className="mx-2 flex items-center gap-2.5 rounded-md border border-border bg-card px-3 py-2 shadow-sm sm:mx-2.5"
-        >
-          <HugeiconsIcon icon={CleanIcon} size={13} className="shrink-0 text-primary" />
-          <span className="text-xs font-semibold text-foreground">{h.who}</span>
-          <span className="rounded-full bg-primary/10 px-1.5 py-px text-[9px] font-bold tabular-nums text-primary">{h.slot}</span>
-        </span>
-      ))}
-    </div>
-  );
-  return (
-    <section className="w-full max-w-3xl select-none" aria-label="Maid schedule marquee">
-      <div className="mf-run mf-pause mf-fade flex overflow-hidden">
-        {row("a")}
-        {row("b", true)}
-      </div>
-      <p className="mt-2 text-center text-[10px] text-muted-foreground">Who comes when · a day off is told a day before</p>
-    </section>
-  );
-}
-
-
 /* ------------------------------------------------------------------ */
 /* 50. PNRStatusMarquee - train PNR status ticker                      */
 /* ------------------------------------------------------------------ */
@@ -2244,33 +1890,6 @@ const PNRS = [
   { pnr: "PNR 812-4477", status: "WL 12" },
   { pnr: "PNR 890-2214", status: "CNF A1-9" },
 ];
-
-export function PNRStatusMarquee() {
-  const row = (key: string, hidden?: boolean) => (
-    <div key={key} aria-hidden={hidden} className="mf-track flex shrink-0 items-center">
-      {PNRS.map((p) => (
-        <span
-          key={p.pnr}
-          className="mx-2 flex items-center gap-2.5 rounded-md border border-border bg-card px-3 py-2 shadow-sm sm:mx-2.5"
-        >
-          <HugeiconsIcon icon={Ticket01Icon} size={13} className="shrink-0 text-primary" />
-          <span className="text-xs font-semibold tabular-nums text-foreground">{p.pnr}</span>
-          <span className={`rounded-full px-1.5 py-px text-[9px] font-bold ${p.status.startsWith("CNF") ? "bg-primary/10 text-primary" : "bg-muted text-foreground"}`}>{p.status}</span>
-        </span>
-      ))}
-    </div>
-  );
-  return (
-    <section className="w-full max-w-3xl select-none" aria-label="PNR status marquee">
-      <div className="mf-run mf-pause mf-fade flex overflow-hidden">
-        {row("a")}
-        {row("b", true)}
-      </div>
-      <p className="mt-2 text-center text-[10px] text-muted-foreground">Saturday night trains · chart prepares at 4 PM</p>
-    </section>
-  );
-}
-
 
 /* ------------------------------------------------------------------ */
 /* 51. PulsePolioMarquee - pulse polio booth ticker                    */
@@ -2285,33 +1904,6 @@ const BOOTHS = [
   { booth: "Door-to-door", when: "Mon, Tue" },
 ];
 
-export function PulsePolioMarquee() {
-  const row = (key: string, hidden?: boolean) => (
-    <div key={key} aria-hidden={hidden} className="mf-track flex shrink-0 items-center">
-      {BOOTHS.map((b) => (
-        <span
-          key={b.booth}
-          className="mx-2 flex items-center gap-2.5 rounded-md border border-border bg-card px-3 py-2 shadow-sm sm:mx-2.5"
-        >
-          <HugeiconsIcon icon={SyringeIcon} size={13} className="shrink-0 text-primary" />
-          <span className="text-xs font-semibold text-foreground">{b.booth}</span>
-          <span className="rounded-full bg-primary/10 px-1.5 py-px text-[9px] font-bold tabular-nums text-primary">{b.when}</span>
-        </span>
-      ))}
-    </div>
-  );
-  return (
-    <section className="w-full max-w-3xl select-none" aria-label="Pulse polio marquee">
-      <div className="mf-run mf-pause mf-fade flex overflow-hidden">
-        {row("a")}
-        {row("b", true)}
-      </div>
-      <p className="mt-2 text-center text-[10px] text-muted-foreground">Pulse polio this Sunday · under-fives, two drops</p>
-    </section>
-  );
-}
-
-
 /* ------------------------------------------------------------------ */
 /* 52. GarbageTruckMarquee - waste collection rounds ticker            */
 /* ------------------------------------------------------------------ */
@@ -2324,33 +1916,6 @@ const ROUNDS = [
   { street: "Layout phase 2", when: "Wet daily, 8 AM" },
   { street: "Garden block", when: "Leaves Sunday" },
 ];
-
-export function GarbageTruckMarquee() {
-  const row = (key: string, hidden?: boolean) => (
-    <div key={key} aria-hidden={hidden} className="mf-track flex shrink-0 items-center">
-      {ROUNDS.map((r) => (
-        <span
-          key={r.street}
-          className="mx-2 flex items-center gap-2.5 rounded-md border border-border bg-card px-3 py-2 shadow-sm sm:mx-2.5"
-        >
-          <HugeiconsIcon icon={DumpTruckIcon} size={13} className="shrink-0 text-primary" />
-          <span className="text-xs font-semibold text-foreground">{r.street}</span>
-          <span className="rounded-full bg-primary/10 px-1.5 py-px text-[9px] font-bold tabular-nums text-primary">{r.when}</span>
-        </span>
-      ))}
-    </div>
-  );
-  return (
-    <section className="w-full max-w-3xl select-none" aria-label="Garbage truck marquee">
-      <div className="mf-run mf-pause mf-fade flex overflow-hidden">
-        {row("a")}
-        {row("b", true)}
-      </div>
-      <p className="mt-2 text-center text-[10px] text-muted-foreground">Keep wet and dry separate · truck waits two minutes</p>
-    </section>
-  );
-}
-
 
 /* ------------------------------------------------------------------ */
 /* 53. SchoolAdmissionsMarquee - admission dates ticker                */
@@ -2365,33 +1930,6 @@ const ADMISSIONS = [
   { school: "PU college", when: "Cut-off June 10" },
 ];
 
-export function SchoolAdmissionsMarquee() {
-  const row = (key: string, hidden?: boolean) => (
-    <div key={key} aria-hidden={hidden} className="mf-track flex shrink-0 items-center">
-      {ADMISSIONS.map((a) => (
-        <span
-          key={a.school}
-          className="mx-2 flex items-center gap-2.5 rounded-md border border-border bg-card px-3 py-2 shadow-sm sm:mx-2.5"
-        >
-          <HugeiconsIcon icon={DiplomaIcon} size={13} className="shrink-0 text-primary" />
-          <span className="text-xs font-semibold text-foreground">{a.school}</span>
-          <span className="rounded-full bg-primary/10 px-1.5 py-px text-[9px] font-bold tabular-nums text-primary">{a.when}</span>
-        </span>
-      ))}
-    </div>
-  );
-  return (
-    <section className="w-full max-w-3xl select-none" aria-label="School admissions marquee">
-      <div className="mf-run mf-pause mf-fade flex overflow-hidden">
-        {row("a")}
-        {row("b", true)}
-      </div>
-      <p className="mt-2 text-center text-[10px] text-muted-foreground">Admission season · carry photos, marks card, Aadhaar copies</p>
-    </section>
-  );
-}
-
-
 /* ------------------------------------------------------------------ */
 /* 54. MilkTokensMarquee - milk booth token ticker                     */
 /* ------------------------------------------------------------------ */
@@ -2404,33 +1942,6 @@ const MILK_BOOTHS = [
   { booth: "Junction booth", when: "Curd from 6 AM" },
   { booth: "Saturday double", when: "Two litres a card" },
 ];
-
-export function MilkTokensMarquee() {
-  const row = (key: string, hidden?: boolean) => (
-    <div key={key} aria-hidden={hidden} className="mf-track flex shrink-0 items-center">
-      {MILK_BOOTHS.map((b) => (
-        <span
-          key={b.booth}
-          className="mx-2 flex items-center gap-2.5 rounded-md border border-border bg-card px-3 py-2 shadow-sm sm:mx-2.5"
-        >
-          <HugeiconsIcon icon={MilkBottleIcon} size={13} className="shrink-0 text-primary" />
-          <span className="text-xs font-semibold text-foreground">{b.booth}</span>
-          <span className="rounded-full bg-primary/10 px-1.5 py-px text-[9px] font-bold tabular-nums text-primary">{b.when}</span>
-        </span>
-      ))}
-    </div>
-  );
-  return (
-    <section className="w-full max-w-3xl select-none" aria-label="Milk tokens marquee">
-      <div className="mf-run mf-pause mf-fade flex overflow-hidden">
-        {row("a")}
-        {row("b", true)}
-      </div>
-      <p className="mt-2 text-center text-[10px] text-muted-foreground">Tokens first, queue later · keep the card dry</p>
-    </section>
-  );
-}
-
 
 /* ------------------------------------------------------------------ */
 /* 55. WaterCansMarquee - water can delivery rounds ticker             */
@@ -2445,33 +1956,6 @@ const CAN_ROUNDS = [
   { round: "New can deposit", when: "₹150, refunded" },
 ];
 
-export function WaterCansMarquee() {
-  const row = (key: string, hidden?: boolean) => (
-    <div key={key} aria-hidden={hidden} className="mf-track flex shrink-0 items-center">
-      {CAN_ROUNDS.map((c) => (
-        <span
-          key={c.round}
-          className="mx-2 flex items-center gap-2.5 rounded-md border border-border bg-card px-3 py-2 shadow-sm sm:mx-2.5"
-        >
-          <HugeiconsIcon icon={DropletIcon} size={13} className="shrink-0 text-primary" />
-          <span className="text-xs font-semibold text-foreground">{c.round}</span>
-          <span className="rounded-full bg-primary/10 px-1.5 py-px text-[9px] font-bold tabular-nums text-primary">{c.when}</span>
-        </span>
-      ))}
-    </div>
-  );
-  return (
-    <section className="w-full max-w-3xl select-none" aria-label="Water cans marquee">
-      <div className="mf-run mf-pause mf-fade flex overflow-hidden">
-        {row("a")}
-        {row("b", true)}
-      </div>
-      <p className="mt-2 text-center text-[10px] text-muted-foreground">Twenty-litre cans, ₹40 each · empties by the gate</p>
-    </section>
-  );
-}
-
-
 /* ------------------------------------------------------------------ */
 /* 56. EyeCampMarquee - free eye camp announcements ticker             */
 /* ------------------------------------------------------------------ */
@@ -2484,33 +1968,6 @@ const EYE_CAMP = [
   { round: "Diabetic retina check", when: "Bring reports" },
   { round: "Transport from ward", when: "Van at 8" },
 ];
-
-export function EyeCampMarquee() {
-  const row = (key: string, hidden?: boolean) => (
-    <div key={key} aria-hidden={hidden} className="mf-track flex shrink-0 items-center">
-      {EYE_CAMP.map((c) => (
-        <span
-          key={c.round}
-          className="mx-2 flex items-center gap-2.5 rounded-md border border-border bg-card px-3 py-2 shadow-sm sm:mx-2.5"
-        >
-          <HugeiconsIcon icon={EyeIcon} size={13} className="shrink-0 text-primary" />
-          <span className="text-xs font-semibold text-foreground">{c.round}</span>
-          <span className="rounded-full bg-primary/10 px-1.5 py-px text-[9px] font-bold tabular-nums text-primary">{c.when}</span>
-        </span>
-      ))}
-    </div>
-  );
-  return (
-    <section className="w-full max-w-3xl select-none" aria-label="Eye camp marquee">
-      <div className="mf-run mf-pause mf-fade flex overflow-hidden">
-        {row("a")}
-        {row("b", true)}
-      </div>
-      <p className="mt-2 text-center text-[10px] text-muted-foreground">Free eye camp this Sunday · carry the Aadhaar card</p>
-    </section>
-  );
-}
-
 
 /* ------------------------------------------------------------------ */
 /* 57. BloodDonationMarquee - blood donation camp ticker               */
@@ -2525,33 +1982,6 @@ const BLOOD_CAMP = [
   { round: "Last donation", when: "3 months gap" },
 ];
 
-export function BloodDonationMarquee() {
-  const row = (key: string, hidden?: boolean) => (
-    <div key={key} aria-hidden={hidden} className="mf-track flex shrink-0 items-center">
-      {BLOOD_CAMP.map((c) => (
-        <span
-          key={c.round}
-          className="mx-2 flex items-center gap-2.5 rounded-md border border-border bg-card px-3 py-2 shadow-sm sm:mx-2.5"
-        >
-          <HugeiconsIcon icon={GiveBloodIcon} size={13} className="shrink-0 text-primary" />
-          <span className="text-xs font-semibold text-foreground">{c.round}</span>
-          <span className="rounded-full bg-primary/10 px-1.5 py-px text-[9px] font-bold tabular-nums text-primary">{c.when}</span>
-        </span>
-      ))}
-    </div>
-  );
-  return (
-    <section className="w-full max-w-3xl select-none" aria-label="Blood donation marquee">
-      <div className="mf-run mf-pause mf-fade flex overflow-hidden">
-        {row("a")}
-        {row("b", true)}
-      </div>
-      <p className="mt-2 text-center text-[10px] text-muted-foreground">Donate blood this Saturday · eat before you come</p>
-    </section>
-  );
-}
-
-
 /* ------------------------------------------------------------------ */
 /* 58. SpecialTrainsMarquee - festival special trains ticker           */
 /* ------------------------------------------------------------------ */
@@ -2564,34 +1994,6 @@ const SPECIAL_TRAINS = [
   { round: "Tatkal window", when: "10 AM sharp" },
   { round: "Platform board", when: "Check before leaving" },
 ];
-
-export function SpecialTrainsMarquee() {
-  const row = (key: string, hidden?: boolean) => (
-    <div key={key} aria-hidden={hidden} className="mf-track flex shrink-0 items-center">
-      {SPECIAL_TRAINS.map((c) => (
-        <span
-          key={c.round}
-          className="mx-2 flex items-center gap-2.5 rounded-md border border-border bg-card px-3 py-2 shadow-sm sm:mx-2.5"
-        >
-          <HugeiconsIcon icon={Train01Icon} size={13} className="shrink-0 text-primary" />
-          <span className="text-xs font-semibold text-foreground">{c.round}</span>
-          <span className="rounded-full bg-primary/10 px-1.5 py-px text-[9px] font-bold tabular-nums text-primary">{c.when}</span>
-        </span>
-      ))}
-    </div>
-  );
-  return (
-    <section className="w-full max-w-3xl select-none" aria-label="Special trains marquee">
-      <div className="mf-run mf-pause mf-fade flex overflow-hidden">
-        {row("a")}
-        {row("b", true)}
-      </div>
-      <p className="mt-2 text-center text-[10px] text-muted-foreground">Festival special trains announced · book before the waitlist grows</p>
-    </section>
-  );
-}
-
-
 
 /* ------------------------------------------------------------------ */
 /* 59. MovieShowsMarquee - single screen showtimes ticker              */
@@ -2606,33 +2008,6 @@ const MOVIE_SHOWS = [
   { round: "Interval samosa", when: "Worth the queue" },
 ];
 
-export function MovieShowsMarquee() {
-  const row = (key: string, hidden?: boolean) => (
-    <div key={key} aria-hidden={hidden} className="mf-track flex shrink-0 items-center">
-      {MOVIE_SHOWS.map((c) => (
-        <span
-          key={c.round}
-          className="mx-2 flex items-center gap-2.5 rounded-md border border-border bg-card px-3 py-2 shadow-sm sm:mx-2.5"
-        >
-          <HugeiconsIcon icon={Ticket01Icon} size={13} className="shrink-0 text-primary" />
-          <span className="text-xs font-semibold text-foreground">{c.round}</span>
-          <span className="rounded-full bg-primary/10 px-1.5 py-px text-[9px] font-bold tabular-nums text-primary">{c.when}</span>
-        </span>
-      ))}
-    </div>
-  );
-  return (
-    <section className="w-full max-w-3xl select-none" aria-label="Movie shows marquee">
-      <div className="mf-run mf-pause mf-fade flex overflow-hidden">
-        {row("a")}
-        {row("b", true)}
-      </div>
-      <p className="mt-2 text-center text-[10px] text-muted-foreground">This week's shows at the single screens · balcony fills first</p>
-    </section>
-  );
-}
-
-
 /* ------------------------------------------------------------------ */
 /* 60. WeeklySantheMarquee - weekly market days ticker                 */
 /* ------------------------------------------------------------------ */
@@ -2646,33 +2021,6 @@ const SANTHE_DAYS = [
   { round: "Flower line", when: "Early morning" },
 ];
 
-export function WeeklySantheMarquee() {
-  const row = (key: string, hidden?: boolean) => (
-    <div key={key} aria-hidden={hidden} className="mf-track flex shrink-0 items-center">
-      {SANTHE_DAYS.map((c) => (
-        <span
-          key={c.round}
-          className="mx-2 flex items-center gap-2.5 rounded-md border border-border bg-card px-3 py-2 shadow-sm sm:mx-2.5"
-        >
-          <HugeiconsIcon icon={WheatIcon} size={13} className="shrink-0 text-primary" />
-          <span className="text-xs font-semibold text-foreground">{c.round}</span>
-          <span className="rounded-full bg-primary/10 px-1.5 py-px text-[9px] font-bold tabular-nums text-primary">{c.when}</span>
-        </span>
-      ))}
-    </div>
-  );
-  return (
-    <section className="w-full max-w-3xl select-none" aria-label="Weekly santhe marquee">
-      <div className="mf-run mf-pause mf-fade flex overflow-hidden">
-        {row("a")}
-        {row("b", true)}
-      </div>
-      <p className="mt-2 text-center text-[10px] text-muted-foreground">Weekly santhe days around home · greens go cheap after seven</p>
-    </section>
-  );
-}
-
-
 /* ------------------------------------------------------------------ */
 /* 61. JatreSeasonMarquee - jatre and fair season ticker               */
 /* ------------------------------------------------------------------ */
@@ -2685,32 +2033,6 @@ const JATRES = [
   { round: "Parking", when: "School ground" },
   { round: "Best time", when: "After 6 PM" },
 ];
-
-export function JatreSeasonMarquee() {
-  const row = (key: string, hidden?: boolean) => (
-    <div key={key} aria-hidden={hidden} className="mf-track flex shrink-0 items-center">
-      {JATRES.map((c) => (
-        <span
-          key={c.round}
-          className="mx-2 flex items-center gap-2.5 rounded-md border border-border bg-card px-3 py-2 shadow-sm sm:mx-2.5"
-        >
-          <HugeiconsIcon icon={StarIcon} size={13} className="shrink-0 text-primary" />
-          <span className="text-xs font-semibold text-foreground">{c.round}</span>
-          <span className="rounded-full bg-primary/10 px-1.5 py-px text-[9px] font-bold tabular-nums text-primary">{c.when}</span>
-        </span>
-      ))}
-    </div>
-  );
-  return (
-    <section className="w-full max-w-3xl select-none" aria-label="Jatre season marquee">
-      <div className="mf-run mf-pause mf-fade flex overflow-hidden">
-        {row("a")}
-        {row("b", true)}
-      </div>
-      <p className="mt-2 text-center text-[10px] text-muted-foreground">Jatre season around the city · go after six for the lights</p>
-    </section>
-  );
-}
 
 export const MARQUEE_FAMILY = [
   { id: "v01", name: "LogoMarquee", Component: LogoMarquee },
@@ -2737,7 +2059,6 @@ export const MARQUEE_FAMILY = [
   { id: "v22", name: "TestimonialCardsMarquee", Component: TestimonialCardsMarquee },
   { id: "v23", name: "ScoreTickerMarquee", Component: ScoreTickerMarquee },
   { id: "v24", name: "AnnouncementRotator", Component: AnnouncementRotator },
-  { id: "v25", name: "CryptoTickerMarquee", Component: CryptoTickerMarquee },
   { id: "v26", name: "ShortcutsMarquee", Component: ShortcutsMarquee },
   { id: "v27", name: "WorldClockMarquee", Component: WorldClockMarquee },
   { id: "v28", name: "JobCardsMarquee", Component: JobCardsMarquee },
@@ -2746,32 +2067,9 @@ export const MARQUEE_FAMILY = [
   { id: "v31", name: "WordOfDayMarquee", Component: WordOfDayMarquee },
   { id: "v32", name: "ArrivalsBoardMarquee", Component: ArrivalsBoardMarquee },
   { id: "v33", name: "MandiPricesMarquee", Component: MandiPricesMarquee },
-  { id: "v34", name: "FestivalDatesMarquee", Component: FestivalDatesMarquee },
   { id: "v35", name: "DistrictAlertsMarquee", Component: DistrictAlertsMarquee },
-  { id: "v36", name: "SchoolCircularsMarquee", Component: SchoolCircularsMarquee },
-  { id: "v37", name: "BullionRatesMarquee", Component: BullionRatesMarquee },
   { id: "v38", name: "LostFoundMarquee", Component: LostFoundMarquee },
-  { id: "v39", name: "FlatmateWantedMarquee", Component: FlatmateWantedMarquee },
-  { id: "v40", name: "RationStockMarquee", Component: RationStockMarquee },
   { id: "v41", name: "FuelPriceMarquee", Component: FuelPriceMarquee },
   { id: "v42", name: "PanchangMarquee", Component: PanchangMarquee },
   { id: "v43", name: "TempleDarshanMarquee", Component: TempleDarshanMarquee },
-  { id: "v44", name: "LocalTrainsMarquee", Component: LocalTrainsMarquee },
-  { id: "v45", name: "PowerCutsMarquee", Component: PowerCutsMarquee },
-  { id: "v46", name: "KabadiRatesMarquee", Component: KabadiRatesMarquee },
-  { id: "v47", name: "ClinicTimingsMarquee", Component: ClinicTimingsMarquee },
-  { id: "v48", name: "TankerTimingsMarquee", Component: TankerTimingsMarquee },
-  { id: "v49", name: "MaidScheduleMarquee", Component: MaidScheduleMarquee },
-  { id: "v50", name: "PNRStatusMarquee", Component: PNRStatusMarquee },
-  { id: "v51", name: "PulsePolioMarquee", Component: PulsePolioMarquee },
-  { id: "v52", name: "GarbageTruckMarquee", Component: GarbageTruckMarquee },
-  { id: "v53", name: "SchoolAdmissionsMarquee", Component: SchoolAdmissionsMarquee },
-  { id: "v54", name: "MilkTokensMarquee", Component: MilkTokensMarquee },
-  { id: "v55", name: "WaterCansMarquee", Component: WaterCansMarquee },
-  { id: "v56", name: "EyeCampMarquee", Component: EyeCampMarquee },
-  { id: "v57", name: "BloodDonationMarquee", Component: BloodDonationMarquee },
-  { id: "v58", name: "SpecialTrainsMarquee", Component: SpecialTrainsMarquee },
-  { id: "v59", name: "MovieShowsMarquee", Component: MovieShowsMarquee },
-  { id: "v60", name: "WeeklySantheMarquee", Component: WeeklySantheMarquee },
-  { id: "v61", name: "JatreSeasonMarquee", Component: JatreSeasonMarquee },
 ];

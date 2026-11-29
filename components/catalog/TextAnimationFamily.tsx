@@ -41,115 +41,13 @@ function Line({ children }: { children: React.ReactNode }) {
 /* v01 · TypewriterText — types, pauses, deletes, loops                */
 /* ------------------------------------------------------------------ */
 
-export function TypewriterText({
-  phrases = ["Design once.", "Ship everywhere.", "Copy, paste, done."],
-  speed = 65,
-}: {
-  phrases?: string[];
-  speed?: number;
-}) {
-  const [text, setText] = useState(phrases[0]);
-  useEffect(() => {
-    let phrase = 0;
-    let pos = phrases[0].length;
-    let deleting = true;
-    let timer: ReturnType<typeof setTimeout>;
-    const tick = () => {
-      const full = phrases[phrase];
-      if (!deleting) {
-        pos += 1;
-        setText(full.slice(0, pos));
-        if (pos === full.length) {
-          deleting = true;
-          timer = setTimeout(tick, 1600);
-          return;
-        }
-        timer = setTimeout(tick, speed);
-      } else {
-        pos -= 1;
-        setText(full.slice(0, pos));
-        if (pos === 0) {
-          deleting = false;
-          phrase = (phrase + 1) % phrases.length;
-          timer = setTimeout(tick, 420);
-          return;
-        }
-        timer = setTimeout(tick, speed / 2);
-      }
-    };
-    timer = setTimeout(tick, 420);
-    return () => clearTimeout(timer);
-  }, [phrases, speed]);
-  return (
-    <Line>
-      <span className="gu-tx-type">
-        {text}
-        <span className="gu-tx-caret" aria-hidden="true" />
-      </span>
-    </Line>
-  );
-}
-
 /* ------------------------------------------------------------------ */
 /* v02 · WordCarousel — rotating word inside a fixed sentence          */
 /* ------------------------------------------------------------------ */
 
-export function WordCarousel({
-  words = ["faster", "cleaner", "lighter", "smarter"],
-  interval = 2200,
-}: {
-  words?: string[];
-  interval?: number;
-}) {
-  const [i, setI] = useState(0);
-  useEffect(() => {
-    const t = setInterval(() => setI((v) => (v + 1) % words.length), interval);
-    return () => clearInterval(t);
-  }, [words.length, interval]);
-  return (
-    <Line>
-      <span className="gu-tx-carousel">
-        Build interfaces&nbsp;
-        <span className="gu-tx-carousel-window">
-          <span
-            className="gu-tx-carousel-track"
-            style={{ transform: `translateY(-${i * 1.5}em)` }}
-          >
-            {words.map((w) => (
-              <span key={w} className="gu-tx-carousel-word">
-                {w}
-              </span>
-            ))}
-          </span>
-        </span>
-      </span>
-    </Line>
-  );
-}
-
 /* ------------------------------------------------------------------ */
 /* v03 · BlurWords — words de-blur one after another when visible      */
 /* ------------------------------------------------------------------ */
-
-export function BlurWords({
-  text = "Every pixel settles into place, one word at a time.",
-}: {
-  text?: string;
-}) {
-  const { ref, seen } = useInViewOnce<HTMLSpanElement>();
-  const words = useMemo(() => text.split(" "), [text]);
-  return (
-    <Line>
-      <span ref={ref} className={`gu-tx-blur ${seen ? "is-on" : ""}`}>
-        {words.map((w, i) => (
-          <span key={i} className="gu-tx-blur-word" style={{ transitionDelay: `${i * 90}ms` }}>
-            {w}&nbsp;
-          </span>
-        ))}
-      </span>
-    </Line>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 /* v04 · LetterRise — letters cascade up when scrolled into view       */
@@ -178,17 +76,6 @@ export function LetterRise({ text = "Rise and shine" }: { text?: string }) {
 /* ------------------------------------------------------------------ */
 /* v05 · GlowSweepText — a soft light sweeps behind solid ink         */
 /* ------------------------------------------------------------------ */
-
-export function GlowSweepText({ text = "Light sweeps the headline" }: { text?: string }) {
-  return (
-    <Line>
-      <span className="gu-tx-glowsweep">
-        <span className="gu-tx-glowsweep-beam" aria-hidden="true" />
-        {text}
-      </span>
-    </Line>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 /* v06 · ShimmerText — letters light up in a slow travelling wave      */
@@ -297,25 +184,6 @@ export function HighlightSweep({ text = "worth remembering" }: { text?: string }
 /* v10 · SplitLines — masked lines slide up when visible               */
 /* ------------------------------------------------------------------ */
 
-export function SplitLines({
-  lines = ["Good design is invisible.", "Great design is inevitable."],
-}: {
-  lines?: string[];
-}) {
-  const { ref, seen } = useInViewOnce<HTMLDivElement>();
-  return (
-    <div ref={ref} className={`gu-tx-split ${seen ? "is-on" : ""}`}>
-      {lines.map((l, i) => (
-        <span key={i} className="gu-tx-split-mask">
-          <span className="gu-tx-split-line" style={{ transitionDelay: `${i * 140}ms` }}>
-            {l}
-          </span>
-        </span>
-      ))}
-    </div>
-  );
-}
-
 /* ------------------------------------------------------------------ */
 /* v11 · GlitchText — short clip-path glitch bursts, then calm         */
 /* ------------------------------------------------------------------ */
@@ -403,23 +271,6 @@ export function MaskRevealText({ text = "Revealed with a single wipe" }: { text?
 /* ------------------------------------------------------------------ */
 /* v15 · FadeUpParagraph — lines fade up one after another             */
 /* ------------------------------------------------------------------ */
-
-export function FadeUpParagraph({
-  lines = ["No install step.", "No config files.", "Just components that work."],
-}: {
-  lines?: string[];
-}) {
-  const { ref, seen } = useInViewOnce<HTMLDivElement>();
-  return (
-    <div ref={ref} className={`gu-tx-fadeup ${seen ? "is-on" : ""}`}>
-      {lines.map((l, i) => (
-        <p key={i} style={{ transitionDelay: `${i * 80}ms` }}>
-          {l}
-        </p>
-      ))}
-    </div>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 /* v16 · KaraokeWords — words brighten one by one, like a read-along   */
@@ -528,55 +379,10 @@ export interface RollTextProps {
   duration?: number;
   className?: string;
 }
-export function RollText({ text = 'Rolling into view', size, stagger = 0.05, duration = 0.7, className = '' }: RollTextProps) {
-  const words = text.split(' ');
-  let k = 0;
-  return (
-    <Line>
-      <span className={`goat-roll-text ${className}`} style={{ fontSize: size }} role="text" aria-label={text}>
-      {words.map((w, wi) => (
-        <span key={wi} className="goat-roll-word" aria-hidden="true">
-          {[...w].map((ch, ci) => {
-            k += 1;
-            return (
-              <span key={ci} className="goat-roll-letter" style={{ animationDelay: `${(k - 1) * stagger}s`, animationDuration: `${duration}s` }}>
-                {ch}
-              </span>
-            );
-          })}
-          {wi < words.length - 1 ? <span className="goat-roll-space"> </span> : null}
-        </span>
-      ))}
-      </span>
-    </Line>
-  );
-}
 
 /* =========================================================
    SlideUpWords — each word rises out of its own mask
    ========================================================= */
-export function SlideUpWords({
-  text = "Every word arrives on its own beat",
-  stagger = 70,
-}: {
-  text?: string;
-  stagger?: number;
-}) {
-  const { ref, seen } = useInViewOnce<HTMLSpanElement>();
-  return (
-    <Line>
-      <span ref={ref} className={`gu-tx-slideup ${seen ? "is-on" : ""}`} role="text" aria-label={text}>
-        {text.split(" ").map((w, i) => (
-          <span key={i} className="gu-tx-slideup-mask" aria-hidden="true">
-            <span className="gu-tx-slideup-word" style={{ transitionDelay: `${i * stagger}ms` }}>
-              {w}
-            </span>
-          </span>
-        ))}
-      </span>
-    </Line>
-  );
-}
 
 /* =========================================================
    UnderlineDrawText — a marker line draws itself under the key phrase
@@ -612,49 +418,6 @@ export function UnderlineDrawText({
 /* =========================================================
    StrikeThroughText — the wrong word is crossed out and replaced
    ========================================================= */
-export function StrikeThroughText({
-  prefix = "Documentation should feel",
-  before = "complicated",
-  after = "simple",
-}: {
-  prefix?: string;
-  before?: string;
-  after?: string;
-}) {
-  const { ref, seen } = useInViewOnce<HTMLSpanElement>();
-  const [phase, setPhase] = useState(0); // 0 = idle, 1 = striking, 2 = swapped
-  useEffect(() => {
-    if (!seen) return;
-    let t1: ReturnType<typeof setTimeout> | undefined;
-    let t2: ReturnType<typeof setTimeout> | undefined;
-    let t3: ReturnType<typeof setTimeout> | undefined;
-    const cycle = () => {
-      setPhase(1);
-      t1 = setTimeout(() => setPhase(2), 900);
-      t2 = setTimeout(() => setPhase(0), 3400);
-      t3 = setTimeout(cycle, 4600);
-    };
-    cycle();
-    return () => {
-      clearTimeout(t1);
-      clearTimeout(t2);
-      clearTimeout(t3);
-    };
-  }, [seen]);
-  return (
-    <Line>
-      <span ref={ref} className={`gu-tx-strike gu-tx-strike-p${phase}`}>
-        {prefix}{" "}
-        <span className="gu-tx-strike-box">
-          <span className="gu-tx-strike-before">{before}</span>
-          <span className="gu-tx-strike-after" aria-hidden="true">
-            {after}
-          </span>
-        </span>
-      </span>
-    </Line>
-  );
-}
 
 /* =========================================================
    ScrollFillText — words fill with colour as the reader scrolls

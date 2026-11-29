@@ -67,31 +67,6 @@ export function PagerClassic() {
 /* 2 ----------------------------------------------------------------- */
 /* PagerPill: capsule bar, sliding pill, counts on the edges            */
 
-export function PagerPill() {
-  const total = 6;
-  const [page, setPage] = useState(2);
-  return (
-    <div className="flex h-[240px] w-full flex-col items-center justify-center gap-5 rounded-xl border border-border bg-background p-4">
-      <div className="flex items-center gap-3">
-        <span className="whitespace-nowrap text-xs text-muted-foreground">{page} / {total}</span>
-        <div className="flex items-center gap-0.5 rounded-full border border-border bg-card p-1 shadow-sm">
-          {Array.from({ length: total }, (_, i) => i + 1).map((p) => (
-            <button
-              key={p}
-              onClick={() => setPage(p)}
-              className={`relative flex h-8 w-8 items-center justify-center rounded-full text-[12.5px] font-medium transition-colors ${page === p ? "text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
-            >
-              {page === p && <motion.span layoutId="pg2" transition={spring} className="absolute inset-0 rounded-full bg-primary shadow" />}
-              <span className="relative z-10">{p}</span>
-            </button>
-          ))}
-        </div>
-      </div>
-      <p className="text-xs text-muted-foreground">Capsule pager with a sliding pill.</p>
-    </div>
-  );
-}
-
 /* 3 ----------------------------------------------------------------- */
 /* PagerCompact: fraction plus a jump-to-page input                     */
 
@@ -289,43 +264,3 @@ export function PagerCursor() {
 /* 7 ----------------------------------------------------------------- */
 /* PagerKeyboard: arrow-key paging with visible key hints               */
 
-export function PagerKeyboard() {
-  const total = 8;
-  const [page, setPage] = useState(1);
-  useEffect(() => {
-    const h = (e: KeyboardEvent) => {
-      if (e.key === "ArrowLeft") setPage((p) => Math.max(1, p - 1));
-      if (e.key === "ArrowRight") setPage((p) => Math.min(total, p + 1));
-    };
-    document.addEventListener("keydown", h);
-    return () => document.removeEventListener("keydown", h);
-  }, []);
-  return (
-    <div className="flex h-[240px] w-full flex-col items-center justify-center gap-4 rounded-xl border border-border bg-background p-4">
-      <div className="flex items-center gap-2">
-        <kbd className="flex h-8 w-8 items-center justify-center rounded-md border border-border bg-card text-xs text-muted-foreground shadow-sm">←</kbd>
-        <div className="flex h-10 min-w-28 items-center justify-center rounded-xl border border-border bg-card px-4 shadow-sm">
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.span
-              key={page}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.15, ease: EASE_OUT }}
-              className="text-sm font-bold text-foreground"
-            >
-              Page {page}
-            </motion.span>
-          </AnimatePresence>
-        </div>
-        <kbd className="flex h-8 w-8 items-center justify-center rounded-md border border-border bg-card text-xs text-muted-foreground shadow-sm">→</kbd>
-      </div>
-      <div className="flex gap-1">
-        {Array.from({ length: total }, (_, i) => (
-          <span key={i} className={`h-1 w-5 rounded-full transition-colors ${i + 1 === page ? "bg-primary" : "bg-muted"}`} />
-        ))}
-      </div>
-      <p className="text-xs text-muted-foreground">Focus this page and use the arrow keys.</p>
-    </div>
-  );
-}

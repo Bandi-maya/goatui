@@ -28,9 +28,6 @@ export function GlassTooltipDemo() {
 export function GlassPopoverDemo() {
   return <Wrap><GlassPopover buttonLabel="Details" title="Session" lines={["24 photos", "Edited 12", "Exported 4"]} /></Wrap>;
 }
-export function GlassMenuDemo() {
-  return <Wrap><GlassDropdownMenu buttonLabel="Export" items={["JPEG", "PNG", "TIFF", "Original"]} /></Wrap>;
-}
 export function GlassToastDemo() {
   const [show, setShow] = React.useState(false);
   return (
@@ -44,10 +41,6 @@ export function GlassCheckboxDemo() {
   const [a, setA] = React.useState(true);
   const [b, setB] = React.useState(false);
   return <Wrap><GlassCheckbox label="Auto enhance" checked={a} onChange={setA} /><GlassCheckbox label="RAW + JPEG" checked={b} onChange={setB} /></Wrap>;
-}
-export function GlassRadioDemo() {
-  const [v, setV] = React.useState("jpeg");
-  return <Wrap>{["jpeg", "png", "tiff"].map((o) => <GlassRadio key={o} label={o.toUpperCase()} checked={v === o} onSelect={() => setV(o)} />)}</Wrap>;
 }
 export function GlassBadgeDemo() {
   return <Wrap><GlassBadge text="3 new" /><GlassBadge text="PRO" tone="neutral" /></Wrap>;
@@ -66,7 +59,4 @@ export function GlassTextInputDemo() {
 }
 export function GlassTextareaDemo() {
   return <Wrap><GlassTextarea placeholder="Write a note" rows={3} /></Wrap>;
-}
-export function GlassSelectDemo() {
-  return <Wrap><GlassSelect options={["Original", "Large", "Medium", "Small"]} defaultValue="Original" /></Wrap>;
 }

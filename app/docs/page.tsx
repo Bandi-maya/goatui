@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Layout from "@/components/Layout";
-import { BookOpen, Terminal, Sparkles, AlertCircle } from "lucide-react";
+import Link from "next/link";
+import { BookOpen, Sparkles, AlertCircle } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Documentation | Goat UI",
@@ -32,7 +33,7 @@ export default function DocsPage() {
               <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground/60">Getting Started</h4>
               <ul className="mt-3 space-y-2 text-sm">
                 <li><a href="#introduction" className="text-muted-foreground hover:text-foreground transition-colors font-medium">Introduction</a></li>
-                <li><a href="#installation" className="text-muted-foreground hover:text-foreground transition-colors font-medium">Installation</a></li>
+                <li><a href="#installation" className="text-muted-foreground hover:text-foreground transition-colors font-medium">No install step</a></li>
                 <li><a href="#static-export" className="text-muted-foreground hover:text-foreground transition-colors font-medium">Static Export</a></li>
               </ul>
             </div>
@@ -59,22 +60,10 @@ export default function DocsPage() {
 
             {/* Installation */}
             <section id="installation" className="scroll-mt-24 space-y-4">
-              <h2 className="text-2xl font-bold text-foreground">Installation</h2>
+              <h2 className="text-2xl font-bold text-foreground">No install step</h2>
               <p className="text-muted-foreground leading-relaxed text-sm">
-                To initialize Goat UI in your local React or Next.js repository, execute the following command in your terminal:
+                There is no install step and no CLI. Goat UI is copy-paste: open a component, copy the code, and paste it into your own React or Next.js project. The file is yours to adapt. The <Link href="/docs/guide" className="text-primary font-medium underline-offset-4 hover:underline">getting started guide</Link> walks through it in six steps.
               </p>
-              
-              <div className="overflow-hidden rounded-xl bg-card border border-border p-4 text-xs font-mono text-zinc-300 dark:text-zinc-200 shadow-sm">
-                <div className="flex items-center justify-between pb-2 border-b border-border/60 mb-2">
-                  <div className="flex items-center gap-1.5 text-muted-foreground">
-                    <Terminal className="h-3.5 w-3.5 text-primary" />
-                    <span>Terminal</span>
-                  </div>
-                </div>
-                <div className="text-foreground py-1">
-                  <span className="text-primary">npx</span> goatui init
-                </div>
-              </div>
             </section>
 
             {/* Static Export */}

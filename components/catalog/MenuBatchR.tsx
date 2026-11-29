@@ -149,55 +149,6 @@ const LABELS = [
   { id: "perf", name: "performance", cls: "bg-emerald-500" },
 ] as const;
 
-export function LabelPickerMenu() {
-  const [open, setOpen] = useState(false);
-  const [picked, setPicked] = useState<string[]>(["bug"]);
-  const toggle = (id: string) =>
-    setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
-  return (
-    <Stage hint="Toggle labels; the issue chips update in place.">
-      <div className="w-full max-w-[280px] space-y-2 p-2">
-        <div className="rounded-lg border border-border bg-card p-2.5">
-          <p className="text-[12px] font-medium text-foreground">Checkout totals drift by a cent</p>
-          <div className="mt-1.5 flex flex-wrap gap-1">
-            {picked.length === 0 && (
-              <span className="text-[10px] text-muted-foreground">No labels</span>
-            )}
-            {LABELS.filter((l) => picked.includes(l.id)).map((l) => (
-              <span
-                key={l.id}
-                className="flex items-center gap-1 rounded-full border border-border px-1.5 py-0.5 text-[10px] text-foreground"
-              >
-                <span className={`h-1.5 w-1.5 rounded-full ${l.cls}`} />
-                {l.name}
-              </span>
-            ))}
-          </div>
-        </div>
-        <div className="relative flex justify-end">
-          <button className={triggerBtn} onClick={() => setOpen((o) => !o)}>
-            <HugeiconsIcon icon={Tag01Icon} className="h-3.5 w-3.5" />
-            Labels
-          </button>
-          <AnimatePresence>
-            {open && (
-              <PopMenu>
-                {LABELS.map((l) => (
-                  <button key={l.id} className={item} onClick={() => toggle(l.id)}>
-                    <span className={`h-2 w-2 rounded-full ${l.cls}`} />
-                    {l.name}
-                    <Tick on={picked.includes(l.id)} />
-                  </button>
-                ))}
-              </PopMenu>
-            )}
-          </AnimatePresence>
-        </div>
-      </div>
-    </Stage>
-  );
-}
-
 /* 3 ----------------------------------------------------------------- */
 /* AssigneePickerMenu: search people, pick one, the row follows.        */
 
@@ -207,72 +158,6 @@ const PEOPLE = [
   { id: "mia", name: "Mia Chen", role: "Product" },
   { id: "leo", name: "Leo Park", role: "Engineering" },
 ] as const;
-
-export function AssigneePickerMenu() {
-  const [open, setOpen] = useState(false);
-  const [q, setQ] = useState("");
-  const [who, setWho] = useState<string | null>(null);
-  const list = PEOPLE.filter((p) => p.name.toLowerCase().includes(q.toLowerCase()));
-  const cur = PEOPLE.find((p) => p.id === who);
-  return (
-    <Stage hint="Search and assign; the task row shows the owner.">
-      <div className="w-full max-w-[280px] space-y-2 p-2">
-        <div className="flex items-center justify-between gap-2 rounded-lg border border-border bg-card p-2.5">
-          <div className="min-w-0">
-            <p className="truncate text-[12px] font-medium text-foreground">Polish empty states</p>
-            <p className="text-[10px] text-muted-foreground">
-              {cur ? `${cur.name} - ${cur.role}` : "Unassigned"}
-            </p>
-          </div>
-          <div className="relative shrink-0">
-            <button className={triggerBtn} onClick={() => setOpen((o) => !o)}>
-              <HugeiconsIcon icon={User02Icon} className="h-3.5 w-3.5" />
-              Assign
-            </button>
-            <AnimatePresence>
-              {open && (
-                <PopMenu>
-                  <div className="flex items-center gap-1.5 border-b border-border px-2 py-1.5">
-                    <HugeiconsIcon icon={Search01Icon} className="h-3.5 w-3.5 text-muted-foreground" />
-                    <input
-                      value={q}
-                      onChange={(e) => setQ(e.target.value)}
-                      placeholder="Search people"
-                      className="w-full bg-transparent text-[12px] text-foreground outline-none placeholder:text-muted-foreground"
-                    />
-                  </div>
-                  {list.length === 0 && (
-                    <p className="px-2 py-2 text-[11px] text-muted-foreground">No matches</p>
-                  )}
-                  {list.map((p) => (
-                    <button
-                      key={p.id}
-                      className={item}
-                      onClick={() => {
-                        setWho(p.id);
-                        setOpen(false);
-                        setQ("");
-                      }}
-                    >
-                      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-muted text-[9px] font-semibold text-foreground">
-                        {p.name.split(" ").map((w) => w[0]).join("")}
-                      </span>
-                      <span className="min-w-0 truncate">
-                        {p.name}
-                        <span className="block text-[10px] text-muted-foreground">{p.role}</span>
-                      </span>
-                      <Tick on={who === p.id} />
-                    </button>
-                  ))}
-                </PopMenu>
-              )}
-            </AnimatePresence>
-          </div>
-        </div>
-      </div>
-    </Stage>
-  );
-}
 
 /* 4 ----------------------------------------------------------------- */
 /* NotificationFilterMenu: filter the feed by kind, with counts.        */
@@ -291,62 +176,6 @@ const FILTERS = [
   { id: "assigned", label: "Assigned to me" },
 ] as const;
 
-export function NotificationFilterMenu() {
-  const [open, setOpen] = useState(false);
-  const [f, setF] = useState<(typeof FILTERS)[number]["id"]>("all");
-  const rows = NOTIFS.filter((n) => f === "all" || n.kind === f);
-  const count = (id: string) =>
-    id === "all" ? NOTIFS.length : NOTIFS.filter((n) => n.kind === id).length;
-  return (
-    <Stage hint="Filter the feed; counts come from the real list.">
-      <div className="w-full max-w-[280px] space-y-2 p-2">
-        <div className="relative flex items-center justify-between">
-          <p className="text-[12px] font-medium text-foreground">Inbox</p>
-          <button className={triggerBtn} onClick={() => setOpen((o) => !o)}>
-            <HugeiconsIcon icon={SortByDown01Icon} className="h-3.5 w-3.5" />
-            {FILTERS.find((x) => x.id === f)!.label}
-          </button>
-          <AnimatePresence>
-            {open && (
-              <PopMenu>
-                {FILTERS.map((x) => (
-                  <button
-                    key={x.id}
-                    className={item}
-                    onClick={() => {
-                      setF(x.id);
-                      setOpen(false);
-                    }}
-                  >
-                    {x.label}
-                    <span className="ml-auto rounded-full bg-muted px-1.5 py-0.5 text-[9px] text-muted-foreground">
-                      {count(x.id)}
-                    </span>
-                    <Tick on={f === x.id} />
-                  </button>
-                ))}
-              </PopMenu>
-            )}
-          </AnimatePresence>
-        </div>
-        <div className="max-h-40 overflow-y-auto rounded-lg border border-border bg-card">
-          {rows.map((n, i) => (
-            <p
-              key={n.id}
-              className={`px-2.5 py-2 text-[11.5px] text-foreground ${i > 0 ? "border-t border-border" : ""}`}
-            >
-              {n.text}
-            </p>
-          ))}
-          {rows.length === 0 && (
-            <p className="px-2.5 py-3 text-center text-[11px] text-muted-foreground">Nothing here</p>
-          )}
-        </div>
-      </div>
-    </Stage>
-  );
-}
-
 /* 5 ----------------------------------------------------------------- */
 /* TimezonePickerMenu: search zones with offsets; meeting line follows. */
 
@@ -357,65 +186,6 @@ const ZONES = [
   { id: "tyo", city: "Tokyo", off: "GMT+9", hour: 21 },
   { id: "syd", city: "Sydney", off: "GMT+11", hour: 23 },
 ] as const;
-
-export function TimezonePickerMenu() {
-  const [open, setOpen] = useState(false);
-  const [q, setQ] = useState("");
-  const [zone, setZone] = useState<(typeof ZONES)[number]["id"]>("ist");
-  const z = ZONES.find((x) => x.id === zone)!;
-  const list = ZONES.filter(
-    (x) =>
-      x.city.toLowerCase().includes(q.toLowerCase()) ||
-      x.off.toLowerCase().includes(q.toLowerCase())
-  );
-  return (
-    <Stage hint="Pick a zone; the standup time moves with it.">
-      <div className="w-full max-w-[280px] space-y-2 p-2 text-center">
-        <p className="text-[10px] uppercase tracking-wide text-muted-foreground">Daily standup</p>
-        <p className="text-lg font-semibold text-foreground">
-          {z.hour}:00 <span className="text-xs font-normal text-muted-foreground">{z.off}</span>
-        </p>
-        <p className="text-[11px] text-muted-foreground">{z.city} time</p>
-        <div className="relative flex justify-center">
-          <button className={triggerBtn} onClick={() => setOpen((o) => !o)}>
-            <HugeiconsIcon icon={GlobeIcon} className="h-3.5 w-3.5" />
-            Change zone
-          </button>
-          <AnimatePresence>
-            {open && (
-              <PopMenu>
-                <div className="flex items-center gap-1.5 border-b border-border px-2 py-1.5">
-                  <HugeiconsIcon icon={Search01Icon} className="h-3.5 w-3.5 text-muted-foreground" />
-                  <input
-                    value={q}
-                    onChange={(e) => setQ(e.target.value)}
-                    placeholder="City or offset"
-                    className="w-full bg-transparent text-[12px] text-foreground outline-none placeholder:text-muted-foreground"
-                  />
-                </div>
-                {list.map((x) => (
-                  <button
-                    key={x.id}
-                    className={item}
-                    onClick={() => {
-                      setZone(x.id);
-                      setOpen(false);
-                      setQ("");
-                    }}
-                  >
-                    <span className="min-w-0 flex-1 truncate text-left">{x.city}</span>
-                    <span className="text-[10px] text-muted-foreground">{x.off}</span>
-                    <Tick on={zone === x.id} />
-                  </button>
-                ))}
-              </PopMenu>
-            )}
-          </AnimatePresence>
-        </div>
-      </div>
-    </Stage>
-  );
-}
 
 /* 6 ----------------------------------------------------------------- */
 /* KeyboardShortcutMenu: run an action from the shortcut list.          */
@@ -480,62 +250,6 @@ export function KeyboardShortcutMenu() {
 
 const EMOJIS = ["👍", "🎉", "❤️", "😂", "😮"] as const;
 
-export function ReactionPickerMenu() {
-  const [open, setOpen] = useState(false);
-  const [mine, setMine] = useState<string | null>(null);
-  const [others, setOthers] = useState(2);
-  return (
-    <Stage hint="React to the message; the bubble counts you in.">
-      <div className="w-full max-w-[280px] space-y-2 p-2">
-        <div className="relative rounded-lg border border-border bg-card p-2.5">
-          <p className="text-[12px] text-foreground">Shipping the redesign on Friday, finally.</p>
-          <div className="mt-1.5 flex items-center gap-1">
-            <span className="flex items-center gap-1 rounded-full border border-border bg-muted/50 px-1.5 py-0.5 text-[11px] text-foreground">
-              🎉 {others}
-            </span>
-            {mine && (
-              <span className="flex items-center gap-1 rounded-full border border-foreground/20 bg-muted px-1.5 py-0.5 text-[11px] text-foreground">
-                {mine} 1
-              </span>
-            )}
-            <button
-              className="flex h-6 w-6 items-center justify-center rounded-full border border-dashed border-border text-muted-foreground transition-all hover:bg-muted active:scale-95"
-              onClick={() => setOpen((o) => !o)}
-              aria-label="Add reaction"
-            >
-              <HugeiconsIcon icon={SmileIcon} className="h-3.5 w-3.5" />
-            </button>
-            <AnimatePresence>
-              {open && (
-                <PopMenu>
-                  <div className="flex">
-                    {EMOJIS.map((e) => (
-                      <button
-                        key={e}
-                        className="flex-1 rounded-md px-1 py-1.5 text-center text-[15px] transition-all hover:bg-muted active:scale-90"
-                        onClick={() => {
-                          if (mine === "🎉") setOthers((n) => n + 1);
-                          setMine(e);
-                          setOpen(false);
-                        }}
-                      >
-                        {e}
-                      </button>
-                    ))}
-                  </div>
-                </PopMenu>
-              )}
-            </AnimatePresence>
-          </div>
-        </div>
-        <p className="text-center text-[10px] text-muted-foreground">
-          {mine ? `You reacted ${mine}` : "Add your reaction"}
-        </p>
-      </div>
-    </Stage>
-  );
-}
-
 /* 8 ----------------------------------------------------------------- */
 /* PriorityPickerMenu: flag colors P0-P3 drive the task row.            */
 
@@ -546,48 +260,3 @@ const PRIORITIES = [
   { id: "p3", label: "P3 - low", cls: "text-muted-foreground" },
 ] as const;
 
-export function PriorityPickerMenu() {
-  const [open, setOpen] = useState(false);
-  const [pri, setPri] = useState<(typeof PRIORITIES)[number]["id"]>("p2");
-  const p = PRIORITIES.find((x) => x.id === pri)!;
-  return (
-    <Stage hint="Set priority; the flag color follows the level.">
-      <div className="w-full max-w-[280px] space-y-2 p-2">
-        <div className="flex items-center justify-between gap-2 rounded-lg border border-border bg-card p-2.5">
-          <div className="flex min-w-0 items-center gap-2">
-            <HugeiconsIcon icon={Flag02Icon} className={`h-4 w-4 shrink-0 ${p.cls}`} />
-            <div className="min-w-0">
-              <p className="truncate text-[12px] font-medium text-foreground">Fix flaky sync test</p>
-              <p className="text-[10px] text-muted-foreground">{p.label}</p>
-            </div>
-          </div>
-          <div className="relative shrink-0">
-            <button className={triggerBtn} onClick={() => setOpen((o) => !o)}>
-              Priority
-            </button>
-            <AnimatePresence>
-              {open && (
-                <PopMenu>
-                  {PRIORITIES.map((x) => (
-                    <button
-                      key={x.id}
-                      className={item}
-                      onClick={() => {
-                        setPri(x.id);
-                        setOpen(false);
-                      }}
-                    >
-                      <HugeiconsIcon icon={Flag02Icon} className={`h-3.5 w-3.5 ${x.cls}`} />
-                      {x.label}
-                      <Tick on={pri === x.id} />
-                    </button>
-                  ))}
-                </PopMenu>
-              )}
-            </AnimatePresence>
-          </div>
-        </div>
-      </div>
-    </Stage>
-  );
-}

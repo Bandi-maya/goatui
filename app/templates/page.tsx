@@ -16,7 +16,7 @@ export default function TemplatesPage() {
           {TEMPLATES.map((t) => (
             <li key={t.file} className="flex flex-col overflow-hidden rounded-md border border-border bg-card">
               <WhenVisible className="min-h-48 border-b border-border bg-secondary">
-                <ScaledFrame src={`/goat-blocks/${t.file}.html`} title={t.name} w={1280} h={800} interactive={false} lazy />
+                <ScaledFrame src={`/goat-blocks/${t.file}`} title={t.name} w={1280} h={800} interactive={false} lazy />
               </WhenVisible>
               <div className="flex flex-1 flex-col gap-1 p-4 text-left">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-2">
@@ -24,7 +24,7 @@ export default function TemplatesPage() {
                   <span className="rounded-md border border-border px-2 py-0.5 text-xs text-muted-foreground">{t.tag}</span>
                 </div>
                 <p className="text-sm leading-relaxed text-muted-foreground break-words">{t.note}</p>
-                <Link href={`/goat-blocks/${t.file}.html`} className="mt-3 inline-flex w-fit min-h-9 items-center whitespace-nowrap rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] motion-reduce:transition-none">Preview template</Link>
+                <Link href={`/goat-blocks/${t.file}`} className="mt-3 inline-flex w-fit min-h-9 items-center whitespace-nowrap rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] motion-reduce:transition-none">Preview template</Link>
               </div>
             </li>
           ))}

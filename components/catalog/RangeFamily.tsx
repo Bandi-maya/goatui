@@ -116,30 +116,6 @@ export function SteppedRange() {
 }
 
 /* v04 */
-export function VolumeRange() {
-  const [v, setV] = React.useState(65);
-  const [drag, setDrag] = React.useState(false);
-  const t = useTrack(0, 100, 1);
-  const icon = v === 0 ? VolumeMute01Icon : v < 50 ? VolumeLowIcon : VolumeHighIcon;
-  return (
-    <div className="rf rf-vol">
-      <button type="button" className="rf-icon" aria-label={v === 0 ? "Unmute" : "Mute"} onClick={() => setV(v === 0 ? 65 : 0)}>
-        <HugeiconsIcon icon={icon} size={20} strokeWidth={1.8} />
-      </button>
-      <div className="rf-track" ref={t.ref}
-        onPointerDown={(e) => { (e.target as HTMLElement).setPointerCapture?.(e.pointerId); setDrag(true); setV(t.fromEvent(e)); }}
-        onPointerMove={(e) => drag && setV(t.fromEvent(e))}
-        onPointerUp={() => setDrag(false)} onPointerCancel={() => setDrag(false)}>
-        <div className="rf-rail rf-fat"><div className="rf-fill" style={{ width: `${t.pct(v)}%` }} /></div>
-        <div className="rf-thumb-pos" style={{ left: `${t.pct(v)}%` }}>
-          <button type="button" role="slider" aria-label="Volume" aria-valuemin={0} aria-valuemax={100} aria-valuenow={v} className="rf-thumb rf-thumb-bar" data-drag={drag}
-            onKeyDown={(e) => { const n = keyStep(e, v, 0, 100, 1); if (n !== null) setV(n); }} />
-        </div>
-      </div>
-      <span className="rf-num rf-vnum">{v}</span>
-    </div>
-  );
-}
 
 /* v05 */
 export function VerticalEq() {
@@ -179,6 +155,5 @@ export const RANGE_FAMILY = [
   { id: "v01", name: "BubbleRange", Component: BubbleRange },
   { id: "v02", name: "DualRange", Component: DualRange },
   { id: "v03", name: "SteppedRange", Component: SteppedRange },
-  { id: "v04", name: "VolumeRange", Component: VolumeRange },
   { id: "v05", name: "VerticalEq", Component: VerticalEq },
 ] as const;

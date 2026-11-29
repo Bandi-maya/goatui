@@ -4,9 +4,9 @@ import React, {useEffect, useRef, useState} from 'react';
 import {GlassSurface, sdfRR, sdfCirc, CAP, CAP_SEL, CAP_STRIP, LIME, WHITE, Spring, REDUCED, paintProBackdrop} from './glass-engine';
 
 const DPR=2;
-const INK='#33363b';
-const MUT='#6a6e75';
-const OLIVE='#3f5116';
+const INK='#f5f7fa';
+const MUT='rgba(232,238,246,0.72)';
+const OLIVE='#7dd3fc';
 const FONT='"Mont", "Montserrat", sans-serif';
 
 function useRaf(draw:(dt:number)=>void){
@@ -46,7 +46,7 @@ function useSurface(cssW:number,cssH:number){
   return {cvRef,surfRef};
 }
 function label(c:CanvasRenderingContext2D,text:string,x:number,y:number,font:string,col:string,alpha:number,align:CanvasTextAlign='center'){
-  c.save(); c.globalAlpha=Math.min(1,Math.max(0,alpha)); c.font=font; c.textAlign=align; c.textBaseline='middle'; c.fillStyle=col; c.fillText(text,x,y); c.restore();
+  c.save(); c.globalAlpha=Math.min(1,Math.max(0,alpha)); c.font=font; c.textAlign=align; c.textBaseline='middle'; c.shadowColor='rgba(0,0,0,0.85)'; c.shadowBlur=6*DPR; c.fillStyle=col; c.fillText(text,x,y); c.restore();
 }
 function starPath(c:CanvasRenderingContext2D,x:number,y:number,r:number){
   c.beginPath();
@@ -88,7 +88,7 @@ export function GlassRating({value,defaultValue=0,max=5,onChange,ariaLabel='rati
       const pre=i<shown?0.35:0; // hover preview ghost
       starPath(ctx,cx,cy,STAR*DPR*0.36);
       ctx.save();
-      ctx.fillStyle=`rgba(63,81,22,${Math.max(f,pre*0.4)})`;
+      ctx.fillStyle=`rgba(56,189,248,${Math.max(f,pre*0.4)})`;
       ctx.fill();
       ctx.strokeStyle=f>0.02||pre>0?OLIVE:MUT; ctx.globalAlpha=f>0.02||pre>0?1:0.55; ctx.lineWidth=1.4*DPR; ctx.stroke();
       ctx.restore();

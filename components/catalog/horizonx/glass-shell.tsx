@@ -4,7 +4,7 @@ import React, {useEffect, useRef, useState} from 'react';
 import {GlassSurface, sdfRR, sdfCirc, CAP, CAP_SEL, CAP_STRIP, LIME, WHITE, Spring, REDUCED, paintProBackdrop} from './glass-engine';
 
 const DPR=2;
-const INK='#33363b';
+const INK='#f5f7fa';
 const FONT='"Mont", "Montserrat", sans-serif';
 const sstep=(x:number)=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x);};
 
@@ -79,7 +79,7 @@ export function GlassModal({open,title,lines,primaryLabel='Done',onClose,onPrima
     const bx=W-pad*DPR-bw, by=H-pad*DPR-bh;
     surf.s.setTransform(1,0,0,1,0,0); surf.s.clearRect(0,0,W,H); surf.s.drawImage(base,0,0);
     surf.glass4({sdf:sdfRR(bx+bw/2,by+bh/2,bw/2,bh/2,bh/2),x0:bx-16,y0:by-16,x1:bx+bw+16,y1:by+bh+16,
-      et:8*DPR,...CAP,...CAP_STRIP,tint:[183,226,90],tintMix:0.28});
+      et:8*DPR,...CAP,...CAP_STRIP,tint:[56,189,248],tintMix:0.28});
     ctx.drawImage(surf.sc,0,0);
     ctx.textBaseline='middle'; ctx.textAlign='left';
     ctx.font=`500 ${13.5*DPR}px ${FONT}`; ctx.fillStyle=WHITE;
@@ -219,14 +219,14 @@ export function GlassStepper({steps,current,onSelect}:{
       const done=k<pos, cur_=Math.abs(k-pos)<0.5;
       surf.glass4({sdf:sdfCirc(x,CY,R),x0:x-R-18,y0:CY-R-18,x1:x+R+18,y1:CY+R+18,
         et:8*DPR,refrRim:36,...CAP_SEL,
-        tint:done||cur_?[183,226,90]:[150,155,165],tintMix:done||cur_?0.5:0.14});
+        tint:done||cur_?[56,189,248]:[150,155,165],tintMix:done||cur_?0.5:0.14});
     });
     ctx.clearRect(0,0,W,H); ctx.drawImage(surf.sc,0,0);
     // connector track
     ctx.strokeStyle='rgba(255,255,255,0.45)'; ctx.lineWidth=2.5*DPR; ctx.lineCap='round';
     ctx.beginPath(); ctx.moveTo(stepX(0),CY); ctx.lineTo(stepX(n-1),CY); ctx.stroke();
     // lime progress up to current position
-    ctx.strokeStyle='rgb(183,226,90)';
+    ctx.strokeStyle='#38bdf8';
     ctx.beginPath(); ctx.moveTo(stepX(0),CY); ctx.lineTo(stepX(pos),CY); ctx.stroke();
     ctx.textAlign='center'; ctx.textBaseline='middle';
     steps.forEach((s,k)=>{

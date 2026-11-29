@@ -208,7 +208,6 @@ export function CreatableCombobox() {
   );
 }
 
-
 const COUNTRIES: Item[] = [
   { value: "in", label: "India", sub: "+91" }, { value: "sg", label: "Singapore", sub: "+65" }, { value: "jp", label: "Japan", sub: "+81" },
   { value: "de", label: "Germany", sub: "+49" }, { value: "gb", label: "United Kingdom", sub: "+44" }, { value: "us", label: "United States", sub: "+1" },
@@ -216,53 +215,9 @@ const COUNTRIES: Item[] = [
 ];
 
 /* v04 */
-export function PhoneCountryCombobox() {
-  const c = useCombo(COUNTRIES);
-  const [cur, setCur] = React.useState<Item>(COUNTRIES[0]);
-  const [num, setNum] = React.useState("");
-  const pick = (it: Item) => { setCur(it); c.setQ(""); c.setOpen(false); };
-  return (
-    <div className="cbf" ref={c.root}>
-      <label className="cbf-label" htmlFor="cbf4">Phone number</label>
-      <div className="cbf-field cbf-phone" data-open={c.open}>
-        <button type="button" className="cbf-code" aria-haspopup="listbox" aria-expanded={c.open} onClick={() => c.setOpen(!c.open)}>
-          <span className="cbf-cc">{cur.value.toUpperCase()}</span>
-          <span>{cur.sub}</span>
-          <HugeiconsIcon icon={ArrowDown01Icon} size={14} strokeWidth={2.2} />
-        </button>
-        <input id="cbf4" inputMode="tel" autoComplete="tel-national" placeholder="98765 43210" value={num}
-          onChange={(e) => setNum(e.target.value.replace(/[^\d ]/g, ""))} />
-      </div>
-      <Pop open={c.open}>
-        <div className="cbf-search">
-          <HugeiconsIcon icon={Search01Icon} size={15} strokeWidth={2} />
-          <input autoFocus placeholder="Search country" value={c.q} onChange={(e) => c.setQ(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "ArrowDown") { e.preventDefault(); c.setActive((a) => Math.min(a + 1, c.list.length - 1)); }
-              else if (e.key === "ArrowUp") { e.preventDefault(); c.setActive((a) => Math.max(a - 1, 0)); }
-              else if (e.key === "Enter" && c.list[c.active]) { e.preventDefault(); pick(c.list[c.active]); }
-              else if (e.key === "Escape") c.setOpen(false);
-            }} />
-        </div>
-        <div className="cbf-scroll">
-          {c.list.length === 0 ? <div className="cbf-empty">No country found</div> : null}
-          {c.list.map((it, i) => (
-            <div key={it.value} role="option" aria-selected={it.value === cur.value} data-active={i === c.active} className="cbf-opt"
-              onMouseEnter={() => c.setActive(i)} onClick={() => pick(it)}>
-              <span className="cbf-cc">{it.value.toUpperCase()}</span>
-              <span className="cbf-opt-name">{it.label}</span>
-              <span className="cbf-opt-sub">{it.sub}</span>
-            </div>
-          ))}
-        </div>
-      </Pop>
-    </div>
-  );
-}
 
 export const COMBOBOX_FAMILY = [
   { id: "v01", name: "SearchCombobox", Component: SearchCombobox },
   { id: "v02", name: "MultiTagCombobox", Component: MultiTagCombobox },
   { id: "v03", name: "CreatableCombobox", Component: CreatableCombobox },
-  { id: "v04", name: "PhoneCountryCombobox", Component: PhoneCountryCombobox },
 ] as const;

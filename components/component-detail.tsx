@@ -13,7 +13,6 @@ import { REGISTRY_DEMOS } from "@/components/registry-demos";
 export default function ComponentDetailWrapper({ slug }: { slug: string }) {
   const router = useRouter();
   const[mounted,setMounted]=useState(false);useEffect(()=>setMounted(true),[]);
-  const [copiedInstall, setCopiedInstall] = useState(false);
   const [copiedCode, setCopiedCode] = useState(false);
   const [viewport, setViewport] = useState<"desktop" | "tablet" | "mobile">("desktop");
 
@@ -33,14 +32,6 @@ export default function ComponentDetailWrapper({ slug }: { slug: string }) {
       </div>
     );
   }
-
-  const installCmd = `npx goatui add ${matched.name.toLowerCase()}`;
-
-  const handleCopyInstall = () => {
-    navigator.clipboard.writeText(installCmd);
-    setCopiedInstall(true);
-    setTimeout(() => setCopiedInstall(false), 2000);
-  };
 
   const handleCopyCode = () => {
     navigator.clipboard.writeText(matched.source);
@@ -96,19 +87,6 @@ export default function ComponentDetailWrapper({ slug }: { slug: string }) {
             </div>
           </div>
         </div>
-
-        {/* Installation block hidden (copy-paste only, no CLI install). Kept for reference:
-                <div className="space-y-3">
-          <h3 className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Installation</h3>
-          <div className="flex items-center bg-[#0A0A0A] border border-zinc-850 rounded-xl p-3 shadow-soft">
-            <Terminal className="h-4 w-4 text-primary shrink-0 mr-3" />
-            <code className="text-xs font-mono text-zinc-300 flex-1 select-all">{installCmd}</code>
-            <Button variant="ghost" size="sm" className="h-8 w-8 p-0" onClick={handleCopyInstall}>
-              {copiedInstall ? <Check className="h-3.5 w-3.5 text-green-500" /> : <Copy className="h-3.5 w-3.5" />}
-            </Button>
-          </div>
-        </div>
-        */}
 
         {/* Source Code */}
         <div className="space-y-4">

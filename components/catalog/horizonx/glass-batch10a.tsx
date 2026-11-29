@@ -5,9 +5,9 @@ import {GlassSurface, sdfRR, sdfCirc, roundRectPath, CAP, CAP_SEL, CAP_STRIP, LI
 import {chevron} from './glass-tabs';
 
 const DPR=2;
-const INK='#33363b';
-const MUT='#6a6e75';
-const OLIVE='#3f5116';
+const INK='#f5f7fa';
+const MUT='rgba(232,238,246,0.72)';
+const OLIVE='#7dd3fc';
 const FONT='"Mont", "Montserrat", sans-serif';
 
 function useRaf(draw:(dt:number)=>void){
@@ -47,7 +47,7 @@ function useSurface(cssW:number,cssH:number){
   return {cvRef,surfRef};
 }
 function label(c:CanvasRenderingContext2D,text:string,x:number,y:number,font:string,col:string,alpha:number,align:CanvasTextAlign='left'){
-  c.save(); c.globalAlpha=Math.min(1,Math.max(0,alpha)); c.font=font; c.textAlign=align; c.textBaseline='middle'; c.fillStyle=col; c.fillText(text,x,y); c.restore();
+  c.save(); c.globalAlpha=Math.min(1,Math.max(0,alpha)); c.font=font; c.textAlign=align; c.textBaseline='middle'; c.shadowColor='rgba(0,0,0,0.85)'; c.shadowBlur=6*DPR; c.fillStyle=col; c.fillText(text,x,y); c.restore();
 }
 
 // ---------------------------------------------------------------- GlassSparkline (stat chart)
@@ -84,7 +84,7 @@ export function GlassSparkline({label:lbl,value,data,width=180,ariaLabel}:{
     pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
     ctx.strokeStyle=OLIVE; ctx.lineWidth=1.8*DPR; ctx.lineJoin='round'; ctx.stroke();
     ctx.lineTo(pts[pts.length-1][0],gy+gh); ctx.lineTo(pts[0][0],gy+gh); ctx.closePath();
-    ctx.fillStyle='rgba(63,81,22,0.12)'; ctx.fill();
+    ctx.fillStyle='rgba(56,189,248,0.12)'; ctx.fill();
     // end dot
     const [ex,ey]=pts[pts.length-1];
     ctx.beginPath(); ctx.arc(ex,ey,3*DPR,0,7); ctx.fillStyle=OLIVE; ctx.fill();
@@ -163,7 +163,7 @@ export function GlassStepperVertical({steps,current=1,maxWidth=300,ariaLabel='pr
     const nx=(PADX+12)*DPR;
     // spine: muted full, olive up to progress (spring)
     const y0=(PADY+23)*DPR, y1=(PADY+23+(steps.length-1)*ROW)*DPR;
-    ctx.save(); ctx.strokeStyle='rgba(106,110,117,0.4)'; ctx.lineWidth=2*DPR;
+    ctx.save(); ctx.strokeStyle='rgba(232,238,246,0.4)'; ctx.lineWidth=2*DPR;
     ctx.beginPath(); ctx.moveTo(nx,y0); ctx.lineTo(nx,y1); ctx.stroke();
     ctx.strokeStyle=OLIVE; ctx.lineCap='round';
     const py=y0+(y1-y0)*Math.max(0,Math.min(1,(prog-0)/(steps.length-1||1)));

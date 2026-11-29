@@ -4,10 +4,10 @@ import React, {useEffect, useRef, useState} from 'react';
 import {GlassSurface, sdfRR, sdfCirc, roundRectPath, CAP, CAP_STRIP, LIME, WHITE, Spring, REDUCED, paintProBackdrop} from './glass-engine';
 
 const DPR=2;
-const INK='#33363b';
-const MUT='#6a6e75';
-const OLIVE='#3f5116';
-const AMBER='#8a5a1e';
+const INK='#f5f7fa';
+const MUT='rgba(232,238,246,0.72)';
+const OLIVE='#7dd3fc';
+const AMBER='#fcd34d';
 const FONT='"Mont", "Montserrat", sans-serif';
 
 function useRaf(draw:(dt:number)=>void){
@@ -47,7 +47,7 @@ function useSurface(cssW:number,cssH:number){
   return {cvRef,surfRef};
 }
 function label(c:CanvasRenderingContext2D,text:string,x:number,y:number,font:string,col:string,alpha:number,align:CanvasTextAlign='left'){
-  c.save(); c.globalAlpha=Math.min(1,Math.max(0,alpha)); c.font=font; c.textAlign=align; c.textBaseline='middle'; c.fillStyle=col; c.fillText(text,x,y); c.restore();
+  c.save(); c.globalAlpha=Math.min(1,Math.max(0,alpha)); c.font=font; c.textAlign=align; c.textBaseline='middle'; c.shadowColor='rgba(0,0,0,0.85)'; c.shadowBlur=6*DPR; c.fillStyle=col; c.fillText(text,x,y); c.restore();
 }
 function useFit(maxW:number,minW=200){
   const ref=useRef<HTMLDivElement|null>(null);
@@ -89,13 +89,13 @@ export function GlassToggleGroup({items=[{label:'Watermarks',on:true},{label:'Au
     ctx.clearRect(0,0,W,H); ctx.drawImage(surf.sc,0,0);
     list.forEach((it,i)=>{
       const y=(12+i*rowH)*DPR, cy=y+rowH/2*DPR;
-      if(i>0){ ctx.save(); ctx.strokeStyle='rgba(106,110,117,0.20)'; ctx.lineWidth=1*DPR;
+      if(i>0){ ctx.save(); ctx.strokeStyle='rgba(232,238,246,0.20)'; ctx.lineWidth=1*DPR;
         ctx.beginPath(); ctx.moveTo(14*DPR,y); ctx.lineTo(W-14*DPR,y); ctx.stroke(); ctx.restore(); }
       label(ctx,it.label,16*DPR,cy,`500 12px ${FONT}`,INK,1);
       // track
       const tw=42*DPR, th=24*DPR, tx=W-16*DPR-tw, ty=cy-th/2;
       const k=st.current['t'+i].x;
-      ctx.save(); ctx.fillStyle=k>0.5?OLIVE:'rgba(106,110,117,0.30)';
+      ctx.save(); ctx.fillStyle=k>0.5?OLIVE:'rgba(232,238,246,0.30)';
       roundRectPath(ctx,tx,ty,tw,th,th/2); ctx.fill(); ctx.restore();
       // knob
       const kx=tx+th/2+k*(tw-th), kr=th/2-3*DPR;
@@ -142,7 +142,7 @@ export function GlassSlider({label:fl='Delivery price',min=0,max=500,initial=240
     label(ctx,fl,pad*DPR,20*DPR,`500 10.5px ${FONT}`,MUT,0.9);
     label(ctx,unit+val,(cssW-pad)*DPR,20*DPR,`600 11.5px ${FONT}`,INK,1,'right');
     const ty=42*DPR, x0=pad*DPR, x1=(cssW-pad)*DPR;
-    ctx.save(); ctx.strokeStyle='rgba(106,110,117,0.30)'; ctx.lineWidth=4*DPR; ctx.lineCap='round';
+    ctx.save(); ctx.strokeStyle='rgba(232,238,246,0.30)'; ctx.lineWidth=4*DPR; ctx.lineCap='round';
     ctx.beginPath(); ctx.moveTo(x0,ty); ctx.lineTo(x1,ty); ctx.stroke();
     const kx=x0+st.current.v.x*(x1-x0);
     ctx.strokeStyle=OLIVE; ctx.beginPath(); ctx.moveTo(x0,ty); ctx.lineTo(kx,ty); ctx.stroke(); ctx.restore();
@@ -188,7 +188,7 @@ export function GlassRangeSlider({label:fl='Budget range',min=0,max=1000,lo=200,
     label(ctx,`${unit}${a} – ${unit}${b}`,(cssW-pad)*DPR,20*DPR,`600 11.5px ${FONT}`,INK,1,'right');
     const ty=42*DPR, x0=pad*DPR, x1=(cssW-pad)*DPR;
     const ax=x0+st.current.a.x*(x1-x0), bx=x0+st.current.b.x*(x1-x0);
-    ctx.save(); ctx.strokeStyle='rgba(106,110,117,0.30)'; ctx.lineWidth=4*DPR; ctx.lineCap='round';
+    ctx.save(); ctx.strokeStyle='rgba(232,238,246,0.30)'; ctx.lineWidth=4*DPR; ctx.lineCap='round';
     ctx.beginPath(); ctx.moveTo(x0,ty); ctx.lineTo(x1,ty); ctx.stroke();
     ctx.strokeStyle=OLIVE; ctx.beginPath(); ctx.moveTo(ax,ty); ctx.lineTo(bx,ty); ctx.stroke(); ctx.restore();
     for(const kx of [ax,bx]){
@@ -294,7 +294,7 @@ export function GlassAvatarStack({names=['Priya Shah','Arjun Mehta','Lena Vogt',
     });
     if(extra>0){
       const cx=(8+r+shown.length*(r*2-overlap))*DPR;
-      ctx.save(); ctx.fillStyle='rgba(106,110,117,0.35)';
+      ctx.save(); ctx.fillStyle='rgba(232,238,246,0.35)';
       ctx.beginPath(); ctx.arc(cx,cy,(r-1)*DPR,0,Math.PI*2); ctx.fill();
       ctx.strokeStyle='rgba(246,247,248,0.9)'; ctx.lineWidth=1.6*DPR;
       ctx.beginPath(); ctx.arc(cx,cy,(r-1)*DPR,0,Math.PI*2); ctx.stroke(); ctx.restore();
@@ -393,7 +393,7 @@ export function GlassFilterChips({chips=['All','Approved','Pending','Archived'],
         ctx.save(); ctx.globalAlpha=k; ctx.fillStyle=LIME;
         roundRectPath(ctx,x,9*DPR,cw,26*DPR,13*DPR); ctx.fill(); ctx.restore();
       } else {
-        ctx.save(); ctx.strokeStyle='rgba(106,110,117,0.4)'; ctx.lineWidth=1*DPR;
+        ctx.save(); ctx.strokeStyle='rgba(232,238,246,0.4)'; ctx.lineWidth=1*DPR;
         roundRectPath(ctx,x+0.5*DPR,9.5*DPR,cw-1*DPR,25*DPR,12.5*DPR); ctx.stroke(); ctx.restore();
       }
       label(ctx,c,x+cw/2,22*DPR,`${k>0.5?'600':'500'} 11px ${FONT}`,k>0.5?OLIVE:MUT,1,'center');
@@ -433,7 +433,7 @@ export function GlassProgressRing({label:fl='Export',pct=68,size=96,onDone,ariaL
     const ctx=cv.getContext('2d')!;
     ctx.clearRect(0,0,W,H); ctx.drawImage(surf.sc,0,0);
     const cx=(size/2+8)*DPR, cy=H/2, r=(size/2-10)*DPR;
-    ctx.save(); ctx.strokeStyle='rgba(106,110,117,0.25)'; ctx.lineWidth=6*DPR; ctx.lineCap='round';
+    ctx.save(); ctx.strokeStyle='rgba(232,238,246,0.25)'; ctx.lineWidth=6*DPR; ctx.lineCap='round';
     ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.stroke();
     const p=st.current.p.x;
     ctx.strokeStyle=OLIVE;
@@ -490,7 +490,7 @@ export function GlassSearchField({placeholder='Search galleries…',pool=['Lakes
       matches.forEach((m,i)=>{
         const y=(60+i*rowH+rowH/2)*DPR;
         label(ctx,m,16*DPR,y,`500 11.5px ${FONT}`,INK,1);
-        if(i<matches.length-1){ ctx.save(); ctx.strokeStyle='rgba(106,110,117,0.20)'; ctx.lineWidth=1*DPR;
+        if(i<matches.length-1){ ctx.save(); ctx.strokeStyle='rgba(232,238,246,0.20)'; ctx.lineWidth=1*DPR;
           ctx.beginPath(); ctx.moveTo(16*DPR,(60+(i+1)*rowH)*DPR); ctx.lineTo(W-16*DPR,(60+(i+1)*rowH)*DPR); ctx.stroke(); ctx.restore(); }
       });
     }

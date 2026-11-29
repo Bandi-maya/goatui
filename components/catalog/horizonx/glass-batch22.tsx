@@ -4,10 +4,10 @@ import React, {useEffect, useRef, useState} from 'react';
 import {GlassSurface, sdfRR, sdfCirc, roundRectPath, CAP, CAP_STRIP, LIME, WHITE, Spring, REDUCED, paintProBackdrop} from './glass-engine';
 
 const DPR=2;
-const INK='#33363b';
-const MUT='#6a6e75';
-const OLIVE='#3f5116';
-const AMBER='#8a5a1e';
+const INK='#f5f7fa';
+const MUT='rgba(232,238,246,0.72)';
+const OLIVE='#7dd3fc';
+const AMBER='#fcd34d';
 const FONT='"Mont", "Montserrat", sans-serif';
 
 function useRaf(draw:(dt:number)=>void){
@@ -47,7 +47,7 @@ function useSurface(cssW:number,cssH:number){
   return {cvRef,surfRef};
 }
 function label(c:CanvasRenderingContext2D,text:string,x:number,y:number,font:string,col:string,alpha:number,align:CanvasTextAlign='left'){
-  c.save(); c.globalAlpha=Math.min(1,Math.max(0,alpha)); c.font=font; c.textAlign=align; c.textBaseline='middle'; c.fillStyle=col; c.fillText(text,x,y); c.restore();
+  c.save(); c.globalAlpha=Math.min(1,Math.max(0,alpha)); c.font=font; c.textAlign=align; c.textBaseline='middle'; c.shadowColor='rgba(0,0,0,0.85)'; c.shadowBlur=6*DPR; c.fillStyle=col; c.fillText(text,x,y); c.restore();
 }
 function useFit(maxW:number,minW=200){
   const ref=useRef<HTMLDivElement|null>(null);
@@ -83,7 +83,7 @@ function fieldPlate(s:CanvasRenderingContext2D,x:number,y:number,w:number,h:numb
   s.save();
   roundRectPath(s,x,y,w,h,8*DPR);
   s.fillStyle='rgba(255,255,255,0.4)'; s.fill();
-  s.strokeStyle='rgba(106,110,117,0.45)'; s.lineWidth=1*DPR; s.stroke();
+  s.strokeStyle='rgba(232,238,246,0.45)'; s.lineWidth=1*DPR; s.stroke();
   s.restore();
 }
 
@@ -115,7 +115,7 @@ export function GlassInviteRow({email='editor@studio.com',roles=['Editor','Viewe
     s.save();
     roundRectPath(s,rx,sy,rw,sh,sh/2);
     s.fillStyle='rgba(255,255,255,0.35)'; s.fill();
-    s.strokeStyle='rgba(106,110,117,0.5)'; s.lineWidth=1.1*DPR; s.stroke();
+    s.strokeStyle='rgba(232,238,246,0.5)'; s.lineWidth=1.1*DPR; s.stroke();
     s.restore();
     label(s,roles[role]+' ▸',rx+rw/2,cssH/2*DPR+0.5*DPR,`600 ${10*DPR}px ${FONT}`,INK,0.85,'center');
     hs.push({id:'role',x:rx,y:sy,w:rw,h:sh});
@@ -146,7 +146,7 @@ export function GlassInviteRow({email='editor@studio.com',roles=['Editor','Viewe
 }
 
 // ---------------------------------------------------------------- GlassBrandColorField
-export function GlassBrandColorField({label:fl='Brand color',colors=['#d8e24a','#a8b39a','#8a97a0','#5a5e63'],maxWidth=300,ariaLabel='brand color'}:{
+export function GlassBrandColorField({label:fl='Brand color',colors=['#d8e24a','#9fb6cc','#8a97a0','#5a5e63'],maxWidth=300,ariaLabel='brand color'}:{
   label?:string; colors?:string[]; maxWidth?:number; ariaLabel?:string;
 }){
   const [wrapRef,cssW]=useFit(maxWidth,240);
@@ -231,8 +231,8 @@ export function GlassSessionNote({note='Elena wants more candid shots at the rec
     s.save(); s.font=`600 ${9.5*DPR}px ${FONT}`;
     const tw=s.measureText(tag).width+18*DPR;
     roundRectPath(s,W-16*DPR-tw,9*DPR,tw,18*DPR,9*DPR);
-    s.fillStyle='rgba(63,81,22,0.12)'; s.fill();
-    s.strokeStyle='rgba(63,81,22,0.4)'; s.lineWidth=1*DPR; s.stroke();
+    s.fillStyle='rgba(56,189,248,0.12)'; s.fill();
+    s.strokeStyle='rgba(56,189,248,0.4)'; s.lineWidth=1*DPR; s.stroke();
     s.restore();
     label(s,tag,W-16*DPR-tw/2,18*DPR,`600 ${9.5*DPR}px ${FONT}`,OLIVE,1,'center');
     // wrapped note (manual 2 lines)
@@ -299,8 +299,8 @@ export function GlassMiniSlotGrid({day='Sat Dec 13',slots=['9:00','9:30','10:00'
       s.save();
       roundRectPath(s,cx,cy,bw,bh,bh/2);
       if(isS){ s.fillStyle=LIME; s.fill(); s.strokeStyle=OLIVE; s.lineWidth=1.4*DPR; s.stroke(); }
-      else if(isB){ s.fillStyle='rgba(106,110,117,0.22)'; s.fill(); }
-      else{ s.fillStyle='rgba(255,255,255,0.35)'; s.fill(); s.strokeStyle='rgba(106,110,117,0.5)'; s.lineWidth=1.1*DPR; s.stroke(); }
+      else if(isB){ s.fillStyle='rgba(232,238,246,0.22)'; s.fill(); }
+      else{ s.fillStyle='rgba(255,255,255,0.35)'; s.fill(); s.strokeStyle='rgba(232,238,246,0.5)'; s.lineWidth=1.1*DPR; s.stroke(); }
       s.restore();
       label(s,sl,cx+bw/2,cy+bh/2+0.5*DPR,`600 ${10*DPR}px ${FONT}`,isB?MUT:INK,isB?0.55:1,'center');
       if(isB){
@@ -359,7 +359,7 @@ export function GlassTaxRateRow({regions=[{n:'California',r:'8.00%'},{n:'New Yor
       s.save();
       roundRectPath(s,x,36*DPR,ws[i],20*DPR,10*DPR);
       if(on>0.02){ s.globalAlpha=on; s.fillStyle=LIME; s.fill(); s.globalAlpha=1; }
-      s.strokeStyle=on>0.5?OLIVE:'rgba(106,110,117,0.5)'; s.lineWidth=1.1*DPR; s.stroke();
+      s.strokeStyle=on>0.5?OLIVE:'rgba(232,238,246,0.5)'; s.lineWidth=1.1*DPR; s.stroke();
       s.restore();
       label(s,regions[i].n,x+ws[i]/2,46*DPR+0.5*DPR,f,INK,0.55+0.45*on,'center');
       hs.push({id:String(i),x,y:36*DPR,w:ws[i],h:20*DPR});
@@ -416,7 +416,7 @@ export function GlassBackupStatus({last='Today 3:04 AM',size='38.2 GB',maxWidth=
     const bw=96*DPR, bh=26*DPR, bx=W-14*DPR-bw, by=(cssH/2)*DPR-bh/2;
     s.save();
     roundRectPath(s,bx,by,bw,bh,bh/2);
-    s.fillStyle=a>0.5?'rgba(63,81,22,0.15)':LIME; s.fill();
+    s.fillStyle=a>0.5?'rgba(56,189,248,0.15)':LIME; s.fill();
     if(a>0.5){ s.strokeStyle=OLIVE; s.lineWidth=1.2*DPR; s.stroke(); }
     s.restore();
     label(s,a>0.5?'Up to date':'Back up now',bx+bw/2,by+bh/2+0.5*DPR,`600 ${10*DPR}px ${FONT}`,a>0.5?OLIVE:INK,1,'center');
@@ -460,7 +460,7 @@ export function GlassArchiveRow({project='Sharma engagement',meta='214 photos ·
     // thumb
     s.save();
     roundRectPath(s,14*DPR,14*DPR,36*DPR,36*DPR,8*DPR);
-    s.fillStyle=a>0.5?'rgba(106,110,117,0.3)':'#a8b39a'; s.fill();
+    s.fillStyle=a>0.5?'rgba(232,238,246,0.3)':'#9fb6cc'; s.fill();
     s.restore();
     label(s,project,60*DPR,24*DPR,`600 ${11.5*DPR}px ${FONT}`,INK,1-0.5*a);
     label(s,arch?'Archived':meta,60*DPR,42*DPR,`500 ${10*DPR}px ${FONT}`,arch?AMBER:MUT,0.95);
@@ -517,7 +517,7 @@ export function GlassTimezoneRow({zones=[{c:'New York',o:'EST · 10:30 AM'},{c:'
       roundRectPath(s,bx,by,bw,bh,10*DPR);
       if(on>0.02){ s.globalAlpha=0.35+0.65*on; s.fillStyle=LIME; s.globalAlpha=on; s.fill(); s.globalAlpha=1; }
       else{ s.fillStyle='rgba(255,255,255,0.35)'; s.fill(); }
-      s.strokeStyle=on>0.5?OLIVE:'rgba(106,110,117,0.5)'; s.lineWidth=1.1*DPR; s.stroke();
+      s.strokeStyle=on>0.5?OLIVE:'rgba(232,238,246,0.5)'; s.lineWidth=1.1*DPR; s.stroke();
       s.restore();
       label(s,z.c,bx+bw/2,by+14*DPR,`600 ${10*DPR}px ${FONT}`,INK,0.55+0.45*on,'center');
       label(s,z.o,bx+bw/2,by+29*DPR,`500 ${8.5*DPR}px ${FONT}`,on>0.5?OLIVE:MUT,0.95,'center');
