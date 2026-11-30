@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { LiquidGlassProvider, GlassCarousel, GlassMeterSet, GlassContextToolbar, GlassVideoCard, GlassPricingToggle, GlassBanner, GlassFaq, GlassCommandPalette } from "../../../packages/react/src";
+import { LiquidGlassProvider, GlassCarouselWorker as GlassCarousel, GlassMeterSet, GlassContextToolbar, GlassVideoCard, GlassPricingToggle, GlassBanner, GlassFaq, GlassCommandPalette } from "../../../packages/react/src";
 
 const wrap = (node: ReactNode) => <LiquidGlassProvider><div className="mx-auto w-full max-w-lg">{node}</div></LiquidGlassProvider>;
 const btn = "min-h-11 rounded-full border border-border bg-card px-5 text-sm font-medium text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";

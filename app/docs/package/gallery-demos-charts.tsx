@@ -4,7 +4,7 @@ import * as React from "react";
 import {
   LineCrosshairChart, TrackerUptime, ComboBarsLine, SunburstChart, DivergingBars, BubbleChart,
   LollipopChart, ComparePeriodChart, SparkMatrixGrid, SlopeChart, DotPlotChart, RangeAreaChart,
-  TreemapChart, BoxPlotChart, RoseChart, BumpChart,
+  TreemapChartCatalog as TreemapChart, BoxPlotChart, RoseChart, BumpChart,
 } from "@goatui/react";
 
 export const GALLERY_DEMOS_CHARTS: Record<string, () => React.ReactElement> = {

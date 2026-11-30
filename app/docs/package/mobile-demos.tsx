@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Button, AppTabBar, FabSpeedDial, FloatingActionBar, LargeTitleHeader, MobileActionSheet, MobileBottomSheet, OfflineBanner, OnboardingSplash, PermissionPromptSheet, PickerSheet, PullToRefresh, ScreenSkeleton, StickyCtaBar, SwipeCardStack } from "@goatui/react";
+import { Button, AppTabBar, FabSpeedDial, FloatingActionBar, LargeTitleHeader, MobileActionSheet, MobileBottomSheet, OfflineBannerWorker as OfflineBanner, OnboardingSplash, PermissionPromptSheet, PickerSheet, PullToRefresh, ScreenSkeleton, StickyCtaBar, SwipeCardStack } from "@goatui/react";
 
 const frame = "relative h-[26rem] overflow-hidden rounded-lg border border-border bg-background";
 

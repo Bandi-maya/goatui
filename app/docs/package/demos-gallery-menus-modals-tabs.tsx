@@ -234,7 +234,7 @@ const GALLERY_EXTRA: Record<string, () => React.ReactElement> = {
   "session-timeout-modal": () => <TimeoutDemo />,
   "progress-modal": () => <ProgressDemo />,
   "feedback-modal": () => <FeedbackModalDemo />,
-  "share-sheet": () => <ShareSheet trigger={<Button variant="outline">Share</Button>} targets={socials} onSelect={() => {}} />,
+  "share-sheet": () => <ShareSheetDemo />,
   "shortcuts-dialog": () => <ShortcutsDialog groups={[{ title: "General", shortcuts: [{ label: "Search", keys: ["Ctrl", "K"] }, { label: "Help", keys: ["?"] }] }, { title: "Editing", shortcuts: [{ label: "Undo", keys: ["Ctrl", "Z"] }] }]} defaultOpen={false} />,
   "consent-bar": () => <ConsentBar fixed={false} title="Cookies" message="We use cookies to remember your theme." />,
   "detent-sheet": () => <DetentSheet title="Places" height={360} className="rounded-xl border border-border"><p className={muted}>Drag the handle, click it, or use arrow keys.</p></DetentSheet>,
@@ -274,3 +274,13 @@ export const GALLERY_DEMOS: Record<string, () => React.ReactElement> = {
   lightbox: () => <ModalsDemo part="lightbox" />,
   "step-modal": () => <ModalsDemo part="steps" />,
 };
+
+function ShareSheetDemo() {
+  const [open, setOpen] = React.useState(false);
+  return (
+    <>
+      <Button variant="outline" onClick={() => setOpen(true)}>Share</Button>
+      <ShareSheet open={open} onOpenChange={setOpen} url="https://goatui.vercel.app" targets={socials} onShare={() => setOpen(false)} />
+    </>
+  );
+}

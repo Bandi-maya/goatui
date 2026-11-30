@@ -16,7 +16,7 @@ function PlayerDemo() {
   }, [playing]);
   return (
     <div className="grid max-w-md gap-3">
-      <WaveformScrubber peaks={PEAKS} duration={DURATION} value={t} onValueChange={setT} />
+      <WaveformScrubber amplitudes={PEAKS} progress={t / DURATION} onSeek={(p) => setT(Math.round(p * DURATION))} />
       <AudioMiniPlayer title="Why feeds feel calm" subtitle="Design Notes" currentTime={t} duration={DURATION} playing={playing} onPlayPause={() => setPlaying((p) => !p)} onSkipBack={() => setT((x) => Math.max(0, x - 15))} onSkipForward={() => setT((x) => Math.min(DURATION, x + 30))} />
     </div>
   );
@@ -58,7 +58,7 @@ function MeterDemo() {
 export const GALLERY_DEMOS_H: Record<string, () => React.ReactElement> = {
   "podcast-episode-row": () => <div className="grid max-w-md gap-1"><PodcastEpisodeRow title="Why feeds feel calm" show="Design Notes" published="Nov 28" description="Rhythm, spacing and fewer surprises." duration={1800} position={600} onPlayPause={() => {}} onAddToQueue={() => {}} /><PodcastEpisodeRow title="Typography at speed" show="Design Notes" published="Nov 21" duration={2100} onPlayPause={() => {}} /></div>,
   "audio-mini-player": () => <PlayerDemo />,
-  "waveform-scrubber": () => <div className="max-w-md"><WaveformScrubber peaks={PEAKS} duration={DURATION} defaultValue={600} /></div>,
+  "waveform-scrubber": () => <div className="max-w-md"><WaveformScrubber amplitudes={PEAKS} progress={600 / DURATION} /></div>,
   "playback-speed-menu": () => <PlaybackSpeedMenu defaultValue={1.25} />,
   "episode-chapter-list": () => <ChaptersDemo />,
   "sleep-timer-menu": () => <SleepTimerMenu defaultValue={15} remainingSeconds={840} />,

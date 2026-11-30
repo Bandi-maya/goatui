@@ -3,7 +3,7 @@
 import * as React from "react";
 import {
   AchievementGrid, CooldownButton, GuildMemberList, InventoryGrid, LobbyList, MatchFeed, MatchScoreboard, PartyStatusBar,
-  PlayerCard, QuestLog, SeasonPassTrack, XpProgressBar,
+  PlayerCard, QuestLog, SeasonPassTrackWorker as SeasonPassTrack, XpProgressBar,
 } from "@goatui/react";
 
 export const GAMING_DEMOS: Record<string, () => React.ReactElement> = {

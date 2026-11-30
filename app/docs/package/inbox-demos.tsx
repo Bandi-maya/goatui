@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Button, ChannelPreferenceRow, DigestSummaryCard, EmptyInboxState, InboxFilterTabs, InboxMessageRow, MentionChip, NotificationBell, NotificationDayGroup, NotificationListItem, QuietHoursRow, SnoozePickerBody, ThreadPaneHeader } from "@goatui/react";
+import { Button, ChannelPreferenceRow, DigestSummaryCardWorker as DigestSummaryCard, EmptyInboxStateWorker as EmptyInboxState, InboxFilterTabs, InboxMessageRow, MentionChip, NotificationBell, NotificationDayGroup, NotificationListItem, QuietHoursRow, SnoozePickerBody, ThreadPaneHeader } from "@goatui/react";
 
 function ItemsDemo() {
   const [items, setItems] = React.useState([

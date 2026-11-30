@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import {
-  BulkActionBar, ColumnVisibilityMenu, RolesPermissionsPanel, AuditLogViewer, UserInviteList,
+  BulkActionBarCatalog as BulkActionBar, ColumnVisibilityMenuCatalog as ColumnVisibilityMenu, RolesPermissionsPanel, AuditLogViewer, UserInviteList,
   ApiUsageTable, WebhookDeliveryList, DomainVerifyList, FeatureFlagList, DeploymentList,
   ModerationQueue, IpAllowlistPanel, DeviceSessionList, DataExportPanel, BackupRestoreList,
 } from "@goatui/react";

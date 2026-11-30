@@ -11,8 +11,8 @@ import {
   TimelineKanbanBoard,
   RoadmapTimeline,
   SteppedTimeline,
-  Timeline,
-  TimelineItem,
+  TimelineWorker as Timeline,
+  TimelineItemWorker as TimelineItem,
   WaitQueue,
 } from "@goatui/react";
 

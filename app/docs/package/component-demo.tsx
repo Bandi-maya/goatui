@@ -324,7 +324,6 @@ import { CREATOR_DEMOS as COURSE_CREATOR_DEMOS } from "./demos-course-creator";
 import { MAPS_DEMOS_EXTRA3 } from "./demos-maps-extra3";
 import { MUSIC_DEMOS_EXTRA3 } from "./demos-music-extra3";
 import { DND_DEMOS } from "./demos-dnd"; // Worker A (Drag and drop)
-import { MAPS_DEMOS } from "./demos-maps"; // Worker A (Maps and location)
 import { CHART_UI_DEMOS } from "./demos-charts"; // Worker A (Chart interaction)
 import { LAYOUT_DEMOS } from "./demos-layout"; // Worker A (Layout primitives)
 import { A11Y_DEMOS } from "./demos-a11y"; // Worker A (Accessibility)

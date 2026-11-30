@@ -9,7 +9,7 @@ import { AgendaSessionRow } from "../../../packages/react/src/components/agenda-
 import { SpeakerCard } from "../../../packages/react/src/components/speaker-card";
 import { SponsorTierGrid } from "../../../packages/react/src/components/sponsor-tier-grid";
 import { DoorsCountdown } from "../../../packages/react/src/components/doors-countdown";
-import { WaitlistJoinCard } from "../../../packages/react/src/components/waitlist-join-card";
+import { WaitlistJoinCardWorker as WaitlistJoinCard } from "../../../packages/react/src/components/waitlist-join-card-worker";
 import { VenueInfoCard } from "../../../packages/react/src/components/venue-info-card";
 import { BadgePrintPreview } from "../../../packages/react/src/components/badge-print-preview";
 import { TicketTransferCard } from "../../../packages/react/src/components/ticket-transfer-card";

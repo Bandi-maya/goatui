@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { AutoplayCountdown, ContinueWatchingRow, StreamChatOverlay, StreamLiveBadge, VideoChapterBar, VideoControlBar, VideoEpisodeCard, VideoPipFrame, VideoQualityMenu, VideoSeekPreview, VideoSubtitlePicker, WatchPartyStrip, type StreamChatMessage } from "@goatui/react";
+import { AutoplayCountdown, ContinueWatchingRowWorker as ContinueWatchingRow, StreamChatOverlay, StreamLiveBadge, VideoChapterBar, VideoControlBar, VideoEpisodeCard, VideoPipFrame, VideoQualityMenu, VideoSeekPreview, VideoSubtitlePicker, WatchPartyStrip, type StreamChatMessage } from "@goatui/react";
 
 const DURATION = 600;
 const CHAPTERS = [{ id: "a", title: "Intro", start: 0 }, { id: "b", title: "The setup", start: 90 }, { id: "c", title: "Main event", start: 300 }, { id: "d", title: "Wrap up", start: 520 }];

@@ -1,7 +1,9 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
-import { ChatThread, CommentThread, NotificationFeed, ProfileCard, SearchBar, type ChatMessage, type CommentItem } from "../../../packages/react/src";
+import { useState, type ComponentProps, type ReactNode } from "react";
+import { ChatThread, CommentThread, NotificationFeed, ProfileCard, SearchBar, type CommentItem } from "../../../packages/react/src";
+
+type ChatMessage = ComponentProps<typeof ChatThread>["messages"][number];
 
 function ChatDemo() {
   const [msgs, setMsgs] = useState<ChatMessage[]>([
@@ -27,9 +29,9 @@ export const MESSAGING_DEMOS: Record<string, () => ReactNode> = {
     <div className="mx-auto max-w-md">
       <NotificationFeed
         items={[
-          { id: "1", title: "Navbar merged", description: "Batch 3 applied", time: "9m", icon: "check" },
-          { id: "2", title: "Catalog passed 600 components", time: "1h", icon: "star" },
-          { id: "3", title: "New comment on modal", description: "Meera: delay feels right", time: "2h", icon: "chat", read: true },
+          { id: "1", actor: "Ada", text: "merged the navbar batch", time: "9m", group: "Today" },
+          { id: "2", actor: "GoatUI", text: "Catalog passed 600 components", time: "1h", group: "Today" },
+          { id: "3", actor: "Meera", text: "commented on modal: delay feels right", time: "2h", group: "Today", read: true },
         ]}
       />
     </div>

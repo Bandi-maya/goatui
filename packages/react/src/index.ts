@@ -362,7 +362,7 @@ export { GridOrbHero, type GridOrbHeroProps } from "./components/grid-orb-hero";
 // Gallery families, batch G4
 export { NewsletterFooter, type NewsletterFooterProps } from "./components/newsletter-footer";
 export { PricingSection, type PricingSectionProps, type PricingPlan as PricingSectionPricingPlan, type BillingInterval } from "./components/pricing-section";
-export { type TestimonialQuoteProps } from "./components/testimonial-quote";
+export { TestimonialQuote, type TestimonialQuoteProps } from "./components/testimonial-quote";
 export { TestimonialGrid, type TestimonialGridProps } from "./components/testimonial-grid";
 export { StatTile, type StatTileProps } from "./components/stat-tile";
 export { StatsRow, type StatsRowProps, type StatItem } from "./components/stats-row";
@@ -762,7 +762,7 @@ export { EventRsvpCard, type EventRsvpCardProps } from "./components/event-rsvp-
 export { ReviewRatingCard, type ReviewRatingCardProps } from "./components/review-rating-card";
 export { SettingsListCard, type SettingsListCardProps, type SettingsRow } from "./components/settings-list-card";
 export { CodeSnippetCard, type CodeSnippetCardProps, type CodeSnippet } from "./components/code-snippet-card";
-export { TestimonialQuoteCard, type TestimonialQuoteCardProps, type TestimonialQuote } from "./components/testimonial-quote-card";
+export { TestimonialQuoteCard, type TestimonialQuoteCardProps, type TestimonialQuote as TestimonialQuoteData } from "./components/testimonial-quote-card";
 export { VideoPlayerCard, type VideoPlayerCardProps, type VideoClip } from "./components/video-player-card";
 export { FileAttachmentCard, type FileAttachmentCardProps, type AttachmentFile } from "./components/file-attachment-card";
 export { QRShareCard, type QRShareCardProps } from "./components/qr-share-card";

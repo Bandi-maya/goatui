@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import {
-  ApprovalQueueWidget, ContributionHeatmap, DayAgendaWidget, ForecastWidget, FunnelSteps, GoalRingCard, KpiStrip,
+  ApprovalQueueWidget, ContributionHeatmap, DayAgendaWidget, ForecastWidget, FunnelStepsWorker as FunnelSteps, GoalRingCard, KpiStrip,
   PeriodSwitchCard, QuickActionsGrid, RatingBreakdownWidget, RevenueMixWidget, ServiceStatusPanel, SetupChecklistWidget,
   StreakWidget, TargetPaceWidget, TeamAvailabilityBoard, TodoWidget, TopItemsWidget, UsageMeterPanel, WorldClockPanel,
 } from "@goatui/react";

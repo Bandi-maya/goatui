@@ -3,7 +3,7 @@
 import * as React from "react";
 import {
   CertificateCard, CourseSyllabusCard, ExerciseChecklist, FillBlankSentence, FlashcardDeck, GlossaryPopover, GradeSummaryCard,
-  LessonPathMap, MatchPairsGame, ModuleOutline, QuizQuestionCard, ReadingProgressBar, ScoreResultCard, StudyWeekRow, TimedQuizBar,
+  LessonPathMap, MatchPairsGame, ModuleOutline, QuizQuestionCardWorker as QuizQuestionCard, ReadingProgressBarWorker as ReadingProgressBar, ScoreResultCard, StudyWeekRow, TimedQuizBar,
 } from "@goatui/react";
 
 export const EDU_DEMOS: Record<string, () => React.ReactElement> = {
@@ -11,7 +11,7 @@ export const EDU_DEMOS: Record<string, () => React.ReactElement> = {
   "flashcard-deck": () => <FlashcardDeck className="w-full max-w-sm" cards={[{ id: "1", front: "Photosynthesis", back: "Plants turn light, water and CO2 into sugar and oxygen." }, { id: "2", front: "Mitochondria", back: "The part of a cell that makes energy." }, { id: "3", front: "Osmosis", back: "Water moving across a membrane toward more solute." }]} />,
   "lesson-path-map": () => <LessonPathMap className="w-full max-w-sm" lessons={[{ id: "1", title: "Variables", state: "done", meta: "5 min" }, { id: "2", title: "Equations", state: "done", meta: "8 min" }, { id: "3", title: "Inequalities", state: "current", meta: "10 min" }, { id: "4", title: "Functions", state: "open", meta: "12 min" }, { id: "5", title: "Unit test", state: "locked" }]} />,
   "course-syllabus-card": () => <CourseSyllabusCard className="w-full max-w-md" title="Algebra Foundations" instructor="Ms Rao" level="Beginner" modules={[{ id: "1", title: "Numbers and variables", lessons: 6, minutes: 70 }, { id: "2", title: "Equations", lessons: 8, minutes: 110 }, { id: "3", title: "Functions", lessons: 7, minutes: 95 }]} />,
-  "certificate-card": () => <CertificateCard className="w-full max-w-md" recipient="Asha Menon" course="Algebra Foundations" issuer="GoatU" date="29 November 2026" credentialId="GU-4821-77" result="Grade A" onDownload={() => undefined} onShare={() => undefined} />,
+  "certificate-card": () => <CertificateCard className="w-full max-w-md" aria-label="Certificate of completion" recipient="Asha Menon" course="Algebra Foundations" issued="29 November 2026" credentialId="GU-4821-77" onDownload={() => undefined} />,
   "reading-progress-bar": () => <div className="w-full max-w-md rounded-md border border-border bg-card p-4"><ReadingProgressBar progress={0.42} words={1800} /><p className="mt-3 text-sm text-muted-foreground">Fixed at 42 percent here. Without progress it follows page scroll.</p></div>,
   "exercise-checklist": () => <ExerciseChecklist className="w-full max-w-md" defaultDone={["a"]} exercises={[{ id: "a", title: "Solve 10 linear equations", minutes: 15 }, { id: "b", title: "Graph y = 2x + 1", minutes: 10, hint: "Plot the intercept first, then use the slope." }, { id: "c", title: "Word problems set 3", minutes: 25 }]} />,
   "grade-summary-card": () => <GradeSummaryCard className="w-full max-w-md" passMark={50} grades={[{ id: "1", subject: "Mathematics", score: 88, weight: 2 }, { id: "2", subject: "Physics", score: 74 }, { id: "3", subject: "History", score: 46 }, { id: "4", subject: "English", score: 91 }]} />,

@@ -3,7 +3,7 @@
 import * as React from "react";
 import {
   AlbumTile, AudioPlayerBar, EpisodeShowCard, LevelMeterBars, LyricsView, NowPlayingSheet, PeaksSeekBar, PlaybackRateButton,
-  PlayQueue, PlaylistHeader, TrackRow, VolumeSlider,
+  PlayQueue, PlaylistHeaderWorker as PlaylistHeader, TrackRow, VolumeSlider,
 } from "@goatui/react";
 
 const PEAKS = Array.from({ length: 64 }, (_, i) => 0.2 + 0.7 * Math.abs(Math.sin(i * 0.5) * Math.cos(i * 0.13)));

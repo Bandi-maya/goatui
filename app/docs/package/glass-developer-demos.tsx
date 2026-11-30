@@ -7,7 +7,7 @@ const box = (node: ReactNode) => <div className="mx-auto w-full max-w-xl">{node}
 
 /** Live examples for the code and developer content docs pages. */
 export const DEVELOPER_DEMOS: Record<string, () => ReactNode> = {
-  "code-block": () => box(<CodeBlock filename="button.tsx" language="tsx" highlight={[2]} code={'import { Button } from "@goatui/react";\nexport const Save = () => <Button>Save</Button>;\n'} />),
+  "code-block": () => box(<CodeBlock filename="button.tsx" language="tsx" code={'import { Button } from "@goatui/react";\nexport const Save = () => <Button>Save</Button>;\n'} />),
   "code-tabs": () => box(<CodeTabs tabs={[{ id: "npm", label: "npm", code: "npm install @goatui/react" }, { id: "pnpm", label: "pnpm", code: "pnpm add @goatui/react" }, { id: "yarn", label: "yarn", code: "yarn add @goatui/react" }]} />),
   "diff-viewer": () => box(<DiffViewer filename="theme.css" before={"--goat-radius: 0.5rem;\n--goat-primary: 217 91% 60%;\n--goat-ring: 217 91% 60%;"} after={"--goat-radius: 1rem;\n--goat-primary: 217 91% 60%;\n--goat-ring: 217 91% 60%;\n--goat-border: 0 0% 17%;"} />),
   "terminal-window": () => box(<TerminalWindow title="zsh" lines={[{ kind: "cmd", text: "npm install @goatui/react" }, { kind: "out", text: "added 14 packages in 3s" }, { kind: "cmd", text: "npm run build" }, { kind: "err", text: "error: missing token --goat-primary" }]} />),

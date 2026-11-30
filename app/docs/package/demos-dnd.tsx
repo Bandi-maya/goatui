@@ -30,7 +30,7 @@ function Overlay() {
 }
 function Buttons() { const [n, setN] = React.useState(1); return <Frame><div className="flex items-center gap-3"><span>Row {n} of 3</span><ReorderButtons itemLabel="row" canMoveUp={n > 1} canMoveDown={n < 3} onMoveUp={() => setN(n - 1)} onMoveDown={() => setN(n + 1)} /></div></Frame>; }
 function Tree() {
-  const [n, set] = React.useState<TreeNode[]>([{ id: "a", label: "Intro", children: [{ id: "a1", label: "Goals" }] }, { id: "b", label: "Plan" }, { id: "c", label: "Notes" }]);
+  const [n, set] = React.useState<React.ComponentProps<typeof SortableTree>["nodes"]>([{ id: "a", label: "Intro", children: [{ id: "a1", label: "Goals" }] }, { id: "b", label: "Plan" }, { id: "c", label: "Notes" }]);
   return <Frame><SortableTree label="Outline" nodes={n} onChange={set} /></Frame>;
 }
 function Cols() {

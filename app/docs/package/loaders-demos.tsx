@@ -9,7 +9,7 @@ import {
   SkeletonCard, SkeletonList, SkeletonArticle, SkeletonProfile, SkeletonChart, SkeletonMediaPlayer,
   SkeletonDashboard, LoadingButton,
   StepRailProgress, DialProgress, WaveMeter, MilestoneRail, TransferList,
-  FlipTag, RemovableTags, ReorderableTags, TagInput, FilterChips, SegmentedTags, HashTagCloud, PriorityTag,
+  FlipTag, RemovableTags, ReorderableTags, TagInputHx as TagInput, FilterChips, SegmentedTags, HashTagCloud, PriorityTag,
   OdometerBadge, BellCountBadge, LiquidFillBadge, HoloBadge, PeelCornerBadge, TearOffTicket, CountdownRingBadge, DeltaTrendBadge, StreakFlameBadge, VerifiedSealBadge,
   RadialProgress, NeedleGauge, ProgressList,
   ClassRosterRow, AttendanceGrid, GradebookCell, AssignmentCard, TimetableBlock, ReportCardSummary, MeetingSlotPicker, StudentProgressTimeline, CurriculumUnitCard, BoardAnnouncementItem, ExamScheduleRow, LeaveRequestCard, type AttendanceMark,
@@ -22,7 +22,7 @@ import {
   SwipeMailRow, EmailThreadStack, AttachmentComposeBox, TypingBubble, ReadReceiptRow, VoiceMessageBubble, MailFilterTabs, SnoozeTimeMenu,
   SmallMultiplesGrid, BulletChart, WaterfallChart, SankeyLite, RadarChart, TreemapChart, CandlestickChart, CalendarHeatStrip,
   StatusCallout, AlertBanner, CountdownUndoSnackbar, AnnouncementBar, NotificationDigestList, ConnectionBanner, AlertSummaryStrip, type AlertTone,
-  RichTextToolbar, MarkdownToolbar, CommentComposer, UserSuggestionList, SlashCommandInput, EmojiReactionBar, LinkPreviewInput, EditorStatusBar, ReplyContextBar,
+  RichTextToolbarHx as RichTextToolbar, MarkdownToolbar, CommentComposer, UserSuggestionList, SlashCommandInput, EmojiReactionBar, LinkPreviewInput, EditorStatusBar, ReplyContextBar,
   RangeCompareStat, StatusList, NotificationIconRow, TiltMedal,
 } from "@goatui/react";
 import { Bell, Mail, MessageSquare } from "lucide-react";
