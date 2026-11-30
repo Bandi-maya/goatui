@@ -1,0 +1,40 @@
+import * as React from "react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { PottingbenchSizeRow } from "../src/components/pottingbench-size-row";
+import { PottingbenchMixRow } from "../src/components/pottingbench-mix-row";
+import { PottingbenchFillRow } from "../src/components/pottingbench-fill-row";
+import { PottingbenchBenchRow } from "../src/components/pottingbench-bench-row";
+import { PottingbenchTrayRow } from "../src/components/pottingbench-tray-row";
+import { PottingbenchSowRow } from "../src/components/pottingbench-sow-row";
+import { PottingbenchLightRow } from "../src/components/pottingbench-light-row";
+import { PottingbenchDampRow } from "../src/components/pottingbench-damp-row";
+import { PottingbenchHardenRow } from "../src/components/pottingbench-harden-row";
+import { PottingbenchTagRow } from "../src/components/pottingbench-tag-row";
+import { PottingbenchBatchRow } from "../src/components/pottingbench-batch-row";
+import { PottingbenchRootRow } from "../src/components/pottingbench-root-row";
+
+const st = () => screen.getByRole("status").textContent;
+
+describe("Pottingbench family", () => {
+  it("Size", () => { render(<PottingbenchSizeRow fromCm={12} toCm={15} />); expect(st()).toBe("Pot 12 cm to 15 cm, 3 cm up"); });
+  it("Size down", () => { render(<PottingbenchSizeRow fromCm={15} toCm={12} />); expect(st()).toBe("Pot 15 cm to 12 cm, 3 cm down"); });
+  it("Mix", () => { render(<PottingbenchMixRow parts={[{ id: "a", label: "Bark", parts: 2 }, { id: "b", label: "Grit", parts: 1 }, { id: "c", label: "Peat", parts: 1 }]} />); expect(st()).toBe("Bark 2, Grit 1, Peat 1, 4 parts"); });
+  it("Fill", () => { render(<PottingbenchFillRow usedL={18} bagL={40} />); expect(st()).toBe("Mix 18 of 40 L used, 22 L left"); });
+  it("Fill over", () => { render(<PottingbenchFillRow usedL={45} bagL={40} />); expect(st()).toBe("Mix 45 L used, 5 L over the 40 L bag"); });
+  it("Bench", () => { render(<PottingbenchBenchRow pots={14} listed={20} />); expect(st()).toBe("Bench 14 of 20 pots, 70%"); });
+  it("Tray", () => { render(<PottingbenchTrayRow rows={4} cols={6} sown={18} />); expect(st()).toBe("Tray 18 of 24 cells sown, 6 empty"); });
+  it("Tray full", () => { render(<PottingbenchTrayRow rows={4} cols={6} sown={24} />); expect(st()).toBe("Tray full, 24 cells sown"); });
+  it("Sow", () => { render(<PottingbenchSowRow days={6} windowDays={10} />); expect(st()).toBe("Sown 6 of 10 days, 4 left"); });
+  it("Sow over", () => { render(<PottingbenchSowRow days={12} windowDays={10} />); expect(st()).toBe("Sown 12 days, 2 over the 10 day window"); });
+  it("Light", () => { render(<PottingbenchLightRow value={6} low={4} high={8} />); expect(st()).toBe("Light 6 h, inside the 4 h to 8 h range"); });
+  it("Light above", () => { render(<PottingbenchLightRow value={10} low={4} high={8} />); expect(st()).toBe("Light 10 h, 2 h above the 4 h to 8 h range"); });
+  it("Damp", () => { render(<PottingbenchDampRow value={42} low={35} high={55} />); expect(st()).toBe("Moisture 42%, inside the 35% to 55% range"); });
+  it("Damp above", () => { render(<PottingbenchDampRow value={60} low={35} high={55} />); expect(st()).toBe("Moisture 60%, 5% above the 35% to 55% range"); });
+  it("Harden", () => { render(<PottingbenchHardenRow day={3} days={7} />); expect(st()).toBe("Hardening day 3 of 7, 4 left"); });
+  it("Harden done", () => { render(<PottingbenchHardenRow day={7} days={7} />); expect(st()).toBe("Hardening day 7 of 7, complete"); });
+  it("Tag", () => { render(<PottingbenchTagRow plant="Lavender" potLitres={3} price={8.5} />); expect(st()).toBe("Lavender, 3 L pot, $8.50"); });
+  it("Batch", () => { render(<PottingbenchBatchRow batches={[{ id: "a", label: "Lavender", ready: true }, { id: "b", label: "Rosemary", ready: false }, { id: "c", label: "Thyme", ready: true }]} />); expect(st()).toBe("2 of 3 batches ready"); });
+  it("Batch all", () => { render(<PottingbenchBatchRow batches={[{ id: "a", label: "Lavender", ready: true }]} />); expect(st()).toBe("All 1 batch ready"); });
+  it("Root", () => { render(<PottingbenchRootRow rooted={9} cuttings={12} />); expect(st()).toBe("Rooted 9 of 12 cuttings, 75%"); });
+});

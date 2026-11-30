@@ -1,0 +1,46 @@
+import * as React from "react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { WheelwrightTimberRow } from "../src/components/wheelwright-timber-row";
+import { WheelwrightSeasoningRow } from "../src/components/wheelwright-seasoning-row";
+import { WheelwrightHoopsRow } from "../src/components/wheelwright-hoops-row";
+import { WheelwrightAxlesRow } from "../src/components/wheelwright-axles-row";
+import { WheelwrightCartsRow } from "../src/components/wheelwright-carts-row";
+import { WheelwrightJobsRow } from "../src/components/wheelwright-jobs-row";
+import { WheelwrightPatternsRow } from "../src/components/wheelwright-patterns-row";
+import { WheelwrightDiametersRow } from "../src/components/wheelwright-diameters-row";
+import { WheelwrightBenchesRow } from "../src/components/wheelwright-benches-row";
+import { WheelwrightQuotesRow } from "../src/components/wheelwright-quotes-row";
+import { WheelwrightPairsRow } from "../src/components/wheelwright-pairs-row";
+import { WheelwrightPotsRow } from "../src/components/wheelwright-pots-row";
+
+const st = () => screen.getByRole("status").textContent;
+
+describe("Wheelwright family", () => {
+  it("timber", () => { render(<WheelwrightTimberRow species={[{ id: "a", label: "Ash", boards: 18 }, { id: "b", label: "Oak", boards: 8 }]} />); expect(st()).toBe("Timber 2 species, 26 boards, most Ash"); });
+  it("timber one", () => { render(<WheelwrightTimberRow species={[{ id: "a", label: "Ash", boards: 1 }]} />); expect(st()).toBe("Timber 1 species, 1 board, most Ash"); });
+  it("timber none", () => { render(<WheelwrightTimberRow species={[]} />); expect(st()).toBe("Timber none in stock"); });
+  it("seasoning", () => { render(<WheelwrightSeasoningRow seasoned={14} needed={24} />); expect(st()).toBe("Seasoning 14 of 24 months"); });
+  it("hoops", () => { render(<WheelwrightHoopsRow diameters={[{ id: "a", cm: 60, hoops: 6 }, { id: "b", cm: 120, hoops: 3 }]} />); expect(st()).toBe("Hoops 2 diameters, 9 hoops, widest 120 cm"); });
+  it("hoops one", () => { render(<WheelwrightHoopsRow diameters={[{ id: "a", cm: 60, hoops: 1 }]} />); expect(st()).toBe("Hoops 1 diameter, 1 hoop, widest 60 cm"); });
+  it("hoops none", () => { render(<WheelwrightHoopsRow diameters={[]} />); expect(st()).toBe("Hoops none in stock"); });
+  it("axles", () => { render(<WheelwrightAxlesRow lengths={[{ id: "a", cm: 100, axles: 5 }, { id: "b", cm: 200, axles: 2 }]} />); expect(st()).toBe("Axles 2 lengths, 7 axles, longest 200 cm"); });
+  it("axles one", () => { render(<WheelwrightAxlesRow lengths={[{ id: "a", cm: 100, axles: 1 }]} />); expect(st()).toBe("Axles 1 length, 1 axle, longest 100 cm"); });
+  it("axles none", () => { render(<WheelwrightAxlesRow lengths={[]} />); expect(st()).toBe("Axles none in stock"); });
+  it("carts", () => { render(<WheelwrightCartsRow types={[{ id: "a", label: "Hay", carts: 4 }, { id: "b", label: "Trap", carts: 2 }]} />); expect(st()).toBe("Carts 2 types, 6 carts, most Hay"); });
+  it("carts one", () => { render(<WheelwrightCartsRow types={[{ id: "a", label: "Hay", carts: 1 }]} />); expect(st()).toBe("Carts 1 type, 1 cart, most Hay"); });
+  it("carts none", () => { render(<WheelwrightCartsRow types={[]} />); expect(st()).toBe("Carts none in the yard"); });
+  it("jobs", () => { render(<WheelwrightJobsRow waiting={4} working={2} done={5} />); expect(st()).toBe("Jobs 4 waiting, 2 working, 5 done"); });
+  it("jobs zero", () => { render(<WheelwrightJobsRow waiting={0} working={0} done={0} />); expect(st()).toBe("Jobs 0 waiting, 0 working, 0 done"); });
+  it("patterns", () => { render(<WheelwrightPatternsRow kinds={[{ id: "a", label: "Cart", patterns: 6 }, { id: "b", label: "Trap", patterns: 2 }]} />); expect(st()).toBe("Patterns 2 kinds, 8 patterns, most Cart"); });
+  it("patterns one", () => { render(<WheelwrightPatternsRow kinds={[{ id: "a", label: "Cart", patterns: 1 }]} />); expect(st()).toBe("Patterns 1 kind, 1 pattern, most Cart"); });
+  it("patterns none", () => { render(<WheelwrightPatternsRow kinds={[]} />); expect(st()).toBe("Patterns none on the wall"); });
+  it("diameters", () => { render(<WheelwrightDiametersRow bands={[{ id: "a", label: "Small", wheels: 5 }, { id: "b", label: "Medium", wheels: 8 }]} />); expect(st()).toBe("Diameters 2 bands, 13 wheels, most Medium"); });
+  it("diameters one", () => { render(<WheelwrightDiametersRow bands={[{ id: "a", label: "Small", wheels: 1 }]} />); expect(st()).toBe("Diameters 1 band, 1 wheel, most Small"); });
+  it("diameters none", () => { render(<WheelwrightDiametersRow bands={[]} />); expect(st()).toBe("Diameters none made"); });
+  it("benches", () => { render(<WheelwrightBenchesRow inUse={3} benches={5} />); expect(st()).toBe("Benches 3 of 5 in use"); });
+  it("quotes", () => { render(<WheelwrightQuotesRow sent={4} requested={6} />); expect(st()).toBe("Quotes 4 of 6 sent"); });
+  it("pairs", () => { render(<WheelwrightPairsRow pairs={7} odd={3} />); expect(st()).toBe("Pairs 7 matched, 3 odd"); });
+  it("pots", () => { render(<WheelwrightPotsRow filled={4} pots={6} />); expect(st()).toBe("Pots 4 of 6 filled"); });
+  it("merges className last and forwards ref", () => { const r = React.createRef<HTMLDivElement>(); const { container } = render(<WheelwrightPotsRow ref={r} filled={1} pots={2} className="mt-9" />); expect(r.current).toBe(container.firstChild); expect((container.firstChild as HTMLElement).className.split(" ").pop()).toBe("mt-9"); });
+});

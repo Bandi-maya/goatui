@@ -1,0 +1,42 @@
+import * as React from "react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { NotarydeskPagesRow } from "../src/components/notarydesk-pages-row";
+import { NotarydeskSlotRow } from "../src/components/notarydesk-slot-row";
+import { NotarydeskIdsRow } from "../src/components/notarydesk-ids-row";
+import { NotarydeskDocsRow } from "../src/components/notarydesk-docs-row";
+import { NotarydeskSealRow } from "../src/components/notarydesk-seal-row";
+import { NotarydeskFeeRow } from "../src/components/notarydesk-fee-row";
+import { NotarydeskWitnessRow } from "../src/components/notarydesk-witness-row";
+import { NotarydeskCommissionRow } from "../src/components/notarydesk-commission-row";
+import { NotarydeskSignersRow } from "../src/components/notarydesk-signers-row";
+import { NotarydeskJournalRow } from "../src/components/notarydesk-journal-row";
+import { NotarydeskLastRow } from "../src/components/notarydesk-last-row";
+import { NotarydeskCopiesRow } from "../src/components/notarydesk-copies-row";
+
+const st = () => screen.getByRole("status").textContent;
+
+describe("Notarydesk family", () => {
+  it("pages Signed 14 of 20 pages,", () => { render(<NotarydeskPagesRow signed={14} pages={20} />); expect(st()).toBe("Signed 14 of 20 pages, 70%"); });
+  it("pages Signed 20 of 20 pages,", () => { render(<NotarydeskPagesRow signed={20} pages={20} />); expect(st()).toBe("Signed 20 of 20 pages, 100%"); });
+  it("slot In 8 of 15 min, 7 left", () => { render(<NotarydeskSlotRow minutes={8} slotMin={15} />); expect(st()).toBe("In 8 of 15 min, 7 left"); });
+  it("slot In 20 min, 5 over the ", () => { render(<NotarydeskSlotRow minutes={20} slotMin={15} />); expect(st()).toBe("In 20 min, 5 over the 15 min slot"); });
+  it("ids 1 of 2 ID items seen", () => { render(<NotarydeskIdsRow items={[{ id: "a", label: "Photo ID", seen: true }, { id: "b", label: "Second ID", seen: false }]} />); expect(st()).toBe("1 of 2 ID items seen"); });
+  it("ids All 1 ID item seen", () => { render(<NotarydeskIdsRow items={[{ id: "a", label: "Photo ID", seen: true }]} />); expect(st()).toBe("All 1 ID item seen"); });
+  it("docs Deed 2, Affidavit 3, 5", () => { render(<NotarydeskDocsRow kinds={[{ id: "a", label: "Deed", count: 2 }, { id: "b", label: "Affidavit", count: 3 }]} />); expect(st()).toBe("Deed 2, Affidavit 3, 5 documents"); });
+  it("seal Sealed 3 of 4 document", () => { render(<NotarydeskSealRow sealed={3} docs={4} />); expect(st()).toBe("Sealed 3 of 4 documents, 75%"); });
+  it("fee 2 acts at $10.00, extr", () => { render(<NotarydeskFeeRow fee={10} acts={2} extras={[{ id: "a", label: "Copy", price: 2, qty: 2 }]} />); expect(st()).toBe("2 acts at $10.00, extras $4.00, total $24.00"); });
+  it("fee 1 act at $10.00, extra", () => { render(<NotarydeskFeeRow fee={10} acts={1} />); expect(st()).toBe("1 act at $10.00, extras $0.00, total $10.00"); });
+  it("witness Witnesses 1 of 2 prese", () => { render(<NotarydeskWitnessRow present={1} required={2} />); expect(st()).toBe("Witnesses 1 of 2 present"); });
+  it("witness All 2 witnesses presen", () => { render(<NotarydeskWitnessRow present={2} required={2} />); expect(st()).toBe("All 2 witnesses present"); });
+  it("commission Term 120 of 365 days l", () => { render(<NotarydeskCommissionRow daysLeft={120} termDays={365} />); expect(st()).toBe("Term 120 of 365 days left"); });
+  it("commission Term lapsed 5 days ago", () => { render(<NotarydeskCommissionRow daysLeft={-5} termDays={365} />); expect(st()).toBe("Term lapsed 5 days ago"); });
+  it("signers Signers 3 waiting, 6 m", () => { render(<NotarydeskSignersRow waiting={3} minEach={2} />); expect(st()).toBe("Signers 3 waiting, 6 min at 2 min each"); });
+  it("signers No signers waiting", () => { render(<NotarydeskSignersRow waiting={0} minEach={2} />); expect(st()).toBe("No signers waiting"); });
+  it("journal Journal 3 of 4 acts lo", () => { render(<NotarydeskJournalRow logged={3} acts={4} />); expect(st()).toBe("Journal 3 of 4 acts logged, 1 to go"); });
+  it("journal Journal all 4 acts log", () => { render(<NotarydeskJournalRow logged={4} acts={4} />); expect(st()).toBe("Journal all 4 acts logged"); });
+  it("last Last signing 16:30, no", () => { render(<NotarydeskLastRow lastMin={990} nowMin={945} />); expect(st()).toBe("Last signing 16:30, now 15:45, 45 min left"); });
+  it("last Last signing 16:30, no", () => { render(<NotarydeskLastRow lastMin={990} nowMin={1000} />); expect(st()).toBe("Last signing 16:30, now 16:40, closed 10 min ago"); });
+  it("copies Copies 2 of 3 made, 1 ", () => { render(<NotarydeskCopiesRow made={2} asked={3} />); expect(st()).toBe("Copies 2 of 3 made, 1 to go"); });
+  it("copies Copies 3 of 3 made", () => { render(<NotarydeskCopiesRow made={3} asked={3} />); expect(st()).toBe("Copies 3 of 3 made"); });
+});

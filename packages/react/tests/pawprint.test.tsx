@@ -1,0 +1,47 @@
+import * as React from "react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { PawprintSlotsRow } from "../src/components/pawprint-slots-row";
+import { PawprintSizesRow } from "../src/components/pawprint-sizes-row";
+import { PawprintCoatsRow } from "../src/components/pawprint-coats-row";
+import { PawprintBladesRow } from "../src/components/pawprint-blades-row";
+import { PawprintCagesRow } from "../src/components/pawprint-cages-row";
+import { PawprintPickupsRow } from "../src/components/pawprint-pickups-row";
+import { PawprintStampsRow } from "../src/components/pawprint-stamps-row";
+import { PawprintShampoosRow } from "../src/components/pawprint-shampoos-row";
+import { PawprintNailsRow } from "../src/components/pawprint-nails-row";
+import { PawprintBowsRow } from "../src/components/pawprint-bows-row";
+import { PawprintMenuRow } from "../src/components/pawprint-menu-row";
+import { PawprintStagesRow } from "../src/components/pawprint-stages-row";
+
+const st = () => screen.getByRole("status").textContent;
+
+describe("Pawprint family", () => {
+  it("slots", () => { render(<PawprintSlotsRow booked={6} slots={10} />); expect(st()).toBe("Slots 6 of 10 booked"); });
+  it("sizes", () => { render(<PawprintSizesRow sizes={[{ id: "a", label: "Small", pets: 6 }, { id: "b", label: "Large", pets: 3 }]} />); expect(st()).toBe("Sizes 2, 9 pets, most Small"); });
+  it("sizes one", () => { render(<PawprintSizesRow sizes={[{ id: "a", label: "Small", pets: 1 }]} />); expect(st()).toBe("Sizes 1, 1 pet, most Small"); });
+  it("sizes none", () => { render(<PawprintSizesRow sizes={[]} />); expect(st()).toBe("Sizes none booked"); });
+  it("coats", () => { render(<PawprintCoatsRow coats={[{ id: "a", label: "Curly", pets: 6 }, { id: "b", label: "Short", pets: 4 }]} />); expect(st()).toBe("Coats 2, 10 pets, most Curly"); });
+  it("coats one", () => { render(<PawprintCoatsRow coats={[{ id: "a", label: "Curly", pets: 1 }]} />); expect(st()).toBe("Coats 1, 1 pet, most Curly"); });
+  it("coats none", () => { render(<PawprintCoatsRow coats={[]} />); expect(st()).toBe("Coats none booked"); });
+  it("blades", () => { render(<PawprintBladesRow sizes={[{ id: "a", label: "#10", blades: 5 }, { id: "b", label: "#4F", blades: 3 }]} />); expect(st()).toBe("Blades 2 sizes, 8 blades, most #10"); });
+  it("blades one", () => { render(<PawprintBladesRow sizes={[{ id: "a", label: "#10", blades: 1 }]} />); expect(st()).toBe("Blades 1 size, 1 blade, most #10"); });
+  it("blades none", () => { render(<PawprintBladesRow sizes={[]} />); expect(st()).toBe("Blades none in stock"); });
+  it("cages", () => { render(<PawprintCagesRow inUse={3} cages={8} />); expect(st()).toBe("Cages 3 of 8 in use"); });
+  it("pickups", () => { render(<PawprintPickupsRow pickups={[{ id: "a", label: "Biscuit", time: "16:10" }, { id: "b", label: "Moss", time: "16:40" }]} />); expect(st()).toBe("Pickups 2 ready, first Biscuit 16:10"); });
+  it("pickups none", () => { render(<PawprintPickupsRow pickups={[]} />); expect(st()).toBe("Pickups none ready"); });
+  it("stamps", () => { render(<PawprintStampsRow stamps={7} card={10} />); expect(st()).toBe("Stamps 7 of 10"); });
+  it("shampoos", () => { render(<PawprintShampoosRow kinds={[{ id: "a", label: "Oatmeal", bottles: 6 }, { id: "b", label: "Plain", bottles: 5 }]} />); expect(st()).toBe("Shampoos 2 kinds, 11 bottles, most Oatmeal"); });
+  it("shampoos one", () => { render(<PawprintShampoosRow kinds={[{ id: "a", label: "Oatmeal", bottles: 1 }]} />); expect(st()).toBe("Shampoos 1 kind, 1 bottle, most Oatmeal"); });
+  it("shampoos none", () => { render(<PawprintShampoosRow kinds={[]} />); expect(st()).toBe("Shampoos none in stock"); });
+  it("nails", () => { render(<PawprintNailsRow done={4} booked={9} />); expect(st()).toBe("Nails 4 of 9 trims done"); });
+  it("nails one", () => { render(<PawprintNailsRow done={1} booked={1} />); expect(st()).toBe("Nails 1 of 1 trim done"); });
+  it("bows", () => { render(<PawprintBowsRow styles={[{ id: "a", label: "Bandana", pieces: 9 }, { id: "b", label: "Tie", pieces: 4 }]} />); expect(st()).toBe("Bows 2 styles, 13 pieces, most Bandana"); });
+  it("bows one", () => { render(<PawprintBowsRow styles={[{ id: "a", label: "Bandana", pieces: 1 }]} />); expect(st()).toBe("Bows 1 style, 1 piece, most Bandana"); });
+  it("bows none", () => { render(<PawprintBowsRow styles={[]} />); expect(st()).toBe("Bows none in stock"); });
+  it("menu", () => { render(<PawprintMenuRow services={[{ id: "a", label: "Bath", booked: 4 }, { id: "b", label: "Trim", booked: 3 }]} />); expect(st()).toBe("Menu 2 services, 7 booked, most Bath"); });
+  it("menu one", () => { render(<PawprintMenuRow services={[{ id: "a", label: "Bath", booked: 1 }]} />); expect(st()).toBe("Menu 1 service, 1 booked, most Bath"); });
+  it("menu none", () => { render(<PawprintMenuRow services={[]} />); expect(st()).toBe("Menu none booked"); });
+  it("stages", () => { render(<PawprintStagesRow bath={2} drying={3} finishing={1} />); expect(st()).toBe("Stages 2 in bath, 3 drying, 1 finishing"); });
+  it("merges className last and forwards ref", () => { const r = React.createRef<HTMLDivElement>(); const { container } = render(<PawprintStagesRow ref={r} bath={1} drying={2} finishing={3} className="mt-9" />); expect(r.current).toBe(container.firstChild); expect((container.firstChild as HTMLElement).className.split(" ").pop()).toBe("mt-9"); });
+});

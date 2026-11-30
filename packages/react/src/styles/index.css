@@ -1,0 +1,76 @@
+/* GoatUI library stylesheet entry.
+   Compiles to dist/styles.css via `npm run build:css`.
+   Ships theme + utilities only: no preflight, so a consumer's
+   global styles are never reset by the library. */
+
+@import "./tokens.css";
+
+@import "tailwindcss/theme" layer(theme);
+@import "tailwindcss/utilities" layer(utilities);
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-background: hsl(var(--goat-background));
+  --color-foreground: hsl(var(--goat-foreground));
+
+  --color-card: hsl(var(--goat-card));
+  --color-card-foreground: hsl(var(--goat-card-foreground));
+
+  --color-popover: hsl(var(--goat-popover));
+  --color-popover-foreground: hsl(var(--goat-popover-foreground));
+
+  --color-primary: hsl(var(--goat-primary));
+  --color-primary-foreground: hsl(var(--goat-primary-foreground));
+
+  --color-secondary: hsl(var(--goat-secondary));
+  --color-secondary-foreground: hsl(var(--goat-secondary-foreground));
+
+  --color-muted: hsl(var(--goat-muted));
+  --color-muted-foreground: hsl(var(--goat-muted-foreground));
+
+  --color-accent: hsl(var(--goat-accent));
+  --color-accent-foreground: hsl(var(--goat-accent-foreground));
+
+  --color-destructive: hsl(var(--goat-destructive));
+  --color-destructive-foreground: hsl(var(--goat-destructive-foreground));
+
+  --color-success: hsl(var(--goat-success));
+  --color-warning: hsl(var(--goat-warning));
+
+  --color-border: hsl(var(--goat-border));
+  --color-input: hsl(var(--goat-input));
+  --color-ring: hsl(var(--goat-ring));
+
+  --color-surface: hsl(var(--goat-surface));
+  --color-surface-foreground: hsl(var(--goat-surface-foreground));
+
+  --color-sidebar: hsl(var(--goat-sidebar));
+  --color-sidebar-foreground: hsl(var(--goat-sidebar-foreground));
+
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+}
+
+@source "../components";
+@source "../provider";
+
+/* Loader family keyframes (add-only). Used through arbitrary animate-[...] utilities. */
+@keyframes goat-spin { to { rotate: 360deg; } }
+@keyframes goat-shimmer { to { translate: 100% 0; } }
+@keyframes goat-sonar { 0% { transform: scale(0.25); opacity: 0.7; } 100% { transform: scale(1); opacity: 0; } }
+@keyframes goat-grow { from { transform: scaleY(0.35); } to { transform: scaleY(1); } }
+@keyframes goat-fill { from { transform: translateY(70%); } to { transform: translateY(22%); } }
+@keyframes goat-wave { to { transform: translateX(-50%); } }
+@keyframes goat-dash { to { stroke-dashoffset: -170; } }
+@keyframes goat-dash-ecg { to { stroke-dashoffset: -200; } }
+@keyframes goat-ray { 0% { opacity: 1; } 100% { opacity: 0.12; } }
+@keyframes goat-flip { 0%, 40% { transform: rotate(0deg); } 55%, 100% { transform: rotate(180deg); } }
+@keyframes goat-sand-top { 0%, 10% { transform: scaleY(1); } 45%, 100% { transform: scaleY(0.05); } }
+@keyframes goat-sand-bottom { 0%, 10% { transform: scaleY(0.05); } 45%, 100% { transform: scaleY(1); } }
+@keyframes goat-stream { to { stroke-dashoffset: -5; } }
+@keyframes goat-belt { to { background-position: -16px 0; } }
+@keyframes goat-arc { 0%, 100% { opacity: 0.15; } 40%, 70% { opacity: 1; } }

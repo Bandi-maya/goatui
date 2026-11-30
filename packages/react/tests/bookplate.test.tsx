@@ -1,0 +1,55 @@
+import * as React from "react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { BookplateImpressionsRow } from "../src/components/bookplate-impressions-row";
+import { BookplateEtchingsRow } from "../src/components/bookplate-etchings-row";
+import { BookplateEmbossingsRow } from "../src/components/bookplate-embossings-row";
+import { BookplatePullsRow } from "../src/components/bookplate-pulls-row";
+import { BookplateAlignmentsRow } from "../src/components/bookplate-alignments-row";
+import { BookplateMaskingsRow } from "../src/components/bookplate-maskings-row";
+import { BookplateBrayersRow } from "../src/components/bookplate-brayers-row";
+import { BookplateQuoinsRow } from "../src/components/bookplate-quoins-row";
+import { BookplateGalleysRow } from "../src/components/bookplate-galleys-row";
+import { BookplateBurinsRow } from "../src/components/bookplate-burins-row";
+import { BookplateFrisketsRow } from "../src/components/bookplate-friskets-row";
+import { BookplateTympansRow } from "../src/components/bookplate-tympans-row";
+
+const st = () => screen.getByRole("status").textContent;
+
+describe("Bookplate family", () => {
+  it("brayers", () => { render(<BookplateBrayersRow brayers={[{ id: "a", label: "Gelatin", stock: 4 }, { id: "b", label: "Rubber", stock: 2 }]} />); expect(st()).toBe("Brayers 2 types, 6 brayers, most Gelatin"); });
+  it("brayers one", () => { render(<BookplateBrayersRow brayers={[{ id: "a", label: "Gelatin", stock: 1 }]} />); expect(st()).toBe("Brayers 1 type, 1 brayer, most Gelatin"); });
+  it("brayers none", () => { render(<BookplateBrayersRow brayers={[]} />); expect(st()).toBe("Brayers none in stock"); });
+  it("quoins", () => { render(<BookplateQuoinsRow quoins={[{ id: "a", mm: 9, stock: 6 }, { id: "b", mm: 18, stock: 3 }]} />); expect(st()).toBe("Quoins 2 sizes, 9 quoins, widest 18 mm"); });
+  it("quoins one", () => { render(<BookplateQuoinsRow quoins={[{ id: "a", mm: 9, stock: 1 }]} />); expect(st()).toBe("Quoins 1 size, 1 quoin, widest 9 mm"); });
+  it("quoins none", () => { render(<BookplateQuoinsRow quoins={[]} />); expect(st()).toBe("Quoins none in stock"); });
+  it("galleys", () => { render(<BookplateGalleysRow galleys={[{ id: "a", label: "Steel", stock: 5 }, { id: "b", label: "Brass", stock: 2 }]} />); expect(st()).toBe("Galleys 2 types, 7 galleys, most Steel"); });
+  it("galleys one", () => { render(<BookplateGalleysRow galleys={[{ id: "a", label: "Steel", stock: 1 }]} />); expect(st()).toBe("Galleys 1 type, 1 galley, most Steel"); });
+  it("galleys none", () => { render(<BookplateGalleysRow galleys={[]} />); expect(st()).toBe("Galleys none in stock"); });
+  it("burins", () => { render(<BookplateBurinsRow burins={[{ id: "a", label: "Lozenge", stock: 3 }, { id: "b", label: "Square", stock: 2 }]} />); expect(st()).toBe("Burins 2 types, 5 burins, most Lozenge"); });
+  it("burins one", () => { render(<BookplateBurinsRow burins={[{ id: "a", label: "Lozenge", stock: 1 }]} />); expect(st()).toBe("Burins 1 type, 1 burin, most Lozenge"); });
+  it("burins none", () => { render(<BookplateBurinsRow burins={[]} />); expect(st()).toBe("Burins none in stock"); });
+  it("friskets", () => { render(<BookplateFrisketsRow friskets={[{ id: "a", label: "Paper", stock: 3 }, { id: "b", label: "Vellum", stock: 2 }]} />); expect(st()).toBe("Friskets 2 types, 5 friskets, most Paper"); });
+  it("friskets one", () => { render(<BookplateFrisketsRow friskets={[{ id: "a", label: "Paper", stock: 1 }]} />); expect(st()).toBe("Friskets 1 type, 1 frisket, most Paper"); });
+  it("friskets none", () => { render(<BookplateFrisketsRow friskets={[]} />); expect(st()).toBe("Friskets none in stock"); });
+  it("tympans", () => { render(<BookplateTympansRow tympans={[{ id: "a", label: "Vellum", stock: 4 }, { id: "b", label: "Linen", stock: 2 }]} />); expect(st()).toBe("Tympans 2 types, 6 tympans, most Vellum"); });
+  it("tympans one", () => { render(<BookplateTympansRow tympans={[{ id: "a", label: "Vellum", stock: 1 }]} />); expect(st()).toBe("Tympans 1 type, 1 tympan, most Vellum"); });
+  it("tympans none", () => { render(<BookplateTympansRow tympans={[]} />); expect(st()).toBe("Tympans none in stock"); });
+  it("impressions", () => { render(<BookplateImpressionsRow printed={12} impressions={40} />); expect(st()).toBe("Impressions 12 of 40 impressions printed"); });
+  it("impressions edge", () => { render(<BookplateImpressionsRow printed={0} impressions={40} />); expect(st()).toBe("Impressions 0 of 40 impressions printed"); });
+  it("etchings", () => { render(<BookplateEtchingsRow etched={1} plates={3} />); expect(st()).toBe("Etchings 1 of 3 plates etched"); });
+  it("etchings edge", () => { render(<BookplateEtchingsRow etched={3} plates={3} />); expect(st()).toBe("Etchings 3 of 3 plates etched"); });
+  it("embossings", () => { render(<BookplateEmbossingsRow embossed={4} sheets={12} />); expect(st()).toBe("Embossings 4 of 12 sheets embossed"); });
+  it("embossings edge", () => { render(<BookplateEmbossingsRow embossed={0} sheets={12} />); expect(st()).toBe("Embossings 0 of 12 sheets embossed"); });
+  it("pulls", () => { render(<BookplatePullsRow pulled={3} pulls={8} />); expect(st()).toBe("Pulls 3 of 8 pulls done"); });
+  it("pulls edge", () => { render(<BookplatePullsRow pulled={8} pulls={8} />); expect(st()).toBe("Pulls 8 of 8 pulls done"); });
+  it("alignments", () => { render(<BookplateAlignmentsRow checked={2} alignments={6} />); expect(st()).toBe("Alignments 2 of 6 alignments checked"); });
+  it("alignments edge", () => { render(<BookplateAlignmentsRow checked={0} alignments={6} />); expect(st()).toBe("Alignments 0 of 6 alignments checked"); });
+  it("maskings", () => { render(<BookplateMaskingsRow cut={3} masks={6} />); expect(st()).toBe("Maskings 3 of 6 masks cut"); });
+  it("maskings edge", () => { render(<BookplateMaskingsRow cut={0} masks={0} />); expect(st()).toBe("Maskings 0 of 0 masks cut"); });
+  it("forwards ref and className", () => {
+    const ref = React.createRef<HTMLDivElement>();
+    render(<BookplateImpressionsRow ref={ref} className="extra" printed={1} impressions={2} />);
+    expect(ref.current?.className).toContain("extra");
+  });
+});

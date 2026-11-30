@@ -1,0 +1,41 @@
+import * as React from "react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { SmokehouseRacksRow } from "../src/components/smokehouse-racks-row";
+import { SmokehouseWoodsRow } from "../src/components/smokehouse-woods-row";
+import { SmokehouseBrineRow } from "../src/components/smokehouse-brine-row";
+import { SmokehouseRunsRow } from "../src/components/smokehouse-runs-row";
+import { SmokehouseLarderRow } from "../src/components/smokehouse-larder-row";
+import { SmokehouseLabelsRow } from "../src/components/smokehouse-labels-row";
+import { SmokehousePacksRow } from "../src/components/smokehouse-packs-row";
+import { SmokehouseStallsRow } from "../src/components/smokehouse-stalls-row";
+import { SmokehouseWeightsRow } from "../src/components/smokehouse-weights-row";
+import { SmokehouseVentsRow } from "../src/components/smokehouse-vents-row";
+import { SmokehouseTagsRow } from "../src/components/smokehouse-tags-row";
+import { SmokehouseChambersRow } from "../src/components/smokehouse-chambers-row";
+
+const st = () => screen.getByRole("status").textContent;
+
+describe("Smokehouse family", () => {
+  it("racks", () => { render(<SmokehouseRacksRow used={5} racks={8} />); expect(st()).toBe("Racks 5 of 8 in use"); });
+  it("woods", () => { render(<SmokehouseWoodsRow kinds={[{ id: "a", label: "Apple", bags: 6 }, { id: "b", label: "Oak", bags: 5 }]} />); expect(st()).toBe("Woods 2 kinds, 11 bags, most Apple"); });
+  it("woods one", () => { render(<SmokehouseWoodsRow kinds={[{ id: "a", label: "Apple", bags: 1 }]} />); expect(st()).toBe("Woods 1 kind, 1 bag, most Apple"); });
+  it("woods none", () => { render(<SmokehouseWoodsRow kinds={[]} />); expect(st()).toBe("Woods none in stock"); });
+  it("brine", () => { render(<SmokehouseBrineRow soaked={6} set={12} />); expect(st()).toBe("Brine 6 of 12 hours"); });
+  it("brine one", () => { render(<SmokehouseBrineRow soaked={0} set={1} />); expect(st()).toBe("Brine 0 of 1 hour"); });
+  it("runs", () => { render(<SmokehouseRunsRow waiting={3} smoking={2} done={4} />); expect(st()).toBe("Runs 3 waiting, 2 smoking, 4 done"); });
+  it("larder", () => { render(<SmokehouseLarderRow products={[{ id: "a", label: "Ham", pieces: 6 }, { id: "b", label: "Trout", pieces: 5 }]} />); expect(st()).toBe("Larder 2 products, 11 pieces, most Ham"); });
+  it("larder one", () => { render(<SmokehouseLarderRow products={[{ id: "a", label: "Ham", pieces: 1 }]} />); expect(st()).toBe("Larder 1 product, 1 piece, most Ham"); });
+  it("larder none", () => { render(<SmokehouseLarderRow products={[]} />); expect(st()).toBe("Larder none in store"); });
+  it("labels", () => { render(<SmokehouseLabelsRow printed={6} packs={9} />); expect(st()).toBe("Labels 6 of 9 printed"); });
+  it("packs", () => { render(<SmokehousePacksRow sealed={7} packed={10} />); expect(st()).toBe("Packs 7 of 10 sealed"); });
+  it("stalls", () => { render(<SmokehouseStallsRow stalls={[{ id: "a", label: "Fri Market", day: "6 Sep" }, { id: "b", label: "Hall Fair", day: "14 Sep" }]} />); expect(st()).toBe("Stalls 2 listed, next Fri Market 6 Sep"); });
+  it("stalls none", () => { render(<SmokehouseStallsRow stalls={[]} />); expect(st()).toBe("Stalls none listed"); });
+  it("weights", () => { render(<SmokehouseWeightsRow products={[{ id: "a", label: "Salmon", kg: 18 }, { id: "b", label: "Ham", kg: 14 }]} />); expect(st()).toBe("Weights 2 products, 32 kg, heaviest Salmon"); });
+  it("weights one", () => { render(<SmokehouseWeightsRow products={[{ id: "a", label: "Salmon", kg: 1 }]} />); expect(st()).toBe("Weights 1 product, 1 kg, heaviest Salmon"); });
+  it("weights none", () => { render(<SmokehouseWeightsRow products={[]} />); expect(st()).toBe("Weights none listed"); });
+  it("vents", () => { render(<SmokehouseVentsRow open={3} vents={4} />); expect(st()).toBe("Vents 3 of 4 open"); });
+  it("tags", () => { render(<SmokehouseTagsRow tied={8} items={12} />); expect(st()).toBe("Tags 8 of 12 tied"); });
+  it("chambers", () => { render(<SmokehouseChambersRow inUse={2} chambers={3} />); expect(st()).toBe("Chambers 2 of 3 in use"); });
+  it("merges className last and forwards ref", () => { const r = React.createRef<HTMLDivElement>(); const { container } = render(<SmokehouseTagsRow ref={r} tied={1} items={2} className="mt-9" />); expect(r.current).toBe(container.firstChild); expect((container.firstChild as HTMLElement).className.split(" ").pop()).toBe("mt-9"); });
+});

@@ -1,0 +1,22 @@
+"use client";
+
+import * as React from "react";
+import {
+  DoseReminderRow, InsuranceCopayTile, InteractionNoticeRow, MedicineDayStrip, MedicineDeliveryRow, MedicineExpiryChip, MissedDoseNoteRow,
+  PickupReadyRow, PillsRemainingTile, RefillDueRow, RenewalRequestRow, SubstituteOfferRow,
+} from "@goatui/react";
+
+export const PHARMACY_DEMOS: Record<string, () => React.ReactElement> = {
+  "refill-due-row": () => <div className="flex w-full max-w-md flex-col gap-2"><RefillDueRow medicine="Metformin 500 mg" daysUntil={-2} refillsLeft={2} /><RefillDueRow medicine="Atorvastatin 20 mg" daysUntil={0} refillsLeft={1} /><RefillDueRow medicine="Cetirizine 10 mg" daysUntil={9} refillsLeft={0} /></div>,
+  "dose-reminder-row": () => <div className="flex w-full max-w-md flex-col gap-2"><DoseReminderRow medicine="Metformin 500 mg" time="8:00 am" how="With breakfast" minutesUntil={-20} /><DoseReminderRow medicine="Vitamin D 1000 IU" time="12:30 pm" how="With lunch" minutesUntil={45} /><DoseReminderRow medicine="Atorvastatin 20 mg" time="9:00 pm" how="Before bed" minutesUntil={0} defaultTaken /></div>,
+  "pills-remaining-tile": () => <div className="flex flex-wrap gap-3"><PillsRemainingTile medicine="Metformin 500 mg" remaining={46} perDay={2} full={60} /><PillsRemainingTile medicine="Atorvastatin 20 mg" remaining={9} perDay={1} full={30} /></div>,
+  "pickup-ready-row": () => <div className="flex w-full max-w-md flex-col gap-2"><PickupReadyRow medicine="Metformin 500 mg" store="Greenfield Pharmacy, Main St" state="ready" code="RX-4821" heldUntil="Fri 6 Dec" /><PickupReadyRow medicine="Cetirizine 10 mg" store="Greenfield Pharmacy, Main St" state="preparing" code="RX-4822" /><PickupReadyRow medicine="Vitamin D 1000 IU" store="Greenfield Pharmacy, Main St" state="collected" code="RX-4790" /></div>,
+  "missed-dose-note-row": () => <div className="flex w-full max-w-md flex-col gap-2"><MissedDoseNoteRow medicine="Metformin 500 mg" missedAt="8:00 am today" /><MissedDoseNoteRow medicine="Vitamin D 1000 IU" missedAt="12:30 pm yesterday" defaultAcknowledged /></div>,
+  "medicine-day-strip": () => <MedicineDayStrip days={[{ label: "Mon", doses: 3, taken: 3 }, { label: "Tue", doses: 3, taken: 2 }, { label: "Wed", doses: 3, taken: 3 }, { label: "Thu", doses: 3, taken: 1 }, { label: "Fri", doses: 3, taken: 3 }, { label: "Sat", doses: 3, taken: 0, future: true }, { label: "Sun", doses: 3, taken: 0, future: true }]} />,
+  "renewal-request-row": () => <div className="flex w-full max-w-md flex-col gap-2"><RenewalRequestRow medicine="Atorvastatin 20 mg" doctor="Dr Hannah Cole" state="not-sent" /><RenewalRequestRow medicine="Metformin 500 mg" doctor="Dr Hannah Cole" state="sent" sentOn="Mon 2 Dec" /><RenewalRequestRow medicine="Cetirizine 10 mg" doctor="Dr Sam Ito" state="approved" /><RenewalRequestRow medicine="Ibuprofen 400 mg" doctor="Dr Sam Ito" state="declined" /></div>,
+  "interaction-notice-row": () => <div className="flex w-full max-w-md flex-col gap-2"><InteractionNoticeRow medicines={["Atorvastatin 20 mg", "Grapefruit juice"]} summary="May raise how much of the medicine stays in your body." worthChecking /><InteractionNoticeRow medicines={["Vitamin D 1000 IU", "Cetirizine 10 mg"]} summary="No known problem, listed for your records." worthChecking={false} /></div>,
+  "substitute-offer-row": () => <div className="flex w-full max-w-md flex-col gap-2"><SubstituteOfferRow brand="Lipitor 20 mg" generic="Atorvastatin 20 mg" brandPrice={42} genericPrice={11} /><SubstituteOfferRow brand="Zyrtec 10 mg" generic="Cetirizine 10 mg" brandPrice={14} genericPrice={6} defaultDecision="accepted" /></div>,
+  "medicine-expiry-chip": () => <div className="flex flex-col items-start gap-2"><MedicineExpiryChip daysLeft={-3} /><MedicineExpiryChip daysLeft={0} /><MedicineExpiryChip daysLeft={12} /><MedicineExpiryChip daysLeft={240} /></div>,
+  "medicine-delivery-row": () => <div className="flex w-full max-w-md flex-col gap-2"><MedicineDeliveryRow order="2 medicines" step={0} window="Tomorrow 10:00 am to 12:00 pm" /><MedicineDeliveryRow order="2 medicines" step={1} window="Today 2:00 pm to 4:00 pm" signature /><MedicineDeliveryRow order="1 medicine" step={2} window="Mon 2 Dec, 11:20 am" /></div>,
+  "insurance-copay-tile": () => <div className="flex flex-wrap gap-3"><InsuranceCopayTile medicine="Atorvastatin 20 mg" price={42} copay={10} /><InsuranceCopayTile medicine="Inhaler" price={90} copay={35} deductibleLeft={40} /></div>,
+};

@@ -1,0 +1,48 @@
+import * as React from "react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { HairdresserFoilsRow } from "../src/components/hairdresser-foils-row";
+import { HairdresserDevelopRow } from "../src/components/hairdresser-develop-row";
+import { HairdresserShadesRow } from "../src/components/hairdresser-shades-row";
+import { HairdresserTowelsRow } from "../src/components/hairdresser-towels-row";
+import { HairdresserBasinsRow } from "../src/components/hairdresser-basins-row";
+import { HairdresserPatchRow } from "../src/components/hairdresser-patch-row";
+import { HairdresserWeftsRow } from "../src/components/hairdresser-wefts-row";
+import { HairdresserLengthRow } from "../src/components/hairdresser-length-row";
+import { HairdresserColumnsRow } from "../src/components/hairdresser-columns-row";
+import { HairdresserBridalRow } from "../src/components/hairdresser-bridal-row";
+import { HairdresserCombsRow } from "../src/components/hairdresser-combs-row";
+import { HairdresserLightnessRow } from "../src/components/hairdresser-lightness-row";
+
+const st = () => screen.getByRole("status").textContent;
+
+describe("Hairdresser family", () => {
+  it("foils", () => { render(<HairdresserFoilsRow placed={14} planned={20} />); expect(st()).toBe("Foils 14 of 20 placed"); });
+  it("foils all", () => { render(<HairdresserFoilsRow placed={22} planned={20} />); expect(st()).toBe("Foils all 20 placed"); });
+  it("develop", () => { render(<HairdresserDevelopRow minutes={20} target={35} />); expect(st()).toBe("Develop 20 of 35 min"); });
+  it("develop past", () => { render(<HairdresserDevelopRow minutes={40} target={35} />); expect(st()).toBe("Develop 40 min, 5 min past the 35 min target"); });
+  it("shades", () => { render(<HairdresserShadesRow tubes={[{ id: "a", label: "Base", grams: 30 }, { id: "b", label: "Tone", grams: 20.5 }]} />); expect(st()).toBe("Shades 2 tubes, 50.5 g in all"); });
+  it("shades none", () => { render(<HairdresserShadesRow tubes={[]} />); expect(st()).toBe("Shades none in the mix"); });
+  it("shades one", () => { render(<HairdresserShadesRow tubes={[{ id: "a", label: "Base", grams: 30 }]} />); expect(st()).toBe("Shades 1 tube, 30 g in all"); });
+  it("towels", () => { render(<HairdresserTowelsRow clean={12} used={8} />); expect(st()).toBe("Towels 12 clean, 8 used"); });
+  it("towels zero", () => { render(<HairdresserTowelsRow clean={0} used={0} />); expect(st()).toBe("Towels 0 clean, 0 used"); });
+  it("basins", () => { render(<HairdresserBasinsRow basins={[{ id: "a", label: "B1", inUse: true }, { id: "b", label: "B2", inUse: false }]} />); expect(st()).toBe("Basins 2, 1 in use, 1 free"); });
+  it("basins none", () => { render(<HairdresserBasinsRow basins={[]} />); expect(st()).toBe("Basins none listed"); });
+  it("patch", () => { render(<HairdresserPatchRow clients={[{ id: "a", label: "Ames", onFile: true }, { id: "b", label: "Bell", onFile: false }]} />); expect(st()).toBe("Patch 1 of 2 on file"); });
+  it("patch none", () => { render(<HairdresserPatchRow clients={[]} />); expect(st()).toBe("Patch none booked"); });
+  it("wefts", () => { render(<HairdresserWeftsRow fitted={6} total={8} />); expect(st()).toBe("Wefts 6 of 8 fitted"); });
+  it("wefts all", () => { render(<HairdresserWeftsRow fitted={8} total={8} />); expect(st()).toBe("Wefts all 8 fitted"); });
+  it("length", () => { render(<HairdresserLengthRow before={40} after={25} />); expect(st()).toBe("Length 40 cm to 25 cm, 15 cm off"); });
+  it("length added", () => { render(<HairdresserLengthRow before={20} after={30} unit="in" />); expect(st()).toBe("Length 20 in to 30 in, 10 in added"); });
+  it("length same", () => { render(<HairdresserLengthRow before={20} after={20} />); expect(st()).toBe("Length 20 cm, no change"); });
+  it("columns", () => { render(<HairdresserColumnsRow columns={[{ id: "a", label: "Ana", bookings: 8 }, { id: "b", label: "Ben", bookings: 6 }]} />); expect(st()).toBe("Columns 2 stylists, 14 bookings"); });
+  it("columns none", () => { render(<HairdresserColumnsRow columns={[]} />); expect(st()).toBe("Columns none open"); });
+  it("bridal", () => { render(<HairdresserBridalRow party={[{ id: "a", label: "Maya", done: true }, { id: "b", label: "Nia", done: false }]} />); expect(st()).toBe("Bridal 1 of 2 done"); });
+  it("bridal none", () => { render(<HairdresserBridalRow party={[]} />); expect(st()).toBe("Bridal none listed"); });
+  it("combs", () => { render(<HairdresserCombsRow tools={[{ id: "a", label: "Comb", cleaned: true }, { id: "b", label: "Clips", cleaned: false }]} />); expect(st()).toBe("Combs 1 of 2 cleaned"); });
+  it("combs none", () => { render(<HairdresserCombsRow tools={[]} />); expect(st()).toBe("Combs none listed"); });
+  it("lightness below", () => { render(<HairdresserLightnessRow level={5} target={8} />); expect(st()).toBe("Lightness level 5, target 8, below target"); });
+  it("lightness at", () => { render(<HairdresserLightnessRow level={8} target={8} />); expect(st()).toBe("Lightness level 8, target 8, at target"); });
+  it("lightness above", () => { render(<HairdresserLightnessRow level={9} target={8} />); expect(st()).toBe("Lightness level 9, target 8, above target"); });
+  it("merges className last and forwards ref", () => { const r = React.createRef<HTMLDivElement>(); const { container } = render(<HairdresserTowelsRow ref={r} clean={1} used={2} className="mt-9" />); expect(r.current).toBe(container.firstChild); expect((container.firstChild as HTMLElement).className.split(" ").pop()).toBe("mt-9"); });
+});

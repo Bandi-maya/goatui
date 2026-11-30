@@ -1,0 +1,41 @@
+import * as React from "react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { RinkhirePairsRow } from "../src/components/rinkhire-pairs-row";
+import { RinkhireSessionRow } from "../src/components/rinkhire-session-row";
+import { RinkhireSizesRow } from "../src/components/rinkhire-sizes-row";
+import { RinkhireEdgeRow } from "../src/components/rinkhire-edge-row";
+import { RinkhireTagsRow } from "../src/components/rinkhire-tags-row";
+import { RinkhireLockersRow } from "../src/components/rinkhire-lockers-row";
+import { RinkhireFeeRow } from "../src/components/rinkhire-fee-row";
+import { RinkhireDepositRow } from "../src/components/rinkhire-deposit-row";
+import { RinkhireDueRow } from "../src/components/rinkhire-due-row";
+import { RinkhireLineRow } from "../src/components/rinkhire-line-row";
+import { RinkhireIceRow } from "../src/components/rinkhire-ice-row";
+import { RinkhireBackRow } from "../src/components/rinkhire-back-row";
+
+const st = () => screen.getByRole("status").textContent;
+
+describe("Rinkhire family", () => {
+  it("pairs Out 36 of 60 pairs, 60", () => { render(<RinkhirePairsRow out={36} fleet={60} />); expect(st()).toBe("Out 36 of 60 pairs, 60%"); });
+  it("pairs Out 60 of 60 pairs, 10", () => { render(<RinkhirePairsRow out={60} fleet={60} />); expect(st()).toBe("Out 60 of 60 pairs, 100%"); });
+  it("session Skated 40 of 90 min, 5", () => { render(<RinkhireSessionRow skated={40} sessionMin={90} />); expect(st()).toBe("Skated 40 of 90 min, 50 left"); });
+  it("session Skated 100 min, 10 ove", () => { render(<RinkhireSessionRow skated={100} sessionMin={90} />); expect(st()).toBe("Skated 100 min, 10 over the 90 min session"); });
+  it("sizes Size 5: 4, Size 6: 0, ", () => { render(<RinkhireSizesRow sizes={[{ id: "a", label: "5", pairs: 4 }, { id: "b", label: "6", pairs: 0 }, { id: "c", label: "7", pairs: 6 }]} />); expect(st()).toBe("Size 5: 4, Size 6: 0, Size 7: 6, 10 pairs, 1 size out"); });
+  it("edge Sharpened 8 of 12 pair", () => { render(<RinkhireEdgeRow sharpened={8} due={12} />); expect(st()).toBe("Sharpened 8 of 12 pairs, 4 to go"); });
+  it("edge Sharpened 12 of 12 pai", () => { render(<RinkhireEdgeRow sharpened={12} due={12} />); expect(st()).toBe("Sharpened 12 of 12 pairs"); });
+  it("tags 1 of 2 tags matched", () => { render(<RinkhireTagsRow tags={[{ id: "a", label: "Tag 12", matched: true }, { id: "b", label: "Tag 13", matched: false }]} />); expect(st()).toBe("1 of 2 tags matched"); });
+  it("tags All 1 tag matched", () => { render(<RinkhireTagsRow tags={[{ id: "a", label: "Tag 12", matched: true }]} />); expect(st()).toBe("All 1 tag matched"); });
+  it("lockers Lockers 18 of 24 in us", () => { render(<RinkhireLockersRow used={18} lockers={24} />); expect(st()).toBe("Lockers 18 of 24 in use, 6 free"); });
+  it("lockers Lockers 24 of 24 in us", () => { render(<RinkhireLockersRow used={24} lockers={24} />); expect(st()).toBe("Lockers 24 of 24 in use, none free"); });
+  it("fee 3 pairs at $4.00, extr", () => { render(<RinkhireFeeRow rate={4} pairs={3} extras={[{ id: "a", label: "Socks", price: 1.5, qty: 2 }]} />); expect(st()).toBe("3 pairs at $4.00, extras $3.00, total $15.00"); });
+  it("deposit Deposits 5 taken, 2 ha", () => { render(<RinkhireDepositRow held={5} each={10} returned={2} />); expect(st()).toBe("Deposits 5 taken, 2 handed back, 3 held, $30.00 held"); });
+  it("due Due 17:00, now 16:40, ", () => { render(<RinkhireDueRow dueMin={1020} nowMin={1000} />); expect(st()).toBe("Due 17:00, now 16:40, 20 min to go"); });
+  it("due Due 17:00, now 17:15, ", () => { render(<RinkhireDueRow dueMin={1020} nowMin={1035} />); expect(st()).toBe("Due 17:00, now 17:15, 15 min late"); });
+  it("line Line 4 waiting, 8 min ", () => { render(<RinkhireLineRow waiting={4} minEach={2} />); expect(st()).toBe("Line 4 waiting, 8 min at 2 min each"); });
+  it("line Line clear, nobody wai", () => { render(<RinkhireLineRow waiting={0} minEach={2} />); expect(st()).toBe("Line clear, nobody waiting"); });
+  it("ice Ice reopens in 12 of 1", () => { render(<RinkhireIceRow reopenMin={12} resurfaceMin={15} />); expect(st()).toBe("Ice reopens in 12 of 15 min"); });
+  it("ice Ice open", () => { render(<RinkhireIceRow reopenMin={0} resurfaceMin={15} />); expect(st()).toBe("Ice open"); });
+  it("back Back 22 of 36 pairs, 1", () => { render(<RinkhireBackRow returned={22} wentOut={36} />); expect(st()).toBe("Back 22 of 36 pairs, 14 out"); });
+  it("back All 36 pairs back", () => { render(<RinkhireBackRow returned={36} wentOut={36} />); expect(st()).toBe("All 36 pairs back"); });
+});

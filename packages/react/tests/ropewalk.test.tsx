@@ -1,0 +1,44 @@
+import * as React from "react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { RopewalkStrandsRow } from "../src/components/ropewalk-strands-row";
+import { RopewalkTravellerRow } from "../src/components/ropewalk-traveller-row";
+import { RopewalkHanksRow } from "../src/components/ropewalk-hanks-row";
+import { RopewalkCoilsRow } from "../src/components/ropewalk-coils-row";
+import { RopewalkHeadsRow } from "../src/components/ropewalk-heads-row";
+import { RopewalkLayingRow } from "../src/components/ropewalk-laying-row";
+import { RopewalkTarringRow } from "../src/components/ropewalk-tarring-row";
+import { RopewalkDryingRow } from "../src/components/ropewalk-drying-row";
+import { RopewalkSplicesRow } from "../src/components/ropewalk-splices-row";
+import { RopewalkWhippingRow } from "../src/components/ropewalk-whipping-row";
+import { RopewalkCutlistRow } from "../src/components/ropewalk-cutlist-row";
+import { RopewalkProofsRow } from "../src/components/ropewalk-proofs-row";
+
+const st = () => screen.getByRole("status").textContent;
+
+describe("Ropewalk family", () => {
+  it("strands", () => { render(<RopewalkStrandsRow twisted={6} planned={9} />); expect(st()).toBe("Strands 6 of 9 twisted"); });
+  it("traveller", () => { render(<RopewalkTravellerRow position={48} length={120} />); expect(st()).toBe("Traveller at 48 of 120 m"); });
+  it("traveller zero length", () => { render(<RopewalkTravellerRow position={0} length={0} />); expect(st()).toBe("Traveller at 0 of 0 m"); });
+  it("hanks", () => { render(<RopewalkHanksRow origins={[{ id: "a", label: "Italian", hanks: 18 }, { id: "b", label: "Baltic", hanks: 14 }]} />); expect(st()).toBe("Hanks 2 origins, 32 hanks, most Italian"); });
+  it("hanks one", () => { render(<RopewalkHanksRow origins={[{ id: "a", label: "Local", hanks: 1 }]} />); expect(st()).toBe("Hanks 1 origin, 1 hank, most Local"); });
+  it("hanks none", () => { render(<RopewalkHanksRow origins={[]} />); expect(st()).toBe("Hanks none in store"); });
+  it("coils", () => { render(<RopewalkCoilsRow lengths={[{ id: "a", label: "25 m", coils: 6 }, { id: "b", label: "100 m", coils: 0 }]} />); expect(st()).toBe("Coils 1 of 2 lengths in stock"); });
+  it("coils none", () => { render(<RopewalkCoilsRow lengths={[]} />); expect(st()).toBe("Coils none listed"); });
+  it("heads", () => { render(<RopewalkHeadsRow heads={[{ id: "a", label: "H1", running: true }, { id: "b", label: "H2", running: false }]} />); expect(st()).toBe("Heads 1 of 2 running"); });
+  it("laying", () => { render(<RopewalkLayingRow spun={7} laid={4} closed={2} />); expect(st()).toBe("Laying 7 spun, 4 laid, 2 closed"); });
+  it("tarring", () => { render(<RopewalkTarringRow vats={[{ id: "a", label: "V1", litres: 90, capacity: 120 }, { id: "b", label: "V2", litres: 60, capacity: 120 }]} />); expect(st()).toBe("Tarring 2 vats, 150 of 240 litres"); });
+  it("tarring one", () => { render(<RopewalkTarringRow vats={[{ id: "a", label: "V1", litres: 9, capacity: 12 }]} />); expect(st()).toBe("Tarring 1 vat, 9 of 12 litres"); });
+  it("drying", () => { render(<RopewalkDryingRow batches={[{ id: "a", label: "B4", day: 3, days: 6 }, { id: "b", label: "B5", day: 8, days: 6 }]} />); expect(st()).toBe("Drying 2 batches, 1 past its days"); });
+  it("drying one", () => { render(<RopewalkDryingRow batches={[{ id: "a", label: "B4", day: 3, days: 6 }]} />); expect(st()).toBe("Drying 1 batch, 0 past its days"); });
+  it("drying none", () => { render(<RopewalkDryingRow batches={[]} />); expect(st()).toBe("Drying none listed"); });
+  it("splices", () => { render(<RopewalkSplicesRow made={7} ordered={10} />); expect(st()).toBe("Splices 7 of 10 made"); });
+  it("whipping", () => { render(<RopewalkWhippingRow whipped={5} cut={8} />); expect(st()).toBe("Whipping 5 of 8 ends whipped"); });
+  it("whipping one", () => { render(<RopewalkWhippingRow whipped={1} cut={1} />); expect(st()).toBe("Whipping 1 of 1 end whipped"); });
+  it("cutlist", () => { render(<RopewalkCutlistRow orders={[{ id: "a", label: "12 m", state: "waiting" }, { id: "b", label: "30 m", state: "cut" }, { id: "c", label: "8 m", state: "shipped" }]} />); expect(st()).toBe("Cutlist 3 orders, 1 waiting, 1 cut, 1 shipped"); });
+  it("cutlist none", () => { render(<RopewalkCutlistRow orders={[]} />); expect(st()).toBe("Cutlist none listed"); });
+  it("proofs", () => { render(<RopewalkProofsRow samples={[{ id: "a", label: "A", value: 22 }, { id: "b", label: "B", value: 27 }]} />); expect(st()).toBe("Proofs 2 logged, highest B"); });
+  it("proofs none", () => { render(<RopewalkProofsRow samples={[]} />); expect(st()).toBe("Proofs none logged"); });
+  it("proofs unit", () => { const { container } = render(<RopewalkProofsRow samples={[{ id: "a", label: "A", value: 2 }]} unit="t" />); expect(container.textContent).toContain("2 t"); });
+  it("merges className last and forwards ref", () => { const r = React.createRef<HTMLDivElement>(); const { container } = render(<RopewalkLayingRow ref={r} spun={1} laid={2} closed={3} className="mt-9" />); expect(r.current).toBe(container.firstChild); expect((container.firstChild as HTMLElement).className.split(" ").pop()).toBe("mt-9"); });
+});

@@ -1,0 +1,41 @@
+import * as React from "react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { DoorcallWaitRow } from "../src/components/doorcall-wait-row";
+import { DoorcallDistRow } from "../src/components/doorcall-dist-row";
+import { DoorcallStopsRow } from "../src/components/doorcall-stops-row";
+import { DoorcallSlotRow } from "../src/components/doorcall-slot-row";
+import { DoorcallDoorsRow } from "../src/components/doorcall-doors-row";
+import { DoorcallKeysRow } from "../src/components/doorcall-keys-row";
+import { DoorcallVanRow } from "../src/components/doorcall-van-row";
+import { DoorcallBillRow } from "../src/components/doorcall-bill-row";
+import { DoorcallDeskRow } from "../src/components/doorcall-desk-row";
+import { DoorcallShiftRow } from "../src/components/doorcall-shift-row";
+import { DoorcallFuelRow } from "../src/components/doorcall-fuel-row";
+import { DoorcallCrewRow } from "../src/components/doorcall-crew-row";
+
+const st = () => screen.getByRole("status").textContent;
+
+describe("Doorcall family", () => {
+  it("Wait", () => { render(<DoorcallWaitRow waited={18} promisedMin={30} />); expect(st()).toBe("Waiting 18 of 30 min, 12 left"); });
+  it("Wait over", () => { render(<DoorcallWaitRow waited={35} promisedMin={30} />); expect(st()).toBe("Waited 35 min, 5 over the 30 min promise"); });
+  it("Dist", () => { render(<DoorcallDistRow km={4.2} zoneKm={5} />); expect(st()).toBe("Tech 4.2 km away, 5 km zone"); });
+  it("Dist out", () => { render(<DoorcallDistRow km={7} zoneKm={5} />); expect(st()).toBe("Tech 7 km away, 2 km outside the 5 km zone"); });
+  it("Stops", () => { render(<DoorcallStopsRow done={3} total={7} />); expect(st()).toBe("Stops 3 of 7 done, 4 left"); });
+  it("Stops done", () => { render(<DoorcallStopsRow done={7} total={7} />); expect(st()).toBe("All 7 stops done"); });
+  it("Slot inside", () => { render(<DoorcallSlotRow fromMin={840} toMin={900} nowMin={860} />); expect(st()).toBe("Window 14:00 to 15:00, 40 min left"); });
+  it("Slot before", () => { render(<DoorcallSlotRow fromMin={840} toMin={900} nowMin={800} />); expect(st()).toBe("Window 14:00 to 15:00, opens in 40 min"); });
+  it("Slot closed", () => { render(<DoorcallSlotRow fromMin={840} toMin={900} nowMin={910} />); expect(st()).toBe("Window 14:00 to 15:00, closed 10 min ago"); });
+  it("Doors", () => { render(<DoorcallDoorsRow doors={[{ id: "a", label: "Front door", open: true }, { id: "b", label: "Side door", open: false }, { id: "c", label: "Garage door", open: true }]} />); expect(st()).toBe("2 of 3 doors open"); });
+  it("Doors all", () => { render(<DoorcallDoorsRow doors={[{ id: "a", label: "Front door", open: true }]} />); expect(st()).toBe("All 1 door open"); });
+  it("Keys", () => { render(<DoorcallKeysRow cut={2} requested={4} />); expect(st()).toBe("Keys 2 of 4 cut, 2 left"); });
+  it("Keys done", () => { render(<DoorcallKeysRow cut={4} requested={4} />); expect(st()).toBe("All 4 keys cut"); });
+  it("Van", () => { render(<DoorcallVanRow have={4} listed={6} />); expect(st()).toBe("Van 4 of 6 kit items, 2 missing"); });
+  it("Van full", () => { render(<DoorcallVanRow have={6} listed={6} />); expect(st()).toBe("Van has all 6 kit items"); });
+  it("Bill", () => { render(<DoorcallBillRow callout={45} lines={[{ id: "a", label: "Cylinder", price: 12, qty: 1 }, { id: "b", label: "Screw", price: 3, qty: 2 }]} />); expect(st()).toBe("Callout $45.00, 2 lines, parts $18.00, total $63.00"); });
+  it("Desk", () => { render(<DoorcallDeskRow answered={18} calls={24} />); expect(st()).toBe("Answered 18 of 24 calls, 75%"); });
+  it("Shift", () => { render(<DoorcallShiftRow hours={6.5} shiftHours={8} />); expect(st()).toBe("Shift 6.5 of 8 h, 1.5 h left"); });
+  it("Shift over", () => { render(<DoorcallShiftRow hours={9} shiftHours={8} />); expect(st()).toBe("Shift 9 h, 1 h over the 8 h shift"); });
+  it("Fuel", () => { render(<DoorcallFuelRow litres={31} tankLitres={50} />); expect(st()).toBe("Fuel 31 of 50 L, 62%"); });
+  it("Crew", () => { render(<DoorcallCrewRow free={3} techs={5} />); expect(st()).toBe("Techs 3 of 5 free"); });
+});

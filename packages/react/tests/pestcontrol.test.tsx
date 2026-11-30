@@ -1,0 +1,46 @@
+import * as React from "react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { PestcontrolTrapsRow } from "../src/components/pestcontrol-traps-row";
+import { PestcontrolStationsRow } from "../src/components/pestcontrol-stations-row";
+import { PestcontrolCountsRow } from "../src/components/pestcontrol-counts-row";
+import { PestcontrolFloorsRow } from "../src/components/pestcontrol-floors-row";
+import { PestcontrolReentryRow } from "../src/components/pestcontrol-reentry-row";
+import { PestcontrolMixRow } from "../src/components/pestcontrol-mix-row";
+import { PestcontrolKitRow } from "../src/components/pestcontrol-kit-row";
+import { PestcontrolProofingRow } from "../src/components/pestcontrol-proofing-row";
+import { PestcontrolMonthsRow } from "../src/components/pestcontrol-months-row";
+import { PestcontrolSignsRow } from "../src/components/pestcontrol-signs-row";
+import { PestcontrolHotspotsRow } from "../src/components/pestcontrol-hotspots-row";
+import { PestcontrolIntakeRow } from "../src/components/pestcontrol-intake-row";
+
+const st = () => screen.getByRole("status").textContent;
+
+describe("Pestcontrol family", () => {
+  it("traps", () => { render(<PestcontrolTrapsRow checked={9} set={12} />); expect(st()).toBe("Traps 9 of 12 checked"); });
+  it("traps all", () => { render(<PestcontrolTrapsRow checked={12} set={12} />); expect(st()).toBe("Traps all 12 checked"); });
+  it("stations", () => { render(<PestcontrolStationsRow stations={[{ id: "a", label: "S1", state: "untouched" }, { id: "b", label: "S2", state: "taken" }, { id: "c", label: "S3", state: "missing" }]} />); expect(st()).toBe("Stations 3, 1 untouched, 1 taken, 1 missing"); });
+  it("stations none", () => { render(<PestcontrolStationsRow stations={[]} />); expect(st()).toBe("Stations none listed"); });
+  it("counts", () => { render(<PestcontrolCountsRow visits={[{ id: "a", label: "V1", caught: 9 }, { id: "b", label: "V2", caught: 4 }]} />); expect(st()).toBe("Counts 2 visits, latest 4, peak 9"); });
+  it("counts none", () => { render(<PestcontrolCountsRow visits={[]} />); expect(st()).toBe("Counts none yet"); });
+  it("counts one", () => { render(<PestcontrolCountsRow visits={[{ id: "a", label: "V1", caught: 3 }]} />); expect(st()).toBe("Counts 1 visit, latest 3, peak 3"); });
+  it("floors", () => { render(<PestcontrolFloorsRow floors={[{ id: "a", label: "Roof", done: false }, { id: "b", label: "Floor 1", done: true }]} />); expect(st()).toBe("Floors 1 of 2 done"); });
+  it("floors none", () => { render(<PestcontrolFloorsRow floors={[]} />); expect(st()).toBe("Floors none listed"); });
+  it("reentry", () => { render(<PestcontrolReentryRow hours={4} limit={6} />); expect(st()).toBe("Reentry 4 of 6 h elapsed"); });
+  it("reentry reached", () => { render(<PestcontrolReentryRow hours={7} limit={6} />); expect(st()).toBe("Reentry 7 h elapsed, limit of 6 h reached"); });
+  it("mix", () => { render(<PestcontrolMixRow product={1} water={49} litres={10} />); expect(st()).toBe("Mix 1 part product to 49 parts water, 10 L made"); });
+  it("mix parts", () => { render(<PestcontrolMixRow product={2} water={1} litres={3} />); expect(st()).toBe("Mix 2 parts product to 1 part water, 3 L made"); });
+  it("kit", () => { render(<PestcontrolKitRow items={[{ id: "a", label: "Gloves", worn: true }, { id: "b", label: "Mask", worn: false }]} />); expect(st()).toBe("Kit 1 of 2 worn"); });
+  it("kit none", () => { render(<PestcontrolKitRow items={[]} />); expect(st()).toBe("Kit none listed"); });
+  it("proofing", () => { render(<PestcontrolProofingRow sealed={8} found={11} />); expect(st()).toBe("Proofing 8 of 11 holes sealed"); });
+  it("proofing all", () => { render(<PestcontrolProofingRow sealed={1} found={1} />); expect(st()).toBe("Proofing all 1 holes sealed"); });
+  it("months", () => { render(<PestcontrolMonthsRow visits={[1, 0, 0, 2, 0, 1, 0, 0, 1, 0, 0, 0]} />); expect(st()).toBe("Months 5 visits across 4 of 12"); });
+  it("months one", () => { render(<PestcontrolMonthsRow visits={[1]} />); expect(st()).toBe("Months 1 visit across 1 of 12"); });
+  it("signs", () => { render(<PestcontrolSignsRow signs={[{ id: "a", label: "Droppings", noted: true }, { id: "b", label: "Nests", noted: false }]} />); expect(st()).toBe("Signs 1 of 2 noted"); });
+  it("signs none", () => { render(<PestcontrolSignsRow signs={[]} />); expect(st()).toBe("Signs none listed"); });
+  it("hotspots", () => { render(<PestcontrolHotspotsRow rooms={[{ id: "a", label: "Kitchen", finds: 3 }, { id: "b", label: "Hall", finds: 0 }]} />); expect(st()).toBe("Hotspots 2 rooms, 1 with finds"); });
+  it("hotspots none", () => { render(<PestcontrolHotspotsRow rooms={[]} />); expect(st()).toBe("Hotspots none listed"); });
+  it("intake", () => { render(<PestcontrolIntakeRow phone={11} web={5} walkIn={2} />); expect(st()).toBe("Intake 18 requests, phone 11, web 5, walk-in 2"); });
+  it("intake one", () => { render(<PestcontrolIntakeRow phone={1} web={0} walkIn={0} />); expect(st()).toBe("Intake 1 request, phone 1, web 0, walk-in 0"); });
+  it("merges className last and forwards ref", () => { const r = React.createRef<HTMLDivElement>(); const { container } = render(<PestcontrolTrapsRow ref={r} checked={1} set={2} className="mt-9" />); expect(r.current).toBe(container.firstChild); expect((container.firstChild as HTMLElement).className.split(" ").pop()).toBe("mt-9"); });
+});

@@ -1,0 +1,178 @@
+import * as React from "react";
+import { describe, expect, it, vi } from "vitest";
+import { render, screen, fireEvent } from "@testing-library/react";
+import { SofaSwatchPickRow } from "../src/components/sofa-swatch-pick-row";
+import { SpaceFitCheckRow } from "../src/components/space-fit-check-row";
+import { RoomDeliverySlotRow } from "../src/components/room-delivery-slot-row";
+import { AssemblyPriceRow } from "../src/components/assembly-price-row";
+import { HaulAwayRow } from "../src/components/haul-away-row";
+import { FlatpackBoxCountRow } from "../src/components/flatpack-box-count-row";
+import { AccessNoteRow } from "../src/components/access-note-row";
+import { BackorderEtaRow } from "../src/components/backorder-eta-row";
+import { FurnitureReturnsWindowRow } from "../src/components/furniture-returns-window-row";
+import { ProtectionPlanRow } from "../src/components/protection-plan-row";
+import { ShowroomSlotRow } from "../src/components/showroom-slot-row";
+import { MissingPartClaimRow } from "../src/components/missing-part-claim-row";
+
+const sw = [{ id: "a", name: "Oatmeal", material: "Cotton" }, { id: "b", name: "Moss", material: "Chenille" }, { id: "c", name: "Ink", material: "Weave", inStock: false }];
+
+describe("furniture family", () => {
+  it("SofaSwatchPickRow picks, skips out of stock and moves with arrows", () => {
+    const fn = vi.fn();
+    render(<SofaSwatchPickRow swatches={sw} defaultSelected="a" onSelectedChange={fn} />);
+    expect(screen.getByRole("radiogroup")).toBeTruthy();
+    expect(screen.getByText("Out of stock")).toBeTruthy();
+    expect((screen.getByRole("radio", { name: /Ink/ }) as HTMLButtonElement).disabled).toBe(true);
+    fireEvent.click(screen.getByRole("radio", { name: /Moss/ }));
+    expect(fn).toHaveBeenLastCalledWith("b");
+    expect(screen.getAllByText("Selected").length).toBe(1);
+    fireEvent.keyDown(screen.getByRole("radio", { name: /Moss/ }), { key: "ArrowDown" });
+    expect(fn).toHaveBeenLastCalledWith("c");
+  });
+  it("SpaceFitCheckRow gives fits, tight and does not fit", () => {
+    const { rerender } = render(<SpaceFitCheckRow item="Sofa" size={{ width: 200, depth: 90, height: 80 }} space={{ width: 260, depth: 140, height: 240 }} />);
+    expect(screen.getByText("Fits")).toBeTruthy();
+    expect(screen.getByText("Width 200 of 260 cm")).toBeTruthy();
+    expect(screen.getByText("60 cm spare")).toBeTruthy();
+    rerender(<SpaceFitCheckRow item="Sofa" size={{ width: 200, depth: 90, height: 80 }} space={{ width: 203, depth: 140, height: 240 }} />);
+    expect(screen.getByText("Tight fit")).toBeTruthy();
+    rerender(<SpaceFitCheckRow item="Sofa" size={{ width: 200, depth: 90, height: 80 }} space={{ width: 190, depth: 90, height: 240 }} />);
+    expect(screen.getByText("Does not fit")).toBeTruthy();
+    expect(screen.getByText("10 cm too big")).toBeTruthy();
+    expect(screen.getByText("No spare room")).toBeTruthy();
+  });
+  it("RoomDeliverySlotRow picks a room and words the result", () => {
+    const fn = vi.fn();
+    const { rerender } = render(<RoomDeliverySlotRow day="Sat" window="09:00 to 13:00" rooms={["Living room", "Bedroom"]} onRoomChange={fn} />);
+    expect(screen.getByText("Choose a room")).toBeTruthy();
+    fireEvent.click(screen.getByRole("radio", { name: "Bedroom" }));
+    expect(fn).toHaveBeenCalledWith("Bedroom");
+    expect(screen.getByText("Delivery to Bedroom")).toBeTruthy();
+    fireEvent.keyDown(screen.getByRole("radio", { name: "Bedroom" }), { key: "ArrowRight" });
+    expect(fn).toHaveBeenLastCalledWith("Living room");
+    rerender(<RoomDeliverySlotRow day="Sat" window="x" rooms={["Living room"]} full />);
+    expect(screen.getByText("Full")).toBeTruthy();
+    expect((screen.getByRole("radio") as HTMLButtonElement).disabled).toBe(true);
+  });
+  it("AssemblyPriceRow toggles and words the cost", () => {
+    const fn = vi.fn();
+    const { rerender } = render(<AssemblyPriceRow item="Wardrobe" price={45} duration="about 90 minutes" onSelectedChange={fn} />);
+    expect(screen.getByText("No assembly")).toBeTruthy();
+    expect(screen.getByText("Assembly +$45.00, about 90 minutes")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Add assembly" }));
+    expect(fn).toHaveBeenCalledWith(true);
+    expect(screen.getByText("Assembly added, +$45.00")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Added, remove" }).getAttribute("aria-pressed")).toBe("true");
+    rerender(<AssemblyPriceRow item="Table" price={0} selected />);
+    expect(screen.getByText("Assembly added, Included")).toBeTruthy();
+  });
+  it("AssemblyPriceRow stays controlled", () => {
+    render(<AssemblyPriceRow item="Table" price={10} selected={false} />);
+    fireEvent.click(screen.getByRole("button"));
+    expect(screen.getByText("No assembly")).toBeTruthy();
+  });
+  it("HaulAwayRow toggles and words the fee", () => {
+    const fn = vi.fn();
+    const { rerender } = render(<HaulAwayRow item="sofa" fee={25} note="empty first" onCheckedChange={fn} />);
+    expect(screen.getByText("Fee $25.00, empty first")).toBeTruthy();
+    expect(screen.getByText("Not requested")).toBeTruthy();
+    fireEvent.click(screen.getByRole("checkbox"));
+    expect(fn).toHaveBeenCalledWith(true);
+    expect(screen.getByText("Haul away requested")).toBeTruthy();
+    rerender(<HaulAwayRow item="sofa" fee={0} />);
+    expect(screen.getByText("No fee")).toBeTruthy();
+  });
+  it("FlatpackBoxCountRow counts boxes and received", () => {
+    const { rerender } = render(<FlatpackBoxCountRow product="Wardrobe" received={2} boxes={[{ name: "Frame", weight: 38 }, { name: "Doors" }, { name: "Fittings", weight: 4 }]} />);
+    expect(screen.getByText("3 boxes")).toBeTruthy();
+    expect(screen.getByText("Box 1 of 3, Frame")).toBeTruthy();
+    expect(screen.getByText("38 kg")).toBeTruthy();
+    expect(screen.getByText("Received 2 of 3")).toBeTruthy();
+    rerender(<FlatpackBoxCountRow product="Table" received={1} boxes={[{ name: "Table" }]} />);
+    expect(screen.getByText("1 box")).toBeTruthy();
+    expect(screen.getByText("All received")).toBeTruthy();
+    rerender(<FlatpackBoxCountRow product="Table" boxes={[{ name: "Table" }]} />);
+    expect(screen.queryByRole("status")).toBeNull();
+  });
+  it("AccessNoteRow words each access kind", () => {
+    const { rerender } = render(<AccessNoteRow place="14 Alder Lane" kind="ground" carry={12} note="Gate code at the door" />);
+    expect(screen.getByText("Ground floor, no steps")).toBeTruthy();
+    expect(screen.getByText("Carry distance 12 m")).toBeTruthy();
+    expect(screen.getByText("Gate code at the door")).toBeTruthy();
+    rerender(<AccessNoteRow place="Quay House" kind="stairs" floor={3} />);
+    expect(screen.getByText("Stairs, floor 3")).toBeTruthy();
+    rerender(<AccessNoteRow place="Mill Court" kind="lift" floor={5} liftSize="110 x 210 cm" />);
+    expect(screen.getByText("Lift to floor 5, inner size 110 x 210 cm")).toBeTruthy();
+  });
+  it("BackorderEtaRow words each state and notifies", () => {
+    const fn = vi.fn();
+    const { rerender } = render(<BackorderEtaRow item="Armchair" state="backordered" eta="Wed 15 Oct" onNotify={fn} />);
+    expect(screen.getByText("On backorder")).toBeTruthy();
+    expect(screen.getByText("Expected Wed 15 Oct")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Notify me" }));
+    expect(fn).toHaveBeenCalledTimes(1);
+    rerender(<BackorderEtaRow item="Armchair" state="inbound" eta="Mon 29 Sep" onNotify={fn} />);
+    expect(screen.getByText("On its way to the warehouse")).toBeTruthy();
+    expect(screen.queryByRole("button")).toBeNull();
+    rerender(<BackorderEtaRow item="Armchair" state="in-stock" eta="x" />);
+    expect(screen.getByText("In stock")).toBeTruthy();
+    expect(screen.queryByText("Expected x")).toBeNull();
+  });
+  it("FurnitureReturnsWindowRow words open, last day and closed", () => {
+    const fn = vi.fn();
+    const { rerender } = render(<FurnitureReturnsWindowRow item="Chairs" by="Fri 10 Oct" daysLeft={21} conditions={["Unassembled"]} onStart={fn} />);
+    expect(screen.getByText("21 days left")).toBeTruthy();
+    expect(screen.getByText("Unassembled")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Start return" }));
+    expect(fn).toHaveBeenCalledTimes(1);
+    rerender(<FurnitureReturnsWindowRow item="Chairs" by="x" daysLeft={1} onStart={fn} />);
+    expect(screen.getByText("1 day left")).toBeTruthy();
+    rerender(<FurnitureReturnsWindowRow item="Chairs" by="x" daysLeft={0} onStart={fn} />);
+    expect(screen.getByText("Last day")).toBeTruthy();
+    rerender(<FurnitureReturnsWindowRow item="Chairs" by="x" daysLeft={-2} onStart={fn} />);
+    expect(screen.getByText("Window closed")).toBeTruthy();
+    expect(screen.queryByRole("button")).toBeNull();
+  });
+  it("ProtectionPlanRow lists plans plus No plan and picks", () => {
+    const fn = vi.fn();
+    render(<ProtectionPlanRow plans={[{ id: "p3", name: "Care plan", years: 3, price: 79, covers: "Stains" }, { id: "p1", name: "Basic", years: 1, price: 20, covers: "Frame" }]} defaultSelected="p3" onSelectedChange={fn} />);
+    expect(screen.getAllByRole("radio").length).toBe(3);
+    expect(screen.getByText("3 years, $79.00")).toBeTruthy();
+    expect(screen.getByText("1 year, $20.00")).toBeTruthy();
+    fireEvent.click(screen.getByRole("radio", { name: /No plan/ }));
+    expect(fn).toHaveBeenLastCalledWith("none");
+    expect(screen.getAllByText("Selected").length).toBe(1);
+    fireEvent.keyDown(screen.getByRole("radio", { name: /No plan/ }), { key: "ArrowRight" });
+    expect(fn).toHaveBeenLastCalledWith("p3");
+  });
+  it("ShowroomSlotRow words places left, full and booked", () => {
+    const fn = vi.fn();
+    const { rerender } = render(<ShowroomSlotRow store="Riverside" day="Sun" time="11:00" left={4} onReserve={fn} />);
+    expect(screen.getByText("4 places left")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Reserve" }));
+    expect(fn).toHaveBeenCalledTimes(1);
+    rerender(<ShowroomSlotRow store="Riverside" day="Sun" time="11:00" left={1} onReserve={fn} />);
+    expect(screen.getByText("Only 1 place left")).toBeTruthy();
+    rerender(<ShowroomSlotRow store="Riverside" day="Sun" time="11:00" left={0} onReserve={fn} />);
+    expect(screen.getByText("Full")).toBeTruthy();
+    expect(screen.queryByRole("button")).toBeNull();
+    rerender(<ShowroomSlotRow store="Riverside" day="Sun" time="11:00" left={3} booked onReserve={fn} />);
+    expect(screen.getByText("Booked")).toBeTruthy();
+    expect(screen.queryByRole("button")).toBeNull();
+  });
+  it("MissingPartClaimRow words each status and marks done steps", () => {
+    const fn = vi.fn();
+    const { rerender } = render(<MissingPartClaimRow order="FS-1" part="Pins" partNo="P-114" status="shipping" ships="Tue 23 Sep" onOpen={fn} />);
+    expect(screen.getByText("Part shipping, ships Tue 23 Sep")).toBeTruthy();
+    expect(screen.getByText("FS-1, part P-114")).toBeTruthy();
+    expect(screen.getByText("Claim received, done")).toBeTruthy();
+    expect(screen.getAllByRole("listitem").filter((li) => li.getAttribute("aria-current") === "step").length).toBe(1);
+    fireEvent.click(screen.getByRole("button", { name: "View claim" }));
+    expect(fn).toHaveBeenCalledTimes(1);
+    rerender(<MissingPartClaimRow order="FS-1" part="Pins" status="checking" />);
+    expect(screen.getByRole("status").textContent).toBe("Checking stock");
+    rerender(<MissingPartClaimRow order="FS-1" part="Pins" status="closed" />);
+    expect(screen.getByRole("status").textContent).toBe("Claim closed");
+    expect(screen.queryByRole("button")).toBeNull();
+  });
+});

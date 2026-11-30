@@ -1,0 +1,44 @@
+import * as React from "react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { PiercingHealingRow } from "../src/components/piercing-healing-row";
+import { PiercingConsentRow } from "../src/components/piercing-consent-row";
+import { PiercingPouchesRow } from "../src/components/piercing-pouches-row";
+import { PiercingSporeRow } from "../src/components/piercing-spore-row";
+import { PiercingEarRow } from "../src/components/piercing-ear-row";
+import { PiercingAftercheckRow } from "../src/components/piercing-aftercheck-row";
+import { PiercingGaugeRow } from "../src/components/piercing-gauge-row";
+import { PiercingLengthsRow } from "../src/components/piercing-lengths-row";
+import { PiercingWipesRow } from "../src/components/piercing-wipes-row";
+import { PiercingSitesRow } from "../src/components/piercing-sites-row";
+import { PiercingRoomsRow } from "../src/components/piercing-rooms-row";
+import { PiercingAgeRow } from "../src/components/piercing-age-row";
+
+const st = () => screen.getByRole("status").textContent;
+
+describe("Piercing family", () => {
+  it("healing", () => { render(<PiercingHealingRow weeks={6} usual={12} />); expect(st()).toBe("Healing 6 of 12 weeks"); });
+  it("healing past", () => { render(<PiercingHealingRow weeks={14} usual={12} />); expect(st()).toBe("Healing 14 weeks, 2 past the usual 12"); });
+  it("consent", () => { render(<PiercingConsentRow steps={[{ id: "a", label: "Form", signed: true }, { id: "b", label: "ID", signed: false }]} />); expect(st()).toBe("Consent 1 of 2 signed"); });
+  it("consent none", () => { render(<PiercingConsentRow steps={[]} />); expect(st()).toBe("Consent none listed"); });
+  it("pouches", () => { render(<PiercingPouchesRow ready={14} used={3} />); expect(st()).toBe("Pouches 14 ready, 3 used"); });
+  it("spore", () => { render(<PiercingSporeRow weeks={[{ id: "a", label: "Wk 1", pass: true }, { id: "b", label: "Wk 2", pass: false }]} />); expect(st()).toBe("Spore 2 weeks, 1 passed, 1 failed"); });
+  it("spore one", () => { render(<PiercingSporeRow weeks={[{ id: "a", label: "Wk 1", pass: true }]} />); expect(st()).toBe("Spore 1 week, 1 passed, 0 failed"); });
+  it("spore none", () => { render(<PiercingSporeRow weeks={[]} />); expect(st()).toBe("Spore none run"); });
+  it("ear", () => { render(<PiercingEarRow spots={[{ id: "a", place: "lobe", booked: true }, { id: "b", place: "helix", booked: false }]} />); expect(st()).toBe("Ear 1 of 2 positions booked"); });
+  it("ear none", () => { render(<PiercingEarRow spots={[]} />); expect(st()).toBe("Ear none listed"); });
+  it("aftercheck", () => { render(<PiercingAftercheckRow checks={[{ id: "a", label: "2 wk", done: true }, { id: "b", label: "6 wk", done: false }]} />); expect(st()).toBe("Aftercheck 1 of 2 done"); });
+  it("aftercheck none", () => { render(<PiercingAftercheckRow checks={[]} />); expect(st()).toBe("Aftercheck none listed"); });
+  it("gauge", () => { render(<PiercingGaugeRow gauge={16} mm={1.2} />); expect(st()).toBe("Gauge 16 g, 1.2 mm"); });
+  it("lengths", () => { render(<PiercingLengthsRow sizes={[{ id: "a", label: "6 mm", bars: 4 }, { id: "b", label: "8 mm", bars: 8 }]} />); expect(st()).toBe("Lengths 2 sizes, 12 bars, most 8 mm"); });
+  it("lengths none", () => { render(<PiercingLengthsRow sizes={[]} />); expect(st()).toBe("Lengths none in stock"); });
+  it("wipes", () => { render(<PiercingWipesRow wipes={[{ id: "a", label: "9:30", hour: 9.5 }, { id: "b", label: "14:00", hour: 14 }]} />); expect(st()).toBe("Wipes 2 logged, last 14:00"); });
+  it("wipes none", () => { render(<PiercingWipesRow wipes={[]} />); expect(st()).toBe("Wipes none logged"); });
+  it("sites", () => { render(<PiercingSitesRow sites={[{ id: "a", label: "Lobe", done: true }, { id: "b", label: "Helix", done: false }]} />); expect(st()).toBe("Sites 1 of 2 done"); });
+  it("sites none", () => { render(<PiercingSitesRow sites={[]} />); expect(st()).toBe("Sites none listed"); });
+  it("rooms", () => { render(<PiercingRoomsRow rooms={[{ id: "a", label: "R1", state: "free" }, { id: "b", label: "R2", state: "in use" }, { id: "c", label: "R3", state: "cleaning" }]} />); expect(st()).toBe("Rooms 3, 1 free, 1 in use, 1 cleaning"); });
+  it("rooms none", () => { render(<PiercingRoomsRow rooms={[]} />); expect(st()).toBe("Rooms none listed"); });
+  it("age", () => { render(<PiercingAgeRow age={17} minimum={16} />); expect(st()).toBe("Age 17, minimum 16, at or above minimum"); });
+  it("age below", () => { render(<PiercingAgeRow age={15} minimum={16} />); expect(st()).toBe("Age 15, minimum 16, below minimum"); });
+  it("merges className last and forwards ref", () => { const r = React.createRef<HTMLDivElement>(); const { container } = render(<PiercingGaugeRow ref={r} gauge={16} mm={1.2} className="mt-9" />); expect(r.current).toBe(container.firstChild); expect((container.firstChild as HTMLElement).className.split(" ").pop()).toBe("mt-9"); });
+});

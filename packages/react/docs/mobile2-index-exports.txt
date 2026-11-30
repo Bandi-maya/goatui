@@ -1,0 +1,12 @@
+// Mobile app patterns 2. Append to the END of packages/react/src/index.ts
+export { SwipeDeleteRow, type SwipeDeleteRowProps } from "./components/swipe-delete-row";
+export { SwipePager, type SwipePagerProps, type SwipePagerTab } from "./components/swipe-pager";
+export { CenterActionNav, type CenterActionNavProps, type CenterNavItem } from "./components/center-action-nav";
+export { StoryViewer, type StoryViewerProps, type Story } from "./components/story-viewer";
+export { MobileSearch, type MobileSearchProps } from "./components/mobile-search";
+export { SnackbarStack, type SnackbarStackProps, type SnackbarItem } from "./components/snackbar-stack";
+export { StepHeader, type StepHeaderProps } from "./components/step-header";
+export { ShareActionsSheet, type ShareActionsSheetProps, type ShareTarget } from "./components/share-actions-sheet";
+export { DateWheel, type DateWheelProps } from "./components/date-wheel";
+export { CartBottomBar, type CartBottomBarProps } from "./components/cart-bottom-bar";
+export { PullDownMenu, type PullDownMenuProps, type PullDownItem } from "./components/pull-down-menu";

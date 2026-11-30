@@ -1,0 +1,45 @@
+import * as React from "react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { DaycampPackRow } from "../src/components/daycamp-pack-row";
+import { DaycampYardRow } from "../src/components/daycamp-yard-row";
+import { DaycampShotsRow } from "../src/components/daycamp-shots-row";
+import { DaycampRestRow } from "../src/components/daycamp-rest-row";
+import { DaycampFeeRow } from "../src/components/daycamp-fee-row";
+import { DaycampBowlRow } from "../src/components/daycamp-bowl-row";
+import { DaycampGearRow } from "../src/components/daycamp-gear-row";
+import { DaycampGateRow } from "../src/components/daycamp-gate-row";
+import { DaycampLateRow } from "../src/components/daycamp-late-row";
+import { DaycampRoamRow } from "../src/components/daycamp-roam-row";
+import { DaycampPassRow } from "../src/components/daycamp-pass-row";
+import { DaycampSpotRow } from "../src/components/daycamp-spot-row";
+
+const st = () => screen.getByRole("status").textContent;
+
+describe("Daycamp family", () => {
+  it("Pack within", () => { render(<DaycampPackRow dogs={12} handlers={2} perHandler={8} />); expect(st()).toBe("12 dogs, 2 handlers, 6 per handler, within the 8 limit"); });
+  it("Pack over", () => { render(<DaycampPackRow dogs={18} handlers={2} perHandler={8} />); expect(st()).toBe("18 dogs, 2 handlers, 9 per handler, over the 8 limit"); });
+  it("Yard busiest", () => { render(<DaycampYardRow yards={[{ id: "a", label: "Back yard", dogs: 9, capacity: 10 }, { id: "b", label: "Side run", dogs: 4, capacity: 6 }]} />); expect(st()).toBe("Busiest: Back yard, 9 of 10"); });
+  it("Yard full", () => { render(<DaycampYardRow yards={[{ id: "a", label: "Side run", dogs: 6, capacity: 6 }]} />); expect(st()).toBe("1 yard full"); });
+  it("Shots expired", () => { render(<DaycampShotsRow records={[{ id: "a", label: "Rabies", daysLeft: 120 }, { id: "b", label: "Kennel cough", daysLeft: 14 }, { id: "c", label: "Distemper", daysLeft: -3 }]} />); expect(st()).toBe("1 of 3 records expired"); });
+  it("Shots ok", () => { render(<DaycampShotsRow records={[{ id: "a", label: "Rabies", daysLeft: 120 }, { id: "b", label: "Kennel cough", daysLeft: 1 }]} />); expect(st()).toBe("All 2 records on file"); });
+  it("Rest", () => { render(<DaycampRestRow used={5} total={8} />); expect(st()).toBe("5 of 8 suites in use, 3 free"); });
+  it("Rest full", () => { render(<DaycampRestRow used={8} total={8} />); expect(st()).toBe("All 8 suites in use"); });
+  it("Fee", () => { render(<DaycampFeeRow days={3} rate={32} addOns={[8]} />); expect(st()).toBe("3 days at $32.00, 1 add-on $8.00, total $104.00"); });
+  it("Fee plain", () => { render(<DaycampFeeRow days={2} rate={32} />); expect(st()).toBe("2 days at $32.00, total $64.00"); });
+  it("Bowl", () => { render(<DaycampBowlRow cups={1.5} meals={2} />); expect(st()).toBe("1.5 cups, 2 meals, 3 cups a day"); });
+  it("Bowl one", () => { render(<DaycampBowlRow cups={1} meals={1} />); expect(st()).toBe("1 cup, 1 meal, 1 cup a day"); });
+  it("Gear missing", () => { render(<DaycampGearRow items={["Leash", "Bowl", "Blanket", "Meal bag"]} packed={["Bowl", "Blanket", "Meal bag"]} />); expect(st()).toBe("3 of 4 items in the bag, missing Leash"); });
+  it("Gear all", () => { render(<DaycampGearRow items={["Leash", "Bowl"]} packed={["Bowl", "Leash"]} />); expect(st()).toBe("All 2 items in the bag"); });
+  it("Gate inside", () => { render(<DaycampGateRow arrivedMin={490} opensMin={450} closesMin={540} />); expect(st()).toBe("Arrived 8:10, inside the 7:30 to 9:00 window"); });
+  it("Gate after", () => { render(<DaycampGateRow arrivedMin={560} opensMin={450} closesMin={540} />); expect(st()).toBe("Arrived 9:20, 20 min after the 7:30 to 9:00 window"); });
+  it("Gate before", () => { render(<DaycampGateRow arrivedMin={440} opensMin={450} closesMin={540} />); expect(st()).toBe("Arrived 7:20, 10 min before the 7:30 to 9:00 window"); });
+  it("Late", () => { render(<DaycampLateRow lateMin={25} blockMin={15} fee={5} />); expect(st()).toBe("Pickup 25 min late, 2 blocks of 15 min, fee $10.00"); });
+  it("Late none", () => { render(<DaycampLateRow lateMin={0} blockMin={15} fee={5} />); expect(st()).toBe("On time"); });
+  it("Roam", () => { render(<DaycampRoamRow stints={[{ id: "a", label: "Play", min: 90 }, { id: "b", label: "Walk", min: 30 }, { id: "c", label: "Rest", min: 60 }]} />); expect(st()).toBe("Play 90, Walk 30, Rest 60 min, 180 min in all"); });
+  it("Pass", () => { render(<DaycampPassRow used={6} total={10} />); expect(st()).toBe("Pass 6 of 10 days used, 4 left"); });
+  it("Pass done", () => { render(<DaycampPassRow used={10} total={10} />); expect(st()).toBe("Pass 10 of 10 days used"); });
+  it("Spot full", () => { render(<DaycampSpotRow cap={24} days={[{ id: "a", label: "Mon", booked: 14 }, { id: "c", label: "Wed", booked: 24 }]} />); expect(st()).toBe("Fullest: Wed, 24 booked, full at 24"); });
+  it("Spot cap", () => { render(<DaycampSpotRow cap={24} days={[{ id: "a", label: "Mon", booked: 5 }]} />); expect(st()).toBe("Fullest: Mon, 5 booked, cap 24"); });
+  it("Spot none", () => { render(<DaycampSpotRow cap={24} days={[{ id: "a", label: "Mon", booked: 0 }]} />); expect(st()).toBe("No dogs booked"); });
+});

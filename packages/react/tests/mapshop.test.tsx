@@ -1,0 +1,47 @@
+import * as React from "react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { MapshopScalesRow } from "../src/components/mapshop-scales-row";
+import { MapshopRegionsRow } from "../src/components/mapshop-regions-row";
+import { MapshopEditionsRow } from "../src/components/mapshop-editions-row";
+import { MapshopFoldsRow } from "../src/components/mapshop-folds-row";
+import { MapshopTubesRow } from "../src/components/mapshop-tubes-row";
+import { MapshopSeriesRow } from "../src/components/mapshop-series-row";
+import { MapshopGlobesRow } from "../src/components/mapshop-globes-row";
+import { MapshopDrawersRow } from "../src/components/mapshop-drawers-row";
+import { MapshopUpdatesRow } from "../src/components/mapshop-updates-row";
+import { MapshopPinsRow } from "../src/components/mapshop-pins-row";
+import { MapshopCompassesRow } from "../src/components/mapshop-compasses-row";
+import { MapshopSurveysRow } from "../src/components/mapshop-surveys-row";
+
+const st = () => screen.getByRole("status").textContent;
+
+describe("Mapshop family", () => {
+  it("scales", () => { render(<MapshopScalesRow scales={[{ id: "a", label: "1:25 000", maps: 12 }, { id: "b", label: "1:50 000", maps: 9 }]} />); expect(st()).toBe("Scales 2, 21 maps, most 1:25 000"); });
+  it("scales none", () => { render(<MapshopScalesRow scales={[]} />); expect(st()).toBe("Scales none in stock"); });
+  it("regions", () => { render(<MapshopRegionsRow regions={[{ id: "a", label: "Wales", maps: 14 }, { id: "b", label: "Lakes", maps: 9 }]} />); expect(st()).toBe("Regions 2, 23 maps, most Wales"); });
+  it("regions one", () => { render(<MapshopRegionsRow regions={[{ id: "a", label: "Wales", maps: 1 }]} />); expect(st()).toBe("Regions 1, 1 map, most Wales"); });
+  it("regions none", () => { render(<MapshopRegionsRow regions={[]} />); expect(st()).toBe("Regions none in stock"); });
+  it("editions", () => { render(<MapshopEditionsRow current={9} older={4} />); expect(st()).toBe("Editions 9 current, 4 older"); });
+  it("folds", () => { render(<MapshopFoldsRow folded={14} flat={6} />); expect(st()).toBe("Folds 14 folded, 6 flat"); });
+  it("tubes", () => { render(<MapshopTubesRow lengths={[{ id: "a", cm: 40, tubes: 18 }, { id: "b", cm: 90, tubes: 7 }]} />); expect(st()).toBe("Tubes 2 lengths, 25 tubes, longest 90 cm"); });
+  it("tubes none", () => { render(<MapshopTubesRow lengths={[]} />); expect(st()).toBe("Tubes none listed"); });
+  it("series", () => { render(<MapshopSeriesRow held={[1, 2, 3, 5, 6, 7, 9]} sheets={9} />); expect(st()).toBe("Series 7 of 9 sheets held, missing 4 and 8"); });
+  it("series one missing", () => { render(<MapshopSeriesRow held={[1, 3]} sheets={3} />); expect(st()).toBe("Series 2 of 3 sheets held, missing 2"); });
+  it("series complete", () => { render(<MapshopSeriesRow held={[1]} sheets={1} />); expect(st()).toBe("Series 1 of 1 sheet held"); });
+  it("series three missing", () => { render(<MapshopSeriesRow held={[1]} sheets={4} />); expect(st()).toBe("Series 1 of 4 sheets held, missing 2, 3 and 4"); });
+  it("globes", () => { render(<MapshopGlobesRow sizes={[{ id: "a", cm: 20, globes: 5 }, { id: "b", cm: 40, globes: 2 }]} />); expect(st()).toBe("Globes 2 sizes, 7 globes, largest 40 cm"); });
+  it("globes none", () => { render(<MapshopGlobesRow sizes={[]} />); expect(st()).toBe("Globes none listed"); });
+  it("drawers", () => { render(<MapshopDrawersRow filled={6} drawers={10} />); expect(st()).toBe("Drawers 6 of 10 filled"); });
+  it("updates", () => { render(<MapshopUpdatesRow applied={9} logged={12} />); expect(st()).toBe("Updates 9 of 12 notes applied"); });
+  it("updates one", () => { render(<MapshopUpdatesRow applied={1} logged={1} />); expect(st()).toBe("Updates 1 of 1 note applied"); });
+  it("updates zero", () => { render(<MapshopUpdatesRow applied={0} logged={0} />); expect(st()).toBe("Updates 0 of 0 notes applied"); });
+  it("pins", () => { render(<MapshopPinsRow colours={[{ id: "a", label: "Red", pins: 8 }, { id: "b", label: "Blue", pins: 6 }]} />); expect(st()).toBe("Pins 2 colours, 14 pins, most Red"); });
+  it("pins none", () => { render(<MapshopPinsRow colours={[]} />); expect(st()).toBe("Pins none in stock"); });
+  it("compasses", () => { render(<MapshopCompassesRow types={[{ id: "a", label: "Baseplate", compasses: 9 }, { id: "b", label: "Lensatic", compasses: 6 }]} />); expect(st()).toBe("Compasses 2 types, 15 compasses, most Baseplate"); });
+  it("compasses none", () => { render(<MapshopCompassesRow types={[]} />); expect(st()).toBe("Compasses none in stock"); });
+  it("surveys", () => { render(<MapshopSurveysRow maps={[{ id: "a", label: "Peaks", year: 1998 }, { id: "b", label: "Wales", year: 2021 }]} />); expect(st()).toBe("Surveys 2 maps, 1998 to 2021, newest Wales"); });
+  it("surveys one", () => { render(<MapshopSurveysRow maps={[{ id: "a", label: "Peaks", year: 2005 }]} />); expect(st()).toBe("Surveys 1 map, 2005 to 2005, newest Peaks"); });
+  it("surveys none", () => { render(<MapshopSurveysRow maps={[]} />); expect(st()).toBe("Surveys none listed"); });
+  it("merges className last and forwards ref", () => { const r = React.createRef<HTMLDivElement>(); const { container } = render(<MapshopFoldsRow ref={r} folded={1} flat={2} className="mt-9" />); expect(r.current).toBe(container.firstChild); expect((container.firstChild as HTMLElement).className.split(" ").pop()).toBe("mt-9"); });
+});

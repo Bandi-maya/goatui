@@ -1,0 +1,55 @@
+import * as React from "react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { BasketrySortingsRow } from "../src/components/basketry-sortings-row";
+import { BasketryUpsettingsRow } from "../src/components/basketry-upsettings-row";
+import { BasketryWalingsRow } from "../src/components/basketry-walings-row";
+import { BasketrySidingsRow } from "../src/components/basketry-sidings-row";
+import { BasketryBordersRow } from "../src/components/basketry-borders-row";
+import { BasketryHandlesRow } from "../src/components/basketry-handles-row";
+import { BasketryWithiesRow } from "../src/components/basketry-withies-row";
+import { BasketryBasesRow } from "../src/components/basketry-bases-row";
+import { BasketryBodkinsRow } from "../src/components/basketry-bodkins-row";
+import { BasketryShearsRow } from "../src/components/basketry-shears-row";
+import { BasketryKnivesRow } from "../src/components/basketry-knives-row";
+import { BasketryBrakesRow } from "../src/components/basketry-brakes-row";
+
+const st = () => screen.getByRole("status").textContent;
+
+describe("Basketry family", () => {
+  it("withies", () => { render(<BasketryWithiesRow withies={[{ id: "a", label: "Black Maul", bundles: 5 }, { id: "b", label: "Flanders Red", bundles: 3 }]} />); expect(st()).toBe("Withies 2 varieties, 8 bundles, most Black Maul"); });
+  it("withies one", () => { render(<BasketryWithiesRow withies={[{ id: "a", label: "Black Maul", bundles: 1 }]} />); expect(st()).toBe("Withies 1 variety, 1 bundle, most Black Maul"); });
+  it("withies none", () => { render(<BasketryWithiesRow withies={[]} />); expect(st()).toBe("Withies none in stock"); });
+  it("bases", () => { render(<BasketryBasesRow bases={[{ id: "a", cm: 20, stock: 4 }, { id: "b", cm: 30, stock: 2 }]} />); expect(st()).toBe("Bases 2 sizes, 6 bases, widest 30 cm"); });
+  it("bases one", () => { render(<BasketryBasesRow bases={[{ id: "a", cm: 20, stock: 1 }]} />); expect(st()).toBe("Bases 1 size, 1 base, widest 20 cm"); });
+  it("bases none", () => { render(<BasketryBasesRow bases={[]} />); expect(st()).toBe("Bases none in stock"); });
+  it("bodkins", () => { render(<BasketryBodkinsRow bodkins={[{ id: "a", label: "Iron", stock: 3 }, { id: "b", label: "Bone", stock: 2 }]} />); expect(st()).toBe("Bodkins 2 types, 5 bodkins, most Iron"); });
+  it("bodkins one", () => { render(<BasketryBodkinsRow bodkins={[{ id: "a", label: "Iron", stock: 1 }]} />); expect(st()).toBe("Bodkins 1 type, 1 bodkin, most Iron"); });
+  it("bodkins none", () => { render(<BasketryBodkinsRow bodkins={[]} />); expect(st()).toBe("Bodkins none in stock"); });
+  it("shears", () => { render(<BasketryShearsRow shears={[{ id: "a", label: "Garden", pairs: 3 }, { id: "b", label: "Snips", pairs: 2 }]} />); expect(st()).toBe("Shears 2 types, 5 pairs, most Garden"); });
+  it("shears one", () => { render(<BasketryShearsRow shears={[{ id: "a", label: "Garden", pairs: 1 }]} />); expect(st()).toBe("Shears 1 type, 1 pair, most Garden"); });
+  it("shears none", () => { render(<BasketryShearsRow shears={[]} />); expect(st()).toBe("Shears none in stock"); });
+  it("knives", () => { render(<BasketryKnivesRow knives={[{ id: "a", label: "Picking", stock: 3 }, { id: "b", label: "Splicing", stock: 2 }]} />); expect(st()).toBe("Knives 2 types, 5 knives, most Picking"); });
+  it("knives one", () => { render(<BasketryKnivesRow knives={[{ id: "a", label: "Picking", stock: 1 }]} />); expect(st()).toBe("Knives 1 type, 1 knife, most Picking"); });
+  it("knives none", () => { render(<BasketryKnivesRow knives={[]} />); expect(st()).toBe("Knives none in stock"); });
+  it("brakes", () => { render(<BasketryBrakesRow brakes={[{ id: "a", label: "Standing", stock: 2 }, { id: "b", label: "Bench", stock: 1 }]} />); expect(st()).toBe("Brakes 2 types, 3 brakes, most Standing"); });
+  it("brakes one", () => { render(<BasketryBrakesRow brakes={[{ id: "a", label: "Standing", stock: 1 }]} />); expect(st()).toBe("Brakes 1 type, 1 brake, most Standing"); });
+  it("brakes none", () => { render(<BasketryBrakesRow brakes={[]} />); expect(st()).toBe("Brakes none in stock"); });
+  it("sortings", () => { render(<BasketrySortingsRow sorted={3} bundles={9} />); expect(st()).toBe("Sortings 3 of 9 bundles sorted"); });
+  it("sortings edge", () => { render(<BasketrySortingsRow sorted={0} bundles={1} />); expect(st()).toBe("Sortings 0 of 1 bundle sorted"); });
+  it("upsettings", () => { render(<BasketryUpsettingsRow upset={4} stakes={10} />); expect(st()).toBe("Upsettings 4 of 10 stakes upset"); });
+  it("upsettings edge", () => { render(<BasketryUpsettingsRow upset={1} stakes={1} />); expect(st()).toBe("Upsettings 1 of 1 stake upset"); });
+  it("walings", () => { render(<BasketryWalingsRow worked={2} wales={6} />); expect(st()).toBe("Walings 2 of 6 wales worked"); });
+  it("walings edge", () => { render(<BasketryWalingsRow worked={0} wales={6} />); expect(st()).toBe("Walings 0 of 6 wales worked"); });
+  it("sidings", () => { render(<BasketrySidingsRow woven={5} courses={12} />); expect(st()).toBe("Sidings 5 of 12 courses woven"); });
+  it("sidings edge", () => { render(<BasketrySidingsRow woven={1} courses={1} />); expect(st()).toBe("Sidings 1 of 1 course woven"); });
+  it("borders", () => { render(<BasketryBordersRow finished={1} borders={4} />); expect(st()).toBe("Borders 1 of 4 borders finished"); });
+  it("borders edge", () => { render(<BasketryBordersRow finished={4} borders={4} />); expect(st()).toBe("Borders 4 of 4 borders finished"); });
+  it("handles", () => { render(<BasketryHandlesRow fitted={2} handles={5} />); expect(st()).toBe("Handles 2 of 5 handles fitted"); });
+  it("handles edge", () => { render(<BasketryHandlesRow fitted={0} handles={0} />); expect(st()).toBe("Handles 0 of 0 handles fitted"); });
+  it("forwards ref and className", () => {
+    const ref = React.createRef<HTMLDivElement>();
+    render(<BasketrySortingsRow ref={ref} className="extra" sorted={1} bundles={2} />);
+    expect(ref.current?.className).toContain("extra");
+  });
+});

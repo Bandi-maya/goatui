@@ -1,0 +1,41 @@
+import * as React from "react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { CricketpavilionOversRow } from "../src/components/cricketpavilion-overs-row";
+import { CricketpavilionWicketsRow } from "../src/components/cricketpavilion-wickets-row";
+import { CricketpavilionPartnershipRow } from "../src/components/cricketpavilion-partnership-row";
+import { CricketpavilionExtrasRow } from "../src/components/cricketpavilion-extras-row";
+import { CricketpavilionBoundariesRow } from "../src/components/cricketpavilion-boundaries-row";
+import { CricketpavilionTeasRow } from "../src/components/cricketpavilion-teas-row";
+import { CricketpavilionOfficialsRow } from "../src/components/cricketpavilion-officials-row";
+import { CricketpavilionTossRow } from "../src/components/cricketpavilion-toss-row";
+import { CricketpavilionGroundworkRow } from "../src/components/cricketpavilion-groundwork-row";
+import { CricketpavilionDeliveriesRow } from "../src/components/cricketpavilion-deliveries-row";
+import { CricketpavilionChaseRow } from "../src/components/cricketpavilion-chase-row";
+import { CricketpavilionDelayRow } from "../src/components/cricketpavilion-delay-row";
+
+const st = () => screen.getByRole("status").textContent;
+
+describe("Cricketpavilion family", () => {
+  it("overs", () => { render(<CricketpavilionOversRow overs={14} balls={3} limit={20} />); expect(st()).toBe("Overs 14.3 of 20"); });
+  it("overs done", () => { render(<CricketpavilionOversRow overs={20} limit={20} />); expect(st()).toBe("Overs 20 of 20 done"); });
+  it("wickets", () => { render(<CricketpavilionWicketsRow down={3} />); expect(st()).toBe("Wickets 3 down, 7 left"); });
+  it("wickets out", () => { render(<CricketpavilionWicketsRow down={10} />); expect(st()).toBe("Wickets all out"); });
+  it("wickets total", () => { render(<CricketpavilionWicketsRow down={2} total={5} />); expect(st()).toBe("Wickets 2 down, 3 left"); });
+  it("partnership", () => { render(<CricketpavilionPartnershipRow first="Ali" second="Ben" runs={42} balls={38} />); expect(st()).toBe("Partnership Ali and Ben 42 runs, 38 balls"); });
+  it("extras", () => { render(<CricketpavilionExtrasRow wides={4} noBalls={1} byes={3} legByes={1} />); expect(st()).toBe("Extras 9, wides 4, no balls 1, byes 3, leg byes 1"); });
+  it("boundaries", () => { render(<CricketpavilionBoundariesRow fours={12} sixes={3} />); expect(st()).toBe("Boundaries 12 fours, 3 sixes, 66 runs"); });
+  it("teas", () => { render(<CricketpavilionTeasRow ready={22} expected={26} />); expect(st()).toBe("Teas 22 of 26 ready, 4 to come"); });
+  it("teas all", () => { render(<CricketpavilionTeasRow ready={26} expected={26} />); expect(st()).toBe("Teas all 26 ready"); });
+  it("officials", () => { render(<CricketpavilionOfficialsRow officials={[{ id: "a", label: "A", role: "umpire", here: true }, { id: "b", label: "B", role: "scorer", here: false }]} />); expect(st()).toBe("Officials 1 of 2 in"); });
+  it("toss bat", () => { render(<CricketpavilionTossRow winner="Village" choice="bat" />); expect(st()).toBe("Toss Village won, chose to bat"); });
+  it("toss field", () => { render(<CricketpavilionTossRow winner="Rovers" choice="field" />); expect(st()).toBe("Toss Rovers won, chose to field"); });
+  it("groundwork", () => { render(<CricketpavilionGroundworkRow steps={[{ id: "a", label: "Mow", done: true }, { id: "b", label: "Roll", done: false }]} />); expect(st()).toBe("Groundwork 1 of 2 steps done"); });
+  it("groundwork all", () => { render(<CricketpavilionGroundworkRow steps={[{ id: "a", label: "Mow", done: true }]} />); expect(st()).toBe("Groundwork all 1 steps done"); });
+  it("deliveries", () => { render(<CricketpavilionDeliveriesRow balls={[{ id: "a", label: "1", runs: 1 }, { id: "b", label: "W", runs: 0, wicket: true }]} />); expect(st()).toBe("Deliveries 2 balls, 1 run, 1 wicket"); });
+  it("chase", () => { render(<CricketpavilionChaseRow target={168} scored={114} ballsLeft={36} />); expect(st()).toBe("Chase need 54 from 36 balls"); });
+  it("chase done", () => { render(<CricketpavilionChaseRow target={100} scored={101} ballsLeft={10} />); expect(st()).toBe("Chase target reached"); });
+  it("delay stopped", () => { render(<CricketpavilionDelayRow stopped minutesLost={25} />); expect(st()).toBe("Delay play stopped, 25 min lost"); });
+  it("delay on", () => { render(<CricketpavilionDelayRow stopped={false} />); expect(st()).toBe("Delay play on, none lost"); });
+  it("merges className last and forwards ref", () => { const r = React.createRef<HTMLDivElement>(); const { container } = render(<CricketpavilionTossRow ref={r} winner="V" choice="bat" className="mt-9" />); expect(r.current).toBe(container.firstChild); expect((container.firstChild as HTMLElement).className.split(" ").pop()).toBe("mt-9"); });
+});

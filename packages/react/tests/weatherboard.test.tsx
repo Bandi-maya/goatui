@@ -1,0 +1,55 @@
+import * as React from "react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { WeatherboardPanelsRow } from "../src/components/weatherboard-panels-row";
+import { WeatherboardTacksRow } from "../src/components/weatherboard-tacks-row";
+import { WeatherboardRunsRow } from "../src/components/weatherboard-runs-row";
+import { WeatherboardPanesRow } from "../src/components/weatherboard-panes-row";
+import { WeatherboardLeafletsRow } from "../src/components/weatherboard-leaflets-row";
+import { WeatherboardRotaRow } from "../src/components/weatherboard-rota-row";
+import { WeatherboardPostersRow } from "../src/components/weatherboard-posters-row";
+import { WeatherboardRoutesRow } from "../src/components/weatherboard-routes-row";
+import { WeatherboardAgesRow } from "../src/components/weatherboard-ages-row";
+import { WeatherboardHoursRow } from "../src/components/weatherboard-hours-row";
+import { WeatherboardStopsRow } from "../src/components/weatherboard-stops-row";
+import { WeatherboardMonthsRow } from "../src/components/weatherboard-months-row";
+
+const st = () => screen.getByRole("status").textContent;
+
+describe("Weatherboard family", () => {
+  it("posters", () => { render(<WeatherboardPostersRow kinds={[{ id: "a", label: "Events", notices: 6 }, { id: "b", label: "Sales", notices: 3 }]} />); expect(st()).toBe("Posters 2 categories, 9 notices, most Events"); });
+  it("posters one", () => { render(<WeatherboardPostersRow kinds={[{ id: "a", label: "Events", notices: 1 }]} />); expect(st()).toBe("Posters 1 category, 1 notice, most Events"); });
+  it("posters none", () => { render(<WeatherboardPostersRow kinds={[]} />); expect(st()).toBe("Posters none posted"); });
+  it("routes", () => { render(<WeatherboardRoutesRow routes={[{ id: "a", label: "42", departures: 8 }, { id: "b", label: "7", departures: 5 }]} />); expect(st()).toBe("Routes 2 routes, 13 departures, most 42"); });
+  it("routes one", () => { render(<WeatherboardRoutesRow routes={[{ id: "a", label: "42", departures: 1 }]} />); expect(st()).toBe("Routes 1 route, 1 departure, most 42"); });
+  it("routes none", () => { render(<WeatherboardRoutesRow routes={[]} />); expect(st()).toBe("Routes none running"); });
+  it("ages", () => { render(<WeatherboardAgesRow bands={[{ id: "a", d: 2, notices: 4 }, { id: "b", d: 14, notices: 2 }]} />); expect(st()).toBe("Ages 2 bands, 6 notices, oldest 14 d"); });
+  it("ages one", () => { render(<WeatherboardAgesRow bands={[{ id: "a", d: 2, notices: 1 }]} />); expect(st()).toBe("Ages 1 band, 1 notice, oldest 2 d"); });
+  it("ages none", () => { render(<WeatherboardAgesRow bands={[]} />); expect(st()).toBe("Ages none posted"); });
+  it("hours", () => { render(<WeatherboardHoursRow hours={[{ id: "a", label: "7:00", departures: 3 }, { id: "b", label: "8:00", departures: 6 }]} />); expect(st()).toBe("Hours 2 hours, 9 departures, busiest 8:00"); });
+  it("hours one", () => { render(<WeatherboardHoursRow hours={[{ id: "a", label: "7:00", departures: 1 }]} />); expect(st()).toBe("Hours 1 hour, 1 departure, busiest 7:00"); });
+  it("hours none", () => { render(<WeatherboardHoursRow hours={[]} />); expect(st()).toBe("Hours none running"); });
+  it("stops", () => { render(<WeatherboardStopsRow stops={[{ id: "a", label: "Mill Lane", departures: 6 }, { id: "b", label: "Hill End", departures: 2 }]} />); expect(st()).toBe("Stops 2 stops, 8 departures, most Mill Lane"); });
+  it("stops one", () => { render(<WeatherboardStopsRow stops={[{ id: "a", label: "Mill Lane", departures: 1 }]} />); expect(st()).toBe("Stops 1 stop, 1 departure, most Mill Lane"); });
+  it("stops none", () => { render(<WeatherboardStopsRow stops={[]} />); expect(st()).toBe("Stops none running"); });
+  it("months", () => { render(<WeatherboardMonthsRow months={[{ id: "a", label: "Apr", events: 2 }, { id: "b", label: "May", events: 5 }]} />); expect(st()).toBe("Months 2 months, 7 events, busiest May"); });
+  it("months one", () => { render(<WeatherboardMonthsRow months={[{ id: "a", label: "Apr", events: 1 }]} />); expect(st()).toBe("Months 1 month, 1 event, busiest Apr"); });
+  it("months none", () => { render(<WeatherboardMonthsRow months={[]} />); expect(st()).toBe("Months none listed"); });
+  it("panels", () => { render(<WeatherboardPanelsRow posted={5} panels={8} />); expect(st()).toBe("Panels 5 of 8 panels posted"); });
+  it("panels edge", () => { render(<WeatherboardPanelsRow posted={0} panels={8} />); expect(st()).toBe("Panels 0 of 8 panels posted"); });
+  it("tacks", () => { render(<WeatherboardTacksRow inuse={14} tacks={20} />); expect(st()).toBe("Tacks 14 of 20 tacks in use"); });
+  it("tacks edge", () => { render(<WeatherboardTacksRow inuse={0} tacks={20} />); expect(st()).toBe("Tacks 0 of 20 tacks in use"); });
+  it("runs", () => { render(<WeatherboardRunsRow done={6} runs={9} />); expect(st()).toBe("Runs 6 of 9 runs done"); });
+  it("runs edge", () => { render(<WeatherboardRunsRow done={9} runs={9} />); expect(st()).toBe("Runs 9 of 9 runs done"); });
+  it("panes", () => { render(<WeatherboardPanesRow clear={3} panes={4} />); expect(st()).toBe("Panes 3 of 4 panes clear"); });
+  it("panes edge", () => { render(<WeatherboardPanesRow clear={0} panes={0} />); expect(st()).toBe("Panes 0 of 0 panes clear"); });
+  it("leaflets", () => { render(<WeatherboardLeafletsRow taken={6} leaflets={10} />); expect(st()).toBe("Leaflets 6 of 10 leaflets taken"); });
+  it("leaflets edge", () => { render(<WeatherboardLeafletsRow taken={10} leaflets={10} />); expect(st()).toBe("Leaflets 10 of 10 leaflets taken"); });
+  it("rota", () => { render(<WeatherboardRotaRow covered={5} days={7} />); expect(st()).toBe("Rota 5 of 7 days covered"); });
+  it("rota edge", () => { render(<WeatherboardRotaRow covered={7} days={7} />); expect(st()).toBe("Rota 7 of 7 days covered"); });
+  it("forwards ref and className", () => {
+    const ref = React.createRef<HTMLDivElement>();
+    render(<WeatherboardPanelsRow ref={ref} className="extra" posted={1} panels={2} />);
+    expect(ref.current?.className).toContain("extra");
+  });
+});

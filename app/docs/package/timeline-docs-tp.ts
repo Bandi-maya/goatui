@@ -1,0 +1,147 @@
+import type { ComponentDoc } from "./components-data";
+
+/* Timeline and process UI set - worker C docs entries.
+   Kept in a separate file so parallel workers never collide on components-data.ts. */
+export const TIMELINE_DOCS_TP: ComponentDoc[] = [
+  {
+    slug: "horizontal-timeline",
+    name: "HorizontalTimeline",
+    description: "Scrollable horizontal milestone track with progress fill and per-stop detail.",
+    usage: `import { HorizontalTimeline } from "@goatui/react";\n\n<HorizontalTimeline />`,
+    propsTitle: "HorizontalTimeline",
+    props: [
+      { name: "stops", type: 'TimelineStop[]', default: '5 demo stops', description: "Stops with id, label, date and done flag." },
+      { name: "title", type: 'string', default: '"Milestones"', description: "Heading above the track." },
+      { name: "className", type: "string", default: "-", description: "Merged last, so overrides win." },
+    ],
+  },
+  {
+    slug: "stepped-timeline",
+    name: "SteppedTimeline",
+    description: "Process flow steps with numbered markers and step jumping.",
+    usage: `import { SteppedTimeline } from "@goatui/react";\n\n<SteppedTimeline />`,
+    propsTitle: "SteppedTimeline",
+    props: [
+      { name: "steps", type: 'TimelineStep[]', default: '4 demo steps', description: "Steps to render." },
+      { name: "initialStep", type: 'number', default: '1', description: "Step shown first." },
+      { name: "title", type: 'string', default: '"Progress"', description: "Heading." },
+      { name: "onStepChange", type: '(index: number) => void', default: '-', description: "Called when the active step changes." },
+      { name: "className", type: "string", default: "-", description: "Merged last, so overrides win." },
+    ],
+  },
+  {
+    slug: "roadmap-timeline",
+    name: "RoadmapTimeline",
+    description: "Roadmap lanes: phase bars across quarters with done and current states.",
+    usage: `import { RoadmapTimeline } from "@goatui/react";\n\n<RoadmapTimeline />`,
+    propsTitle: "RoadmapTimeline",
+    props: [
+      { name: "phases", type: 'RoadmapPhase[]', default: '4 demo phases', description: "Phases with label, span and state." },
+      { name: "title", type: 'string', default: '"Roadmap"', description: "Heading." },
+      { name: "className", type: "string", default: "-", description: "Merged last, so overrides win." },
+    ],
+  },
+  {
+    slug: "gantt-chart",
+    name: "GanttChart",
+    description: "Gantt strip: task bars over a day window with previous and next paging.",
+    usage: `import { GanttChart } from "@goatui/react";\n\n<GanttChart />`,
+    propsTitle: "GanttChart",
+    props: [
+      { name: "tasks", type: 'GanttTask[]', default: '5 demo tasks', description: "Tasks with start and length in day indexes." },
+      { name: "days", type: 'string[]', default: '7 labels', description: "Column labels for the window." },
+      { name: "title", type: 'string', default: '"Week plan"', description: "Heading." },
+      { name: "className", type: "string", default: "-", description: "Merged last, so overrides win." },
+    ],
+  },
+  {
+    slug: "activity-timeline",
+    name: "ActivityTimeline",
+    description: "History timeline with kind markers and filter chips.",
+    usage: `import { ActivityTimeline } from "@goatui/react";\n\n<ActivityTimeline />`,
+    propsTitle: "ActivityTimeline",
+    props: [
+      { name: "events", type: 'TimelineEvent[]', default: '5 demo events', description: "Events with title, body, time and kind." },
+      { name: "filters", type: 'boolean', default: 'true', description: "Show the kind filter chips." },
+      { name: "title", type: 'string', default: '"Timeline"', description: "Heading." },
+      { name: "className", type: "string", default: "-", description: "Merged last, so overrides win." },
+    ],
+  },
+  {
+    slug: "agenda-calendar",
+    name: "AgendaCalendar",
+    description: "Event schedule agenda: day list with times, paging through days.",
+    usage: `import { AgendaCalendar } from "@goatui/react";\n\n<AgendaCalendar />`,
+    propsTitle: "AgendaCalendar",
+    props: [
+      { name: "days", type: '{ date: Date; events: AgendaEvent[] }[]', default: '3 demo days', description: "Days with their events." },
+      { name: "title", type: 'string', default: '"Agenda"', description: "Heading." },
+      { name: "className", type: "string", default: "-", description: "Merged last, so overrides win." },
+    ],
+  },
+  {
+    slug: "countdown",
+    name: "Countdown",
+    description: "Countdown to a target date with days, hours, minutes and seconds.",
+    usage: `import { Countdown } from "@goatui/react";\n\n<Countdown />`,
+    propsTitle: "Countdown",
+    props: [
+      { name: "target", type: 'Date', default: '3 days 4 hours ahead', description: "When the countdown ends." },
+      { name: "doneLabel", type: 'string', default: '"It has started"', description: "Shown when the target passes." },
+      { name: "onChange", type: '(msLeft: number) => void', default: '-', description: "Called with remaining milliseconds." },
+      { name: "title", type: 'string', default: '"Launch day"', description: "Heading." },
+      { name: "className", type: "string", default: "-", description: "Merged last, so overrides win." },
+    ],
+  },
+  {
+    slug: "event-timer",
+    name: "EventTimer",
+    description: "Compact event countdown card with caption.",
+    usage: `import { EventTimer } from "@goatui/react";\n\n<EventTimer />`,
+    propsTitle: "EventTimer",
+    props: [
+      { name: "target", type: 'Date | string | number', default: 'demo date', description: "When the event starts." },
+      { name: "caption", type: 'string', default: '-', description: "Line under the title." },
+      { name: "title", type: 'string', default: '"Doors open"', description: "Heading." },
+      { name: "className", type: "string", default: "-", description: "Merged last, so overrides win." },
+    ],
+  },
+  {
+    slug: "changelog-timeline",
+    name: "ChangelogTimeline",
+    description: "Release history timeline with expandable version entries.",
+    usage: `import { ChangelogTimeline } from "@goatui/react";\n\n<ChangelogTimeline />`,
+    propsTitle: "ChangelogTimeline",
+    props: [
+      { name: "entries", type: 'ChangelogTimelineEntry[]', default: '3 demo releases', description: "Versions with notes." },
+      { name: "title", type: 'string', default: '\"What\'s new\"', description: "Heading."  },
+      { name: "className", type: "string", default: "-", description: "Merged last, so overrides win." },
+    ],
+  },
+  {
+    slug: "timeline-kanban-board",
+    name: "TimelineKanbanBoard",
+    description: "Process board: cards move left and right between columns.",
+    usage: `import { TimelineKanbanBoard } from "@goatui/react";\n\n<TimelineKanbanBoard />`,
+    propsTitle: "TimelineKanbanBoard",
+    props: [
+      { name: "columns", type: 'TimelineKanbanColumn[]', default: '3 demo columns', description: "Columns with their cards." },
+      { name: "onMove", type: '(cardId, from, to) => void', default: '-', description: "Called when a card changes column." },
+      { name: "title", type: 'string', default: '"Sprint board"', description: "Heading." },
+      { name: "className", type: "string", default: "-", description: "Merged last, so overrides win." },
+    ],
+  },
+  {
+    slug: "wait-queue",
+    name: "WaitQueue",
+    description: "Queue status list with join and leave and per-party wait estimate.",
+    usage: `import { WaitQueue } from "@goatui/react";\n\n<WaitQueue />`,
+    propsTitle: "WaitQueue",
+    props: [
+      { name: "entries", type: 'QueueEntry[]', default: '4 demo parties', description: "Parties waiting." },
+      { name: "minutesPerParty", type: 'number', default: '8', description: "Minutes quoted per party." },
+      { name: "title", type: 'string', default: '"Waitlist"', description: "Heading." },
+      { name: "className", type: "string", default: "-", description: "Merged last, so overrides win." },
+    ],
+  },
+];

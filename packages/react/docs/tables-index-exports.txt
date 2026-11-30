@@ -1,0 +1,13 @@
+// Table and data grid extras. Append to the END of packages/react/src/index.ts
+export { StickyColumnTable, type StickyColumnTableProps, type StickyColumn } from "./components/sticky-column-table";
+export { ExpandRowsTable, type ExpandRowsTableProps, type ExpandColumn } from "./components/expand-rows-table";
+export { ColumnVisibilityMenu, type ColumnVisibilityMenuProps, type ColumnOption } from "./components/column-visibility-menu";
+export { InlineCellEditor, type InlineCellEditorProps } from "./components/inline-cell-editor";
+export { GroupedRowsTable, type GroupedRowsTableProps, type GroupColumn, type RowGroup } from "./components/grouped-rows-table";
+export { TableBulkBar, type TableBulkBarProps, type BulkAction } from "./components/table-bulk-bar";
+export { TablePager, type TablePagerProps } from "./components/table-pager";
+export { VirtualRowList, type VirtualRowListProps } from "./components/virtual-row-list";
+export { MultiSortHeader, type MultiSortHeaderProps, type SortHeaderColumn, type SortState } from "./components/multi-sort-header";
+export { FilterRow, type FilterRowProps, type FilterColumn } from "./components/filter-row";
+export { TableStateCard, type TableStateCardProps } from "./components/table-state-card";
+export { ExportMenu, type ExportMenuProps, type ExportFormat } from "./components/export-menu";

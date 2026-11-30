@@ -1,0 +1,40 @@
+import * as React from "react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { SaddleryTreesRow } from "../src/components/saddlery-trees-row";
+import { SaddleryTrialsRow } from "../src/components/saddlery-trials-row";
+import { SaddleryGirthsRow } from "../src/components/saddlery-girths-row";
+import { SaddleryStirrupsRow } from "../src/components/saddlery-stirrups-row";
+import { SaddleryBridlesRow } from "../src/components/saddlery-bridles-row";
+import { SaddleryHidesRow } from "../src/components/saddlery-hides-row";
+import { SaddleryBenchesRow } from "../src/components/saddlery-benches-row";
+import { SaddleryHardwareRow } from "../src/components/saddlery-hardware-row";
+import { SaddleryConsignmentRow } from "../src/components/saddlery-consignment-row";
+import { SaddleryPunchRow } from "../src/components/saddlery-punch-row";
+import { SaddleryDisciplinesRow } from "../src/components/saddlery-disciplines-row";
+import { SaddleryCasesRow } from "../src/components/saddlery-cases-row";
+
+const st = () => screen.getByRole("status").textContent;
+
+describe("Saddlery family", () => {
+  it("trees", () => { render(<SaddleryTreesRow widths={[{ id: "a", label: "Narrow", count: 3 }, { id: "b", label: "Medium", count: 8 }]} />); expect(st()).toBe("Trees 2 widths, 11 saddles, most stock Medium"); });
+  it("trees none", () => { render(<SaddleryTreesRow widths={[]} />); expect(st()).toBe("Trees none in stock"); });
+  it("trials", () => { render(<SaddleryTrialsRow trials={[{ id: "a", label: "S1", day: 3, limit: 7 }, { id: "b", label: "S2", day: 9, limit: 7 }]} />); expect(st()).toBe("Trials 2 out, 1 past its limit"); });
+  it("trials ok", () => { render(<SaddleryTrialsRow trials={[{ id: "a", label: "S1", day: 3, limit: 7 }]} />); expect(st()).toBe("Trials 1 out, none past its limit"); });
+  it("trials none", () => { render(<SaddleryTrialsRow trials={[]} />); expect(st()).toBe("Trials none out"); });
+  it("girths", () => { render(<SaddleryGirthsRow girths={[{ id: "a", label: "44 in", count: 5 }, { id: "b", label: "48 in", count: 0 }]} />); expect(st()).toBe("Girths 1 of 2 lengths in stock"); });
+  it("girths none", () => { render(<SaddleryGirthsRow girths={[]} />); expect(st()).toBe("Girths none listed"); });
+  it("stirrups", () => { render(<SaddleryStirrupsRow types={[{ id: "a", label: "Safety", pairs: 4 }, { id: "b", label: "Plain", pairs: 1 }]} />); expect(st()).toBe("Stirrups 2 types, 5 pairs, most Safety"); });
+  it("stirrups none", () => { render(<SaddleryStirrupsRow types={[]} />); expect(st()).toBe("Stirrups none in stock"); });
+  it("bridles", () => { render(<SaddleryBridlesRow sizes={[{ id: "a", label: "Cob", stock: 4, ordered: 1 }]} />); expect(st()).toBe("Bridles 1 size, 4 in stock, 1 ordered"); });
+  it("hides", () => { render(<SaddleryHidesRow finishes={[{ id: "a", label: "Havana", hides: 1 }]} />); expect(st()).toBe("Hides 1 finish, 1 hide, most Havana"); });
+  it("hides none", () => { render(<SaddleryHidesRow finishes={[]} />); expect(st()).toBe("Hides none in stock"); });
+  it("benches", () => { render(<SaddleryBenchesRow slots={[{ id: "a", label: "9", booked: true }, { id: "b", label: "11", booked: false }]} />); expect(st()).toBe("Benches 1 of 2 slots booked"); });
+  it("hardware", () => { render(<SaddleryHardwareRow finishes={[{ id: "a", label: "Brass", units: 4 }, { id: "b", label: "Black", units: 0 }]} />); expect(st()).toBe("Hardware 1 of 2 finishes in stock"); });
+  it("consignment", () => { render(<SaddleryConsignmentRow listed={6} sold={3} collected={2} />); expect(st()).toBe("Consignment 6 listed, 3 sold, 2 collected"); });
+  it("punch", () => { render(<SaddleryPunchRow holes={9} set={4} />); expect(st()).toBe("Punch hole 4 of 9"); });
+  it("disciplines", () => { render(<SaddleryDisciplinesRow disciplines={[{ id: "a", label: "Dressage", saddles: 9 }, { id: "b", label: "Jumping", saddles: 6 }]} />); expect(st()).toBe("Disciplines 2, 15 saddles, most Dressage"); });
+  it("disciplines none", () => { render(<SaddleryDisciplinesRow disciplines={[]} />); expect(st()).toBe("Disciplines none in stock"); });
+  it("cases", () => { render(<SaddleryCasesRow cases={[{ id: "a", label: "Window", dressed: true }, { id: "b", label: "Door", dressed: false }]} />); expect(st()).toBe("Cases 1 of 2 dressed"); });
+  it("merges className last and forwards ref", () => { const r = React.createRef<HTMLDivElement>(); const { container } = render(<SaddleryConsignmentRow ref={r} listed={1} sold={2} collected={3} className="mt-9" />); expect(r.current).toBe(container.firstChild); expect((container.firstChild as HTMLElement).className.split(" ").pop()).toBe("mt-9"); });
+});

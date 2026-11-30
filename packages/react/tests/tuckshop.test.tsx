@@ -1,0 +1,44 @@
+import * as React from "react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { TuckshopSlotsRow } from "../src/components/tuckshop-slots-row";
+import { TuckshopChillRow } from "../src/components/tuckshop-chill-row";
+import { TuckshopPricesRow } from "../src/components/tuckshop-prices-row";
+import { TuckshopCoinsRow } from "../src/components/tuckshop-coins-row";
+import { TuckshopSellersRow } from "../src/components/tuckshop-sellers-row";
+import { TuckshopCapsRow } from "../src/components/tuckshop-caps-row";
+import { TuckshopTokensRow } from "../src/components/tuckshop-tokens-row";
+import { TuckshopBagsRow } from "../src/components/tuckshop-bags-row";
+import { TuckshopRotaRow } from "../src/components/tuckshop-rota-row";
+import { TuckshopWasteRow } from "../src/components/tuckshop-waste-row";
+import { TuckshopTakingsRow } from "../src/components/tuckshop-takings-row";
+import { TuckshopGapsRow } from "../src/components/tuckshop-gaps-row";
+
+const st = () => screen.getByRole("status").textContent;
+const d = (l: string, n: number) => ({ id: l, label: l, count: n });
+
+describe("Tuckshop family", () => {
+  it("slots", () => { render(<TuckshopSlotsRow slots={[{ id: "a", label: "Break", open: true }, { id: "b", label: "After", open: false }]} />); expect(st()).toBe("Slots 2 listed, 1 open, 1 shut"); });
+  it("slots none", () => { render(<TuckshopSlotsRow slots={[]} />); expect(st()).toBe("Slots none listed"); });
+  it("chill", () => { render(<TuckshopChillRow chilled={9} total={12} />); expect(st()).toBe("Chill 9 of 12 chilled"); });
+  it("chill all", () => { render(<TuckshopChillRow chilled={12} total={12} />); expect(st()).toBe("Chill all 12 chilled"); });
+  it("prices", () => { render(<TuckshopPricesRow items={[{ id: "a", label: "Apple", price: 0.5 }, { id: "b", label: "Toastie", price: 2.5 }]} />); expect(st()).toBe("Prices 2 items, $0.50 to $2.50"); });
+  it("prices one", () => { render(<TuckshopPricesRow items={[{ id: "a", label: "Apple", price: 0.5 }]} currency="£" />); expect(st()).toBe("Prices 1 item, £0.50 to £0.50"); });
+  it("coins", () => { render(<TuckshopCoinsRow coins={[{ id: "a", label: "10c", value: 0.1, count: 30 }, { id: "b", label: "$2", value: 2, count: 3 }]} />); expect(st()).toBe("Coins 2 kinds, $9.00 in all"); });
+  it("coins none", () => { render(<TuckshopCoinsRow coins={[]} />); expect(st()).toBe("Coins none in the till"); });
+  it("sellers", () => { render(<TuckshopSellersRow sellers={[d("Toastie", 40), d("Juice", 35), d("Muffin", 20)]} />); expect(st()).toBe("Sellers top Toastie 40, 3 listed, 95 sold"); });
+  it("sellers none", () => { render(<TuckshopSellersRow sellers={[]} />); expect(st()).toBe("Sellers none sold"); });
+  it("caps", () => { render(<TuckshopCapsRow bought={2} cap={3} />); expect(st()).toBe("Caps 2 of 3 bought"); });
+  it("caps all", () => { render(<TuckshopCapsRow bought={3} cap={3} />); expect(st()).toBe("Caps all 3 bought"); });
+  it("tokens", () => { render(<TuckshopTokensRow used={18} issued={25} />); expect(st()).toBe("Tokens 18 of 25 used"); });
+  it("tokens all", () => { render(<TuckshopTokensRow used={25} issued={25} />); expect(st()).toBe("Tokens all 25 used"); });
+  it("bags", () => { render(<TuckshopBagsRow ready={12} ordered={20} />); expect(st()).toBe("Bags 12 of 20 ready"); });
+  it("bags all", () => { render(<TuckshopBagsRow ready={20} ordered={20} />); expect(st()).toBe("Bags all 20 ready"); });
+  it("rota", () => { render(<TuckshopRotaRow days={[{ id: "a", label: "Mon", have: 3, need: 3 }, { id: "b", label: "Tue", have: 2, need: 3 }]} />); expect(st()).toBe("Rota 2 days, 1 covered, 1 short"); });
+  it("waste", () => { render(<TuckshopWasteRow days={[d("Mon", 1), d("Wed", 3), d("Thu", 2)]} />); expect(st()).toBe("Waste 6 binned, most on Wed 3"); });
+  it("waste none", () => { render(<TuckshopWasteRow days={[d("Mon", 0)]} />); expect(st()).toBe("Waste none binned"); });
+  it("takings", () => { render(<TuckshopTakingsRow days={[{ id: "a", label: "Mon", amount: 38.5 }, { id: "b", label: "Fri", amount: 52 }]} />); expect(st()).toBe("Takings 2 days, $90.50 in all, best Fri $52.00"); });
+  it("takings none", () => { render(<TuckshopTakingsRow days={[]} />); expect(st()).toBe("Takings none yet"); });
+  it("gaps", () => { render(<TuckshopGapsRow items={[{ id: "a", label: "Juice", left: 0 }, { id: "b", label: "Muffin", left: 3 }, { id: "c", label: "Apple", left: 5 }]} />); expect(st()).toBe("Gaps 3 items, 1 out, 2 low"); });
+  it("merges className last and forwards ref", () => { const r = React.createRef<HTMLDivElement>(); const { container } = render(<TuckshopCapsRow ref={r} bought={1} cap={2} className="mt-9" />); expect(r.current).toBe(container.firstChild); expect((container.firstChild as HTMLElement).className.split(" ").pop()).toBe("mt-9"); });
+});

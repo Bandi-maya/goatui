@@ -1,0 +1,55 @@
+import * as React from "react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { LockkeeperPoundsRow } from "../src/components/lockkeeper-pounds-row";
+import { LockkeeperGatesRow } from "../src/components/lockkeeper-gates-row";
+import { LockkeeperSluicesRow } from "../src/components/lockkeeper-sluices-row";
+import { LockkeeperBollardsRow } from "../src/components/lockkeeper-bollards-row";
+import { LockkeeperWindlassesRow } from "../src/components/lockkeeper-windlasses-row";
+import { LockkeeperLanternsRow } from "../src/components/lockkeeper-lanterns-row";
+import { LockkeeperCraftRow } from "../src/components/lockkeeper-craft-row";
+import { LockkeeperDraughtsRow } from "../src/components/lockkeeper-draughts-row";
+import { LockkeeperTowpathRow } from "../src/components/lockkeeper-towpath-row";
+import { LockkeeperSightingsRow } from "../src/components/lockkeeper-sightings-row";
+import { LockkeeperBridgesRow } from "../src/components/lockkeeper-bridges-row";
+import { LockkeeperPassagesRow } from "../src/components/lockkeeper-passages-row";
+
+const st = () => screen.getByRole("status").textContent;
+
+describe("Lockkeeper family", () => {
+  it("craft", () => { render(<LockkeeperCraftRow types={[{ id: "a", label: "Narrowboat", boats: 9 }, { id: "b", label: "Cruiser", boats: 5 }]} />); expect(st()).toBe("Craft 2 types, 14 boats, most Narrowboat"); });
+  it("craft one", () => { render(<LockkeeperCraftRow types={[{ id: "a", label: "Narrowboat", boats: 1 }]} />); expect(st()).toBe("Craft 1 type, 1 boat, most Narrowboat"); });
+  it("craft none", () => { render(<LockkeeperCraftRow types={[]} />); expect(st()).toBe("Craft none through"); });
+  it("draughts", () => { render(<LockkeeperDraughtsRow bands={[{ id: "a", cm: 30, boats: 4 }, { id: "b", cm: 90, boats: 3 }]} />); expect(st()).toBe("Draughts 2 bands, 7 boats, deepest 90 cm"); });
+  it("draughts one", () => { render(<LockkeeperDraughtsRow bands={[{ id: "a", cm: 30, boats: 1 }]} />); expect(st()).toBe("Draughts 1 band, 1 boat, deepest 30 cm"); });
+  it("draughts none", () => { render(<LockkeeperDraughtsRow bands={[]} />); expect(st()).toBe("Draughts none logged"); });
+  it("towpath", () => { render(<LockkeeperTowpathRow surfaces={[{ id: "a", label: "Gravel", sections: 6 }, { id: "b", label: "Grass", sections: 4 }]} />); expect(st()).toBe("Towpath 2 surfaces, 10 sections, most Gravel"); });
+  it("towpath one", () => { render(<LockkeeperTowpathRow surfaces={[{ id: "a", label: "Gravel", sections: 1 }]} />); expect(st()).toBe("Towpath 1 surface, 1 section, most Gravel"); });
+  it("towpath none", () => { render(<LockkeeperTowpathRow surfaces={[]} />); expect(st()).toBe("Towpath none surveyed"); });
+  it("sightings", () => { render(<LockkeeperSightingsRow species={[{ id: "a", label: "Heron", seen: 5 }, { id: "b", label: "Coot", seen: 3 }]} />); expect(st()).toBe("Sightings 2 species, 8 sightings, most Heron"); });
+  it("sightings one", () => { render(<LockkeeperSightingsRow species={[{ id: "a", label: "Heron", seen: 1 }]} />); expect(st()).toBe("Sightings 1 species, 1 sighting, most Heron"); });
+  it("sightings none", () => { render(<LockkeeperSightingsRow species={[]} />); expect(st()).toBe("Sightings none seen"); });
+  it("bridges", () => { render(<LockkeeperBridgesRow heights={[{ id: "a", m: 2.1, bridges: 3 }, { id: "b", m: 2.8, bridges: 1 }]} />); expect(st()).toBe("Bridges 2 heights, 4 bridges, highest 2.8 m"); });
+  it("bridges one", () => { render(<LockkeeperBridgesRow heights={[{ id: "a", m: 2.1, bridges: 1 }]} />); expect(st()).toBe("Bridges 1 height, 1 bridge, highest 2.1 m"); });
+  it("bridges none", () => { render(<LockkeeperBridgesRow heights={[]} />); expect(st()).toBe("Bridges none on the reach"); });
+  it("passages", () => { render(<LockkeeperPassagesRow hours={[{ id: "a", label: "10:00", boats: 8 }, { id: "b", label: "11:00", boats: 10 }]} />); expect(st()).toBe("Passages 2 hours, 18 boats, busiest 11:00"); });
+  it("passages one", () => { render(<LockkeeperPassagesRow hours={[{ id: "a", label: "10:00", boats: 1 }]} />); expect(st()).toBe("Passages 1 hour, 1 boat, busiest 10:00"); });
+  it("passages none", () => { render(<LockkeeperPassagesRow hours={[]} />); expect(st()).toBe("Passages no boats"); });
+  it("pounds", () => { render(<LockkeeperPoundsRow atlevel={3} pounds={5} />); expect(st()).toBe("Pounds 3 of 5 pounds at level"); });
+  it("pounds edge", () => { render(<LockkeeperPoundsRow atlevel={0} pounds={5} />); expect(st()).toBe("Pounds 0 of 5 pounds at level"); });
+  it("gates", () => { render(<LockkeeperGatesRow closed={3} gates={4} />); expect(st()).toBe("Gates 3 of 4 gates closed"); });
+  it("gates edge", () => { render(<LockkeeperGatesRow closed={4} gates={4} />); expect(st()).toBe("Gates 4 of 4 gates closed"); });
+  it("sluices", () => { render(<LockkeeperSluicesRow drawn={2} paddles={4} />); expect(st()).toBe("Sluices 2 of 4 paddles drawn"); });
+  it("sluices edge", () => { render(<LockkeeperSluicesRow drawn={0} paddles={4} />); expect(st()).toBe("Sluices 0 of 4 paddles drawn"); });
+  it("bollards", () => { render(<LockkeeperBollardsRow inuse={4} bollards={6} />); expect(st()).toBe("Bollards 4 of 6 bollards in use"); });
+  it("bollards edge", () => { render(<LockkeeperBollardsRow inuse={6} bollards={6} />); expect(st()).toBe("Bollards 6 of 6 bollards in use"); });
+  it("windlasses", () => { render(<LockkeeperWindlassesRow out={2} windlasses={5} />); expect(st()).toBe("Windlasses 2 of 5 windlasses out"); });
+  it("windlasses edge", () => { render(<LockkeeperWindlassesRow out={0} windlasses={0} />); expect(st()).toBe("Windlasses 0 of 0 windlasses out"); });
+  it("lanterns", () => { render(<LockkeeperLanternsRow lit={5} lamps={8} />); expect(st()).toBe("Lanterns 5 of 8 lamps lit"); });
+  it("lanterns edge", () => { render(<LockkeeperLanternsRow lit={0} lamps={8} />); expect(st()).toBe("Lanterns 0 of 8 lamps lit"); });
+  it("forwards ref and className", () => {
+    const ref = React.createRef<HTMLDivElement>();
+    render(<LockkeeperGatesRow ref={ref} className="extra" closed={1} gates={2} />);
+    expect(ref.current?.className).toContain("extra");
+  });
+});

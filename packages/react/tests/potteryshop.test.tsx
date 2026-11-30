@@ -1,0 +1,43 @@
+import * as React from "react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { PotteryshopMugsRow } from "../src/components/potteryshop-mugs-row";
+import { PotteryshopPlatesRow } from "../src/components/potteryshop-plates-row";
+import { PotteryshopVasesRow } from "../src/components/potteryshop-vases-row";
+import { PotteryshopTeapotsRow } from "../src/components/potteryshop-teapots-row";
+import { PotteryshopMakersRow } from "../src/components/potteryshop-makers-row";
+import { PotteryshopBandsRow } from "../src/components/potteryshop-bands-row";
+import { PotteryshopMarksRow } from "../src/components/potteryshop-marks-row";
+import { PotteryshopSetsRow } from "../src/components/potteryshop-sets-row";
+import { PotteryshopTilesRow } from "../src/components/potteryshop-tiles-row";
+import { PotteryshopTicketsRow } from "../src/components/potteryshop-tickets-row";
+import { PotteryshopDrillingRow } from "../src/components/potteryshop-drilling-row";
+import { PotteryshopRequestsRow } from "../src/components/potteryshop-requests-row";
+
+const st = () => screen.getByRole("status").textContent;
+
+describe("Potteryshop family", () => {
+  it("mugs", () => { render(<PotteryshopMugsRow sizes={[{ id: "a", label: "Small", mugs: 4 }, { id: "b", label: "Medium", mugs: 8 }]} />); expect(st()).toBe("Mugs 2 sizes, 12 mugs, most Medium"); });
+  it("mugs one", () => { render(<PotteryshopMugsRow sizes={[{ id: "a", label: "Small", mugs: 1 }]} />); expect(st()).toBe("Mugs 1 size, 1 mug, most Small"); });
+  it("mugs none", () => { render(<PotteryshopMugsRow sizes={[]} />); expect(st()).toBe("Mugs none in stock"); });
+  it("plates", () => { render(<PotteryshopPlatesRow stacks={[{ id: "a", label: "16 cm", plates: 6 }, { id: "b", label: "20 cm", plates: 8 }]} />); expect(st()).toBe("Plates 2 stacks, 14 plates, tallest 20 cm"); });
+  it("plates none", () => { render(<PotteryshopPlatesRow stacks={[]} />); expect(st()).toBe("Plates none stacked"); });
+  it("vases", () => { render(<PotteryshopVasesRow heights={[{ id: "a", label: "Under 20 cm", vases: 5 }, { id: "b", label: "20 to 30 cm", vases: 9 }]} />); expect(st()).toBe("Vases 2 ranges, 14 vases, most 20 to 30 cm"); });
+  it("vases none", () => { render(<PotteryshopVasesRow heights={[]} />); expect(st()).toBe("Vases none in stock"); });
+  it("teapots", () => { render(<PotteryshopTeapotsRow matched={5} teapots={8} />); expect(st()).toBe("Teapots 5 of 8 lids matched"); });
+  it("makers", () => { render(<PotteryshopMakersRow makers={[{ id: "a", label: "Ana", pieces: 12 }, { id: "b", label: "Raj", pieces: 9 }]} />); expect(st()).toBe("Makers 2, 21 pieces, most Ana"); });
+  it("makers none", () => { render(<PotteryshopMakersRow makers={[]} />); expect(st()).toBe("Makers none on the shelf"); });
+  it("bands", () => { render(<PotteryshopBandsRow bands={[{ id: "a", label: "Under 20", pieces: 14 }, { id: "b", label: "20 to 40", pieces: 18 }]} />); expect(st()).toBe("Bands 2, 32 pieces, most 20 to 40"); });
+  it("bands none", () => { render(<PotteryshopBandsRow bands={[]} />); expect(st()).toBe("Bands none priced"); });
+  it("marks", () => { render(<PotteryshopMarksRow stamped={9} pieces={14} />); expect(st()).toBe("Marks 9 of 14 stamped"); });
+  it("sets", () => { render(<PotteryshopSetsRow sets={[{ id: "a", label: "Dinner", have: 4, of: 4 }, { id: "b", label: "Tea", have: 5, of: 6 }]} />); expect(st()).toBe("Sets 1 of 2 complete"); });
+  it("sets none", () => { render(<PotteryshopSetsRow sets={[]} />); expect(st()).toBe("Sets none listed"); });
+  it("tiles", () => { render(<PotteryshopTilesRow boxed={10} sheets={16} />); expect(st()).toBe("Tiles 10 of 16 sheets boxed"); });
+  it("tiles one", () => { render(<PotteryshopTilesRow boxed={1} sheets={1} />); expect(st()).toBe("Tiles 1 of 1 sheet boxed"); });
+  it("tickets", () => { render(<PotteryshopTicketsRow printed={12} pieces={20} />); expect(st()).toBe("Tickets 12 of 20 printed"); });
+  it("drilling", () => { render(<PotteryshopDrillingRow drilled={6} planters={10} />); expect(st()).toBe("Drilling 6 of 10 planters drilled"); });
+  it("drilling one", () => { render(<PotteryshopDrillingRow drilled={1} planters={1} />); expect(st()).toBe("Drilling 1 of 1 planter drilled"); });
+  it("requests", () => { render(<PotteryshopRequestsRow kinds={[{ id: "a", label: "Repair", count: 4 }, { id: "b", label: "Custom colour", count: 5 }]} />); expect(st()).toBe("Requests 2 kinds, 9 logged, most Custom colour"); });
+  it("requests none", () => { render(<PotteryshopRequestsRow kinds={[]} />); expect(st()).toBe("Requests none logged"); });
+  it("merges className last and forwards ref", () => { const r = React.createRef<HTMLDivElement>(); const { container } = render(<PotteryshopTeapotsRow ref={r} matched={1} teapots={2} className="mt-9" />); expect(r.current).toBe(container.firstChild); expect((container.firstChild as HTMLElement).className.split(" ").pop()).toBe("mt-9"); });
+});

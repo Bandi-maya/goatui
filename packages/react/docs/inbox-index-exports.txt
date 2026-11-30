@@ -1,0 +1,13 @@
+// Notifications and inbox center UI. Append to the END of packages/react/src/index.ts
+export { NotificationListItem, type NotificationListItemProps, type NotificationAction } from "./components/notification-list-item";
+export { NotificationDayGroup, type NotificationDayGroupProps } from "./components/notification-day-group";
+export { ChannelPreferenceRow, type ChannelPreferenceRowProps, type PreferenceChannel } from "./components/channel-preference-row";
+export { QuietHoursRow, type QuietHoursRowProps, type QuietHours } from "./components/quiet-hours-row";
+export { InboxMessageRow, type InboxMessageRowProps, type InboxSwipeAction } from "./components/inbox-message-row";
+export { ThreadPaneHeader, type ThreadPaneHeaderProps, type ThreadAction, type ThreadLabel } from "./components/thread-pane-header";
+export { EmptyInboxState, type EmptyInboxStateProps } from "./components/empty-inbox-state";
+export { SnoozePickerBody, type SnoozePickerBodyProps, type SnoozePreset, type SnoozeChoice } from "./components/snooze-picker-body";
+export { DigestSummaryCard, type DigestSummaryCardProps, type DigestStat, type DigestHighlight } from "./components/digest-summary-card";
+export { MentionChip, type MentionChipProps } from "./components/mention-chip";
+export { NotificationBell, type NotificationBellProps } from "./components/notification-bell";
+export { InboxFilterTabs, type InboxFilterTabsProps, type InboxFilterTab } from "./components/inbox-filter-tabs";

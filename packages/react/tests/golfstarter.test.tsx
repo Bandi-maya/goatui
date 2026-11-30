@@ -1,0 +1,44 @@
+import * as React from "react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { GolfstarterTeeRow } from "../src/components/golfstarter-tee-row";
+import { GolfstarterSheetRow } from "../src/components/golfstarter-sheet-row";
+import { GolfstarterFourRow } from "../src/components/golfstarter-four-row";
+import { GolfstarterHolesRow } from "../src/components/golfstarter-holes-row";
+import { GolfstarterRoundRow } from "../src/components/golfstarter-round-row";
+import { GolfstarterCartsRow } from "../src/components/golfstarter-carts-row";
+import { GolfstarterFeeRow } from "../src/components/golfstarter-fee-row";
+import { GolfstarterGapRow } from "../src/components/golfstarter-gap-row";
+import { GolfstarterWaitRow } from "../src/components/golfstarter-wait-row";
+import { GolfstarterCardsRow } from "../src/components/golfstarter-cards-row";
+import { GolfstarterOpenRow } from "../src/components/golfstarter-open-row";
+import { GolfstarterBackRow } from "../src/components/golfstarter-back-row";
+
+const st = () => screen.getByRole("status").textContent;
+
+describe("Golfstarter family", () => {
+  it("tee Tee 09:12 in 12", () => { render(<GolfstarterTeeRow teeMin={552} nowMin={540} />); expect(st()).toBe("Tee 09:12, now 09:00, in 12 min"); });
+  it("tee past", () => { render(<GolfstarterTeeRow teeMin={552} nowMin={560} />); expect(st()).toBe("Tee 09:12, now 09:20, 8 min ago"); });
+  it("tee now", () => { render(<GolfstarterTeeRow teeMin={552} nowMin={552} />); expect(st()).toBe("Tee 09:12, now 09:12, now"); });
+  it("sheet", () => { render(<GolfstarterSheetRow taken={42} slots={56} />); expect(st()).toBe("Sheet 42 of 56 slots taken, 75%"); });
+  it("four 3", () => { render(<GolfstarterFourRow players={3} />); expect(st()).toBe("Group 3 of 4 players, 1 place left"); });
+  it("four full", () => { render(<GolfstarterFourRow players={4} />); expect(st()).toBe("Group 4 of 4 players, full"); });
+  it("holes", () => { render(<GolfstarterHolesRow played={12} />); expect(st()).toBe("12 of 18 holes played, 6 to go"); });
+  it("holes all", () => { render(<GolfstarterHolesRow played={18} />); expect(st()).toBe("All 18 holes played"); });
+  it("round", () => { render(<GolfstarterRoundRow elapsed={120} targetMin={240} />); expect(st()).toBe("Out 120 of 240 min, 120 left"); });
+  it("round over", () => { render(<GolfstarterRoundRow elapsed={260} targetMin={240} />); expect(st()).toBe("Out 260 min, 20 over the 240 min target"); });
+  it("carts", () => { render(<GolfstarterCartsRow out={15} fleet={24} />); expect(st()).toBe("Carts 15 of 24 out, 63%"); });
+  it("fee", () => { render(<GolfstarterFeeRow fee={30} players={4} extras={[{ id: "a", label: "Buggy", price: 12, qty: 2 }]} />); expect(st()).toBe("4 players at $30.00, extras $24.00, total $144.00"); });
+  it("gap under", () => { render(<GolfstarterGapRow gapMin={9} targetMin={10} />); expect(st()).toBe("Gap 9 min, 1 min under the 10 min target"); });
+  it("gap over", () => { render(<GolfstarterGapRow gapMin={12} targetMin={10} />); expect(st()).toBe("Gap 12 min, 2 min over the 10 min target"); });
+  it("gap on", () => { render(<GolfstarterGapRow gapMin={10} targetMin={10} />); expect(st()).toBe("Gap 10 min, on the 10 min target"); });
+  it("wait", () => { render(<GolfstarterWaitRow waiting={3} minEach={8} />); expect(st()).toBe("Tee wait 3 groups, 24 min at 8 min each"); });
+  it("wait clear", () => { render(<GolfstarterWaitRow waiting={0} minEach={8} />); expect(st()).toBe("Tee clear, no group waiting"); });
+  it("cards", () => { render(<GolfstarterCardsRow items={[{ id: "a", label: "Scorecard", given: true }, { id: "b", label: "Pencil", given: false }]} />); expect(st()).toBe("1 of 2 pack items handed over"); });
+  it("cards all", () => { render(<GolfstarterCardsRow items={[{ id: "a", label: "Scorecard", given: true }]} />); expect(st()).toBe("All 1 pack item handed over"); });
+  it("open", () => { render(<GolfstarterOpenRow open={16} />); expect(st()).toBe("Holes 16 of 18 open, 2 shut"); });
+  it("open all", () => { render(<GolfstarterOpenRow open={18} />); expect(st()).toBe("All 18 holes open"); });
+  it("back", () => { render(<GolfstarterBackRow back={5} wentOut={8} />); expect(st()).toBe("Back 5 of 8 groups, 3 out"); });
+  it("back all", () => { render(<GolfstarterBackRow back={8} wentOut={8} />); expect(st()).toBe("All 8 groups back"); });
+  it("merges className last and forwards ref", () => { const r = React.createRef<HTMLDivElement>(); const { container } = render(<GolfstarterSheetRow ref={r} taken={1} slots={2} className="mt-9" />); expect(r.current).toBe(container.firstChild); expect((container.firstChild as HTMLElement).className.split(" ").pop()).toBe("mt-9"); });
+});

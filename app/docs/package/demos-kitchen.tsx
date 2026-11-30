@@ -1,0 +1,22 @@
+"use client";
+
+import * as React from "react";
+import {
+  DeliveryWindowRow, InspectionCheckRow, KitchenOrderTicket, LowStockRow, ReviewReplyRow, SalesTodayTile, ShiftSwapRow, SoldOutSwitchRow,
+  StationLoadBar, TableTurnTile, TipPoolSplitRow, WasteLogRow,
+} from "@goatui/react";
+
+export const KITCHEN_DEMOS: Record<string, () => React.ReactElement> = {
+  "kitchen-order-ticket": () => <div className="flex flex-wrap gap-3"><KitchenOrderTicket number="42" channel="Window" elapsed={185} lines={[{ qty: 2, name: "Fish tacos", note: "No onion" }, { qty: 1, name: "Elote" }]} onDone={() => {}} onBump={() => {}} /><KitchenOrderTicket number="39" channel="Pickup" elapsed={980} lines={[{ qty: 1, name: "Birria bowl" }]} onDone={() => {}} /></div>,
+  "sold-out-switch-row": () => <div className="flex w-full max-w-md flex-col"><SoldOutSwitchRow name="Fish tacos" price="9.50" /><SoldOutSwitchRow name="Birria bowl" price="12.00" defaultSoldOut /><SoldOutSwitchRow name="Elote" price="5.00" /></div>,
+  "station-load-bar": () => <div className="flex flex-col gap-2"><StationLoadBar station="Grill" open={2} capacity={6} /><StationLoadBar station="Fryer" open={5} capacity={6} /><StationLoadBar station="Cold prep" open={6} capacity={6} /><StationLoadBar station="Plating" open={8} capacity={6} /></div>,
+  "sales-today-tile": () => <div className="flex flex-wrap gap-3"><SalesTodayTile total="1,240" orders={58} changePercent={12} hourly={[40, 90, 160, 220, 180, 300, 250]} /><SalesTodayTile total="620" orders={31} changePercent={-8} hourly={[30, 50, 70, 120, 90, 150, 110]} /></div>,
+  "low-stock-row": () => <div className="flex w-full max-w-md flex-col"><LowStockRow item="Limes" left={2} par={5} unit="kg" supplier="Green Farm" onReorder={() => {}} /><LowStockRow item="Corn tortillas" left={0} par={200} unit="pcs" onReorder={() => {}} /><LowStockRow item="Fish" left={14} par={6} unit="kg" onReorder={() => {}} /></div>,
+  "table-turn-tile": () => <div className="flex flex-wrap gap-3"><TableTurnTile average={58} target={50} turns={14} seated={6} tables={10} /><TableTurnTile average={44} target={50} turns={19} seated={9} tables={10} /></div>,
+  "tip-pool-split-row": () => <div className="flex w-full max-w-md flex-col"><TipPoolSplitRow name="Dana" role="Server" hours={6} poolHours={24} pool={200} /><TipPoolSplitRow name="Leo" role="Cook" hours={8} poolHours={24} pool={200} /><TipPoolSplitRow name="Sam" role="Host" hours={10} poolHours={24} pool={200} /></div>,
+  "inspection-check-row": () => <div className="flex w-full max-w-md flex-col gap-2"><InspectionCheckRow check="Fridge at or below 5 C" area="Cold storage" defaultResult="pass" /><InspectionCheckRow check="Hand wash sink has soap and towels" area="Hygiene" defaultResult="fail" /><InspectionCheckRow check="Pest log signed this week" area="Records" /></div>,
+  "delivery-window-row": () => <div className="flex w-full max-w-md flex-col gap-2"><DeliveryWindowRow supplier="Green Farm" goods="Produce, 4 crates" from="07:00" to="09:00" state="late" lateBy={25} onReceive={() => {}} /><DeliveryWindowRow supplier="Harbor Fish" goods="Fish, 12 kg" from="09:00" to="10:00" state="arriving" onReceive={() => {}} /><DeliveryWindowRow supplier="Bakehouse" goods="Buns, 60" from="11:00" to="12:00" state="scheduled" /><DeliveryWindowRow supplier="Dry Goods Co" goods="Rice, 20 kg" from="06:00" to="07:00" state="received" /></div>,
+  "waste-log-row": () => <div className="flex w-full max-w-md flex-col"><WasteLogRow item="Salmon" qty="1.2 kg" reason="spoiled" cost="18.40" by="Sam, 14:10" onUndo={() => {}} /><WasteLogRow item="Rice" qty="3 portions" reason="overcooked" cost="4.20" by="Leo, 15:02" onUndo={() => {}} /><WasteLogRow item="Bowl" qty="1" reason="returned" cost="12.00" /></div>,
+  "shift-swap-row": () => <div className="flex w-full max-w-md flex-col gap-2"><ShiftSwapRow from="Dana" to="Leo" shift="Sat 17:00 to 23:00, Grill" status="pending" onApprove={() => {}} onDecline={() => {}} /><ShiftSwapRow from="Sam" shift="Sun 10:00 to 16:00, Host" status="approved" /><ShiftSwapRow from="Ari" to="Mo" shift="Fri 11:00 to 17:00, Prep" status="declined" /></div>,
+  "review-reply-row": () => <div className="flex w-full max-w-md flex-col gap-2"><ReviewReplyRow author="Priya" rating={4} text="Great tacos, but the wait was long." /><ReviewReplyRow author="Tom" rating={2} text="Order was missing the sauce." reply="Sorry about that, Tom. Show this at the window and the next order has extra on us." /></div>,
+};

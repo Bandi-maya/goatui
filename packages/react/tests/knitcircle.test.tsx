@@ -1,0 +1,41 @@
+import * as React from "react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { KnitcircleRollRow } from "../src/components/knitcircle-roll-row";
+import { KnitcircleNewbiesRow } from "../src/components/knitcircle-newbies-row";
+import { KnitcircleLibraryRow } from "../src/components/knitcircle-library-row";
+import { KnitcircleCharityRow } from "../src/components/knitcircle-charity-row";
+import { KnitcircleRaffleRow } from "../src/components/knitcircle-raffle-row";
+import { KnitcirclePotRow } from "../src/components/knitcircle-pot-row";
+import { KnitcircleShowtellRow } from "../src/components/knitcircle-showtell-row";
+import { KnitcircleLoansRow } from "../src/components/knitcircle-loans-row";
+import { KnitcircleTallyRow } from "../src/components/knitcircle-tally-row";
+import { KnitcircleMeetsRow } from "../src/components/knitcircle-meets-row";
+import { KnitcircleMixRow } from "../src/components/knitcircle-mix-row";
+import { KnitcircleCourseRow } from "../src/components/knitcircle-course-row";
+
+const st = () => screen.getByRole("status").textContent;
+
+describe("Knitcircle family", () => {
+  it("roll", () => { render(<KnitcircleRollRow weeks={[{ id: "a", label: "Wk 1", present: 9 }, { id: "b", label: "Wk 2", present: 14 }]} />); expect(st()).toBe("Roll 2 weeks, 23 present, busiest Wk 2"); });
+  it("roll none", () => { render(<KnitcircleRollRow weeks={[]} />); expect(st()).toBe("Roll none taken"); });
+  it("newbies", () => { render(<KnitcircleNewbiesRow first={3} regulars={11} />); expect(st()).toBe("Newbies 3 of 14 first visit"); });
+  it("newbies zero", () => { render(<KnitcircleNewbiesRow first={0} regulars={0} />); expect(st()).toBe("Newbies 0 of 0 first visit"); });
+  it("library", () => { render(<KnitcircleLibraryRow shelf={12} out={5} />); expect(st()).toBe("Library 12 on shelf, 5 out"); });
+  it("charity", () => { render(<KnitcircleCharityRow made={34} target={50} item="hats" />); expect(st()).toBe("Charity 34 of 50 hats made"); });
+  it("raffle", () => { render(<KnitcircleRaffleRow sold={30} printed={50} />); expect(st()).toBe("Raffle 30 of 50 tickets sold"); });
+  it("pot", () => { render(<KnitcirclePotRow collected={42} target={60} />); expect(st()).toBe("Pot $42 of $60"); });
+  it("pot mark", () => { render(<KnitcirclePotRow collected={4} target={6} mark="£" />); expect(st()).toBe("Pot £4 of £6"); });
+  it("showtell", () => { render(<KnitcircleShowtellRow slots={[{ id: "a", label: "Ana", shown: true }, { id: "b", label: "Raj", shown: false }]} />); expect(st()).toBe("Showtell 1 of 2 shown"); });
+  it("showtell none", () => { render(<KnitcircleShowtellRow slots={[]} />); expect(st()).toBe("Showtell none listed"); });
+  it("loans", () => { render(<KnitcircleLoansRow kinds={[{ id: "a", label: "Needles", out: 5, total: 12 }, { id: "b", label: "Hooks", out: 3, total: 8 }]} />); expect(st()).toBe("Loans 8 of 20 out"); });
+  it("loans none", () => { render(<KnitcircleLoansRow kinds={[]} />); expect(st()).toBe("Loans none listed"); });
+  it("tally", () => { render(<KnitcircleTallyRow rows={17} />); expect(st()).toBe("Tally 17 rows"); });
+  it("tally one", () => { render(<KnitcircleTallyRow rows={1} />); expect(st()).toBe("Tally 1 row"); });
+  it("meets", () => { render(<KnitcircleMeetsRow dates={[{ id: "a", label: "6 Mar", state: "held" }, { id: "b", label: "13 Mar", state: "planned" }, { id: "c", label: "20 Mar", state: "cancelled" }]} />); expect(st()).toBe("Meets 3 dates, 1 held, 1 planned, 1 cancelled"); });
+  it("meets none", () => { render(<KnitcircleMeetsRow dates={[]} />); expect(st()).toBe("Meets none listed"); });
+  it("mix", () => { render(<KnitcircleMixRow kinds={[{ id: "a", label: "Socks", count: 8 }, { id: "b", label: "Hats", count: 5 }]} />); expect(st()).toBe("Mix 2 kinds, 13 projects, most Socks"); });
+  it("mix none", () => { render(<KnitcircleMixRow kinds={[]} />); expect(st()).toBe("Mix none on the table"); });
+  it("course", () => { render(<KnitcircleCourseRow done={3} sessions={6} />); expect(st()).toBe("Course 3 of 6 sessions done"); });
+  it("merges className last and forwards ref", () => { const r = React.createRef<HTMLDivElement>(); const { container } = render(<KnitcirclePotRow ref={r} collected={1} target={2} className="mt-9" />); expect(r.current).toBe(container.firstChild); expect((container.firstChild as HTMLElement).className.split(" ").pop()).toBe("mt-9"); });
+});

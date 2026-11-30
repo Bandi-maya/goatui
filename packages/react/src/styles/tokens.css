@@ -1,0 +1,247 @@
+/* ==========================================================
+   GoatUI design tokens (--goat-*)
+   HSL triplets consumed as hsl(var(--goat-*)).
+   Themes are activated with a class on any ancestor element
+   (GoatProvider applies them to <html>).
+   ========================================================== */
+
+:root {
+  /* Light palette: Alabaster F7F8FA, Cool Gray E5E7EB, Cobalt 005CE6, Royal Blue 0044B8, Slate B8BEC8, Charcoal 2B2E33 */
+  --goat-background: 0 0% 100%;
+  --goat-foreground: 0 0% 4%;
+  --goat-card: 0 0% 100%;
+  --goat-card-foreground: 0 0% 4%;
+  --goat-popover: 0 0% 100%;
+  --goat-popover-foreground: 0 0% 4%;
+  --goat-primary: 216 100% 45.1%;
+  --goat-primary-foreground: 0 0% 100%;
+  --goat-secondary: 220 23% 97.5%;
+  --goat-secondary-foreground: 218 9% 18.4%;
+  --goat-muted: 220 23% 97.5%;
+  --goat-muted-foreground: 218 9% 38%;
+  --goat-accent: 220 13% 91%;
+  --goat-accent-foreground: 218 100% 36.1%;
+  --goat-destructive: 0 84% 60%;
+  --goat-destructive-foreground: 0 0% 100%;
+  --goat-success: 142 71% 40%;
+  --goat-warning: 38 92% 50%;
+  --goat-border: 220 13% 91%;
+  --goat-input: 218 13% 75.3%;
+  --goat-ring: 216 100% 45.1%;
+  --goat-surface: 220 23% 97.5%;
+  --goat-surface-foreground: 218 9% 18.4%;
+  --goat-sidebar: 220 23% 97.5%;
+  --goat-sidebar-foreground: 218 9% 18.4%;
+  --goat-radius: 1rem;
+}
+
+/* Goat Dark (also the default .dark palette) */
+.dark,
+.theme-goat-dark {
+  /* Vercel-style dark: near-black, subtle gray borders, neutral gray text scale, blue accent. No tint. */
+  --goat-background: 0 0% 2.5%;
+  --goat-foreground: 0 0% 93%;
+  --goat-card: 0 0% 6%;
+  --goat-card-foreground: 0 0% 93%;
+  --goat-popover: 0 0% 6%;
+  --goat-popover-foreground: 0 0% 93%;
+  --goat-primary: 212 100% 48%;
+  --goat-primary-foreground: 0 0% 100%;
+  --goat-secondary: 0 0% 10%;
+  --goat-secondary-foreground: 0 0% 93%;
+  --goat-muted: 0 0% 10%;
+  --goat-muted-foreground: 0 0% 63%;
+  --goat-accent: 0 0% 12%;
+  --goat-accent-foreground: 0 0% 93%;
+  --goat-destructive: 0 84% 60%;
+  --goat-destructive-foreground: 0 0% 100%;
+  --goat-success: 142 71% 45%;
+  --goat-warning: 38 92% 50%;
+  --goat-border: 0 0% 18%;
+  --goat-input: 0 0% 18%;
+  --goat-ring: 212 100% 48%;
+  --goat-surface: 0 0% 10%;
+  --goat-surface-foreground: 0 0% 93%;
+  --goat-sidebar: 0 0% 4%;
+  --goat-sidebar-foreground: 0 0% 93%;
+}
+
+/* Goat Light */
+.theme-goat-light {
+  /* Light palette: Alabaster F7F8FA, Cool Gray E5E7EB, Cobalt 005CE6, Royal Blue 0044B8, Slate B8BEC8, Charcoal 2B2E33 */
+  --goat-background: 0 0% 100%;
+  --goat-foreground: 0 0% 4%;
+  --goat-card: 0 0% 100%;
+  --goat-card-foreground: 0 0% 4%;
+  --goat-popover: 0 0% 100%;
+  --goat-popover-foreground: 0 0% 4%;
+  --goat-primary: 216 100% 45.1%;
+  --goat-primary-foreground: 0 0% 100%;
+  --goat-secondary: 220 23% 97.5%;
+  --goat-secondary-foreground: 218 9% 18.4%;
+  --goat-muted: 220 23% 97.5%;
+  --goat-muted-foreground: 218 9% 38%;
+  --goat-accent: 220 13% 91%;
+  --goat-accent-foreground: 218 100% 36.1%;
+  --goat-destructive: 0 84% 60%;
+  --goat-destructive-foreground: 0 0% 100%;
+  --goat-success: 142 71% 40%;
+  --goat-warning: 38 92% 50%;
+  --goat-border: 220 13% 91%;
+  --goat-input: 218 13% 75.3%;
+  --goat-ring: 216 100% 45.1%;
+  --goat-surface: 220 23% 97.5%;
+  --goat-surface-foreground: 218 9% 18.4%;
+  --goat-sidebar: 220 23% 97.5%;
+  --goat-sidebar-foreground: 218 9% 18.4%;
+}
+
+/* Leather Black */
+.theme-leather-black {
+  --goat-background: 24 18% 4%;
+  --goat-foreground: 42 25% 92%;
+  --goat-card: 24 18% 7%;
+  --goat-card-foreground: 42 25% 92%;
+  --goat-popover: 24 18% 8%;
+  --goat-popover-foreground: 42 25% 92%;
+  --goat-primary: 217 91% 60%;
+  --goat-secondary: 24 15% 10%;
+  --goat-secondary-foreground: 42 25% 92%;
+  --goat-muted: 24 12% 12%;
+  --goat-muted-foreground: 40 12% 60%;
+  --goat-accent: 24 15% 10%;
+  --goat-accent-foreground: 42 25% 92%;
+  --goat-border: 24 10% 15%;
+  --goat-input: 24 10% 15%;
+  --goat-ring: 217 91% 60%;
+  --goat-surface: 24 12% 12%;
+  --goat-surface-foreground: 42 25% 92%;
+  --goat-sidebar: 24 18% 6%;
+  --goat-sidebar-foreground: 42 25% 92%;
+}
+
+/* Midnight Blue */
+.theme-midnight-blue {
+  --goat-background: 224 71% 4%;
+  --goat-foreground: 210 40% 98%;
+  --goat-card: 224 71% 7%;
+  --goat-card-foreground: 210 40% 98%;
+  --goat-popover: 224 71% 8%;
+  --goat-popover-foreground: 210 40% 98%;
+  --goat-primary: 217 91% 60%;
+  --goat-secondary: 224 71% 12%;
+  --goat-secondary-foreground: 210 40% 98%;
+  --goat-muted: 224 71% 12%;
+  --goat-muted-foreground: 217.2 32.6% 75%;
+  --goat-accent: 224 71% 12%;
+  --goat-accent-foreground: 210 40% 98%;
+  --goat-border: 224 71% 15%;
+  --goat-input: 224 71% 15%;
+  --goat-ring: 217 91% 60%;
+  --goat-surface: 224 71% 12%;
+  --goat-surface-foreground: 210 40% 98%;
+  --goat-sidebar: 224 71% 6%;
+  --goat-sidebar-foreground: 210 40% 98%;
+}
+
+/* Cyber Neon */
+.theme-cyber-neon {
+  --goat-background: 320 80% 2%;
+  --goat-foreground: 180 100% 90%;
+  --goat-card: 320 80% 5%;
+  --goat-card-foreground: 180 100% 90%;
+  --goat-popover: 320 80% 6%;
+  --goat-popover-foreground: 180 100% 90%;
+  --goat-primary: 320 100% 60%;
+  --goat-primary-foreground: 180 100% 90%;
+  --goat-secondary: 320 50% 10%;
+  --goat-secondary-foreground: 180 100% 90%;
+  --goat-muted: 320 50% 10%;
+  --goat-muted-foreground: 180 50% 60%;
+  --goat-accent: 320 50% 10%;
+  --goat-accent-foreground: 180 100% 90%;
+  --goat-border: 320 100% 20%;
+  --goat-input: 320 100% 20%;
+  --goat-ring: 180 100% 50%;
+  --goat-surface: 320 50% 10%;
+  --goat-surface-foreground: 180 100% 90%;
+  --goat-sidebar: 320 80% 4%;
+  --goat-sidebar-foreground: 180 100% 90%;
+}
+
+/* Glass Frost */
+.theme-glass-frost {
+  --goat-background: 0 0% 95%;
+  --goat-foreground: 0 0% 10%;
+  --goat-card: 0 0% 100% / 0.4;
+  --goat-card-foreground: 0 0% 10%;
+  --goat-popover: 0 0% 100% / 0.6;
+  --goat-popover-foreground: 0 0% 10%;
+  --goat-primary: 217 91% 60%;
+  --goat-primary-foreground: 0 0% 100%;
+  --goat-secondary: 0 0% 90% / 0.5;
+  --goat-secondary-foreground: 0 0% 10%;
+  --goat-muted: 0 0% 88% / 0.5;
+  --goat-muted-foreground: 0 0% 40%;
+  --goat-accent: 0 0% 90% / 0.5;
+  --goat-accent-foreground: 0 0% 10%;
+  --goat-border: 0 0% 80% / 0.3;
+  --goat-input: 0 0% 80% / 0.3;
+  --goat-ring: 217 91% 60%;
+  --goat-destructive: 0 84.2% 60.2%;
+  --goat-destructive-foreground: 0 0% 100%;
+  --goat-surface: 0 0% 88% / 0.5;
+  --goat-surface-foreground: 0 0% 10%;
+  --goat-sidebar: 0 0% 100% / 0.4;
+  --goat-sidebar-foreground: 0 0% 10%;
+}
+
+/* Enterprise Gray */
+.theme-enterprise-gray {
+  --goat-background: 210 10% 15%;
+  --goat-foreground: 210 10% 95%;
+  --goat-card: 210 10% 18%;
+  --goat-card-foreground: 210 10% 95%;
+  --goat-popover: 210 10% 20%;
+  --goat-popover-foreground: 210 10% 95%;
+  --goat-primary: 210 10% 50%;
+  --goat-primary-foreground: 210 10% 98%;
+  --goat-secondary: 210 10% 25%;
+  --goat-secondary-foreground: 210 10% 95%;
+  --goat-muted: 210 10% 22%;
+  --goat-muted-foreground: 210 10% 70%;
+  --goat-accent: 210 10% 25%;
+  --goat-accent-foreground: 210 10% 95%;
+  --goat-border: 210 10% 30%;
+  --goat-input: 210 10% 30%;
+  --goat-ring: 210 10% 60%;
+  --goat-surface: 210 10% 22%;
+  --goat-surface-foreground: 210 10% 95%;
+  --goat-sidebar: 210 10% 17%;
+  --goat-sidebar-foreground: 210 10% 95%;
+}
+
+/* Luxury Gold */
+.theme-luxury-gold {
+  --goat-background: 30 20% 5%;
+  --goat-foreground: 45 40% 90%;
+  --goat-card: 30 20% 8%;
+  --goat-card-foreground: 45 40% 90%;
+  --goat-popover: 30 20% 9%;
+  --goat-popover-foreground: 45 40% 90%;
+  --goat-primary: 43 74% 49%;
+  --goat-primary-foreground: 30 20% 5%;
+  --goat-secondary: 30 20% 15%;
+  --goat-secondary-foreground: 45 40% 90%;
+  --goat-muted: 30 20% 12%;
+  --goat-muted-foreground: 45 20% 60%;
+  --goat-accent: 30 20% 15%;
+  --goat-accent-foreground: 45 40% 90%;
+  --goat-border: 30 20% 20%;
+  --goat-input: 30 20% 20%;
+  --goat-ring: 43 74% 49%;
+  --goat-surface: 30 20% 12%;
+  --goat-surface-foreground: 45 40% 90%;
+  --goat-sidebar: 30 20% 7%;
+  --goat-sidebar-foreground: 45 40% 90%;
+}

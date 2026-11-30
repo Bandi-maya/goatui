@@ -1,0 +1,47 @@
+import * as React from "react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { BakerycounterFlourRow } from "../src/components/bakerycounter-flour-row";
+import { BakerycounterDozenRow } from "../src/components/bakerycounter-dozen-row";
+import { BakerycounterStampsRow } from "../src/components/bakerycounter-stamps-row";
+import { BakerycounterStarterRow } from "../src/components/bakerycounter-starter-row";
+import { BakerycounterCoolingRow } from "../src/components/bakerycounter-cooling-row";
+import { BakerycounterCutoffRow } from "../src/components/bakerycounter-cutoff-row";
+import { BakerycounterSeedsRow } from "../src/components/bakerycounter-seeds-row";
+import { BakerycounterWrapRow } from "../src/components/bakerycounter-wrap-row";
+import { BakerycounterPigeonRow } from "../src/components/bakerycounter-pigeon-row";
+import { BakerycounterVersusRow } from "../src/components/bakerycounter-versus-row";
+import { BakerycounterTabsRow } from "../src/components/bakerycounter-tabs-row";
+import { BakerycounterPayRow } from "../src/components/bakerycounter-pay-row";
+
+const st = () => screen.getByRole("status").textContent;
+
+describe("Bakerycounter family", () => {
+  it("flour", () => { render(<BakerycounterFlourRow sacks={[{ id: "a", label: "White", kg: 40 }, { id: "b", label: "Rye", kg: 15.5 }]} />); expect(st()).toBe("Flour 2 types, 55.5 kg in all"); });
+  it("flour none", () => { render(<BakerycounterFlourRow sacks={[]} />); expect(st()).toBe("Flour none in store"); });
+  it("dozen", () => { render(<BakerycounterDozenRow packed={9} />); expect(st()).toBe("Dozen 9 of 13 packed"); });
+  it("dozen all", () => { render(<BakerycounterDozenRow packed={13} />); expect(st()).toBe("Dozen all 13 packed"); });
+  it("dozen size", () => { render(<BakerycounterDozenRow packed={5} size={12} />); expect(st()).toBe("Dozen 5 of 12 packed"); });
+  it("stamps", () => { render(<BakerycounterStampsRow stamps={7} />); expect(st()).toBe("Stamps 7 of 10"); });
+  it("stamps full", () => { render(<BakerycounterStampsRow stamps={8} card={8} />); expect(st()).toBe("Stamps card full at 8"); });
+  it("starter", () => { render(<BakerycounterStarterRow hours={5} interval={12} />); expect(st()).toBe("Starter fed 5 of 12 h ago"); });
+  it("starter past", () => { render(<BakerycounterStarterRow hours={14} interval={12} />); expect(st()).toBe("Starter fed 14 h ago, 2 h past the 12 h interval"); });
+  it("cooling", () => { render(<BakerycounterCoolingRow racks={[{ id: "a", label: "R1", cool: true }, { id: "b", label: "R2", cool: false }]} />); expect(st()).toBe("Cooling 2 racks, 1 cool, 1 cooling"); });
+  it("cooling none", () => { render(<BakerycounterCoolingRow racks={[]} />); expect(st()).toBe("Cooling none on racks"); });
+  it("cutoff", () => { render(<BakerycounterCutoffRow before={14} after={3} time="16:00" />); expect(st()).toBe("Cutoff 14 before 16:00, 3 after"); });
+  it("seeds", () => { render(<BakerycounterSeedsRow jars={[{ id: "a", label: "Poppy", level: 80 }, { id: "b", label: "Sesame", level: 20 }]} />); expect(st()).toBe("Seeds 2 jars, 1 low"); });
+  it("seeds low mark", () => { render(<BakerycounterSeedsRow jars={[{ id: "a", label: "Poppy", level: 80 }, { id: "b", label: "Sesame", level: 60 }]} low={60} />); expect(st()).toBe("Seeds 2 jars, 1 low"); });
+  it("seeds none", () => { render(<BakerycounterSeedsRow jars={[]} />); expect(st()).toBe("Seeds none listed"); });
+  it("wrap", () => { render(<BakerycounterWrapRow left={18} roll={50} />); expect(st()).toBe("Wrap 18 of 50 m left"); });
+  it("wrap none", () => { render(<BakerycounterWrapRow left={0} roll={50} />); expect(st()).toBe("Wrap none left"); });
+  it("pigeon", () => { render(<BakerycounterPigeonRow holes={[{ id: "a", letter: "A", filled: true }, { id: "b", letter: "B", filled: false }]} />); expect(st()).toBe("Pigeon 2 holes, 1 filled, 1 empty"); });
+  it("pigeon one", () => { render(<BakerycounterPigeonRow holes={[{ id: "a", letter: "A", filled: true }]} />); expect(st()).toBe("Pigeon 1 hole, 1 filled, 0 empty"); });
+  it("versus", () => { render(<BakerycounterVersusRow today={120} yesterday={106} />); expect(st()).toBe("Versus 120 today, 14 more than yesterday"); });
+  it("versus fewer", () => { render(<BakerycounterVersusRow today={100} yesterday={106} />); expect(st()).toBe("Versus 100 today, 6 fewer than yesterday"); });
+  it("versus same", () => { render(<BakerycounterVersusRow today={106} yesterday={106} />); expect(st()).toBe("Versus 106 today, same as yesterday"); });
+  it("tabs", () => { render(<BakerycounterTabsRow tabs={[{ id: "a", label: "Ames", owed: 18.5 }, { id: "b", label: "Bell", owed: 12 }]} />); expect(st()).toBe("Tabs 2 owing, $30.50 in all"); });
+  it("tabs none", () => { render(<BakerycounterTabsRow tabs={[]} />); expect(st()).toBe("Tabs none owing"); });
+  it("pay", () => { render(<BakerycounterPayRow cash={40} card={50} contactless={30} />); expect(st()).toBe("Pay $120.00, cash $40.00, card $50.00, contactless $30.00"); });
+  it("pay none", () => { render(<BakerycounterPayRow cash={0} card={0} contactless={0} currency="£" />); expect(st()).toBe("Pay £0.00, cash £0.00, card £0.00, contactless £0.00"); });
+  it("merges className last and forwards ref", () => { const r = React.createRef<HTMLDivElement>(); const { container } = render(<BakerycounterWrapRow ref={r} left={1} roll={2} className="mt-9" />); expect(r.current).toBe(container.firstChild); expect((container.firstChild as HTMLElement).className.split(" ").pop()).toBe("mt-9"); });
+});

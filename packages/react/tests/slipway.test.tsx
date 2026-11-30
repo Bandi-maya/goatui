@@ -1,0 +1,42 @@
+import * as React from "react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { SlipwayHullsRow } from "../src/components/slipway-hulls-row";
+import { SlipwayCradlesRow } from "../src/components/slipway-cradles-row";
+import { SlipwayWinchRow } from "../src/components/slipway-winch-row";
+import { SlipwayRegisterRow } from "../src/components/slipway-register-row";
+import { SlipwayWeightsRow } from "../src/components/slipway-weights-row";
+import { SlipwayLevelsRow } from "../src/components/slipway-levels-row";
+import { SlipwayLiftsRow } from "../src/components/slipway-lifts-row";
+import { SlipwayShedsRow } from "../src/components/slipway-sheds-row";
+import { SlipwayLaunchedRow } from "../src/components/slipway-launched-row";
+import { SlipwayCoversRow } from "../src/components/slipway-covers-row";
+import { SlipwayRopesRow } from "../src/components/slipway-ropes-row";
+import { SlipwayNoticesRow } from "../src/components/slipway-notices-row";
+
+const st = () => screen.getByRole("status").textContent;
+
+describe("Slipway family", () => {
+  it("hulls", () => { render(<SlipwayHullsRow lengthM={7.2} limitM={8} />); expect(st()).toBe("Hull 7.2 m, 0.8 m under the 8.0 m limit"); });
+  it("hulls over", () => { render(<SlipwayHullsRow lengthM={8.6} limitM={8} />); expect(st()).toBe("Hull 8.6 m, 0.6 m over the 8.0 m limit"); });
+  it("hulls on", () => { render(<SlipwayHullsRow lengthM={8} limitM={8} />); expect(st()).toBe("Hull 8.0 m, on the 8.0 m limit"); });
+  it("cradles", () => { render(<SlipwayCradlesRow cradles={[{ id: "a", label: "C1", occupied: true }, { id: "b", label: "C2", occupied: false }]} />); expect(st()).toBe("Cradles 1 of 2 occupied, 1 empty"); });
+  it("cradles all", () => { render(<SlipwayCradlesRow cradles={[{ id: "a", label: "C1", occupied: true }]} />); expect(st()).toBe("All 1 cradles occupied"); });
+  it("winch", () => { render(<SlipwayWinchRow paidOut={18} cableM={30} />); expect(st()).toBe("Winch 18 of 30 m paid out, 12 m left"); });
+  it("winch full", () => { render(<SlipwayWinchRow paidOut={30} cableM={30} />); expect(st()).toBe("Winch fully paid out, 30 m"); });
+  it("register", () => { render(<SlipwayRegisterRow boats={[{ id: "a", label: "Wren", sail: "142", state: "ashore" }, { id: "b", label: "Tern", sail: "207", state: "afloat" }]} />); expect(st()).toBe("Register 2 boats, first Wren sail 142"); });
+  it("register none", () => { render(<SlipwayRegisterRow boats={[]} />); expect(st()).toBe("Register none"); });
+  it("weights", () => { render(<SlipwayWeightsRow kg={1350} ratedKg={1500} />); expect(st()).toBe("Weight 1,350 kg, 150 kg under the 1,500 kg rating"); });
+  it("weights over", () => { render(<SlipwayWeightsRow kg={1620} ratedKg={1500} />); expect(st()).toBe("Weight 1,620 kg, 120 kg over the 1,500 kg rating"); });
+  it("levels", () => { render(<SlipwayLevelsRow level={2.4} low={1.8} high={3} />); expect(st()).toBe("Level 2.4 m, within the 1.8 to 3.0 m marks"); });
+  it("levels above", () => { render(<SlipwayLevelsRow level={3.3} low={1.8} high={3} />); expect(st()).toBe("Level 3.3 m, 0.3 m above the 3.0 m high mark"); });
+  it("levels below", () => { render(<SlipwayLevelsRow level={1.5} low={1.8} high={3} />); expect(st()).toBe("Level 1.5 m, 0.3 m below the 1.8 m low mark"); });
+  it("lifts", () => { render(<SlipwayLiftsRow hours={[{ id: "a", label: "09:00", count: 2 }, { id: "b", label: "10:00", count: 4 }]} />); expect(st()).toBe("Lifts 6 in all, busiest 10:00 with 4"); });
+  it("sheds", () => { render(<SlipwayShedsRow sheds={[{ id: "a", label: "A1", state: "used" }, { id: "b", label: "A2", state: "free" }, { id: "c", label: "A3", state: "closed" }]} />); expect(st()).toBe("Sheds 1 used, 1 free, 1 closed"); });
+  it("launched", () => { render(<SlipwayLaunchedRow launches={[{ id: "a", label: "Tern", time: "10:05" }, { id: "b", label: "Wren", time: "11:20" }]} />); expect(st()).toBe("Launched 2 boats, last Wren at 11:20"); });
+  it("launched none", () => { render(<SlipwayLaunchedRow launches={[]} />); expect(st()).toBe("Launched none"); });
+  it("covers", () => { render(<SlipwayCoversRow covers={[{ id: "a", label: "Wren", on: true }, { id: "b", label: "Tern", on: false }]} />); expect(st()).toBe("Covers 1 of 2 on, 1 off"); });
+  it("ropes", () => { render(<SlipwayRopesRow ropes={[{ id: "a", label: "Bow", metres: 6 }, { id: "b", label: "Stern", metres: 4 }]} />); expect(st()).toBe("Ropes Bow 6 m, Stern 4 m, longest Bow"); });
+  it("notices", () => { render(<SlipwayNoticesRow notices={[{ id: "a", label: "Closed", count: 1 }, { id: "b", label: "Info", count: 2 }]} />); expect(st()).toBe("Notices 3 in all, Closed 1, Info 2"); });
+  it("merges className last and forwards ref", () => { const r = React.createRef<HTMLDivElement>(); const { container } = render(<SlipwayWinchRow ref={r} paidOut={1} cableM={2} className="mt-9" />); expect(r.current).toBe(container.firstChild); expect((container.firstChild as HTMLElement).className.split(" ").pop()).toBe("mt-9"); });
+});

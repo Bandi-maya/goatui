@@ -1,0 +1,40 @@
+import * as React from "react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { KilnroomConesRow } from "../src/components/kilnroom-cones-row";
+import { KilnroomRampRow } from "../src/components/kilnroom-ramp-row";
+import { KilnroomSoakRow } from "../src/components/kilnroom-soak-row";
+import { KilnroomVentsRow } from "../src/components/kilnroom-vents-row";
+import { KilnroomStiltsRow } from "../src/components/kilnroom-stilts-row";
+import { KilnroomElementsRow } from "../src/components/kilnroom-elements-row";
+import { KilnroomTiersRow } from "../src/components/kilnroom-tiers-row";
+import { KilnroomUnloadRow } from "../src/components/kilnroom-unload-row";
+import { KilnroomOwnersRow } from "../src/components/kilnroom-owners-row";
+import { KilnroomLogbookRow } from "../src/components/kilnroom-logbook-row";
+import { KilnroomPeakRow } from "../src/components/kilnroom-peak-row";
+import { KilnroomCyclesRow } from "../src/components/kilnroom-cycles-row";
+
+const st = () => screen.getByRole("status").textContent;
+
+describe("Kilnroom family", () => {
+  it("cones", () => { render(<KilnroomConesRow cones={[{ id: "a", label: "04", bent: true }, { id: "b", label: "06", bent: false }]} />); expect(st()).toBe("Cones 2 listed, 1 bent, 1 standing"); });
+  it("ramp", () => { render(<KilnroomRampRow stages={[{ id: "a", rate: 100, target: 600 }, { id: "b", rate: 60, target: 1240 }]} />); expect(st()).toBe("Ramp 2 stages, final target 1240 C"); });
+  it("ramp unit", () => { render(<KilnroomRampRow stages={[{ id: "a", rate: 100, target: 600 }]} unit="F" />); expect(st()).toBe("Ramp 1 stage, final target 600 F"); });
+  it("ramp none", () => { render(<KilnroomRampRow stages={[]} />); expect(st()).toBe("Ramp no stages"); });
+  it("soak", () => { render(<KilnroomSoakRow held={10} planned={15} />); expect(st()).toBe("Soak 10 of 15 min held"); });
+  it("soak all", () => { render(<KilnroomSoakRow held={20} planned={15} />); expect(st()).toBe("Soak all 15 min held"); });
+  it("vents", () => { render(<KilnroomVentsRow vents={[{ id: "a", label: "A", open: true }, { id: "b", label: "B", open: false }]} />); expect(st()).toBe("Vents 1 of 2 open, 1 closed"); });
+  it("stilts", () => { render(<KilnroomStiltsRow inUse={18} total={24} />); expect(st()).toBe("Stilts 18 of 24 in use, 6 spare"); });
+  it("elements", () => { render(<KilnroomElementsRow elements={[{ id: "a", label: "Top", worn: false }, { id: "b", label: "Base", worn: true }]} />); expect(st()).toBe("Elements 2 listed, 1 sound, 1 worn"); });
+  it("tiers", () => { render(<KilnroomTiersRow loaded={3} tiers={5} />); expect(st()).toBe("Tiers 3 of 5 loaded"); });
+  it("tiers all", () => { render(<KilnroomTiersRow loaded={5} tiers={5} />); expect(st()).toBe("Tiers all 5 loaded"); });
+  it("unload", () => { render(<KilnroomUnloadRow sound={17} cracked={2} fault={1} />); expect(st()).toBe("Unload 20 pieces, 17 sound, 2 cracked, 1 glaze fault"); });
+  it("owners", () => { render(<KilnroomOwnersRow owners={[{ id: "a", label: "Asha", pieces: 6 }, { id: "b", label: "Ben", pieces: 1 }]} />); expect(st()).toBe("Owners 2 members, 7 pieces"); });
+  it("logbook", () => { render(<KilnroomLogbookRow firings={[{ id: "a", label: "2 Mar", cone: "06", hours: 9 }, { id: "b", label: "30 Mar", cone: "6", hours: 11 }]} />); expect(st()).toBe("Logbook 2 firings, last cone 6, 11 h"); });
+  it("logbook none", () => { render(<KilnroomLogbookRow firings={[]} />); expect(st()).toBe("Logbook no firings"); });
+  it("peak", () => { render(<KilnroomPeakRow peak={1220} target={1240} />); expect(st()).toBe("Peak 1220 C of 1240 C target"); });
+  it("peak over", () => { render(<KilnroomPeakRow peak={1245} target={1240} />); expect(st()).toBe("Peak 1245 C, 5 C over the 1240 C target"); });
+  it("cycles", () => { render(<KilnroomCyclesRow since={38} limit={50} />); expect(st()).toBe("Cycles 38 of 50 firings since service"); });
+  it("cycles over", () => { render(<KilnroomCyclesRow since={52} limit={50} />); expect(st()).toBe("Cycles 52 of 50, 2 past the limit"); });
+  it("merges className last and forwards ref", () => { const r = React.createRef<HTMLDivElement>(); const { container } = render(<KilnroomSoakRow ref={r} held={1} planned={2} className="mt-9" />); expect(r.current).toBe(container.firstChild); expect((container.firstChild as HTMLElement).className.split(" ").pop()).toBe("mt-9"); });
+});

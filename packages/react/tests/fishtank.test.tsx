@@ -1,0 +1,42 @@
+import * as React from "react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { FishtankVolumeRow } from "../src/components/fishtank-volume-row";
+import { FishtankStockRow } from "../src/components/fishtank-stock-row";
+import { FishtankTempRow } from "../src/components/fishtank-temp-row";
+import { FishtankPhRow } from "../src/components/fishtank-ph-row";
+import { FishtankSaltRow } from "../src/components/fishtank-salt-row";
+import { FishtankCycleRow } from "../src/components/fishtank-cycle-row";
+import { FishtankFloatRow } from "../src/components/fishtank-float-row";
+import { FishtankChangeRow } from "../src/components/fishtank-change-row";
+import { FishtankPairsRow } from "../src/components/fishtank-pairs-row";
+import { FishtankGrowRow } from "../src/components/fishtank-grow-row";
+import { FishtankLightRow } from "../src/components/fishtank-light-row";
+import { FishtankBasketRow } from "../src/components/fishtank-basket-row";
+
+const st = () => screen.getByRole("status").textContent;
+
+describe("Fishtank family", () => {
+  it("Volume", () => { render(<FishtankVolumeRow lengthCm={80} widthCm={35} heightCm={40} />); expect(st()).toBe("80 x 35 x 40 cm, 112 L"); });
+  it("Stock", () => { render(<FishtankStockRow fish={6} litres={112} litresPerFish={8} />); expect(st()).toBe("6 fish, 112 L, 8 L a fish, 48 L used, 64 L free"); });
+  it("Stock over", () => { render(<FishtankStockRow fish={16} litres={112} litresPerFish={8} />); expect(st()).toBe("16 fish, 112 L, 8 L a fish, 128 L used, 16 L over"); });
+  it("Stock one", () => { render(<FishtankStockRow fish={1} litres={112} litresPerFish={8} />); expect(st()).toBe("1 fish, 112 L, 8 L a fish, 8 L used, 104 L free"); });
+  it("Temp", () => { render(<FishtankTempRow value={25.5} low={24} high={27} />); expect(st()).toBe("25.5 C, inside the 24 C to 27 C range"); });
+  it("Temp above", () => { render(<FishtankTempRow value={28} low={24} high={27} />); expect(st()).toBe("28 C, 1 C above the 24 C to 27 C range"); });
+  it("Temp below", () => { render(<FishtankTempRow value={22} low={24} high={27} />); expect(st()).toBe("22 C, 2 C below the 24 C to 27 C range"); });
+  it("Ph", () => { render(<FishtankPhRow value={7.2} low={6.8} high={7.6} />); expect(st()).toBe("pH 7.2, inside the 6.8 to 7.6 range"); });
+  it("Ph above", () => { render(<FishtankPhRow value={8} low={6.8} high={7.6} />); expect(st()).toBe("pH 8, 0.4 above the 6.8 to 7.6 range"); });
+  it("Salt", () => { render(<FishtankSaltRow value={1.024} low={1.02} high={1.026} />); expect(st()).toBe("1.024 SG, inside the 1.020 to 1.026 range"); });
+  it("Salt above", () => { render(<FishtankSaltRow value={1.03} low={1.02} high={1.026} />); expect(st()).toBe("1.030 SG, 0.004 above the 1.020 to 1.026 range"); });
+  it("Cycle", () => { render(<FishtankCycleRow day={12} days={28} />); expect(st()).toBe("Cycle day 12 of 28, 16 left"); });
+  it("Cycle done", () => { render(<FishtankCycleRow day={28} days={28} />); expect(st()).toBe("Cycle day 28 of 28, complete"); });
+  it("Float", () => { render(<FishtankFloatRow min={12} targetMin={20} />); expect(st()).toBe("Floating 12 of 20 min, 8 left"); });
+  it("Float done", () => { render(<FishtankFloatRow min={25} targetMin={20} />); expect(st()).toBe("Floating 20 of 20 min, done"); });
+  it("Change", () => { render(<FishtankChangeRow changed={22} litres={112} />); expect(st()).toBe("Changed 22 L of 112 L, 20%"); });
+  it("Pairs", () => { render(<FishtankPairsRow pairs={[{ id: "a", a: "Neon tetra", b: "Guppy", flagged: false }, { id: "b", a: "Betta", b: "Guppy", flagged: true }, { id: "c", a: "Corydoras", b: "Neon tetra", flagged: false }]} />); expect(st()).toBe("1 of 3 pairs flagged by the desk"); });
+  it("Pairs fine", () => { render(<FishtankPairsRow pairs={[{ id: "a", a: "Neon tetra", b: "Guppy", flagged: false }]} />); expect(st()).toBe("All 1 pair marked fine"); });
+  it("Grow", () => { render(<FishtankGrowRow lengthCm={4} adultCm={10} />); expect(st()).toBe("4 cm of 10 cm adult length, 40%"); });
+  it("Light", () => { render(<FishtankLightRow hoursOn={8} plannedHours={10} />); expect(st()).toBe("Light on 8 h of 10 h, 2 h left"); });
+  it("Light over", () => { render(<FishtankLightRow hoursOn={11} plannedHours={10} />); expect(st()).toBe("Light on 11 h, 1 h over the 10 h plan"); });
+  it("Basket", () => { render(<FishtankBasketRow lines={[{ id: "a", label: "Neon tetra", price: 3.5, qty: 6 }, { id: "b", label: "Corydoras", price: 6, qty: 2 }, { id: "c", label: "Java fern", price: 8.5, qty: 1 }]} />); expect(st()).toBe("3 lines, 9 items, $41.50"); });
+});

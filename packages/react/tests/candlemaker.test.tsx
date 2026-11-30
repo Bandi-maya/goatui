@@ -1,0 +1,45 @@
+import * as React from "react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { CandlemakerMeltRow } from "../src/components/candlemaker-melt-row";
+import { CandlemakerWicksRow } from "../src/components/candlemaker-wicks-row";
+import { CandlemakerScentRow } from "../src/components/candlemaker-scent-row";
+import { CandlemakerDyeRow } from "../src/components/candlemaker-dye-row";
+import { CandlemakerMouldsRow } from "../src/components/candlemaker-moulds-row";
+import { CandlemakerVesselsRow } from "../src/components/candlemaker-vessels-row";
+import { CandlemakerPoursRow } from "../src/components/candlemaker-pours-row";
+import { CandlemakerLabelsRow } from "../src/components/candlemaker-labels-row";
+import { CandlemakerOrdersRow } from "../src/components/candlemaker-orders-row";
+import { CandlemakerSinkageRow } from "../src/components/candlemaker-sinkage-row";
+import { CandlemakerBurnRow } from "../src/components/candlemaker-burn-row";
+import { CandlemakerSizesRow } from "../src/components/candlemaker-sizes-row";
+
+const st = () => screen.getByRole("status").textContent;
+const c = (l: string, n: number) => ({ id: l, label: l, count: n });
+
+describe("Candlemaker family", () => {
+  it("melt", () => { render(<CandlemakerMeltRow temp={72} melt={60} pour={80} />); expect(st()).toBe("Melt 72 C, melted, pour point 80 C"); });
+  it("melt cold", () => { render(<CandlemakerMeltRow temp={40} melt={60} pour={80} />); expect(st()).toBe("Melt 40 C, below melt point, pour point 80 C"); });
+  it("melt pour", () => { render(<CandlemakerMeltRow temp={82} melt={60} pour={80} unit="F" />); expect(st()).toBe("Melt 82 F, at pour point, pour point 80 F"); });
+  it("wicks", () => { render(<CandlemakerWicksRow wicks={[c("CD 6", 60), c("CD 8", 40), c("ECO 4", 20)]} />); expect(st()).toBe("Wicks 3 sizes, 120 in all"); });
+  it("wicks none", () => { render(<CandlemakerWicksRow wicks={[]} />); expect(st()).toBe("Wicks none in stock"); });
+  it("scent", () => { render(<CandlemakerScentRow load={8} limit={10} />); expect(st()).toBe("Scent 8% of 10% limit"); });
+  it("scent over", () => { render(<CandlemakerScentRow load={12} limit={10} />); expect(st()).toBe("Scent 12%, 2% over the 10% limit"); });
+  it("dye", () => { render(<CandlemakerDyeRow dyes={[{ id: "a", label: "Sand", grams: 6 }, { id: "b", label: "Sage", grams: 5.5 }, { id: "c", label: "Rust", grams: 3 }]} />); expect(st()).toBe("Dyes 3, 14.5 g in all"); });
+  it("dye none", () => { render(<CandlemakerDyeRow dyes={[]} />); expect(st()).toBe("Dyes none in the batch"); });
+  it("moulds", () => { render(<CandlemakerMouldsRow inUse={5} total={8} />); expect(st()).toBe("Moulds 5 of 8 in use, 3 free"); });
+  it("vessels", () => { render(<CandlemakerVesselsRow filled={12} empty={6} cracked={2} />); expect(st()).toBe("Vessels 20, 12 filled, 6 empty, 2 cracked"); });
+  it("pours", () => { render(<CandlemakerPoursRow pours={[{ id: "a", label: "09:10", kg: 3 }, { id: "b", label: "14:20", kg: 5.5 }]} />); expect(st()).toBe("Pours 2, last 14:20, 8.5 kg in all"); });
+  it("pours none", () => { render(<CandlemakerPoursRow pours={[]} />); expect(st()).toBe("Pours none"); });
+  it("labels", () => { render(<CandlemakerLabelsRow labelled={14} poured={20} />); expect(st()).toBe("Labels 14 of 20 on"); });
+  it("labels all", () => { render(<CandlemakerLabelsRow labelled={20} poured={20} />); expect(st()).toBe("Labels all 20 on"); });
+  it("orders", () => { render(<CandlemakerOrdersRow packed={7} total={10} />); expect(st()).toBe("Orders 7 of 10 packed"); });
+  it("orders all", () => { render(<CandlemakerOrdersRow packed={10} total={10} />); expect(st()).toBe("Orders all 10 packed"); });
+  it("sinkage", () => { render(<CandlemakerSinkageRow candles={[{ id: "a", label: "A", mm: 2 }, { id: "b", label: "B", mm: 4 }]} />); expect(st()).toBe("Sinkage 2 candles, deepest 4 mm"); });
+  it("sinkage one", () => { render(<CandlemakerSinkageRow candles={[{ id: "a", label: "A", mm: 3 }]} />); expect(st()).toBe("Sinkage 1 candle, deepest 3 mm"); });
+  it("burn", () => { render(<CandlemakerBurnRow hours={18} target={40} />); expect(st()).toBe("Burn 18 of 40 h logged"); });
+  it("burn all", () => { render(<CandlemakerBurnRow hours={40} target={40} />); expect(st()).toBe("Burn all 40 h logged"); });
+  it("sizes", () => { render(<CandlemakerSizesRow sizes={[c("100 g", 40), c("200 g", 25), c("300 g", 10)]} />); expect(st()).toBe("Sizes 100 g 40, 200 g 25, 300 g 10, 75 in all"); });
+  it("sizes none", () => { render(<CandlemakerSizesRow sizes={[]} />); expect(st()).toBe("Sizes none in stock"); });
+  it("merges className last and forwards ref", () => { const r = React.createRef<HTMLDivElement>(); const { container } = render(<CandlemakerBurnRow ref={r} hours={1} target={2} className="mt-9" />); expect(r.current).toBe(container.firstChild); expect((container.firstChild as HTMLElement).className.split(" ").pop()).toBe("mt-9"); });
+});

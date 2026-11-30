@@ -1,0 +1,47 @@
+import * as React from "react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { KeykioskBlanksRow } from "../src/components/keykiosk-blanks-row";
+import { KeykioskEngraveRow } from "../src/components/keykiosk-engrave-row";
+import { KeykioskHoursRow } from "../src/components/keykiosk-hours-row";
+import { KeykioskPairsRow } from "../src/components/keykiosk-pairs-row";
+import { KeykioskSolesRow } from "../src/components/keykiosk-soles-row";
+import { KeykioskBittingRow } from "../src/components/keykiosk-bitting-row";
+import { KeykioskAlikeRow } from "../src/components/keykiosk-alike-row";
+import { KeykioskHeelsRow } from "../src/components/keykiosk-heels-row";
+import { KeykioskLacesRow } from "../src/components/keykiosk-laces-row";
+import { KeykioskStretchRow } from "../src/components/keykiosk-stretch-row";
+import { KeykioskBladeRow } from "../src/components/keykiosk-blade-row";
+import { KeykioskSplitRow } from "../src/components/keykiosk-split-row";
+
+const st = () => screen.getByRole("status").textContent;
+const c = (l: string, n: number) => ({ id: l, label: l, count: n });
+
+describe("Keykiosk family", () => {
+  it("blanks", () => { render(<KeykioskBlanksRow blanks={[c("KW1", 40), c("SC4", 3), c("UL2", 41)]} />); expect(st()).toBe("Blanks 3 profiles, 1 low, 84 in all"); });
+  it("blanks low mark", () => { render(<KeykioskBlanksRow blanks={[c("KW1", 40), c("SC4", 10)]} low={10} />); expect(st()).toBe("Blanks 2 profiles, 1 low, 50 in all"); });
+  it("blanks none", () => { render(<KeykioskBlanksRow blanks={[]} />); expect(st()).toBe("Blanks none in stock"); });
+  it("engrave", () => { render(<KeykioskEngraveRow used={12} limit={20} />); expect(st()).toBe("Engrave 12 of 20 characters"); });
+  it("engrave full", () => { render(<KeykioskEngraveRow used={20} limit={20} />); expect(st()).toBe("Engrave full at 20 characters"); });
+  it("engrave over", () => { render(<KeykioskEngraveRow used={23} limit={20} />); expect(st()).toBe("Engrave 23 characters, 3 past the 20 limit"); });
+  it("hours", () => { render(<KeykioskHoursRow hours={[c("11:00", 6), c("13:00", 12), c("14:00", 4)]} />); expect(st()).toBe("Hours 3 listed, 22 cuts, busiest 13:00 12"); });
+  it("hours none", () => { render(<KeykioskHoursRow hours={[]} />); expect(st()).toBe("Hours none cut"); });
+  it("pairs", () => { render(<KeykioskPairsRow done={7} total={12} />); expect(st()).toBe("Pairs 7 of 12 done"); });
+  it("pairs all", () => { render(<KeykioskPairsRow done={12} total={12} />); expect(st()).toBe("Pairs all 12 done"); });
+  it("soles", () => { render(<KeykioskSolesRow kinds={[c("Half", 6), c("Full", 5), c("Stitch", 3)]} />); expect(st()).toBe("Soles 14 pairs, Half 6, Full 5, Stitch 3"); });
+  it("soles none", () => { render(<KeykioskSolesRow kinds={[]} />); expect(st()).toBe("Soles none in"); });
+  it("bitting", () => { render(<KeykioskBittingRow depths={[3, 1, 4, 2, 5]} />); expect(st()).toBe("Bitting 5 cuts, depths 3 1 4 2 5"); });
+  it("bitting none", () => { render(<KeykioskBittingRow depths={[]} />); expect(st()).toBe("Bitting none cut"); });
+  it("alike", () => { render(<KeykioskAlikeRow groups={[{ id: "a", label: "Shed", locks: 4 }, { id: "b", label: "Gate", locks: 3 }]} />); expect(st()).toBe("Alike 2 groups, 7 locks"); });
+  it("alike none", () => { render(<KeykioskAlikeRow groups={[]} />); expect(st()).toBe("Alike none grouped"); });
+  it("heels", () => { render(<KeykioskHeelsRow heels={[{ id: "a", label: "Flat", mm: 25 }, { id: "b", label: "Court", mm: 70 }]} />); expect(st()).toBe("Heels 2 pairs, 25 to 70 mm"); });
+  it("laces", () => { render(<KeykioskLacesRow pairs={[{ id: "a", label: "Boot", cm: 150 }, { id: "b", label: "Oxford", cm: 90 }]} />); expect(st()).toBe("Laces 2 pairs, 90 to 150 cm"); });
+  it("laces one", () => { render(<KeykioskLacesRow pairs={[{ id: "a", label: "Boot", cm: 150 }]} />); expect(st()).toBe("Laces 1 pair, 150 to 150 cm"); });
+  it("stretch", () => { render(<KeykioskStretchRow before={92} after={96} />); expect(st()).toBe("Stretch 92 to 96 mm, 4 mm wider"); });
+  it("stretch same", () => { render(<KeykioskStretchRow before={92} after={92} />); expect(st()).toBe("Stretch 92 mm, no change"); });
+  it("blade", () => { render(<KeykioskBladeRow cuts={340} limit={500} />); expect(st()).toBe("Blade 340 of 500 cuts since change"); });
+  it("blade past", () => { render(<KeykioskBladeRow cuts={520} limit={500} />); expect(st()).toBe("Blade 520 cuts, 20 past the 500 limit"); });
+  it("split", () => { render(<KeykioskSplitRow keys={12} shoes={8} />); expect(st()).toBe("Split keys 12, shoes 8, 60% keys"); });
+  it("split none", () => { render(<KeykioskSplitRow keys={0} shoes={0} />); expect(st()).toBe("Split no jobs yet"); });
+  it("merges className last and forwards ref", () => { const r = React.createRef<HTMLDivElement>(); const { container } = render(<KeykioskBladeRow ref={r} cuts={1} limit={2} className="mt-9" />); expect(r.current).toBe(container.firstChild); expect((container.firstChild as HTMLElement).className.split(" ").pop()).toBe("mt-9"); });
+});

@@ -1,0 +1,55 @@
+import * as React from "react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { GlasshouseGraftsRow } from "../src/components/glasshouse-grafts-row";
+import { GlasshousePollinationsRow } from "../src/components/glasshouse-pollinations-row";
+import { GlasshouseDeadheadsRow } from "../src/components/glasshouse-deadheads-row";
+import { GlasshouseTieInsRow } from "../src/components/glasshouse-tie-ins-row";
+import { GlasshousePinchoutsRow } from "../src/components/glasshouse-pinchouts-row";
+import { GlasshouseHumidityRow } from "../src/components/glasshouse-humidity-row";
+import { GlasshouseClochesRow } from "../src/components/glasshouse-cloches-row";
+import { GlasshouseCanesRow } from "../src/components/glasshouse-canes-row";
+import { GlasshouseTwinesRow } from "../src/components/glasshouse-twines-row";
+import { GlasshouseDibbersRow } from "../src/components/glasshouse-dibbers-row";
+import { GlasshousePrunersRow } from "../src/components/glasshouse-pruners-row";
+import { GlasshouseThermometersRow } from "../src/components/glasshouse-thermometers-row";
+
+const st = () => screen.getByRole("status").textContent;
+
+describe("Glasshouse family", () => {
+  it("cloches", () => { render(<GlasshouseClochesRow cloches={[{ id: "a", label: "Bell", stock: 4 }, { id: "b", label: "Tunnel", stock: 2 }]} />); expect(st()).toBe("Cloches 2 types, 6 cloches, most Bell"); });
+  it("cloches one", () => { render(<GlasshouseClochesRow cloches={[{ id: "a", label: "Bell", stock: 1 }]} />); expect(st()).toBe("Cloches 1 type, 1 cloche, most Bell"); });
+  it("cloches none", () => { render(<GlasshouseClochesRow cloches={[]} />); expect(st()).toBe("Cloches none in stock"); });
+  it("canes", () => { render(<GlasshouseCanesRow canes={[{ id: "a", cm: 90, stock: 6 }, { id: "b", cm: 180, stock: 3 }]} />); expect(st()).toBe("Canes 2 lengths, 9 canes, longest 180 cm"); });
+  it("canes one", () => { render(<GlasshouseCanesRow canes={[{ id: "a", cm: 90, stock: 1 }]} />); expect(st()).toBe("Canes 1 length, 1 cane, longest 90 cm"); });
+  it("canes none", () => { render(<GlasshouseCanesRow canes={[]} />); expect(st()).toBe("Canes none in stock"); });
+  it("twines", () => { render(<GlasshouseTwinesRow twines={[{ id: "a", label: "Jute", balls: 5 }, { id: "b", label: "Sisal", balls: 2 }]} />); expect(st()).toBe("Twines 2 types, 7 balls, most Jute"); });
+  it("twines one", () => { render(<GlasshouseTwinesRow twines={[{ id: "a", label: "Jute", balls: 1 }]} />); expect(st()).toBe("Twines 1 type, 1 ball, most Jute"); });
+  it("twines none", () => { render(<GlasshouseTwinesRow twines={[]} />); expect(st()).toBe("Twines none in stock"); });
+  it("dibbers", () => { render(<GlasshouseDibbersRow dibbers={[{ id: "a", label: "Ash", stock: 3 }, { id: "b", label: "Beech", stock: 2 }]} />); expect(st()).toBe("Dibbers 2 types, 5 dibbers, most Ash"); });
+  it("dibbers one", () => { render(<GlasshouseDibbersRow dibbers={[{ id: "a", label: "Ash", stock: 1 }]} />); expect(st()).toBe("Dibbers 1 type, 1 dibber, most Ash"); });
+  it("dibbers none", () => { render(<GlasshouseDibbersRow dibbers={[]} />); expect(st()).toBe("Dibbers none in stock"); });
+  it("pruners", () => { render(<GlasshousePrunersRow pruners={[{ id: "a", label: "Bypass", stock: 3 }, { id: "b", label: "Anvil", stock: 2 }]} />); expect(st()).toBe("Pruners 2 types, 5 pruners, most Bypass"); });
+  it("pruners one", () => { render(<GlasshousePrunersRow pruners={[{ id: "a", label: "Bypass", stock: 1 }]} />); expect(st()).toBe("Pruners 1 type, 1 pruner, most Bypass"); });
+  it("pruners none", () => { render(<GlasshousePrunersRow pruners={[]} />); expect(st()).toBe("Pruners none in stock"); });
+  it("thermometers", () => { render(<GlasshouseThermometersRow thermometers={[{ id: "a", label: "Max-min", stock: 4 }, { id: "b", label: "Soil", stock: 2 }]} />); expect(st()).toBe("Thermometers 2 types, 6 thermometers, most Max-min"); });
+  it("thermometers one", () => { render(<GlasshouseThermometersRow thermometers={[{ id: "a", label: "Max-min", stock: 1 }]} />); expect(st()).toBe("Thermometers 1 type, 1 thermometer, most Max-min"); });
+  it("thermometers none", () => { render(<GlasshouseThermometersRow thermometers={[]} />); expect(st()).toBe("Thermometers none in stock"); });
+  it("grafts", () => { render(<GlasshouseGraftsRow grafted={2} grafts={5} />); expect(st()).toBe("Grafts 2 of 5 grafts grafted"); });
+  it("grafts edge", () => { render(<GlasshouseGraftsRow grafted={0} grafts={5} />); expect(st()).toBe("Grafts 0 of 5 grafts grafted"); });
+  it("pollinations", () => { render(<GlasshousePollinationsRow pollinated={3} pollinations={6} />); expect(st()).toBe("Pollinations 3 of 6 pollinations done"); });
+  it("pollinations edge", () => { render(<GlasshousePollinationsRow pollinated={6} pollinations={6} />); expect(st()).toBe("Pollinations 6 of 6 pollinations done"); });
+  it("deadheads", () => { render(<GlasshouseDeadheadsRow deadheaded={3} deadheads={7} />); expect(st()).toBe("Deadheads 3 of 7 deadheads snipped"); });
+  it("deadheads edge", () => { render(<GlasshouseDeadheadsRow deadheaded={0} deadheads={7} />); expect(st()).toBe("Deadheads 0 of 7 deadheads snipped"); });
+  it("tie-ins", () => { render(<GlasshouseTieInsRow tied={4} tieIns={9} />); expect(st()).toBe("Tie-ins 4 of 9 tie-ins tied"); });
+  it("tie-ins edge", () => { render(<GlasshouseTieInsRow tied={9} tieIns={9} />); expect(st()).toBe("Tie-ins 9 of 9 tie-ins tied"); });
+  it("pinchouts", () => { render(<GlasshousePinchoutsRow pinched={2} pinchouts={8} />); expect(st()).toBe("Pinch-outs 2 of 8 pinch-outs pinched"); });
+  it("pinchouts edge", () => { render(<GlasshousePinchoutsRow pinched={0} pinchouts={0} />); expect(st()).toBe("Pinch-outs 0 of 0 pinch-outs pinched"); });
+  it("humidity", () => { render(<GlasshouseHumidityRow checked={5} readings={8} />); expect(st()).toBe("Humidity 5 of 8 readings checked"); });
+  it("humidity edge", () => { render(<GlasshouseHumidityRow checked={8} readings={8} />); expect(st()).toBe("Humidity 8 of 8 readings checked"); });
+  it("forwards ref and className", () => {
+    const ref = React.createRef<HTMLDivElement>();
+    render(<GlasshouseGraftsRow ref={ref} className="extra" grafted={1} grafts={2} />);
+    expect(ref.current?.className).toContain("extra");
+  });
+});

@@ -1,0 +1,123 @@
+import type { ComponentDoc } from "./components-data";
+
+/** Gallery migration docs: Switches/Toggles/Checkboxes, Empty/Error, Timelines, Lists. */
+export const GALLERY_DOCS_D: ComponentDoc[] = [
+  {
+    slug: "switch-field",
+    name: "SwitchField",
+    description: "Settings row: label and helper text tied to a Switch.",
+    usage: "import { SwitchField } from \"@goatui/react\";\n\n<SwitchField label=\"Email alerts\" description=\"Weekly digest\" defaultChecked />",
+    propsTitle: "SwitchField",
+    props: [
+      {"name": "label", "type": "ReactNode", "default": "-", "description": "Row label. Clicking it toggles the switch."},
+      {"name": "description", "type": "ReactNode", "default": "-", "description": "Helper text, linked with aria-describedby."},
+      {"name": "switchFirst", "type": "boolean", "default": "false", "description": "Switch before the text."},
+      {"name": "checked / defaultChecked / onCheckedChange", "type": "boolean / fn", "default": "-", "description": "Same as Switch."},
+    ],
+  },
+  {
+    slug: "toggle-group",
+    name: "ToggleGroup",
+    description: "Connected toggle buttons. Single mode is a radio group, multiple uses aria-pressed.",
+    usage: "import { ToggleGroup } from \"@goatui/react\";\n\n<ToggleGroup aria-label=\"Align\" options={[{ value: \"l\", label: \"Left\" }, { value: \"c\", label: \"Center\" }]} defaultValue=\"l\" />",
+    propsTitle: "ToggleGroup",
+    props: [
+      {"name": "options", "type": "{ value; label; disabled?; aria-label? }[]", "default": "-", "description": "Buttons."},
+      {"name": "type", "type": "\"single\" | \"multiple\"", "default": "\"single\"", "description": "Selection mode."},
+      {"name": "value / defaultValue", "type": "string | null  or  string[]", "default": "-", "description": "Controlled or initial value, by type."},
+      {"name": "onValueChange", "type": "(value) => void", "default": "-", "description": "null when single selection is cleared."},
+      {"name": "size", "type": "\"sm\" | \"md\"", "default": "\"md\"", "description": "Button height."},
+      {"name": "aria-label", "type": "string", "default": "-", "description": "Required."},
+    ],
+  },
+  {
+    slug: "checkbox-tree",
+    name: "CheckboxTree",
+    description: "Parent checkbox with children. The parent shows the mixed state.",
+    usage: "import { CheckboxTree } from \"@goatui/react\";\n\n<CheckboxTree label=\"All permissions\" items={[{ value: \"read\", label: \"Read\" }, { value: \"write\", label: \"Write\" }]} />",
+    propsTitle: "CheckboxTree",
+    props: [
+      {"name": "label", "type": "ReactNode", "default": "-", "description": "Parent label."},
+      {"name": "items", "type": "{ value; label; disabled? }[]", "default": "-", "description": "Children."},
+      {"name": "value / defaultValue", "type": "string[]", "default": "-", "description": "Selected values."},
+      {"name": "onValueChange", "type": "(value: string[]) => void", "default": "-", "description": "Called on any change. Disabled checked items are kept."},
+    ],
+  },
+  {
+    slug: "error-page",
+    name: "ErrorPage",
+    description: "Full-section not-found or error page with an h1 and actions.",
+    usage: "import { ErrorPage } from \"@goatui/react\";\n\n<ErrorPage code=\"404\" title=\"Page not found\" description=\"Check the URL.\" actions={<a href=\"/\">Go home</a>} />",
+    propsTitle: "ErrorPage",
+    props: [
+      {"name": "code", "type": "string", "default": "-", "description": "Large status shown above the title."},
+      {"name": "title", "type": "ReactNode", "default": "-", "description": "Heading (h1)."},
+      {"name": "description", "type": "ReactNode", "default": "-", "description": "Supporting text."},
+      {"name": "actions", "type": "ReactNode", "default": "-", "description": "Buttons or links."},
+    ],
+  },
+  {
+    slug: "error-state",
+    name: "ErrorState",
+    description: "Inline failure message with an optional retry. role=alert.",
+    usage: "import { ErrorState } from \"@goatui/react\";\n\n<ErrorState description=\"Could not load orders.\" onRetry={() => refetch()} />",
+    propsTitle: "ErrorState",
+    props: [
+      {"name": "title", "type": "ReactNode", "default": "\"Something went wrong\"", "description": "Heading."},
+      {"name": "description", "type": "ReactNode", "default": "-", "description": "Details."},
+      {"name": "onRetry", "type": "() => void | Promise<void>", "default": "-", "description": "Shows a retry button; loading while the promise runs."},
+      {"name": "retryLabel", "type": "string", "default": "\"Try again\"", "description": "Button text."},
+    ],
+  },
+  {
+    slug: "steps",
+    name: "Steps",
+    description: "Progress stepper, horizontal or vertical.",
+    usage: "import { Steps } from \"@goatui/react\";\n\n<Steps current={1} steps={[{ label: \"Account\" }, { label: \"Plan\" }, { label: \"Pay\" }]} />",
+    propsTitle: "Steps",
+    props: [
+      {"name": "steps", "type": "{ label; description? }[]", "default": "-", "description": "Steps in order."},
+      {"name": "current", "type": "number", "default": "-", "description": "Zero-based current step. Earlier steps are complete."},
+      {"name": "orientation", "type": "\"horizontal\" | \"vertical\"", "default": "\"horizontal\"", "description": "Layout."},
+    ],
+  },
+  {
+    slug: "activity-feed",
+    name: "ActivityFeed",
+    description: "Who-did-what feed, newest first, grouped by day.",
+    usage: "import { ActivityFeed } from \"@goatui/react\";\n\n<ActivityFeed events={[{ id: \"1\", actor: \"Asha Rao\", action: \"commented on Design review\", at: \"2026-11-28T10:30:00\" }]} />",
+    propsTitle: "ActivityFeed",
+    props: [
+      {"name": "events", "type": "{ id; actor; actorSrc?; action; at; detail? }[]", "default": "-", "description": "Events. at is an ISO date string."},
+      {"name": "groupByDay", "type": "boolean", "default": "true", "description": "Day headings."},
+      {"name": "locale", "type": "string", "default": "-", "description": "Date and time locale."},
+      {"name": "emptyText", "type": "string", "default": "\"No activity yet.\"", "description": "Shown with no events."},
+    ],
+  },
+  {
+    slug: "list",
+    name: "List",
+    description: "Bordered list with rich rows: leading, title, subtitle, trailing. Rows can be selectable.",
+    usage: "import { List, ListItem } from \"@goatui/react\";\n\n<List>\n  <ListItem title=\"Inbox\" subtitle=\"12 unread\" trailing=\"now\" onSelect={() => open(\"inbox\")} />\n</List>",
+    propsTitle: "List",
+    props: [
+      {"name": "bordered", "type": "boolean", "default": "true", "description": "Border and card background (List)."},
+      {"name": "title / subtitle", "type": "ReactNode", "default": "-", "description": "Row text (ListItem)."},
+      {"name": "leading / trailing", "type": "ReactNode", "default": "-", "description": "Side slots."},
+      {"name": "onSelect", "type": "() => void", "default": "-", "description": "Turns the row into a button."},
+      {"name": "selected / disabled", "type": "boolean", "default": "false", "description": "Row state."},
+    ],
+  },
+  {
+    slug: "reorder-list",
+    name: "ReorderList",
+    description: "Controlled list reordered with up and down buttons. No drag and drop needed.",
+    usage: "import { ReorderList } from \"@goatui/react\";\n\n<ReorderList items={items} onReorder={setItems} />",
+    propsTitle: "ReorderList",
+    props: [
+      {"name": "items", "type": "{ id; label }[]", "default": "-", "description": "Rows in order."},
+      {"name": "onReorder", "type": "(items) => void", "default": "-", "description": "Called with the new order."},
+      {"name": "moveUpLabel / moveDownLabel", "type": "string", "default": "\"Move up\" / \"Move down\"", "description": "Accessible button names."},
+    ],
+  },
+];

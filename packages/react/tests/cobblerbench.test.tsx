@@ -1,0 +1,55 @@
+import * as React from "react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { CobblerbenchWeltsRow } from "../src/components/cobblerbench-welts-row";
+import { CobblerbenchEyeletsRow } from "../src/components/cobblerbench-eyelets-row";
+import { CobblerbenchShanksRow } from "../src/components/cobblerbench-shanks-row";
+import { CobblerbenchVampsRow } from "../src/components/cobblerbench-vamps-row";
+import { CobblerbenchCollarsRow } from "../src/components/cobblerbench-collars-row";
+import { CobblerbenchRandsRow } from "../src/components/cobblerbench-rands-row";
+import { CobblerbenchInsolesRow } from "../src/components/cobblerbench-insoles-row";
+import { CobblerbenchBucklesRow } from "../src/components/cobblerbench-buckles-row";
+import { CobblerbenchRivetsRow } from "../src/components/cobblerbench-rivets-row";
+import { CobblerbenchDubbinsRow } from "../src/components/cobblerbench-dubbins-row";
+import { CobblerbenchMidsolesRow } from "../src/components/cobblerbench-midsoles-row";
+import { CobblerbenchMendsRow } from "../src/components/cobblerbench-mends-row";
+
+const st = () => screen.getByRole("status").textContent;
+
+describe("Cobblerbench family", () => {
+  it("insoles", () => { render(<CobblerbenchInsolesRow insoles={[{ id: "a", eu: 40, stock: 4 }, { id: "b", eu: 46, stock: 1 }]} />); expect(st()).toBe("Insoles 2 sizes, 5 pairs, biggest 46"); });
+  it("insoles one", () => { render(<CobblerbenchInsolesRow insoles={[{ id: "a", eu: 40, stock: 1 }]} />); expect(st()).toBe("Insoles 1 size, 1 pair, biggest 40"); });
+  it("insoles none", () => { render(<CobblerbenchInsolesRow insoles={[]} />); expect(st()).toBe("Insoles none in stock"); });
+  it("buckles", () => { render(<CobblerbenchBucklesRow buckles={[{ id: "a", mm: 15, stock: 6 }, { id: "b", mm: 25, stock: 3 }]} />); expect(st()).toBe("Buckles 2 sizes, 9 buckles, widest 25 mm"); });
+  it("buckles one", () => { render(<CobblerbenchBucklesRow buckles={[{ id: "a", mm: 15, stock: 1 }]} />); expect(st()).toBe("Buckles 1 size, 1 buckle, widest 15 mm"); });
+  it("buckles none", () => { render(<CobblerbenchBucklesRow buckles={[]} />); expect(st()).toBe("Buckles none in stock"); });
+  it("rivets", () => { render(<CobblerbenchRivetsRow rivets={[{ id: "a", label: "Brass", stock: 30 }, { id: "b", label: "Steel", stock: 20 }]} />); expect(st()).toBe("Rivets 2 metals, 50 rivets, most Brass"); });
+  it("rivets one", () => { render(<CobblerbenchRivetsRow rivets={[{ id: "a", label: "Brass", stock: 1 }]} />); expect(st()).toBe("Rivets 1 metal, 1 rivet, most Brass"); });
+  it("rivets none", () => { render(<CobblerbenchRivetsRow rivets={[]} />); expect(st()).toBe("Rivets none in stock"); });
+  it("dubbins", () => { render(<CobblerbenchDubbinsRow dubbins={[{ id: "a", label: "Neutral", tins: 5 }, { id: "b", label: "Brown", tins: 3 }]} />); expect(st()).toBe("Dubbins 2 colours, 8 tins, most Neutral"); });
+  it("dubbins one", () => { render(<CobblerbenchDubbinsRow dubbins={[{ id: "a", label: "Neutral", tins: 1 }]} />); expect(st()).toBe("Dubbins 1 colour, 1 tin, most Neutral"); });
+  it("dubbins none", () => { render(<CobblerbenchDubbinsRow dubbins={[]} />); expect(st()).toBe("Dubbins none in stock"); });
+  it("midsoles", () => { render(<CobblerbenchMidsolesRow midsoles={[{ id: "a", label: "Leather", sheets: 5 }, { id: "b", label: "Cork", sheets: 2 }]} />); expect(st()).toBe("Midsoles 2 materials, 7 sheets, most Leather"); });
+  it("midsoles one", () => { render(<CobblerbenchMidsolesRow midsoles={[{ id: "a", label: "Leather", sheets: 1 }]} />); expect(st()).toBe("Midsoles 1 material, 1 sheet, most Leather"); });
+  it("midsoles none", () => { render(<CobblerbenchMidsolesRow midsoles={[]} />); expect(st()).toBe("Midsoles none in stock"); });
+  it("mends", () => { render(<CobblerbenchMendsRow kinds={[{ id: "a", label: "Resole", mends: 6 }, { id: "b", label: "Stitch", mends: 2 }]} />); expect(st()).toBe("Mends 2 types, 8 mends, most Resole"); });
+  it("mends one", () => { render(<CobblerbenchMendsRow kinds={[{ id: "a", label: "Resole", mends: 1 }]} />); expect(st()).toBe("Mends 1 type, 1 mend, most Resole"); });
+  it("mends none", () => { render(<CobblerbenchMendsRow kinds={[]} />); expect(st()).toBe("Mends none booked"); });
+  it("welts", () => { render(<CobblerbenchWeltsRow sewn={2} welts={5} />); expect(st()).toBe("Welts 2 of 5 welts sewn"); });
+  it("welts edge", () => { render(<CobblerbenchWeltsRow sewn={0} welts={5} />); expect(st()).toBe("Welts 0 of 5 welts sewn"); });
+  it("eyelets", () => { render(<CobblerbenchEyeletsRow set={6} eyelets={8} />); expect(st()).toBe("Eyelets 6 of 8 eyelets set"); });
+  it("eyelets edge", () => { render(<CobblerbenchEyeletsRow set={8} eyelets={8} />); expect(st()).toBe("Eyelets 8 of 8 eyelets set"); });
+  it("shanks", () => { render(<CobblerbenchShanksRow fitted={1} shanks={3} />); expect(st()).toBe("Shanks 1 of 3 shanks fitted"); });
+  it("shanks edge", () => { render(<CobblerbenchShanksRow fitted={0} shanks={0} />); expect(st()).toBe("Shanks 0 of 0 shanks fitted"); });
+  it("vamps", () => { render(<CobblerbenchVampsRow patched={3} vamps={6} />); expect(st()).toBe("Vamps 3 of 6 vamps patched"); });
+  it("vamps edge", () => { render(<CobblerbenchVampsRow patched={0} vamps={6} />); expect(st()).toBe("Vamps 0 of 6 vamps patched"); });
+  it("collars", () => { render(<CobblerbenchCollarsRow padded={2} collars={4} />); expect(st()).toBe("Collars 2 of 4 collars padded"); });
+  it("collars edge", () => { render(<CobblerbenchCollarsRow padded={4} collars={4} />); expect(st()).toBe("Collars 4 of 4 collars padded"); });
+  it("rands", () => { render(<CobblerbenchRandsRow glued={4} rands={7} />); expect(st()).toBe("Rands 4 of 7 rands glued"); });
+  it("rands edge", () => { render(<CobblerbenchRandsRow glued={7} rands={7} />); expect(st()).toBe("Rands 7 of 7 rands glued"); });
+  it("forwards ref and className", () => {
+    const ref = React.createRef<HTMLDivElement>();
+    render(<CobblerbenchWeltsRow ref={ref} className="extra" sewn={1} welts={2} />);
+    expect(ref.current?.className).toContain("extra");
+  });
+});

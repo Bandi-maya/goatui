@@ -1,0 +1,13 @@
+// Data visualization primitives. Append to the END of packages/react/src/index.ts
+export { TrendSparkline, type TrendSparklineProps } from "./components/trend-sparkline";
+export { BulletMeter, type BulletMeterProps, type BulletRange } from "./components/bullet-meter";
+export { ArcGauge, type ArcGaugeProps, type GaugeThreshold } from "./components/arc-gauge";
+export { WaterfallBars, type WaterfallBarsProps, type WaterfallStep } from "./components/waterfall-bars";
+export { RadialRingGroup, type RadialRingGroupProps, type RingItem } from "./components/radial-ring-group";
+export { TreemapTiles, type TreemapTilesProps, type TreemapItem } from "./components/treemap-tiles";
+export { FunnelSteps, type FunnelStepsProps, type FunnelStep } from "./components/funnel-steps";
+export { FlowRows, type FlowRowsProps, type FlowLink } from "./components/flow-rows";
+export { HeatStrip, type HeatStripProps, type HeatDay } from "./components/heat-strip";
+export { DeltaChip, type DeltaChipProps } from "./components/delta-chip";
+export { CompareStatPair, type CompareStatPairProps } from "./components/compare-stat-pair";
+export { ToggleLegend, type ToggleLegendProps, type LegendItem } from "./components/toggle-legend";

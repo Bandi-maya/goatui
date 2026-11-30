@@ -1,0 +1,31 @@
+"use client";
+
+import * as React from "react";
+import { cn } from "../lib/utils";
+import type { LoaderBaseProps } from "../lib/loader-utils";
+
+type Base = Omit<LoaderBaseProps, "children" | "onChange" | "title" | "onSelect">;
+
+export interface DiscussionThreadUnansweredRowProps extends Base {
+  /** Thread title. */
+  thread: string;
+  /** Student who asked. */
+  asker: string;
+  /** Hours since the question was posted. */
+  hoursWaiting: number;
+  onReply?: () => void;
+}
+
+/** Discussion thread row for questions with no answer yet. Says how long it has waited. */
+export const DiscussionThreadUnansweredRow = React.forwardRef<HTMLDivElement, DiscussionThreadUnansweredRowProps>(({ thread, asker, hoursWaiting, onReply, className, label, ...props }, ref) => {
+  return (
+    <div ref={ref} className={cn("box-border flex w-full max-w-lg items-center gap-3 rounded-xl border border-border bg-card px-3 py-2.5", className)} {...props}>
+      <div className="w-0 min-w-0 flex-1">
+        <p className="m-0 break-words text-sm font-semibold text-foreground">{label ?? thread}</p>
+        <p className="m-0 break-words text-xs tabular-nums text-muted-foreground">{asker} · Unanswered for {hoursWaiting < 48 ? `${hoursWaiting} h` : `${Math.floor(hoursWaiting / 24)} days`}</p>
+      </div>
+      {onReply && <button type="button" onClick={onReply} aria-label={`Reply to ${thread}`} className="h-8 shrink-0 appearance-none rounded-full border border-border bg-card px-3 text-xs font-semibold text-foreground hover:bg-muted active:scale-95 motion-reduce:active:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">Reply</button>}
+    </div>
+  );
+});
+DiscussionThreadUnansweredRow.displayName = "DiscussionThreadUnansweredRow";

@@ -1,0 +1,40 @@
+import * as React from "react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { IcerinkSharpenRow } from "../src/components/icerink-sharpen-row";
+import { IcerinkScoreRow } from "../src/components/icerink-score-row";
+import { IcerinkPenaltyRow } from "../src/components/icerink-penalty-row";
+import { IcerinkFlowRow } from "../src/components/icerink-flow-row";
+import { IcerinkZonesRow } from "../src/components/icerink-zones-row";
+import { IcerinkMusicRow } from "../src/components/icerink-music-row";
+import { IcerinkSticksRow } from "../src/components/icerink-sticks-row";
+import { IcerinkCafeRow } from "../src/components/icerink-cafe-row";
+import { IcerinkClassRow } from "../src/components/icerink-class-row";
+import { IcerinkFramesRow } from "../src/components/icerink-frames-row";
+import { IcerinkBenchRow } from "../src/components/icerink-bench-row";
+import { IcerinkWarmRow } from "../src/components/icerink-warm-row";
+
+const st = () => screen.getByRole("status").textContent;
+
+describe("Icerink family", () => {
+  it("sharpen", () => { render(<IcerinkSharpenRow tickets={[{ id: "a", label: "Ava", state: "ready" }, { id: "b", label: "Ben", state: "cutting" }, { id: "c", label: "Cy", state: "waiting" }]} />); expect(st()).toBe("Sharpen 3 tickets, 1 ready, 1 cutting, 1 waiting"); });
+  it("score", () => { render(<IcerinkScoreRow periods={[{ id: "a", label: "P1", homeGoals: 1, awayGoals: 0 }, { id: "b", label: "P2", homeGoals: 2, awayGoals: 2 }]} />); expect(st()).toBe("Score Home 3, Away 2, 2 periods"); });
+  it("score names", () => { render(<IcerinkScoreRow home="Owls" away="Bats" periods={[{ id: "a", label: "P1", homeGoals: 0, awayGoals: 1 }]} />); expect(st()).toBe("Score Owls 0, Bats 1, 1 period"); });
+  it("penalty", () => { render(<IcerinkPenaltyRow penalties={[{ id: "a", label: "No. 7", minutes: 2 }, { id: "b", label: "No. 12", minutes: 2 }]} />); expect(st()).toBe("Penalty 2 listed, total 4 min"); });
+  it("penalty none", () => { render(<IcerinkPenaltyRow penalties={[]} />); expect(st()).toBe("Penalty none listed"); });
+  it("flow cw", () => { render(<IcerinkFlowRow direction="clockwise" />); expect(st()).toBe("Flow clockwise"); });
+  it("flow acw", () => { render(<IcerinkFlowRow direction="anticlockwise" />); expect(st()).toBe("Flow anticlockwise"); });
+  it("flow free", () => { render(<IcerinkFlowRow direction="free" />); expect(st()).toBe("Flow free skate"); });
+  it("zones", () => { render(<IcerinkZonesRow zones={[{ id: "a", label: "North", count: 12 }, { id: "b", label: "Centre", count: 20 }]} />); expect(st()).toBe("Zones North 12, Centre 20, 32 on ice, busiest Centre"); });
+  it("music", () => { render(<IcerinkMusicRow tracks={[{ id: "a", label: "Opening" }, { id: "b", label: "Waltz" }]} current={1} />); expect(st()).toBe("Music track 2 of 2, now Waltz"); });
+  it("music all", () => { render(<IcerinkMusicRow tracks={[{ id: "a", label: "Opening" }]} current={1} />); expect(st()).toBe("Music all 1 played"); });
+  it("sticks", () => { render(<IcerinkSticksRow sticks={[{ id: "a", label: "1", present: true }, { id: "b", label: "2", present: false }]} />); expect(st()).toBe("Sticks 1 of 2 in rack, 1 out"); });
+  it("sticks all", () => { render(<IcerinkSticksRow sticks={[{ id: "a", label: "1", present: true }]} />); expect(st()).toBe("All 1 sticks in rack"); });
+  it("cafe", () => { render(<IcerinkCafeRow orders={[{ id: "a", label: "41", ready: true }, { id: "b", label: "42", ready: false }]} />); expect(st()).toBe("Cafe 1 of 2 orders ready, 1 waiting"); });
+  it("class", () => { render(<IcerinkClassRow levels={[{ id: "a", label: "Level 1", count: 8 }, { id: "b", label: "Level 2", count: 6 }]} />); expect(st()).toBe("Class 14 skaters, Level 1 8, Level 2 6"); });
+  it("frames", () => { render(<IcerinkFramesRow lent={3} fleet={8} />); expect(st()).toBe("Frames 3 of 8 lent, 5 in"); });
+  it("frames all", () => { render(<IcerinkFramesRow lent={8} fleet={8} />); expect(st()).toBe("All 8 frames lent"); });
+  it("bench", () => { render(<IcerinkBenchRow players={[{ id: "a", label: "7", onIce: true }, { id: "b", label: "9", onIce: false }]} />); expect(st()).toBe("Bench 1 of 2 on ice, 1 on the bench"); });
+  it("warm", () => { render(<IcerinkWarmRow taken={14} seats={20} />); expect(st()).toBe("Warm room 14 of 20 seats taken, 70%"); });
+  it("merges className last and forwards ref", () => { const r = React.createRef<HTMLDivElement>(); const { container } = render(<IcerinkWarmRow ref={r} taken={1} seats={2} className="mt-9" />); expect(r.current).toBe(container.firstChild); expect((container.firstChild as HTMLElement).className.split(" ").pop()).toBe("mt-9"); });
+});

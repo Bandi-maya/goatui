@@ -1,0 +1,100 @@
+import type { ComponentDoc } from "./components-data";
+
+/** Gallery migration docs: Alerts, Badges & Avatars, Calls to action, FAQs. */
+export const GALLERY_DOCS_B: ComponentDoc[] = [
+  {
+    slug: "alert",
+    name: "Alert",
+    description: "Inline message with five variants, optional title, icon, action and dismiss.",
+    usage: "import { Alert } from \"@goatui/react\";\n\n<Alert variant=\"warning\" title=\"Storage almost full\" dismissible>\n  You have used 92% of your plan.\n</Alert>",
+    propsTitle: "Alert",
+    props: [
+      {"name": "variant", "type": "\"default\" | \"info\" | \"success\" | \"warning\" | \"destructive\"", "default": "\"default\"", "description": "Colour set. Warning and destructive use role=alert, the rest role=status."},
+      {"name": "title", "type": "ReactNode", "default": "-", "description": "Bold first line."},
+      {"name": "icon", "type": "ReactNode", "default": "-", "description": "Decorative icon, hidden from screen readers."},
+      {"name": "action", "type": "ReactNode", "default": "-", "description": "Right-hand slot, usually a Button."},
+      {"name": "dismissible / onDismiss", "type": "boolean / () => void", "default": "false", "description": "Show a close button. The alert hides itself unless open is set."},
+      {"name": "open", "type": "boolean", "default": "-", "description": "Controlled visibility."},
+    ],
+  },
+  {
+    slug: "status-badge",
+    name: "StatusBadge",
+    description: "Pill with a status dot for states like Live, Paused or Failed.",
+    usage: "import { StatusBadge } from \"@goatui/react\";\n\n<StatusBadge status=\"success\" pulse>Live</StatusBadge>",
+    propsTitle: "StatusBadge",
+    props: [
+      {"name": "status", "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"", "default": "\"neutral\"", "description": "Colour set."},
+      {"name": "pulse", "type": "boolean", "default": "false", "description": "Animate the dot. Respects reduced motion."},
+      {"name": "hideDot", "type": "boolean", "default": "false", "description": "Hide the dot."},
+    ],
+  },
+  {
+    slug: "count-badge",
+    name: "CountBadge",
+    description: "Notification count with a cap, zero hiding and a dot mode.",
+    usage: "import { CountBadge } from \"@goatui/react\";\n\n<span className=\"relative inline-flex\">\n  <Bell />\n  <CountBadge count={120} className=\"absolute -right-2 -top-2\" />\n</span>",
+    propsTitle: "CountBadge",
+    props: [
+      {"name": "count", "type": "number", "default": "-", "description": "Number to show."},
+      {"name": "max", "type": "number", "default": "99", "description": "Above this it shows 99+."},
+      {"name": "showZero", "type": "boolean", "default": "false", "description": "Render when the count is 0."},
+      {"name": "dot", "type": "boolean", "default": "false", "description": "Plain dot with no number."},
+      {"name": "tone", "type": "\"primary\" | \"destructive\" | \"muted\"", "default": "\"destructive\"", "description": "Colour token."},
+    ],
+  },
+  {
+    slug: "user-avatar",
+    name: "UserAvatar",
+    description: "Avatar with initials fallback, three sizes and a presence dot.",
+    usage: "import { UserAvatar } from \"@goatui/react\";\n\n<UserAvatar name=\"Asha Rao\" status=\"online\" size=\"lg\" />",
+    propsTitle: "UserAvatar",
+    props: [
+      {"name": "name", "type": "string", "default": "-", "description": "Used for alt text and initials."},
+      {"name": "src", "type": "string", "default": "-", "description": "Image URL."},
+      {"name": "size", "type": "\"sm\" | \"md\" | \"lg\"", "default": "\"md\"", "description": "Avatar size."},
+      {"name": "status", "type": "\"online\" | \"away\" | \"busy\" | \"offline\"", "default": "-", "description": "Presence dot. Also read out as text."},
+    ],
+  },
+  {
+    slug: "call-to-action",
+    name: "CallToAction",
+    description: "Marketing section that asks for one thing. Centered or split layout.",
+    usage: "import { CallToAction, Button } from \"@goatui/react\";\n\n<CallToAction tone=\"primary\" align=\"split\" title=\"Ship faster\" description=\"Start free.\" actions={<Button variant=\"secondary\">Get started</Button>} />",
+    propsTitle: "CallToAction",
+    props: [
+      {"name": "title", "type": "ReactNode", "default": "-", "description": "Heading."},
+      {"name": "description", "type": "ReactNode", "default": "-", "description": "Supporting copy."},
+      {"name": "actions", "type": "ReactNode", "default": "-", "description": "Buttons or links."},
+      {"name": "eyebrow", "type": "ReactNode", "default": "-", "description": "Small label above the title."},
+      {"name": "tone", "type": "\"card\" | \"primary\" | \"muted\"", "default": "\"card\"", "description": "Background."},
+      {"name": "align", "type": "\"center\" | \"split\"", "default": "\"center\"", "description": "Layout."},
+    ],
+  },
+  {
+    slug: "newsletter-form",
+    name: "NewsletterForm",
+    description: "Email capture with validation, loading, success and error states.",
+    usage: "import { NewsletterForm } from \"@goatui/react\";\n\n<NewsletterForm onSubmit={async (email) => { await subscribe(email); }} />",
+    propsTitle: "NewsletterForm",
+    props: [
+      {"name": "onSubmit", "type": "(email: string) => void | Promise<void>", "default": "-", "description": "Called with a valid email. Reject to show the error."},
+      {"name": "buttonLabel / placeholder", "type": "string", "default": "\"Subscribe\" / \"you@example.com\"", "description": "Copy."},
+      {"name": "successMessage / errorMessage", "type": "string", "default": "-", "description": "Status text."},
+    ],
+  },
+  {
+    slug: "faq-list",
+    name: "FaqList",
+    description: "Question and answer list on the Accordion, with optional search.",
+    usage: "import { FaqList } from \"@goatui/react\";\n\n<FaqList searchable items={[{ id: \"refund\", question: \"How do refunds work?\", answer: \"Within 30 days.\" }]} />",
+    propsTitle: "FaqList",
+    props: [
+      {"name": "items", "type": "{ id; question; answer; searchText? }[]", "default": "-", "description": "Entries."},
+      {"name": "multiple", "type": "boolean", "default": "false", "description": "Allow several answers open."},
+      {"name": "defaultOpen", "type": "string[]", "default": "-", "description": "Ids open at first."},
+      {"name": "searchable", "type": "boolean", "default": "false", "description": "Show a filter box."},
+      {"name": "emptyText", "type": "string", "default": "-", "description": "Shown when nothing matches."},
+    ],
+  },
+];

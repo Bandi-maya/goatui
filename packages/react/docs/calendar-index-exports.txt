@@ -1,0 +1,13 @@
+// Calendar and date UI extras. Append to the END of packages/react/src/index.ts
+export { MonthEventGrid, type MonthEventGridProps, type MonthEvent } from "./components/month-event-grid";
+export { WeekTimeGrid, type WeekTimeGridProps, type TimedEvent } from "./components/week-time-grid";
+export { DayAgendaList, type DayAgendaListProps, type AgendaItem, type AgendaDay } from "./components/day-agenda-list";
+export { MiniRangeCalendar, type MiniRangeCalendarProps, type DateRange } from "./components/mini-range-calendar";
+export { EventChipStack, type EventChipStackProps, type StackChip } from "./components/event-chip-stack";
+export { TimeSlotGrid, type TimeSlotGridProps, type TimeSlot } from "./components/time-slot-grid";
+export { RecurrenceSummary, summarizeRecurrence, type RecurrenceSummaryProps, type RecurrenceRule } from "./components/recurrence-summary";
+export { TimezoneChip, type TimezoneChipProps } from "./components/timezone-chip";
+export { AvailabilityStrip, type AvailabilityStripProps } from "./components/availability-strip";
+export { AllDayEventBar, type AllDayEventBarProps, type AllDayEvent } from "./components/all-day-event-bar";
+export { CalendarViewSwitch, type CalendarViewSwitchProps, type ViewOption } from "./components/calendar-view-switch";
+export { TimeRangeSelector, type TimeRangeSelectorProps, type TimeRange } from "./components/time-range-selector";

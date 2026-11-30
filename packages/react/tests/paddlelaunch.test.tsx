@@ -1,0 +1,41 @@
+import * as React from "react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { PaddlelaunchWindRow } from "../src/components/paddlelaunch-wind-row";
+import { PaddlelaunchSwellRow } from "../src/components/paddlelaunch-swell-row";
+import { PaddlelaunchOutRow } from "../src/components/paddlelaunch-out-row";
+import { PaddlelaunchRackRow } from "../src/components/paddlelaunch-rack-row";
+import { PaddlelaunchTripRow } from "../src/components/paddlelaunch-trip-row";
+import { PaddlelaunchCutoffRow } from "../src/components/paddlelaunch-cutoff-row";
+import { PaddlelaunchVestRow } from "../src/components/paddlelaunch-vest-row";
+import { PaddlelaunchKitRow } from "../src/components/paddlelaunch-kit-row";
+import { PaddlelaunchFeeRow } from "../src/components/paddlelaunch-fee-row";
+import { PaddlelaunchGroupRow } from "../src/components/paddlelaunch-group-row";
+import { PaddlelaunchRampRow } from "../src/components/paddlelaunch-ramp-row";
+import { PaddlelaunchBackRow } from "../src/components/paddlelaunch-back-row";
+
+const st = () => screen.getByRole("status").textContent;
+
+describe("Paddlelaunch family", () => {
+  it("Wind", () => { render(<PaddlelaunchWindRow value={8} low={2} high={12} />); expect(st()).toBe("Wind 8 kn, inside the 2 kn to 12 kn range"); });
+  it("Wind above", () => { render(<PaddlelaunchWindRow value={15} low={2} high={12} />); expect(st()).toBe("Wind 15 kn, 3 kn above the 2 kn to 12 kn range"); });
+  it("Swell", () => { render(<PaddlelaunchSwellRow value={0.5} low={0.2} high={1} />); expect(st()).toBe("Swell 0.5 m, inside the 0.2 m to 1 m range"); });
+  it("Swell above", () => { render(<PaddlelaunchSwellRow value={1.5} low={0.2} high={1} />); expect(st()).toBe("Swell 1.5 m, 0.5 m above the 0.2 m to 1 m range"); });
+  it("Out", () => { render(<PaddlelaunchOutRow out={9} craft={24} />); expect(st()).toBe("Out 9 of 24 craft, 38%"); });
+  it("Rack", () => { render(<PaddlelaunchRackRow kinds={[{ id: "k", label: "Kayak", count: 8 }, { id: "b", label: "Board", count: 6 }, { id: "c", label: "Canoe", count: 2 }]} />); expect(st()).toBe("Kayak 8, Board 6, Canoe 2, 16 craft"); });
+  it("Trip", () => { render(<PaddlelaunchTripRow minutes={40} bookedMin={60} />); expect(st()).toBe("Out 40 of 60 min, 20 left"); });
+  it("Trip over", () => { render(<PaddlelaunchTripRow minutes={70} bookedMin={60} />); expect(st()).toBe("Out 70 min, 10 over the 60 min booking"); });
+  it("Cutoff", () => { render(<PaddlelaunchCutoffRow lastMin={990} nowMin={945} />); expect(st()).toBe("Last launch 16:30, 45 min left"); });
+  it("Cutoff closed", () => { render(<PaddlelaunchCutoffRow lastMin={990} nowMin={1000} />); expect(st()).toBe("Last launch 16:30, closed 10 min ago"); });
+  it("Vest", () => { render(<PaddlelaunchVestRow vests={3} riders={4} />); expect(st()).toBe("Vests 3 for 4 riders, 1 short"); });
+  it("Vest full", () => { render(<PaddlelaunchVestRow vests={4} riders={4} />); expect(st()).toBe("Vests 4 for 4 riders"); });
+  it("Kit", () => { render(<PaddlelaunchKitRow items={[{ id: "a", label: "Paddle", done: true }, { id: "b", label: "Leash", done: true }, { id: "c", label: "Dry bag", done: false }, { id: "d", label: "Whistle", done: true }]} />); expect(st()).toBe("3 of 4 kit items checked"); });
+  it("Kit all", () => { render(<PaddlelaunchKitRow items={[{ id: "a", label: "Paddle", done: true }]} />); expect(st()).toBe("All 1 kit item checked"); });
+  it("Fee", () => { render(<PaddlelaunchFeeRow rate={15} hours={2} extras={[{ id: "a", label: "Leash", price: 2, qty: 2 }]} />); expect(st()).toBe("Hire 2 h at $15.00, extras $4.00, total $34.00"); });
+  it("Group", () => { render(<PaddlelaunchGroupRow riders={4} maxRiders={6} />); expect(st()).toBe("Group 4 of 6 riders, 2 places left"); });
+  it("Group over", () => { render(<PaddlelaunchGroupRow riders={7} maxRiders={6} />); expect(st()).toBe("Group 7 riders, 1 over the 6 limit"); });
+  it("Ramp", () => { render(<PaddlelaunchRampRow waiting={3} minEach={2} />); expect(st()).toBe("Ramp 3 craft waiting, 6 min at 2 min each"); });
+  it("Ramp clear", () => { render(<PaddlelaunchRampRow waiting={0} minEach={2} />); expect(st()).toBe("Ramp clear, no craft waiting"); });
+  it("Back", () => { render(<PaddlelaunchBackRow returned={5} wentOut={9} />); expect(st()).toBe("Back 5 of 9 craft returned, 4 out"); });
+  it("Back all", () => { render(<PaddlelaunchBackRow returned={9} wentOut={9} />); expect(st()).toBe("All 9 craft back"); });
+});

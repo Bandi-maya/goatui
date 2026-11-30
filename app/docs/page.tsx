@@ -33,6 +33,11 @@ export default function DocsPage() {
               <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground/60">Getting Started</h4>
               <ul className="mt-3 space-y-2 text-sm">
                 <li><a href="#introduction" className="text-muted-foreground hover:text-foreground transition-colors font-medium">Introduction</a></li>
+                <li><Link href="/docs/package" className="text-muted-foreground hover:text-foreground transition-colors font-medium">npm package</Link></li>
+                <li><Link href="/docs/package/installation" className="text-muted-foreground hover:text-foreground transition-colors font-medium">Package installation</Link></li>
+                <li><Link href="/docs/package/theming" className="text-muted-foreground hover:text-foreground transition-colors font-medium">Package theming</Link></li>
+                <li><Link href="/docs/package/components" className="text-muted-foreground hover:text-foreground transition-colors font-medium">Package components</Link></li>
+                <li><Link href="/docs/package/playground" className="text-muted-foreground hover:text-foreground transition-colors font-medium">Package playground</Link></li>
                 <li><a href="#installation" className="text-muted-foreground hover:text-foreground transition-colors font-medium">No install step</a></li>
                 <li><a href="#static-export" className="text-muted-foreground hover:text-foreground transition-colors font-medium">Static Export</a></li>
               </ul>

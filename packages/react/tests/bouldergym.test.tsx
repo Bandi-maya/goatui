@@ -1,0 +1,44 @@
+import * as React from "react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { BouldergymSendsRow } from "../src/components/bouldergym-sends-row";
+import { BouldergymResetsRow } from "../src/components/bouldergym-resets-row";
+import { BouldergymChalkRow } from "../src/components/bouldergym-chalk-row";
+import { BouldergymInductionRow } from "../src/components/bouldergym-induction-row";
+import { BouldergymWallmapRow } from "../src/components/bouldergym-wallmap-row";
+import { BouldergymProblemsRow } from "../src/components/bouldergym-problems-row";
+import { BouldergymPartiesRow } from "../src/components/bouldergym-parties-row";
+import { BouldergymStreakRow } from "../src/components/bouldergym-streak-row";
+import { BouldergymBelaytestRow } from "../src/components/bouldergym-belaytest-row";
+import { BouldergymBoardsRow } from "../src/components/bouldergym-boards-row";
+import { BouldergymSettersRow } from "../src/components/bouldergym-setters-row";
+import { BouldergymJuniorsRow } from "../src/components/bouldergym-juniors-row";
+
+const st = () => screen.getByRole("status").textContent;
+
+describe("Bouldergym family", () => {
+  it("sends", () => { render(<BouldergymSendsRow sends={12} attempts={30} />); expect(st()).toBe("Sends 12 of 30 attempts"); });
+  it("sends zero", () => { render(<BouldergymSendsRow sends={0} attempts={0} />); expect(st()).toBe("Sends 0 of 0 attempts"); });
+  it("resets", () => { render(<BouldergymResetsRow sections={[{ id: "a", label: "North", done: true }, { id: "b", label: "Cave", done: false }]} />); expect(st()).toBe("Resets 1 of 2 sections done"); });
+  it("resets none", () => { render(<BouldergymResetsRow sections={[]} />); expect(st()).toBe("Resets none planned"); });
+  it("chalk", () => { render(<BouldergymChalkRow bins={[{ id: "a", label: "B1", level: "full" }, { id: "b", label: "B2", level: "low" }, { id: "c", label: "B3", level: "empty" }]} />); expect(st()).toBe("Chalk 3 bins, 1 full, 1 low, 1 empty"); });
+  it("chalk one", () => { render(<BouldergymChalkRow bins={[{ id: "a", label: "B1", level: "full" }]} />); expect(st()).toBe("Chalk 1 bin, 1 full, 0 low, 0 empty"); });
+  it("chalk none", () => { render(<BouldergymChalkRow bins={[]} />); expect(st()).toBe("Chalk none listed"); });
+  it("induction", () => { render(<BouldergymInductionRow done={5} booked={8} />); expect(st()).toBe("Induction 5 of 8 done"); });
+  it("wallmap", () => { render(<BouldergymWallmapRow sections={[{ id: "a", label: "N", state: "open" }, { id: "b", label: "C", state: "closed" }, { id: "c", label: "S", state: "resetting" }]} />); expect(st()).toBe("Wallmap 3 sections, 1 open, 1 closed, 1 resetting"); });
+  it("wallmap none", () => { render(<BouldergymWallmapRow sections={[]} />); expect(st()).toBe("Wallmap none listed"); });
+  it("problems", () => { render(<BouldergymProblemsRow sections={[{ id: "a", label: "North", problems: 14 }, { id: "b", label: "Cave", problems: 9 }]} />); expect(st()).toBe("Problems 23 across 2 sections, most North"); });
+  it("problems none", () => { render(<BouldergymProblemsRow sections={[]} />); expect(st()).toBe("Problems none up"); });
+  it("parties", () => { render(<BouldergymPartiesRow days={[{ id: "a", label: "Sat", booked: 3, rooms: 4 }, { id: "b", label: "Sun", booked: 1, rooms: 4 }]} />); expect(st()).toBe("Parties 4 of 8 rooms booked over 2 days"); });
+  it("parties none", () => { render(<BouldergymPartiesRow days={[]} />); expect(st()).toBe("Parties none listed"); });
+  it("streak", () => { render(<BouldergymStreakRow weeks={5} best={9} />); expect(st()).toBe("Streak 5 weeks, best 9"); });
+  it("streak one", () => { render(<BouldergymStreakRow weeks={1} best={1} />); expect(st()).toBe("Streak 1 week, best 1"); });
+  it("belaytest", () => { render(<BouldergymBelaytestRow passed={7} taken={9} />); expect(st()).toBe("Belaytest 7 of 9 passed"); });
+  it("boards", () => { render(<BouldergymBoardsRow boards={[{ id: "a", label: "Hang", inUse: true }, { id: "b", label: "Campus", inUse: false }]} />); expect(st()).toBe("Boards 1 of 2 in use"); });
+  it("boards none", () => { render(<BouldergymBoardsRow boards={[]} />); expect(st()).toBe("Boards none listed"); });
+  it("setters", () => { render(<BouldergymSettersRow setters={[{ id: "a", label: "Ana", start: 8, end: 14 }, { id: "b", label: "Raj", start: 9, end: 16 }]} />); expect(st()).toBe("Setters 2 on shift, 8:00 to 16:00"); });
+  it("setters none", () => { render(<BouldergymSettersRow setters={[]} />); expect(st()).toBe("Setters none on shift"); });
+  it("juniors", () => { render(<BouldergymJuniorsRow taken={8} places={10} />); expect(st()).toBe("Juniors 8 of 10 places taken"); });
+  it("juniors full", () => { render(<BouldergymJuniorsRow taken={10} places={10} />); expect(st()).toBe("Juniors 10 of 10 places taken, full"); });
+  it("merges className last and forwards ref", () => { const r = React.createRef<HTMLDivElement>(); const { container } = render(<BouldergymSendsRow ref={r} sends={1} attempts={2} className="mt-9" />); expect(r.current).toBe(container.firstChild); expect((container.firstChild as HTMLElement).className.split(" ").pop()).toBe("mt-9"); });
+});

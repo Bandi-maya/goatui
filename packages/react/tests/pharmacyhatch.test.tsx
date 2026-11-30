@@ -1,0 +1,55 @@
+import * as React from "react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { PharmacyhatchFormsRow } from "../src/components/pharmacyhatch-forms-row";
+import { PharmacyhatchVialsRow } from "../src/components/pharmacyhatch-vials-row";
+import { PharmacyhatchGlovesRow } from "../src/components/pharmacyhatch-gloves-row";
+import { PharmacyhatchMortarsRow } from "../src/components/pharmacyhatch-mortars-row";
+import { PharmacyhatchReturnsRow } from "../src/components/pharmacyhatch-returns-row";
+import { PharmacyhatchRushRow } from "../src/components/pharmacyhatch-rush-row";
+import { PharmacyhatchShelvesRow } from "../src/components/pharmacyhatch-shelves-row";
+import { PharmacyhatchScalesRow } from "../src/components/pharmacyhatch-scales-row";
+import { PharmacyhatchBatchesRow } from "../src/components/pharmacyhatch-batches-row";
+import { PharmacyhatchTalliesRow } from "../src/components/pharmacyhatch-tallies-row";
+import { PharmacyhatchSealsRow } from "../src/components/pharmacyhatch-seals-row";
+import { PharmacyhatchShiftsRow } from "../src/components/pharmacyhatch-shifts-row";
+
+const st = () => screen.getByRole("status").textContent;
+
+describe("Pharmacyhatch family", () => {
+  it("forms", () => { render(<PharmacyhatchFormsRow forms={[{ id: "a", label: "Tablets", packs: 6 }, { id: "b", label: "Syrups", packs: 4 }]} />); expect(st()).toBe("Forms 2 forms, 10 packs, most Tablets"); });
+  it("forms one", () => { render(<PharmacyhatchFormsRow forms={[{ id: "a", label: "Tablets", packs: 1 }]} />); expect(st()).toBe("Forms 1 form, 1 pack, most Tablets"); });
+  it("forms none", () => { render(<PharmacyhatchFormsRow forms={[]} />); expect(st()).toBe("Forms none in stock"); });
+  it("vials", () => { render(<PharmacyhatchVialsRow sizes={[{ id: "a", ml: 10, vials: 6 }, { id: "b", ml: 50, vials: 4 }]} />); expect(st()).toBe("Vials 2 sizes, 10 vials, largest 50 ml"); });
+  it("vials one", () => { render(<PharmacyhatchVialsRow sizes={[{ id: "a", ml: 10, vials: 1 }]} />); expect(st()).toBe("Vials 1 size, 1 vial, largest 10 ml"); });
+  it("vials none", () => { render(<PharmacyhatchVialsRow sizes={[]} />); expect(st()).toBe("Vials none in the drawer"); });
+  it("gloves", () => { render(<PharmacyhatchGlovesRow sizes={[{ id: "a", label: "M", boxes: 5 }, { id: "b", label: "L", boxes: 3 }]} />); expect(st()).toBe("Gloves 2 sizes, 8 boxes, most M"); });
+  it("gloves one", () => { render(<PharmacyhatchGlovesRow sizes={[{ id: "a", label: "M", boxes: 1 }]} />); expect(st()).toBe("Gloves 1 size, 1 box, most M"); });
+  it("gloves none", () => { render(<PharmacyhatchGlovesRow sizes={[]} />); expect(st()).toBe("Gloves none in stock"); });
+  it("mortars", () => { render(<PharmacyhatchMortarsRow methods={[{ id: "a", label: "Pestle", preps: 3 }, { id: "b", label: "Slab", preps: 2 }]} />); expect(st()).toBe("Mortars 2 methods, 5 preps, most Pestle"); });
+  it("mortars one", () => { render(<PharmacyhatchMortarsRow methods={[{ id: "a", label: "Pestle", preps: 1 }]} />); expect(st()).toBe("Mortars 1 method, 1 prep, most Pestle"); });
+  it("mortars none", () => { render(<PharmacyhatchMortarsRow methods={[]} />); expect(st()).toBe("Mortars none made up"); });
+  it("returns", () => { render(<PharmacyhatchReturnsRow bins={[{ id: "a", label: "Tablets", items: 9 }, { id: "b", label: "Liquids", items: 6 }]} />); expect(st()).toBe("Returns 2 bins, 15 items, most Tablets"); });
+  it("returns one", () => { render(<PharmacyhatchReturnsRow bins={[{ id: "a", label: "Tablets", items: 1 }]} />); expect(st()).toBe("Returns 1 bin, 1 item, most Tablets"); });
+  it("returns none", () => { render(<PharmacyhatchReturnsRow bins={[]} />); expect(st()).toBe("Returns none in the bins"); });
+  it("rush", () => { render(<PharmacyhatchRushRow hours={[{ id: "a", label: "11:00", scripts: 31 }, { id: "b", label: "12:00", scripts: 18 }]} />); expect(st()).toBe("Rush 2 hours, 49 scripts, busiest 11:00"); });
+  it("rush one", () => { render(<PharmacyhatchRushRow hours={[{ id: "a", label: "11:00", scripts: 1 }]} />); expect(st()).toBe("Rush 1 hour, 1 script, busiest 11:00"); });
+  it("rush none", () => { render(<PharmacyhatchRushRow hours={[]} />); expect(st()).toBe("Rush no scripts"); });
+  it("shelves", () => { render(<PharmacyhatchShelvesRow filled={5} bays={8} />); expect(st()).toBe("Shelves 5 of 8 bays filled"); });
+  it("shelves edge", () => { render(<PharmacyhatchShelvesRow filled={0} bays={8} />); expect(st()).toBe("Shelves 0 of 8 bays filled"); });
+  it("scales", () => { render(<PharmacyhatchScalesRow weighed={12} target={15} />); expect(st()).toBe("Scales 12 of 15 g weighed"); });
+  it("scales edge", () => { render(<PharmacyhatchScalesRow weighed={0} target={15} />); expect(st()).toBe("Scales 0 of 15 g weighed"); });
+  it("batches", () => { render(<PharmacyhatchBatchesRow checked={3} received={5} />); expect(st()).toBe("Batches 3 of 5 lots checked in"); });
+  it("batches edge", () => { render(<PharmacyhatchBatchesRow checked={5} received={5} />); expect(st()).toBe("Batches 5 of 5 lots checked in"); });
+  it("tallies", () => { render(<PharmacyhatchTalliesRow counted={24} items={30} />); expect(st()).toBe("Tallies 24 of 30 counted"); });
+  it("tallies edge", () => { render(<PharmacyhatchTalliesRow counted={0} items={0} />); expect(st()).toBe("Tallies 0 of 0 counted"); });
+  it("seals", () => { render(<PharmacyhatchSealsRow used={14} roll={50} />); expect(st()).toBe("Seals 14 of 50 used"); });
+  it("seals edge", () => { render(<PharmacyhatchSealsRow used={0} roll={50} />); expect(st()).toBe("Seals 0 of 50 used"); });
+  it("shifts", () => { render(<PharmacyhatchShiftsRow covered={6} blocks={8} />); expect(st()).toBe("Shifts 6 of 8 blocks covered"); });
+  it("shifts edge", () => { render(<PharmacyhatchShiftsRow covered={8} blocks={8} />); expect(st()).toBe("Shifts 8 of 8 blocks covered"); });
+  it("forwards ref and className", () => {
+    const ref = React.createRef<HTMLDivElement>();
+    render(<PharmacyhatchShelvesRow ref={ref} className="extra" filled={1} bays={2} />);
+    expect(ref.current?.className).toContain("extra");
+  });
+});

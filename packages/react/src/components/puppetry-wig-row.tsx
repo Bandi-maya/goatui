@@ -1,0 +1,69 @@
+"use client";
+
+import * as React from "react";
+import { cn } from "../lib/utils";
+
+/** The wigs. */
+export interface PuppetryWigRowProps extends React.HTMLAttributes<HTMLDivElement> {
+  options?: string[];
+  /** Pre-picked option for demos; null starts unpicked. */
+  initialOption?: string | null;
+}
+
+export const PuppetryWigRow = React.forwardRef<HTMLDivElement, PuppetryWigRowProps>(
+  function PuppetryWigRow(
+    {
+      className,
+      options = ["The golden one","The grey one","The wild one"],
+      initialOption = "The golden one",
+      ...props
+    },
+    ref
+  ) {
+    const [option, setOption] = React.useState<string | null>(initialOption);
+
+    return (
+      <div
+        ref={ref}
+        className={cn(
+          "rounded-md border border-border bg-card p-3 sm:p-4 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_8px_24px_-12px_rgba(16,24,40,0.10)]",
+          className
+        )}
+        {...props}
+      >
+        <div className="flex items-center justify-between gap-2">
+          <p className="text-sm font-medium text-foreground">The wigs</p>
+          <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
+            on the stands
+          </span>
+        </div>
+        <p className="mt-2 text-sm text-foreground">
+          The wigs sit on their stands; the desk picks which one the pirate gets.
+        </p>
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          {options.map((o) => (
+            <button
+              key={o}
+              type="button"
+              aria-pressed={option === o}
+              onClick={() => setOption(o)}
+              className={cn(
+                "rounded-full px-3 py-1.5 text-xs font-medium transition-colors active:scale-[0.97] motion-reduce:transition-none",
+                option === o ? "bg-primary/10 text-primary" : "bg-muted text-foreground hover:bg-muted/70"
+              )}
+            >
+              {o}
+            </button>
+          ))}
+        </div>
+        <p role="status" aria-live="polite" className="mt-2 text-xs text-muted-foreground">
+          {option !== null
+            ? option + ": " + (({ "The golden one":"the princess one; brushed every show.","The grey one":"the wise one; the wizard's own.","The wild one":"the pirate's; it dreads a comb." } as Record<string, string>)[option] ?? "")
+            : 'Pick the wig; the stand cover lifts.'}
+        </p>
+      </div>
+    );
+  }
+);
+
+export default PuppetryWigRow;

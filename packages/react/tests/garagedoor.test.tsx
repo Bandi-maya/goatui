@@ -1,0 +1,41 @@
+import * as React from "react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { GaragedoorOpeningRow } from "../src/components/garagedoor-opening-row";
+import { GaragedoorHeadroomRow } from "../src/components/garagedoor-headroom-row";
+import { GaragedoorPanelsRow } from "../src/components/garagedoor-panels-row";
+import { GaragedoorSpringsRow } from "../src/components/garagedoor-springs-row";
+import { GaragedoorInsulationRow } from "../src/components/garagedoor-insulation-row";
+import { GaragedoorFinishesRow } from "../src/components/garagedoor-finishes-row";
+import { GaragedoorOpenersRow } from "../src/components/garagedoor-openers-row";
+import { GaragedoorRemotesRow } from "../src/components/garagedoor-remotes-row";
+import { GaragedoorSensorsRow } from "../src/components/garagedoor-sensors-row";
+import { GaragedoorFittingRow } from "../src/components/garagedoor-fitting-row";
+import { GaragedoorWeightRow } from "../src/components/garagedoor-weight-row";
+import { GaragedoorCoverRow } from "../src/components/garagedoor-cover-row";
+
+const st = () => screen.getByRole("status").textContent;
+
+describe("Garagedoor family", () => {
+  it("opening", () => { render(<GaragedoorOpeningRow width={240} height={210} />); expect(st()).toBe("Opening 240 x 210 cm"); });
+  it("headroom", () => { render(<GaragedoorHeadroomRow have={32} need={30} />); expect(st()).toBe("Headroom 32 cm of 30 cm needed"); });
+  it("headroom short", () => { render(<GaragedoorHeadroomRow have={28} need={30} />); expect(st()).toBe("Headroom 28 cm, 2 cm short of 30 cm needed"); });
+  it("panels", () => { render(<GaragedoorPanelsRow panels={[{ id: "a", glazed: true }, { id: "b", glazed: false }, { id: "c", glazed: false }]} />); expect(st()).toBe("Panels 3, 1 glazed, 2 solid"); });
+  it("panels none", () => { render(<GaragedoorPanelsRow panels={[]} />); expect(st()).toBe("Panels none listed"); });
+  it("springs", () => { render(<GaragedoorSpringsRow springs={[{ id: "a", label: "L", cycles: 15000 }, { id: "b", label: "R", cycles: 10000 }]} />); expect(st()).toBe("Springs 2, lowest rating 10000 cycles"); });
+  it("springs none", () => { render(<GaragedoorSpringsRow springs={[]} />); expect(st()).toBe("Springs none listed"); });
+  it("insulation", () => { render(<GaragedoorInsulationRow mm={40} rValue={12} />); expect(st()).toBe("Insulation 40 mm, R 12"); });
+  it("finishes", () => { render(<GaragedoorFinishesRow finishes={[{ id: "a", label: "Oak" }, { id: "b", label: "Slate" }]} picked="a" />); expect(st()).toBe("Finishes 2, picked Oak"); });
+  it("finishes none picked", () => { render(<GaragedoorFinishesRow finishes={[{ id: "a", label: "Oak" }, { id: "b", label: "Slate" }]} />); expect(st()).toBe("Finishes 2, none picked"); });
+  it("finishes empty", () => { render(<GaragedoorFinishesRow finishes={[]} />); expect(st()).toBe("Finishes none offered"); });
+  it("openers", () => { render(<GaragedoorOpenersRow openers={[{ id: "a", label: "Lite", newtons: 650 }, { id: "b", label: "Max", newtons: 1000 }]} />); expect(st()).toBe("Openers 2, strongest 1000 N"); });
+  it("remotes", () => { render(<GaragedoorRemotesRow paired={2} total={4} />); expect(st()).toBe("Remotes 2 of 4 paired"); });
+  it("remotes all", () => { render(<GaragedoorRemotesRow paired={4} total={4} />); expect(st()).toBe("Remotes all 4 paired"); });
+  it("sensors", () => { render(<GaragedoorSensorsRow sensors={[{ id: "a", label: "L", fitted: true }, { id: "b", label: "R", fitted: false }]} />); expect(st()).toBe("Sensors 2 listed, 1 fitted, 1 not fitted"); });
+  it("fitting", () => { render(<GaragedoorFittingRow booked={2} days={3} />); expect(st()).toBe("Fitting 2 of 3 days booked"); });
+  it("fitting all", () => { render(<GaragedoorFittingRow booked={3} days={3} />); expect(st()).toBe("Fitting all 3 days booked"); });
+  it("weight", () => { render(<GaragedoorWeightRow kg={62} rated={80} />); expect(st()).toBe("Weight 62 of 80 kg rated"); });
+  it("weight over", () => { render(<GaragedoorWeightRow kg={85} rated={80} />); expect(st()).toBe("Weight 85 kg, 5 kg over the 80 kg rating"); });
+  it("cover", () => { render(<GaragedoorCoverRow parts={5} labour={2} />); expect(st()).toBe("Cover parts 5 yr, labour 2 yr"); });
+  it("merges className last and forwards ref", () => { const r = React.createRef<HTMLDivElement>(); const { container } = render(<GaragedoorCoverRow ref={r} parts={1} labour={2} className="mt-9" />); expect(r.current).toBe(container.firstChild); expect((container.firstChild as HTMLElement).className.split(" ").pop()).toBe("mt-9"); });
+});

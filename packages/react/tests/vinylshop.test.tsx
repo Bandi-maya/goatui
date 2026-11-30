@@ -1,0 +1,42 @@
+import * as React from "react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { VinylshopBoothsRow } from "../src/components/vinylshop-booths-row";
+import { VinylshopNewinRow } from "../src/components/vinylshop-newin-row";
+import { VinylshopAllocationRow } from "../src/components/vinylshop-allocation-row";
+import { VinylshopPicksRow } from "../src/components/vinylshop-picks-row";
+import { VinylshopCleaningRow } from "../src/components/vinylshop-cleaning-row";
+import { VinylshopTakingsRow } from "../src/components/vinylshop-takings-row";
+import { VinylshopStylusRow } from "../src/components/vinylshop-stylus-row";
+import { VinylshopRestockRow } from "../src/components/vinylshop-restock-row";
+import { VinylshopVariantsRow } from "../src/components/vinylshop-variants-row";
+import { VinylshopFormatsRow } from "../src/components/vinylshop-formats-row";
+import { VinylshopOrdersRow } from "../src/components/vinylshop-orders-row";
+import { VinylshopFramesRow } from "../src/components/vinylshop-frames-row";
+
+const st = () => screen.getByRole("status").textContent;
+
+describe("Vinylshop family", () => {
+  it("booths", () => { render(<VinylshopBoothsRow booths={[{ id: "a", label: "B1", inUse: true }, { id: "b", label: "B2", inUse: false }]} />); expect(st()).toBe("Booths 1 of 2 in use"); });
+  it("booths none", () => { render(<VinylshopBoothsRow booths={[]} />); expect(st()).toBe("Booths none listed"); });
+  it("newin", () => { render(<VinylshopNewinRow weeks={[{ id: "a", label: "Wk 1", added: 24 }, { id: "b", label: "Wk 2", added: 31 }]} />); expect(st()).toBe("Newin 55 added over 2 weeks, busiest Wk 2"); });
+  it("newin none", () => { render(<VinylshopNewinRow weeks={[]} />); expect(st()).toBe("Newin none added"); });
+  it("allocation", () => { render(<VinylshopAllocationRow reserved={8} allocated={12} />); expect(st()).toBe("Allocation 8 of 12 copies reserved"); });
+  it("allocation one", () => { render(<VinylshopAllocationRow reserved={1} allocated={1} />); expect(st()).toBe("Allocation 1 of 1 copy reserved"); });
+  it("picks", () => { render(<VinylshopPicksRow staff={[{ id: "a", label: "Ana", picks: 6 }, { id: "b", label: "Raj", picks: 5 }]} />); expect(st()).toBe("Picks 11 over 2 staff, most Ana"); });
+  it("picks none", () => { render(<VinylshopPicksRow staff={[]} />); expect(st()).toBe("Picks none on the wall"); });
+  it("cleaning", () => { render(<VinylshopCleaningRow cleaned={6} batch={10} />); expect(st()).toBe("Cleaning 6 of 10 records cleaned"); });
+  it("takings", () => { render(<VinylshopTakingsRow taken={420} target={600} />); expect(st()).toBe("Takings $420 of $600"); });
+  it("takings mark", () => { render(<VinylshopTakingsRow taken={4} target={6} mark="£" />); expect(st()).toBe("Takings £4 of £6"); });
+  it("stylus", () => { render(<VinylshopStylusRow hours={320} rated={500} />); expect(st()).toBe("Stylus 320 of 500 hours"); });
+  it("stylus past", () => { render(<VinylshopStylusRow hours={520} rated={500} />); expect(st()).toBe("Stylus 520 hours, 20 past the 500 rated"); });
+  it("restock", () => { render(<VinylshopRestockRow aisles={[{ id: "a", label: "Rock", done: true }, { id: "b", label: "Jazz", done: false }]} />); expect(st()).toBe("Restock 1 of 2 aisles done"); });
+  it("restock none", () => { render(<VinylshopRestockRow aisles={[]} />); expect(st()).toBe("Restock none listed"); });
+  it("variants", () => { render(<VinylshopVariantsRow variants={[{ id: "a", label: "Black", copies: 8 }, { id: "b", label: "Clear", copies: 4 }]} />); expect(st()).toBe("Variants 2, 12 copies, most Black"); });
+  it("variants none", () => { render(<VinylshopVariantsRow variants={[]} />); expect(st()).toBe("Variants none in stock"); });
+  it("formats", () => { render(<VinylshopFormatsRow formats={[{ id: "a", label: "LP", count: 70 }, { id: "b", label: "7 inch", count: 28 }]} />); expect(st()).toBe("Formats 2, 98 records, most LP"); });
+  it("formats none", () => { render(<VinylshopFormatsRow formats={[]} />); expect(st()).toBe("Formats none on the shelves"); });
+  it("orders", () => { render(<VinylshopOrdersRow waiting={5} packed={3} posted={8} />); expect(st()).toBe("Orders 5 waiting, 3 packed, 8 posted"); });
+  it("frames", () => { render(<VinylshopFramesRow filled={7} slots={12} />); expect(st()).toBe("Frames 7 of 12 filled"); });
+  it("merges className last and forwards ref", () => { const r = React.createRef<HTMLDivElement>(); const { container } = render(<VinylshopOrdersRow ref={r} waiting={1} packed={2} posted={3} className="mt-9" />); expect(r.current).toBe(container.firstChild); expect((container.firstChild as HTMLElement).className.split(" ").pop()).toBe("mt-9"); });
+});

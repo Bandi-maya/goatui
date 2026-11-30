@@ -1,0 +1,55 @@
+import * as React from "react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { TailorshopSeamsRow } from "../src/components/tailorshop-seams-row";
+import { TailorshopButtonsRow } from "../src/components/tailorshop-buttons-row";
+import { TailorshopZipsRow } from "../src/components/tailorshop-zips-row";
+import { TailorshopLiningsRow } from "../src/components/tailorshop-linings-row";
+import { TailorshopCutsRow } from "../src/components/tailorshop-cuts-row";
+import { TailorshopBastesRow } from "../src/components/tailorshop-bastes-row";
+import { TailorshopCottonsRow } from "../src/components/tailorshop-cottons-row";
+import { TailorshopLengthsRow } from "../src/components/tailorshop-lengths-row";
+import { TailorshopTinsRow } from "../src/components/tailorshop-tins-row";
+import { TailorshopOffcutsRow } from "../src/components/tailorshop-offcuts-row";
+import { TailorshopDaysRow } from "../src/components/tailorshop-days-row";
+import { TailorshopJobsRow } from "../src/components/tailorshop-jobs-row";
+
+const st = () => screen.getByRole("status").textContent;
+
+describe("Tailorshop family", () => {
+  it("cottons", () => { render(<TailorshopCottonsRow reels={[{ id: "a", label: "Navy", reels: 6 }, { id: "b", label: "Black", reels: 5 }]} />); expect(st()).toBe("Cottons 2 colours, 11 reels, most Navy"); });
+  it("cottons one", () => { render(<TailorshopCottonsRow reels={[{ id: "a", label: "Navy", reels: 1 }]} />); expect(st()).toBe("Cottons 1 colour, 1 reel, most Navy"); });
+  it("cottons none", () => { render(<TailorshopCottonsRow reels={[]} />); expect(st()).toBe("Cottons none in stock"); });
+  it("lengths", () => { render(<TailorshopLengthsRow lengths={[{ id: "a", cm: 20, zips: 5 }, { id: "b", cm: 60, zips: 3 }]} />); expect(st()).toBe("Lengths 2 lengths, 8 zips, longest 60 cm"); });
+  it("lengths one", () => { render(<TailorshopLengthsRow lengths={[{ id: "a", cm: 20, zips: 1 }]} />); expect(st()).toBe("Lengths 1 length, 1 zip, longest 20 cm"); });
+  it("lengths none", () => { render(<TailorshopLengthsRow lengths={[]} />); expect(st()).toBe("Lengths none in stock"); });
+  it("tins", () => { render(<TailorshopTinsRow tins={[{ id: "a", mm: 10, tins: 4 }, { id: "b", mm: 25, tins: 2 }]} />); expect(st()).toBe("Tins 2 sizes, 6 tins, biggest 25 mm"); });
+  it("tins one", () => { render(<TailorshopTinsRow tins={[{ id: "a", mm: 10, tins: 1 }]} />); expect(st()).toBe("Tins 1 size, 1 tin, biggest 10 mm"); });
+  it("tins none", () => { render(<TailorshopTinsRow tins={[]} />); expect(st()).toBe("Tins none in stock"); });
+  it("offcuts", () => { render(<TailorshopOffcutsRow offcuts={[{ id: "a", label: "Grey", metres: 4 }, { id: "b", label: "Navy", metres: 2 }]} />); expect(st()).toBe("Offcuts 2 colours, 6 m, most Grey"); });
+  it("offcuts one", () => { render(<TailorshopOffcutsRow offcuts={[{ id: "a", label: "Grey", metres: 1 }]} />); expect(st()).toBe("Offcuts 1 colour, 1 m, most Grey"); });
+  it("offcuts none", () => { render(<TailorshopOffcutsRow offcuts={[]} />); expect(st()).toBe("Offcuts none left"); });
+  it("days", () => { render(<TailorshopDaysRow days={[{ id: "a", label: "Tue", jobs: 5 }, { id: "b", label: "Thu", jobs: 8 }]} />); expect(st()).toBe("Days 2 days, 13 jobs, busiest Thu"); });
+  it("days one", () => { render(<TailorshopDaysRow days={[{ id: "a", label: "Tue", jobs: 1 }]} />); expect(st()).toBe("Days 1 day, 1 job, busiest Tue"); });
+  it("days none", () => { render(<TailorshopDaysRow days={[]} />); expect(st()).toBe("Days no jobs due"); });
+  it("jobs", () => { render(<TailorshopJobsRow kinds={[{ id: "a", label: "Hems", jobs: 6 }, { id: "b", label: "Zips", jobs: 2 }]} />); expect(st()).toBe("Jobs 2 types, 8 jobs, most Hems"); });
+  it("jobs one", () => { render(<TailorshopJobsRow kinds={[{ id: "a", label: "Hems", jobs: 1 }]} />); expect(st()).toBe("Jobs 1 type, 1 job, most Hems"); });
+  it("jobs none", () => { render(<TailorshopJobsRow kinds={[]} />); expect(st()).toBe("Jobs none booked"); });
+  it("seams", () => { render(<TailorshopSeamsRow sewn={3} seams={5} />); expect(st()).toBe("Seams 3 of 5 seams sewn"); });
+  it("seams edge", () => { render(<TailorshopSeamsRow sewn={0} seams={5} />); expect(st()).toBe("Seams 0 of 5 seams sewn"); });
+  it("buttons", () => { render(<TailorshopButtonsRow sewn={4} buttons={6} />); expect(st()).toBe("Buttons 4 of 6 buttons sewn on"); });
+  it("buttons edge", () => { render(<TailorshopButtonsRow sewn={6} buttons={6} />); expect(st()).toBe("Buttons 6 of 6 buttons sewn on"); });
+  it("zips", () => { render(<TailorshopZipsRow fitted={2} zips={4} />); expect(st()).toBe("Zips 2 of 4 zips fitted"); });
+  it("zips edge", () => { render(<TailorshopZipsRow fitted={0} zips={0} />); expect(st()).toBe("Zips 0 of 0 zips fitted"); });
+  it("linings", () => { render(<TailorshopLiningsRow fitted={1} linings={3} />); expect(st()).toBe("Linings 1 of 3 linings fitted"); });
+  it("linings edge", () => { render(<TailorshopLiningsRow fitted={3} linings={3} />); expect(st()).toBe("Linings 3 of 3 linings fitted"); });
+  it("cuts", () => { render(<TailorshopCutsRow made={5} cuts={8} />); expect(st()).toBe("Cuts 5 of 8 cuts made"); });
+  it("cuts edge", () => { render(<TailorshopCutsRow made={0} cuts={8} />); expect(st()).toBe("Cuts 0 of 8 cuts made"); });
+  it("bastes", () => { render(<TailorshopBastesRow done={3} runs={5} />); expect(st()).toBe("Bastes 3 of 5 runs done"); });
+  it("bastes edge", () => { render(<TailorshopBastesRow done={5} runs={5} />); expect(st()).toBe("Bastes 5 of 5 runs done"); });
+  it("forwards ref and className", () => {
+    const ref = React.createRef<HTMLDivElement>();
+    render(<TailorshopSeamsRow ref={ref} className="extra" sewn={1} seams={2} />);
+    expect(ref.current?.className).toContain("extra");
+  });
+});

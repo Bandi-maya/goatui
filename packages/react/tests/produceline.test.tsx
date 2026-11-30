@@ -1,0 +1,40 @@
+import * as React from "react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { ProducelineWeighRow } from "../src/components/produceline-weigh-row";
+import { ProducelineRipeRow } from "../src/components/produceline-ripe-row";
+import { ProducelineCrateRow } from "../src/components/produceline-crate-row";
+import { ProducelineBunchRow } from "../src/components/produceline-bunch-row";
+import { ProducelineDealRow } from "../src/components/produceline-deal-row";
+import { ProducelineChangeRow } from "../src/components/produceline-change-row";
+import { ProducelineOriginRow } from "../src/components/produceline-origin-row";
+import { ProducelineMixRow } from "../src/components/produceline-mix-row";
+import { ProducelineCullRow } from "../src/components/produceline-cull-row";
+import { ProducelineRoundRow } from "../src/components/produceline-round-row";
+import { ProducelineTareRow } from "../src/components/produceline-tare-row";
+import { ProducelineTrayRow } from "../src/components/produceline-tray-row";
+
+const st = () => screen.getByRole("status").textContent;
+
+describe("Produceline family", () => {
+  it("Weigh", () => { render(<ProducelineWeighRow kg={1.35} pricePerKg={3.2} />); expect(st()).toBe("1.35 kg at $3.20 a kg, $4.32"); });
+  it("Ripe", () => { render(<ProducelineRipeRow item="Pears" stage={2} />); expect(st()).toBe("Pears, stage 3 of 5, Ripe"); });
+  it("Ripe last", () => { render(<ProducelineRipeRow item="Pears" stage={9} />); expect(st()).toBe("Pears, stage 5 of 5, Past"); });
+  it("Crate", () => { render(<ProducelineCrateRow left={8} total={12} lowAt={4} />); expect(st()).toBe("8 of 12 crates left"); });
+  it("Crate low", () => { render(<ProducelineCrateRow left={3} total={12} lowAt={4} />); expect(st()).toBe("3 of 12 crates left, low at 4"); });
+  it("Bunch", () => { render(<ProducelineBunchRow bunches={4} perBunch={6} price={2.5} />); expect(st()).toBe("4 bunches of 6, 24 pieces, $2.50 a bunch, $10.00"); });
+  it("Bunch one", () => { render(<ProducelineBunchRow bunches={1} perBunch={1} price={2} />); expect(st()).toBe("1 bunch of 1, 1 piece, $2.00 a bunch, $2.00"); });
+  it("Deal", () => { render(<ProducelineDealRow bought={3} dealQty={3} dealPrice={5} unit={2} />); expect(st()).toBe("3 for $5.00 applies, total $5.00, saves $1.00"); });
+  it("Deal short", () => { render(<ProducelineDealRow bought={2} dealQty={3} dealPrice={5} unit={2} />); expect(st()).toBe("2 bought at $2.00, 1 short of the 3 for $5.00 deal, total $4.00"); });
+  it("Deal twice", () => { render(<ProducelineDealRow bought={7} dealQty={3} dealPrice={5} unit={2} />); expect(st()).toBe("3 for $5.00 applies 2 times, total $12.00, saves $2.00"); });
+  it("Change", () => { render(<ProducelineChangeRow due={13.4} tendered={20} />); expect(st()).toBe("Tendered $20.00, due $13.40, change $6.60"); });
+  it("Change short", () => { render(<ProducelineChangeRow due={13.4} tendered={10} />); expect(st()).toBe("Tendered $10.00, due $13.40, $3.40 short"); });
+  it("Origin", () => { render(<ProducelineOriginRow farm="Hill Farm" daysOld={2} limitDays={4} />); expect(st()).toBe("Hill Farm, picked 2 days ago, within the 4 day limit"); });
+  it("Origin over", () => { render(<ProducelineOriginRow farm="Hill Farm" daysOld={6} limitDays={4} />); expect(st()).toBe("Hill Farm, picked 6 days ago, 2 days past the 4 day limit"); });
+  it("Mix", () => { render(<ProducelineMixRow parts={[{ id: "a", label: "Apples", kg: 1, rate: 3 }, { id: "b", label: "Pears", kg: 0.5, rate: 3 }]} />); expect(st()).toBe("Apples 1 kg, Pears 0.5 kg, 1.5 kg, $4.50"); });
+  it("Cull", () => { render(<ProducelineCullRow sold={18} culled={2} />); expect(st()).toBe("Sold 18, taken off 2, 10% taken off"); });
+  it("Round", () => { render(<ProducelineRoundRow total={4.37} step={0.05} />); expect(st()).toBe("Total $4.37, cash $4.35 at 0.05 steps, 0.02 off"); });
+  it("Tare", () => { render(<ProducelineTareRow grossKg={1.8} tareKg={0.3} />); expect(st()).toBe("Gross 1.8 kg, tare 0.3 kg, net 1.5 kg"); });
+  it("Tray", () => { render(<ProducelineTrayRow pieces={14} capacity={20} />); expect(st()).toBe("Tray 14 of 20 pieces, 6 to fill"); });
+  it("Tray full", () => { render(<ProducelineTrayRow pieces={20} capacity={20} />); expect(st()).toBe("Tray 20 of 20 pieces, full"); });
+});

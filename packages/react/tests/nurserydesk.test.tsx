@@ -1,0 +1,45 @@
+import * as React from "react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { NurserydeskRollRow } from "../src/components/nurserydesk-roll-row";
+import { NurserydeskAdultsRow } from "../src/components/nurserydesk-adults-row";
+import { NurserydeskStepsRow } from "../src/components/nurserydesk-steps-row";
+import { NurserydeskRoomsRow } from "../src/components/nurserydesk-rooms-row";
+import { NurserydeskSlipsRow } from "../src/components/nurserydesk-slips-row";
+import { NurserydeskSiblingsRow } from "../src/components/nurserydesk-siblings-row";
+import { NurserydeskBooksRow } from "../src/components/nurserydesk-books-row";
+import { NurserydeskArtRow } from "../src/components/nurserydesk-art-row";
+import { NurserydeskShowRow } from "../src/components/nurserydesk-show-row";
+import { NurserydeskSongsRow } from "../src/components/nurserydesk-songs-row";
+import { NurserydeskPegsRow } from "../src/components/nurserydesk-pegs-row";
+import { NurserydeskWeatherRow } from "../src/components/nurserydesk-weather-row";
+
+const st = () => screen.getByRole("status").textContent;
+
+describe("Nurserydesk family", () => {
+  it("roll", () => { render(<NurserydeskRollRow collected={14} registered={20} />); expect(st()).toBe("Roll 14 of 20 children collected, 70%"); });
+  it("adults", () => { render(<NurserydeskAdultsRow adults={[{ id: "a", label: "A", checked: true }, { id: "b", label: "B", checked: false }]} />); expect(st()).toBe("1 of 2 adults checked"); });
+  it("adults all", () => { render(<NurserydeskAdultsRow adults={[{ id: "a", label: "A", checked: true }]} />); expect(st()).toBe("All 1 adult checked"); });
+  it("steps", () => { render(<NurserydeskStepsRow steps={[{ id: "a", label: "N", done: true }, { id: "b", label: "B", done: false }]} />); expect(st()).toBe("1 of 2 handover steps done"); });
+  it("steps all", () => { render(<NurserydeskStepsRow steps={[{ id: "a", label: "N", done: true }]} />); expect(st()).toBe("All 1 handover step done"); });
+  it("rooms", () => { render(<NurserydeskRoomsRow rooms={[{ id: "a", label: "Robins", count: 4 }, { id: "b", label: "Wrens", count: 2 }]} />); expect(st()).toBe("Rooms Robins 4, Wrens 2, 6 children in"); });
+  it("rooms none", () => { render(<NurserydeskRoomsRow rooms={[{ id: "a", label: "Robins", count: 0 }]} />); expect(st()).toBe("Rooms Robins 0, none in"); });
+  it("rooms one", () => { render(<NurserydeskRoomsRow rooms={[{ id: "a", label: "Robins", count: 1 }]} />); expect(st()).toBe("Rooms Robins 1, 1 child in"); });
+  it("slips", () => { render(<NurserydeskSlipsRow handed={6} written={8} />); expect(st()).toBe("Slips 6 of 8 handed out, 2 left"); });
+  it("slips all", () => { render(<NurserydeskSlipsRow handed={8} written={8} />); expect(st()).toBe("All 8 slips handed out"); });
+  it("siblings", () => { render(<NurserydeskSiblingsRow siblings={[{ id: "a", label: "Ava", collected: true }, { id: "b", label: "Ben", collected: false }]} />); expect(st()).toBe("Siblings 1 of 2 collected, 1 still in"); });
+  it("siblings all", () => { render(<NurserydeskSiblingsRow siblings={[{ id: "a", label: "Ava", collected: true }]} />); expect(st()).toBe("All 1 sibling collected"); });
+  it("books", () => { render(<NurserydeskBooksRow swapped={6} bags={9} />); expect(st()).toBe("Books 6 of 9 bags swapped, 3 left"); });
+  it("books all", () => { render(<NurserydeskBooksRow swapped={9} bags={9} />); expect(st()).toBe("All 9 book bags swapped"); });
+  it("art", () => { render(<NurserydeskArtRow pinned={5} frames={8} />); expect(st()).toBe("Wall 5 of 8 frames filled, 3 empty"); });
+  it("art all", () => { render(<NurserydeskArtRow pinned={8} frames={8} />); expect(st()).toBe("All 8 frames filled"); });
+  it("show", () => { render(<NurserydeskShowRow turns={[{ id: "a", label: "Ava" }, { id: "b", label: "Ben" }, { id: "c", label: "Cy" }]} current={1} />); expect(st()).toBe("Show and tell 1 of 3 done, now Ben"); });
+  it("show all", () => { render(<NurserydeskShowRow turns={[{ id: "a", label: "Ava" }]} current={1} />); expect(st()).toBe("Show and tell all 1 done"); });
+  it("songs", () => { render(<NurserydeskSongsRow sung={4} songs={6} />); expect(st()).toBe("Songs 4 of 6 sung, 2 to go"); });
+  it("songs all", () => { render(<NurserydeskSongsRow sung={6} songs={6} />); expect(st()).toBe("All 6 songs sung"); });
+  it("pegs", () => { render(<NurserydeskPegsRow pegs={[{ id: "a", label: "Ava", hung: true }, { id: "b", label: "Ben", hung: false }]} />); expect(st()).toBe("Pegs 1 of 2 coats hung, 1 empty"); });
+  it("pegs all", () => { render(<NurserydeskPegsRow pegs={[{ id: "a", label: "Ava", hung: true }]} />); expect(st()).toBe("All 1 pegs hung"); });
+  it("weather", () => { render(<NurserydeskWeatherRow kinds={["Sun", "Rain"]} chosen={1} />); expect(st()).toBe("Weather Rain, 2 of 2"); });
+  it("weather none", () => { render(<NurserydeskWeatherRow kinds={["Sun", "Rain"]} chosen={-1} />); expect(st()).toBe("Weather none chosen"); });
+  it("merges className last and forwards ref", () => { const r = React.createRef<HTMLDivElement>(); const { container } = render(<NurserydeskRollRow ref={r} collected={1} registered={2} className="mt-9" />); expect(r.current).toBe(container.firstChild); expect((container.firstChild as HTMLElement).className.split(" ").pop()).toBe("mt-9"); });
+});

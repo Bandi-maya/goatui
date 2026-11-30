@@ -1,0 +1,151 @@
+import type { ComponentDoc } from "./components-data";
+
+/** Gallery migration docs entries: Social profile and feed extras. */
+export const GALLERY_DOCS_SOCIAL_FEED_EXTRAS: ComponentDoc[] = [
+  {
+    slug: "trending-topic-row",
+    name: "TrendingTopicRow",
+    description: "Ranked trending topics with category, post counts and up/down rank deltas; each row is a button.",
+    usage: "import { TrendingTopicRow } from \"@goatui/react\";\n\n<TrendingTopicRow onSelect={(id) => console.log(id)} />",
+    propsTitle: "TrendingTopicRow",
+    props: [
+      {"name": "topics", "type": "TrendingTopic[]", "default": "three sample topics", "description": "Topics as { id, rank, topic, category, postsLabel, delta }."},
+      {"name": "regionLabel", "type": "string", "default": "\"Trending in India\"", "description": "Header label."},
+      {"name": "onSelect", "type": "(id: string) => void", "default": "-", "description": "Called with the tapped topic id."},
+    ],
+  },
+  {
+    slug: "hashtag-chip-row",
+    name: "HashtagChipRow",
+    description: "Selectable hashtag chips with post counts and aria-pressed state; a wrapping row, not removable filter chips.",
+    usage: "import { HashtagChipRow } from \"@goatui/react\";\n\n<HashtagChipRow onChange={(ids) => console.log(ids)} />",
+    propsTitle: "HashtagChipRow",
+    props: [
+      {"name": "hashtags", "type": "Hashtag[]", "default": "five sample tags", "description": "Tags as { id, tag, countLabel? } (no # in tag; the chip adds it)."},
+      {"name": "selected", "type": "string[]", "default": "[]", "description": "Initially selected tag ids."},
+      {"name": "onChange", "type": "(selected: string[]) => void", "default": "-", "description": "Called with selected tag ids."},
+    ],
+  },
+  {
+    slug: "audience-picker-row",
+    name: "AudiencePickerRow",
+    description: "Post audience selector (Public, Followers, Close friends) as a segmented radio row with a visible-to summary.",
+    usage: "import { AudiencePickerRow } from \"@goatui/react\";\n\n<AudiencePickerRow onChange={(id) => console.log(id)} />",
+    propsTitle: "AudiencePickerRow",
+    props: [
+      {"name": "options", "type": "AudienceOption[]", "default": "three sample options", "description": "Options as { id, label, detail }."},
+      {"name": "value", "type": "string", "default": "first option", "description": "Initially selected option id."},
+      {"name": "onChange", "type": "(id: string) => void", "default": "-", "description": "Called with the chosen option id."},
+    ],
+  },
+  {
+    slug: "follow-request-card",
+    name: "FollowRequestCard",
+    description: "Follow requests with approve/decline; resolved rows swap to an Approved/Declined status pill.",
+    usage: "import { FollowRequestCard } from \"@goatui/react\";\n\n<FollowRequestCard onResolve={(id, approved) => console.log(id, approved)} />",
+    propsTitle: "FollowRequestCard",
+    props: [
+      {"name": "requests", "type": "FollowRequest[]", "default": "two sample requests", "description": "Requests as { id, name, handle, mutualLabel? }."},
+      {"name": "onResolve", "type": "(id: string, approved: boolean) => void", "default": "-", "description": "Called with the resolution."},
+    ],
+  },
+  {
+    slug: "bio-link-card",
+    name: "BioLinkCard",
+    description: "Link-in-bio profile links with optional pinned highlight and per-link tap counts.",
+    usage: "import { BioLinkCard } from \"@goatui/react\";\n\n<BioLinkCard ownerLabel=\"@bandimaya\" onSelect={(id) => console.log(id)} />",
+    propsTitle: "BioLinkCard",
+    props: [
+      {"name": "ownerLabel", "type": "string", "default": "\"@bandimaya\"", "description": "Profile handle in the heading."},
+      {"name": "links", "type": "BioLink[]", "default": "three sample links", "description": "Links as { id, label, url, tapsLabel?, pinned? }."},
+      {"name": "onSelect", "type": "(id: string) => void", "default": "-", "description": "Called with the tapped link id."},
+    ],
+  },
+  {
+    slug: "interest-picker-grid",
+    name: "InterestPickerGrid",
+    description: "Onboarding topic picker grid with glyph tiles, aria-pressed selection and a running selected count.",
+    usage: "import { InterestPickerGrid } from \"@goatui/react\";\n\n<InterestPickerGrid onChange={(ids) => console.log(ids)} />",
+    propsTitle: "InterestPickerGrid",
+    props: [
+      {"name": "interests", "type": "Interest[]", "default": "six sample interests", "description": "Interests as { id, label, glyph }."},
+      {"name": "minLabel", "type": "string", "default": "sample guidance", "description": "Helper line under the heading."},
+      {"name": "onChange", "type": "(selected: string[]) => void", "default": "-", "description": "Called with selected interest ids."},
+    ],
+  },
+  {
+    slug: "content-warning-cover",
+    name: "ContentWarningCover",
+    description: "Sensitive-content cover that reveals the post on tap and can hide it again.",
+    usage: "import { ContentWarningCover } from \"@goatui/react\";\n\n<ContentWarningCover reasonLabel=\"Sensitive content\" onReveal={(shown) => console.log(shown)} />",
+    propsTitle: "ContentWarningCover",
+    props: [
+      {"name": "reasonLabel", "type": "string", "default": "\"Sensitive content\"", "description": "Cover headline."},
+      {"name": "authorLabel", "type": "string", "default": "sample author", "description": "Who posted it."},
+      {"name": "previewLabel", "type": "string", "default": "sample description", "description": "Content description shown once revealed."},
+      {"name": "onReveal", "type": "(revealed: boolean) => void", "default": "-", "description": "Called on reveal and hide."},
+    ],
+  },
+  {
+    slug: "why-this-post-row",
+    name: "WhyThisPostRow",
+    description: "Feed transparency row explaining why a post appeared, with more/less-like-this feedback actions.",
+    usage: "import { WhyThisPostRow } from \"@goatui/react\";\n\n<WhyThisPostRow reasonLabel=\"Because you follow...\" onAction={(id) => console.log(id)} />",
+    propsTitle: "WhyThisPostRow",
+    props: [
+      {"name": "reasonLabel", "type": "string", "default": "sample reason", "description": "The explanation text."},
+      {"name": "actions", "type": "{ id: string; label: string }[]", "default": "more/less like this", "description": "Feedback action buttons."},
+      {"name": "onAction", "type": "(id: string) => void", "default": "-", "description": "Called with the action id."},
+    ],
+  },
+  {
+    slug: "milestone-celebration-card",
+    name: "MilestoneCelebrationCard",
+    description: "Celebration card for a post or profile milestone with share and dismiss; hides itself when dismissed.",
+    usage: "import { MilestoneCelebrationCard } from \"@goatui/react\";\n\n<MilestoneCelebrationCard headline=\"Your post passed 10,000 likes\" onShare={() => {}} />",
+    propsTitle: "MilestoneCelebrationCard",
+    props: [
+      {"name": "headline", "type": "string", "default": "10k-likes sample", "description": "Milestone headline."},
+      {"name": "detail", "type": "string", "default": "sample detail", "description": "Context under the headline."},
+      {"name": "statLine", "type": "string", "default": "sample stats", "description": "Likes/reposts/comments line."},
+      {"name": "onShare", "type": "() => void", "default": "-", "description": "Called on Share the milestone."},
+      {"name": "onDismiss", "type": "() => void", "default": "-", "description": "Called on Not now."},
+    ],
+  },
+  {
+    slug: "verification-request-card",
+    name: "VerificationRequestCard",
+    description: "Verification application with a met/unmet requirements checklist and an apply button gated on eligibility.",
+    usage: "import { VerificationRequestCard } from \"@goatui/react\";\n\n<VerificationRequestCard onApply={() => {}} />",
+    propsTitle: "VerificationRequestCard",
+    props: [
+      {"name": "requirements", "type": "VerificationRequirement[]", "default": "four sample requirements", "description": "Requirements as { id, label, met }."},
+      {"name": "reviewNote", "type": "string", "default": "sample timeline", "description": "Review-timeline note."},
+      {"name": "onApply", "type": "() => void", "default": "-", "description": "Called when eligible and Apply is pressed."},
+    ],
+  },
+  {
+    slug: "community-rules-card",
+    name: "CommunityRulesCard",
+    description: "Numbered community rules accordion; one rule open at a time with aria-expanded on each header.",
+    usage: "import { CommunityRulesCard } from \"@goatui/react\";\n\n<CommunityRulesCard communityLabel=\"r/hyderabadtech\" />",
+    propsTitle: "CommunityRulesCard",
+    props: [
+      {"name": "communityLabel", "type": "string", "default": "\"r/hyderabadtech\"", "description": "Community name under the heading."},
+      {"name": "rules", "type": "CommunityRule[]", "default": "three sample rules", "description": "Rules as { id, title, detail }."},
+      {"name": "defaultOpen", "type": "string", "default": "first rule", "description": "Initially open rule id."},
+    ],
+  },
+  {
+    slug: "blocked-accounts-row",
+    name: "BlockedAccountsRow",
+    description: "Blocked and muted account management with mode pills and unblock/unmute; falls back to an empty state.",
+    usage: "import { BlockedAccountsRow } from \"@goatui/react\";\n\n<BlockedAccountsRow onUnblock={(id) => console.log(id)} />",
+    propsTitle: "BlockedAccountsRow",
+    props: [
+      {"name": "accounts", "type": "BlockedAccount[]", "default": "two sample accounts", "description": "Accounts as { id, name, handle, mode: \"blocked\" | \"muted\" }."},
+      {"name": "emptyLabel", "type": "string", "default": "sample empty text", "description": "Shown when every account is unblocked."},
+      {"name": "onUnblock", "type": "(id: string) => void", "default": "-", "description": "Called with the unblocked/unmuted id."},
+    ],
+  },
+];

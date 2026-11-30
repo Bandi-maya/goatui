@@ -1,0 +1,44 @@
+import * as React from "react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { BookmenderFaultsRow } from "../src/components/bookmender-faults-row";
+import { BookmenderGluesRow } from "../src/components/bookmender-glues-row";
+import { BookmenderPapersRow } from "../src/components/bookmender-papers-row";
+import { BookmenderClothsRow } from "../src/components/bookmender-cloths-row";
+import { BookmenderBoardsRow } from "../src/components/bookmender-boards-row";
+import { BookmenderPressRow } from "../src/components/bookmender-press-row";
+import { BookmenderSpinesRow } from "../src/components/bookmender-spines-row";
+import { BookmenderTearsRow } from "../src/components/bookmender-tears-row";
+import { BookmenderLeavesRow } from "../src/components/bookmender-leaves-row";
+import { BookmenderReadyRow } from "../src/components/bookmender-ready-row";
+import { BookmenderBonesRow } from "../src/components/bookmender-bones-row";
+import { BookmenderWrapsRow } from "../src/components/bookmender-wraps-row";
+
+const st = () => screen.getByRole("status").textContent;
+
+describe("Bookmender family", () => {
+  it("faults", () => { render(<BookmenderFaultsRow kinds={[{ id: "a", label: "Hinge", books: 6 }, { id: "b", label: "Spine", books: 5 }]} />); expect(st()).toBe("Faults 2 kinds, 11 books, most Hinge"); });
+  it("faults one", () => { render(<BookmenderFaultsRow kinds={[{ id: "a", label: "Hinge", books: 1 }]} />); expect(st()).toBe("Faults 1 kind, 1 book, most Hinge"); });
+  it("faults none", () => { render(<BookmenderFaultsRow kinds={[]} />); expect(st()).toBe("Faults none on the bench"); });
+  it("glues", () => { render(<BookmenderGluesRow kinds={[{ id: "a", label: "PVA", tubes: 6 }, { id: "b", label: "Paste", tubes: 4 }]} />); expect(st()).toBe("Glues 2 kinds, 10 tubes, most PVA"); });
+  it("glues one", () => { render(<BookmenderGluesRow kinds={[{ id: "a", label: "PVA", tubes: 1 }]} />); expect(st()).toBe("Glues 1 kind, 1 tube, most PVA"); });
+  it("glues none", () => { render(<BookmenderGluesRow kinds={[]} />); expect(st()).toBe("Glues none in stock"); });
+  it("papers", () => { render(<BookmenderPapersRow weights={[{ id: "a", gsm: 40, sheets: 30 }, { id: "b", gsm: 120, sheets: 10 }]} />); expect(st()).toBe("Papers 2 weights, 40 sheets, heaviest 120 gsm"); });
+  it("papers one", () => { render(<BookmenderPapersRow weights={[{ id: "a", gsm: 40, sheets: 1 }]} />); expect(st()).toBe("Papers 1 weight, 1 sheet, heaviest 40 gsm"); });
+  it("papers none", () => { render(<BookmenderPapersRow weights={[]} />); expect(st()).toBe("Papers none in stock"); });
+  it("cloths", () => { render(<BookmenderClothsRow cloths={[{ id: "a", label: "Navy", metres: 6 }, { id: "b", label: "Red", metres: 3 }]} />); expect(st()).toBe("Cloths 2 colours, 9 m, most Navy"); });
+  it("cloths one", () => { render(<BookmenderClothsRow cloths={[{ id: "a", label: "Navy", metres: 1 }]} />); expect(st()).toBe("Cloths 1 colour, 1 m, most Navy"); });
+  it("cloths none", () => { render(<BookmenderClothsRow cloths={[]} />); expect(st()).toBe("Cloths none in stock"); });
+  it("boards", () => { render(<BookmenderBoardsRow thicknesses={[{ id: "a", mm: 1, sheets: 12 }, { id: "b", mm: 3, sheets: 4 }]} />); expect(st()).toBe("Boards 2 thicknesses, 16 sheets, thickest 3 mm"); });
+  it("boards one", () => { render(<BookmenderBoardsRow thicknesses={[{ id: "a", mm: 2, sheets: 1 }]} />); expect(st()).toBe("Boards 1 thickness, 1 sheet, thickest 2 mm"); });
+  it("boards none", () => { render(<BookmenderBoardsRow thicknesses={[]} />); expect(st()).toBe("Boards none in stock"); });
+  it("press", () => { render(<BookmenderPressRow used={3} slots={6} />); expect(st()).toBe("Press 3 of 6 in use"); });
+  it("spines", () => { render(<BookmenderSpinesRow done={4} booked={7} />); expect(st()).toBe("Spines 4 of 7 done"); });
+  it("tears", () => { render(<BookmenderTearsRow mended={5} found={8} />); expect(st()).toBe("Tears 5 of 8 mended"); });
+  it("leaves", () => { render(<BookmenderLeavesRow set={9} leaves={14} />); expect(st()).toBe("Leaves 9 of 14 set back"); });
+  it("ready", () => { render(<BookmenderReadyRow books={[{ id: "a", label: "Atlas", mark: "QA76" }, { id: "b", label: "Herbal", mark: "RS12" }]} />); expect(st()).toBe("Ready 2 listed, first Atlas QA76"); });
+  it("ready none", () => { render(<BookmenderReadyRow books={[]} />); expect(st()).toBe("Ready none listed"); });
+  it("bones", () => { render(<BookmenderBonesRow out={2} bones={5} />); expect(st()).toBe("Bones 2 of 5 out"); });
+  it("wraps", () => { render(<BookmenderWrapsRow wrapped={6} mended={9} />); expect(st()).toBe("Wraps 6 of 9 wrapped"); });
+  it("merges className last and forwards ref", () => { const r = React.createRef<HTMLDivElement>(); const { container } = render(<BookmenderWrapsRow ref={r} wrapped={1} mended={2} className="mt-9" />); expect(r.current).toBe(container.firstChild); expect((container.firstChild as HTMLElement).className.split(" ").pop()).toBe("mt-9"); });
+});

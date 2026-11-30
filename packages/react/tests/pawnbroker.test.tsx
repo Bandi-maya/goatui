@@ -1,0 +1,47 @@
+import * as React from "react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { PawnbrokerKaratRow } from "../src/components/pawnbroker-karat-row";
+import { PawnbrokerStonesRow } from "../src/components/pawnbroker-stones-row";
+import { PawnbrokerInterestRow } from "../src/components/pawnbroker-interest-row";
+import { PawnbrokerLapseRow } from "../src/components/pawnbroker-lapse-row";
+import { PawnbrokerAdvanceRow } from "../src/components/pawnbroker-advance-row";
+import { PawnbrokerPapersRow } from "../src/components/pawnbroker-papers-row";
+import { PawnbrokerSerialsRow } from "../src/components/pawnbroker-serials-row";
+import { PawnbrokerMarksRow } from "../src/components/pawnbroker-marks-row";
+import { PawnbrokerCasesRow } from "../src/components/pawnbroker-cases-row";
+import { PawnbrokerSpotRow } from "../src/components/pawnbroker-spot-row";
+import { PawnbrokerTouchRow } from "../src/components/pawnbroker-touch-row";
+import { PawnbrokerRedeemedRow } from "../src/components/pawnbroker-redeemed-row";
+
+const st = () => screen.getByRole("status").textContent;
+
+describe("Pawnbroker family", () => {
+  it("karat", () => { render(<PawnbrokerKaratRow bands={[{ id: "a", label: "24K", items: 2 }, { id: "b", label: "22K", items: 4 }]} />); expect(st()).toBe("Karat 2 bands, 6 items in all"); });
+  it("karat none", () => { render(<PawnbrokerKaratRow bands={[]} />); expect(st()).toBe("Karat none listed"); });
+  it("karat one", () => { render(<PawnbrokerKaratRow bands={[{ id: "a", label: "9K", items: 1 }]} />); expect(st()).toBe("Karat 1 band, 1 item in all"); });
+  it("stones", () => { render(<PawnbrokerStonesRow stones={[{ id: "a", label: "Garnet", count: 6, set: true }, { id: "b", label: "Topaz", count: 5, set: false }]} />); expect(st()).toBe("Stones 2 kinds, 11 in all, 6 set, 5 loose"); });
+  it("stones none", () => { render(<PawnbrokerStonesRow stones={[]} />); expect(st()).toBe("Stones none listed"); });
+  it("interest", () => { render(<PawnbrokerInterestRow principal={200} interest={12} days={30} />); expect(st()).toBe("Interest $200.00 lent, $12.00 accrued over 30 days, $212.00 in all"); });
+  it("interest one day", () => { render(<PawnbrokerInterestRow principal={50} interest={0.5} days={1} currency="£" />); expect(st()).toBe("Interest £50.00 lent, £0.50 accrued over 1 day, £50.50 in all"); });
+  it("lapse", () => { render(<PawnbrokerLapseRow bands={[{ id: "a", label: "1 to 30 d", items: 4 }, { id: "b", label: "31 d +", items: 3 }]} />); expect(st()).toBe("Lapse 7 items past term in 2 bands"); });
+  it("lapse none", () => { render(<PawnbrokerLapseRow bands={[]} />); expect(st()).toBe("Lapse none past term"); });
+  it("advance", () => { render(<PawnbrokerAdvanceRow advance={300} appraised={500} />); expect(st()).toBe("Advance $300.00 of $500.00 appraised, 60%"); });
+  it("advance zero", () => { render(<PawnbrokerAdvanceRow advance={0} appraised={0} />); expect(st()).toBe("Advance $0.00 of $0.00 appraised, 0%"); });
+  it("papers", () => { render(<PawnbrokerPapersRow papers={[{ id: "a", label: "Photo card", sighted: true }, { id: "b", label: "Receipt", sighted: false }]} />); expect(st()).toBe("Papers 1 of 2 sighted"); });
+  it("papers none", () => { render(<PawnbrokerPapersRow papers={[]} />); expect(st()).toBe("Papers none named"); });
+  it("serials", () => { render(<PawnbrokerSerialsRow serials={[{ id: "a", label: "Watch", code: "WT-1" }, { id: "b", label: "Ring", code: null }, { id: "c", label: "Cam", code: "" }]} />); expect(st()).toBe("Serials 1 of 3 logged"); });
+  it("serials none", () => { render(<PawnbrokerSerialsRow serials={[]} />); expect(st()).toBe("Serials none to log"); });
+  it("marks", () => { render(<PawnbrokerMarksRow items={[{ id: "a", label: "Ring", state: "checked" }, { id: "b", label: "Chain", state: "unmarked" }, { id: "c", label: "Locket", state: "unreadable" }]} />); expect(st()).toBe("Marks 3 items, 1 checked, 1 unmarked, 1 unreadable"); });
+  it("marks none", () => { render(<PawnbrokerMarksRow items={[]} />); expect(st()).toBe("Marks none listed"); });
+  it("cases", () => { render(<PawnbrokerCasesRow cases={[{ id: "a", label: "A", slots: 8, filled: 7 }, { id: "b", label: "B", slots: 8, filled: 10 }]} />); expect(st()).toBe("Cases 2, 15 of 16 slots filled"); });
+  it("cases none", () => { render(<PawnbrokerCasesRow cases={[]} />); expect(st()).toBe("Cases none listed"); });
+  it("spot", () => { render(<PawnbrokerSpotRow metal="Gold" price={62.4} hours={3} />); expect(st()).toBe("Spot Gold $62.40 per g, updated 3 h ago"); });
+  it("spot old", () => { render(<PawnbrokerSpotRow metal="Silver" price={0.8} hours={30} />); expect(st()).toBe("Spot Silver $0.80 per g, updated 30 h ago, past the 24 h mark"); });
+  it("spot old limit", () => { render(<PawnbrokerSpotRow metal="Silver" price={0.8} hours={30} old={48} />); expect(st()).toBe("Spot Silver $0.80 per g, updated 30 h ago"); });
+  it("touch", () => { render(<PawnbrokerTouchRow checks={[{ id: "a", label: "Magnet", done: true }, { id: "b", label: "Acid", done: false }]} />); expect(st()).toBe("Touch 1 of 2 bench checks done"); });
+  it("touch none", () => { render(<PawnbrokerTouchRow checks={[]} />); expect(st()).toBe("Touch none listed"); });
+  it("redeemed", () => { render(<PawnbrokerRedeemedRow redeemed={18} forfeited={5} />); expect(st()).toBe("Redeemed 18 this month, 5 forfeited, 78% redeemed"); });
+  it("redeemed none", () => { render(<PawnbrokerRedeemedRow redeemed={0} forfeited={0} />); expect(st()).toBe("Redeemed none this month"); });
+  it("merges className last and forwards ref", () => { const r = React.createRef<HTMLDivElement>(); const { container } = render(<PawnbrokerAdvanceRow ref={r} advance={1} appraised={2} className="mt-9" />); expect(r.current).toBe(container.firstChild); expect((container.firstChild as HTMLElement).className.split(" ").pop()).toBe("mt-9"); });
+});

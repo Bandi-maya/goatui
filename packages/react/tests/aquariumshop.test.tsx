@@ -1,0 +1,45 @@
+import * as React from "react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { AquariumshopQuarantineRow } from "../src/components/aquariumshop-quarantine-row";
+import { AquariumshopArrivalsRow } from "../src/components/aquariumshop-arrivals-row";
+import { AquariumshopDeadcountRow } from "../src/components/aquariumshop-deadcount-row";
+import { AquariumshopDueRow } from "../src/components/aquariumshop-due-row";
+import { AquariumshopReservedRow } from "../src/components/aquariumshop-reserved-row";
+import { AquariumshopPlantsRow } from "../src/components/aquariumshop-plants-row";
+import { AquariumshopStampsRow } from "../src/components/aquariumshop-stamps-row";
+import { AquariumshopBaggedRow } from "../src/components/aquariumshop-bagged-row";
+import { AquariumshopTankwallRow } from "../src/components/aquariumshop-tankwall-row";
+import { AquariumshopSplitRow } from "../src/components/aquariumshop-split-row";
+import { AquariumshopBagsRow } from "../src/components/aquariumshop-bags-row";
+import { AquariumshopSoldRow } from "../src/components/aquariumshop-sold-row";
+
+const st = () => screen.getByRole("status").textContent;
+
+describe("Aquariumshop family", () => {
+  it("quarantine", () => { render(<AquariumshopQuarantineRow days={9} minimum={14} />); expect(st()).toBe("Quarantine 9 of 14 days"); });
+  it("quarantine past", () => { render(<AquariumshopQuarantineRow days={16} minimum={14} />); expect(st()).toBe("Quarantine 16 days, 2 past the 14 minimum"); });
+  it("arrivals", () => { render(<AquariumshopArrivalsRow boxes={[{ id: "a", label: "Box 1", checked: true }, { id: "b", label: "Box 2", checked: false }]} />); expect(st()).toBe("Arrivals 1 of 2 boxes checked in"); });
+  it("arrivals none", () => { render(<AquariumshopArrivalsRow boxes={[]} />); expect(st()).toBe("Arrivals none listed"); });
+  it("deadcount", () => { render(<AquariumshopDeadcountRow lost={2} sent={40} />); expect(st()).toBe("Deadcount 2 of 40 fish lost"); });
+  it("due", () => { render(<AquariumshopDueRow days={[{ id: "a", label: "Tue", boxes: 2 }, { id: "b", label: "Thu", boxes: 3 }]} />); expect(st()).toBe("Due 5 boxes over 2 days"); });
+  it("due one", () => { render(<AquariumshopDueRow days={[{ id: "a", label: "Tue", boxes: 1 }]} />); expect(st()).toBe("Due 1 box over 1 day"); });
+  it("due none", () => { render(<AquariumshopDueRow days={[]} />); expect(st()).toBe("Due none this week"); });
+  it("reserved", () => { render(<AquariumshopReservedRow fish={[{ id: "a", label: "Angelfish", days: 6 }, { id: "b", label: "Shrimp", days: 1 }]} />); expect(st()).toBe("Reserved 2 fish, longest 6 days"); });
+  it("reserved one", () => { render(<AquariumshopReservedRow fish={[{ id: "a", label: "Angelfish", days: 1 }]} />); expect(st()).toBe("Reserved 1 fish, longest 1 day"); });
+  it("reserved none", () => { render(<AquariumshopReservedRow fish={[]} />); expect(st()).toBe("Reserved none held"); });
+  it("plants", () => { render(<AquariumshopPlantsRow types={[{ id: "a", label: "Java fern", bunches: 9 }, { id: "b", label: "Moss", bunches: 4 }]} />); expect(st()).toBe("Plants 2 types, 13 bunches, most Java fern"); });
+  it("plants none", () => { render(<AquariumshopPlantsRow types={[]} />); expect(st()).toBe("Plants none in stock"); });
+  it("stamps", () => { render(<AquariumshopStampsRow stamps={7} />); expect(st()).toBe("Stamps 7 of 10"); });
+  it("stamps card", () => { render(<AquariumshopStampsRow stamps={3} card={8} />); expect(st()).toBe("Stamps 3 of 8"); });
+  it("bagged", () => { render(<AquariumshopBaggedRow minutes={25} limit={60} />); expect(st()).toBe("Bagged 25 of 60 minutes"); });
+  it("bagged past", () => { render(<AquariumshopBaggedRow minutes={70} limit={60} />); expect(st()).toBe("Bagged 70 minutes, 10 past the 60 limit"); });
+  it("tankwall", () => { render(<AquariumshopTankwallRow tanks={[{ id: "a", label: "A1", state: "stocked" }, { id: "b", label: "A2", state: "empty" }, { id: "c", label: "A3", state: "cleaning" }]} />); expect(st()).toBe("Tankwall 3 tanks, 1 stocked, 1 empty, 1 cleaning"); });
+  it("tankwall none", () => { render(<AquariumshopTankwallRow tanks={[]} />); expect(st()).toBe("Tankwall none listed"); });
+  it("split", () => { render(<AquariumshopSplitRow fresh={18} marine={6} />); expect(st()).toBe("Split 18 freshwater, 6 marine"); });
+  it("bags", () => { render(<AquariumshopBagsRow bags={[{ id: "a", label: "Bag 1", fish: 6 }, { id: "b", label: "Bag 2", fish: 5 }]} />); expect(st()).toBe("Bags 2 bags, 11 fish"); });
+  it("bags none", () => { render(<AquariumshopBagsRow bags={[]} />); expect(st()).toBe("Bags none on the sale"); });
+  it("sold", () => { render(<AquariumshopSoldRow days={[{ id: "a", label: "Wed", sold: 9 }, { id: "b", label: "Sat", sold: 26 }]} />); expect(st()).toBe("Sold 35 over 2 days, best Sat"); });
+  it("sold none", () => { render(<AquariumshopSoldRow days={[]} />); expect(st()).toBe("Sold none yet"); });
+  it("merges className last and forwards ref", () => { const r = React.createRef<HTMLDivElement>(); const { container } = render(<AquariumshopStampsRow ref={r} stamps={1} className="mt-9" />); expect(r.current).toBe(container.firstChild); expect((container.firstChild as HTMLElement).className.split(" ").pop()).toBe("mt-9"); });
+});

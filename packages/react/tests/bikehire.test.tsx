@@ -1,0 +1,40 @@
+import * as React from "react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { BikehireDockRow } from "../src/components/bikehire-dock-row";
+import { BikehireHireRow } from "../src/components/bikehire-hire-row";
+import { BikehireTyreRow } from "../src/components/bikehire-tyre-row";
+import { BikehireSeatRow } from "../src/components/bikehire-seat-row";
+import { BikehireFrameRow } from "../src/components/bikehire-frame-row";
+import { BikehireChargeRow } from "../src/components/bikehire-charge-row";
+import { BikehireFeeRow } from "../src/components/bikehire-fee-row";
+import { BikehireDueRow } from "../src/components/bikehire-due-row";
+import { BikehireRiddenRow } from "../src/components/bikehire-ridden-row";
+import { BikehireFleetRow } from "../src/components/bikehire-fleet-row";
+import { BikehireCheckRow } from "../src/components/bikehire-check-row";
+import { BikehireHelmetRow } from "../src/components/bikehire-helmet-row";
+
+const st = () => screen.getByRole("status").textContent;
+
+describe("Bikehire family", () => {
+  it("Dock", () => { render(<BikehireDockRow bikes={7} docks={12} />); expect(st()).toBe("Dock 7 of 12 bikes, 5 empty"); });
+  it("Dock full", () => { render(<BikehireDockRow bikes={12} docks={12} />); expect(st()).toBe("Dock full, 12 bikes"); });
+  it("Hire", () => { render(<BikehireHireRow minutes={45} blockMin={60} />); expect(st()).toBe("Hired 45 of 60 min, 15 left"); });
+  it("Hire over", () => { render(<BikehireHireRow minutes={75} blockMin={60} />); expect(st()).toBe("Hired 75 min, 15 over the 60 min block"); });
+  it("Tyre", () => { render(<BikehireTyreRow value={3.2} low={2.8} high={3.6} />); expect(st()).toBe("Tyre 3.2 bar, inside the 2.8 bar to 3.6 bar range"); });
+  it("Tyre above", () => { render(<BikehireTyreRow value={4} low={2.8} high={3.6} />); expect(st()).toBe("Tyre 4 bar, 0.4 bar above the 2.8 bar to 3.6 bar range"); });
+  it("Seat", () => { render(<BikehireSeatRow value={82} low={78} high={86} />); expect(st()).toBe("Seat 82 cm, inside the 78 cm to 86 cm range"); });
+  it("Seat above", () => { render(<BikehireSeatRow value={90} low={78} high={86} />); expect(st()).toBe("Seat 90 cm, 4 cm above the 78 cm to 86 cm range"); });
+  it("Frame", () => { render(<BikehireFrameRow sizes={[{ id: "s", label: "S", count: 4 }, { id: "m", label: "M", count: 6 }, { id: "l", label: "L", count: 4 }]} />); expect(st()).toBe("S 4, M 6, L 4, 14 bikes"); });
+  it("Charge", () => { render(<BikehireChargeRow percent={62} rangeKm={31} />); expect(st()).toBe("Battery 62%, 31 km listed range"); });
+  it("Fee", () => { render(<BikehireFeeRow hireFee={12} deposit={50} extras={[{ id: "a", label: "Helmet", price: 2.5, qty: 2 }]} />); expect(st()).toBe("Hire $12.00, extras $5.00, total $17.00, deposit $50.00 held"); });
+  it("Due", () => { render(<BikehireDueRow dueMin={1050} nowMin={1030} />); expect(st()).toBe("Due 17:30, 20 min left"); });
+  it("Due late", () => { render(<BikehireDueRow dueMin={1050} nowMin={1060} />); expect(st()).toBe("Due 17:30, 10 min late"); });
+  it("Ridden", () => { render(<BikehireRiddenRow km={14} capKm={30} />); expect(st()).toBe("Ridden 14 of 30 km, 16 left"); });
+  it("Ridden over", () => { render(<BikehireRiddenRow km={34} capKm={30} />); expect(st()).toBe("Ridden 34 km, 4 over the 30 km cap"); });
+  it("Fleet", () => { render(<BikehireFleetRow out={9} bikes={24} />); expect(st()).toBe("Out 9 of 24 bikes, 38%"); });
+  it("Check", () => { render(<BikehireCheckRow checks={[{ id: "a", label: "Brakes", done: true }, { id: "b", label: "Bell", done: false }, { id: "c", label: "Lights", done: true }]} />); expect(st()).toBe("2 of 3 checks recorded"); });
+  it("Check all", () => { render(<BikehireCheckRow checks={[{ id: "a", label: "Brakes", done: true }]} />); expect(st()).toBe("All 1 check recorded"); });
+  it("Helmet", () => { render(<BikehireHelmetRow helmets={2} riders={3} />); expect(st()).toBe("Helmets 2 for 3 riders, 1 short"); });
+  it("Helmet full", () => { render(<BikehireHelmetRow helmets={3} riders={3} />); expect(st()).toBe("Helmets 3 for 3 riders"); });
+});

@@ -1,0 +1,163 @@
+import * as React from "react";
+import { describe, expect, it, vi } from "vitest";
+import { render, screen, fireEvent } from "@testing-library/react";
+import { LaneBookingSlotRow } from "../src/components/lane-booking-slot-row";
+import { ShoeHireSizeRow } from "../src/components/shoe-hire-size-row";
+import { GameCardBalanceRow } from "../src/components/game-card-balance-row";
+import { PartyPackageRow } from "../src/components/party-package-row";
+import { LeagueNightStandingRow } from "../src/components/league-night-standing-row";
+import { BirthdayHostRow } from "../src/components/birthday-host-row";
+import { HighScoreBoardRow } from "../src/components/high-score-board-row";
+import { PerGamePriceRow } from "../src/components/per-game-price-row";
+import { BucketDealRow } from "../src/components/bucket-deal-row";
+import { BumperRailsRow } from "../src/components/bumper-rails-row";
+import { TokenBundleRow } from "../src/components/token-bundle-row";
+import { HandicapNoteRow } from "../src/components/handicap-note-row";
+
+describe("bowling family", () => {
+  it("LaneBookingSlotRow words lanes left and toggles", () => {
+    const fn = vi.fn();
+    const { rerender } = render(<LaneBookingSlotRow day="Fri" time="19:00" length="1 hour" lanesLeft={6} onSelectedChange={fn} />);
+    expect(screen.getByText("6 lanes left")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Choose slot" }));
+    expect(fn).toHaveBeenCalledWith(true);
+    expect(screen.getByText("Selected")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Selected, undo" }).getAttribute("aria-pressed")).toBe("true");
+    rerender(<LaneBookingSlotRow key="b" day="Fri" time="20:00" length="1 hour" lanesLeft={1} />);
+    expect(screen.getByText("Only 1 lane left")).toBeTruthy();
+    rerender(<LaneBookingSlotRow day="Fri" time="21:00" length="1 hour" lanesLeft={0} defaultSelected />);
+    expect(screen.getByText("Fully booked")).toBeTruthy();
+    expect((screen.getByRole("button") as HTMLButtonElement).disabled).toBe(true);
+  });
+  it("ShoeHireSizeRow picks a size or own shoes", () => {
+    const fn = vi.fn();
+    const { rerender } = render(<ShoeHireSizeRow sizes={["6", "7"]} price={4} onSelectedChange={fn} />);
+    expect(screen.getByText("Shoe hire, $4.00 per pair")).toBeTruthy();
+    expect(screen.getByText("Choose a size")).toBeTruthy();
+    fireEvent.click(screen.getByRole("radio", { name: "7" }));
+    expect(fn).toHaveBeenCalledWith("7");
+    expect(screen.getByText("Size 7 hire, $4.00")).toBeTruthy();
+    fireEvent.click(screen.getByRole("radio", { name: "Own shoes" }));
+    expect(screen.getByText("Own shoes, no hire")).toBeTruthy();
+    fireEvent.keyDown(screen.getByRole("radio", { name: "Own shoes" }), { key: "ArrowRight" });
+    expect(fn).toHaveBeenLastCalledWith("6");
+    rerender(<ShoeHireSizeRow sizes={["6"]} price={0} defaultSelected="6" />);
+    expect(screen.getByText("Size 6 hire, Included")).toBeTruthy();
+  });
+  it("GameCardBalanceRow words full, low and none", () => {
+    const fn = vi.fn();
+    const { rerender } = render(<GameCardBalanceRow card="Card 1" credits={240} perPlay={12} onTopUp={fn} />);
+    expect(screen.getByText("240 credits")).toBeTruthy();
+    expect(screen.getByText("20 plays left at 12 each")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Top up" }));
+    expect(fn).toHaveBeenCalledTimes(1);
+    rerender(<GameCardBalanceRow card="Card 1" credits={14} />);
+    expect(screen.getByText("Low, 14 credits")).toBeTruthy();
+    expect(screen.queryByText(/plays left/)).toBeNull();
+    rerender(<GameCardBalanceRow card="Card 1" credits={0} />);
+    expect(screen.getByText("No credits")).toBeTruthy();
+  });
+  it("PartyPackageRow picks a package", () => {
+    const fn = vi.fn();
+    render(<PartyPackageRow defaultSelected="a" onSelectedChange={fn} packages={[{ id: "a", name: "Spare", guests: 8, price: 160, includes: "2 lanes" }, { id: "b", name: "Strike", guests: 1, price: 240, includes: "3 lanes" }]} />);
+    expect(screen.getByText("Spare, $160.00")).toBeTruthy();
+    expect(screen.getByText("8 guests included")).toBeTruthy();
+    expect(screen.getByText("1 guest included")).toBeTruthy();
+    fireEvent.click(screen.getByRole("radio", { name: /Strike/ }));
+    expect(fn).toHaveBeenCalledWith("b");
+    expect(screen.getAllByText("Selected").length).toBe(1);
+  });
+  it("LeagueNightStandingRow words the position and own team", () => {
+    const { rerender } = render(<LeagueNightStandingRow team="Pin Pals" position={1} played={12} points={34} average={612} />);
+    expect(screen.getByText("1st place, 12 nights played, average 612")).toBeTruthy();
+    expect(screen.getByText("34 pts")).toBeTruthy();
+    expect(screen.queryByText("Your team")).toBeNull();
+    rerender(<LeagueNightStandingRow team="Gang" position={12} played={1} points={1} mine />);
+    expect(screen.getByText("12th place, 1 night played")).toBeTruthy();
+    expect(screen.getByText("Your team")).toBeTruthy();
+    expect(screen.getByText("1 pt")).toBeTruthy();
+    rerender(<LeagueNightStandingRow team="Gang" position={22} played={2} points={0} />);
+    expect(screen.getByText("22nd place, 2 nights played")).toBeTruthy();
+  });
+  it("BirthdayHostRow words confirmed and waiting", () => {
+    const fn = vi.fn();
+    const { rerender } = render(<BirthdayHostRow host="Sam" guestOfHonour="Ada" turning={9} guests={12} confirmed onContact={fn} />);
+    expect(screen.getByText("Ada, turning 9")).toBeTruthy();
+    expect(screen.getByText("Host Sam, 12 guests expected")).toBeTruthy();
+    expect(screen.getByText("Host confirmed")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Contact host" }));
+    expect(fn).toHaveBeenCalledTimes(1);
+    rerender(<BirthdayHostRow host="TBA" guestOfHonour="Leo" guests={1} confirmed={false} />);
+    expect(screen.getByText("Waiting for a host")).toBeTruthy();
+    expect(screen.getByText("Host TBA, 1 guest expected")).toBeTruthy();
+    expect(screen.queryByRole("button")).toBeNull();
+  });
+  it("HighScoreBoardRow ranks entries and marks the viewer", () => {
+    render(<HighScoreBoardRow game="Space Run" you="MAY" entries={[{ name: "ROB", score: 98450 }, { name: "MAY", score: 91200 }]} />);
+    expect(screen.getByText("Space Run, high scores")).toBeTruthy();
+    expect(screen.getAllByRole("listitem").length).toBe(2);
+    expect(screen.getByText("98,450")).toBeTruthy();
+    expect(screen.getByText(/MAY, you/)).toBeTruthy();
+    expect(screen.queryByText(/ROB, you/)).toBeNull();
+  });
+  it("PerGamePriceRow does the sums", () => {
+    const { rerender } = render(<PerGamePriceRow price={5.5} games={3} people={4} band="Off peak" />);
+    expect(screen.getByText("$5.50 per game")).toBeTruthy();
+    expect(screen.getByText("Off peak")).toBeTruthy();
+    expect(screen.getByText("3 games x 4 people x $5.50")).toBeTruthy();
+    expect(screen.getByText("$66.00 in total")).toBeTruthy();
+    rerender(<PerGamePriceRow price={6} games={1} people={1} />);
+    expect(screen.getByText("1 game x 1 person x $6.00")).toBeTruthy();
+  });
+  it("BucketDealRow limits choices and words the count", () => {
+    const fn = vi.fn();
+    render(<BucketDealRow name="Bucket" price={18} pick={2} choices={["Fries", "Wings", "Cola"]} onSelectedChange={fn} />);
+    expect(screen.getByText("Pick 2")).toBeTruthy();
+    fireEvent.click(screen.getByRole("checkbox", { name: "Fries" }));
+    expect(screen.getByText("1 of 2 chosen")).toBeTruthy();
+    fireEvent.click(screen.getByRole("checkbox", { name: "Cola" }));
+    expect(fn).toHaveBeenLastCalledWith(["Fries", "Cola"]);
+    expect(screen.getByText("Bucket full")).toBeTruthy();
+    expect((screen.getByRole("checkbox", { name: "Wings" }) as HTMLButtonElement).disabled).toBe(true);
+    fireEvent.click(screen.getByRole("checkbox", { name: "Fries" }));
+    expect(screen.getByText("1 of 2 chosen")).toBeTruthy();
+  });
+  it("BucketDealRow stays controlled", () => {
+    render(<BucketDealRow name="Bucket" price={5} pick={1} choices={["A", "B"]} selected={[]} />);
+    fireEvent.click(screen.getByRole("checkbox", { name: "A" }));
+    expect(screen.getByText("Pick 1")).toBeTruthy();
+  });
+  it("BumperRailsRow switches and words the state", () => {
+    const fn = vi.fn();
+    const { rerender } = render(<BumperRailsRow lane="Lane 7" fee={2} onCheckedChange={fn} />);
+    expect(screen.getByText("+$2.00")).toBeTruthy();
+    expect(screen.getByText("Bumpers down")).toBeTruthy();
+    fireEvent.click(screen.getByRole("switch"));
+    expect(fn).toHaveBeenCalledWith(true);
+    expect(screen.getByText("Bumpers up")).toBeTruthy();
+    expect(screen.getByRole("switch").getAttribute("aria-checked")).toBe("true");
+    rerender(<BumperRailsRow lane="Lane 8" />);
+    expect(screen.getByText("Free")).toBeTruthy();
+  });
+  it("TokenBundleRow words bonus and per token price", () => {
+    const fn = vi.fn();
+    render(<TokenBundleRow onSelectedChange={fn} bundles={[{ id: "a", tokens: 20, price: 10 }, { id: "b", tokens: 50, price: 22, bonus: 10 }]} />);
+    expect(screen.getByText("20 tokens, $10.00")).toBeTruthy();
+    expect(screen.getByText("No bonus, $0.50 per token")).toBeTruthy();
+    expect(screen.getByText("+10 bonus, 60 in all, $0.37 per token")).toBeTruthy();
+    fireEvent.click(screen.getByRole("radio", { name: /50 tokens/ }));
+    expect(fn).toHaveBeenCalledWith("b");
+    expect(screen.getAllByText("Selected").length).toBe(1);
+  });
+  it("HandicapNoteRow works the handicap and clamps at zero", () => {
+    const { rerender } = render(<HandicapNoteRow bowler="Sam" average={140} base={220} percent={90} />);
+    expect(screen.getByText("Handicap 72 pins")).toBeTruthy();
+    expect(screen.getByText("90% of (220 minus 140), rounded down, never below 0")).toBeTruthy();
+    rerender(<HandicapNoteRow bowler="Sam" average={219} base={220} percent={50} />);
+    expect(screen.getByText("Handicap 0 pins")).toBeTruthy();
+    rerender(<HandicapNoteRow bowler="Sam" average={230} base={220} percent={90} />);
+    expect(screen.getByText("Handicap 0 pins")).toBeTruthy();
+    rerender(<HandicapNoteRow bowler="Sam" average={200} base={220} percent={5} />);
+    expect(screen.getByText("Handicap 1 pin")).toBeTruthy();
+  });
+});

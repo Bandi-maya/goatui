@@ -1,0 +1,15 @@
+// Mobile app patterns. Append to the END of packages/react/src/index.ts
+export { MobileBottomSheet, type MobileBottomSheetProps } from "./components/mobile-bottom-sheet";
+export { MobileActionSheet, type MobileActionSheetProps, type ActionSheetAction } from "./components/mobile-action-sheet";
+export { PullToRefresh, type PullToRefreshProps } from "./components/pull-to-refresh";
+export { SwipeCardStack, type SwipeCardStackProps, type SwipeCard, type SwipeDirection } from "./components/swipe-card-stack";
+export { AppTabBar, type AppTabBarProps, type AppTabItem } from "./components/app-tab-bar";
+export { FloatingActionBar, type FloatingActionBarProps, type FloatingBarAction } from "./components/floating-action-bar";
+export { OnboardingSplash, type OnboardingSplashProps, type OnboardingSlide } from "./components/onboarding-splash";
+export { PermissionPromptSheet, type PermissionPromptSheetProps } from "./components/permission-prompt-sheet";
+export { OfflineBanner, type OfflineBannerProps, useOnlineStatus } from "./components/offline-banner";
+export { ScreenSkeleton, type ScreenSkeletonProps } from "./components/screen-skeleton";
+export { FabSpeedDial, type FabSpeedDialProps, type SpeedDialAction } from "./components/fab-speed-dial";
+export { LargeTitleHeader, type LargeTitleHeaderProps } from "./components/large-title-header";
+export { PickerSheet, type PickerSheetProps, type PickerOption } from "./components/picker-sheet";
+export { StickyCtaBar, type StickyCtaBarProps } from "./components/sticky-cta-bar";

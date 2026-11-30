@@ -1,0 +1,47 @@
+import * as React from "react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { PhotoboothRollsRow } from "../src/components/photobooth-rolls-row";
+import { PhotoboothBackdropsRow } from "../src/components/photobooth-backdrops-row";
+import { PhotoboothPropsRow } from "../src/components/photobooth-props-row";
+import { PhotoboothHoursRow } from "../src/components/photobooth-hours-row";
+import { PhotoboothShotsRow } from "../src/components/photobooth-shots-row";
+import { PhotoboothSelftestRow } from "../src/components/photobooth-selftest-row";
+import { PhotoboothLayoutRow } from "../src/components/photobooth-layout-row";
+import { PhotoboothGuestbookRow } from "../src/components/photobooth-guestbook-row";
+import { PhotoboothCardRow } from "../src/components/photobooth-card-row";
+import { PhotoboothScuffsRow } from "../src/components/photobooth-scuffs-row";
+import { PhotoboothPairingRow } from "../src/components/photobooth-pairing-row";
+import { PhotoboothBaysRow } from "../src/components/photobooth-bays-row";
+
+const st = () => screen.getByRole("status").textContent;
+
+describe("Photobooth family", () => {
+  it("rolls", () => { render(<PhotoboothRollsRow left={220} roll={400} />); expect(st()).toBe("Rolls 220 of 400 prints left"); });
+  it("rolls empty", () => { render(<PhotoboothRollsRow left={0} roll={400} />); expect(st()).toBe("Rolls empty"); });
+  it("backdrops", () => { render(<PhotoboothBackdropsRow backdrops={[{ id: "a", label: "Gold", loaded: true }, { id: "b", label: "Foil", loaded: false }]} />); expect(st()).toBe("Backdrops 1 of 2 loaded"); });
+  it("backdrops none", () => { render(<PhotoboothBackdropsRow backdrops={[]} />); expect(st()).toBe("Backdrops none ordered"); });
+  it("props", () => { render(<PhotoboothPropsRow boxes={[{ id: "a", label: "Hats", items: 18, packed: true }, { id: "b", label: "Signs", items: 14, packed: false }]} />); expect(st()).toBe("Props 2 boxes, 1 packed, 32 items"); });
+  it("props one", () => { render(<PhotoboothPropsRow boxes={[{ id: "a", label: "Hats", items: 1, packed: true }]} />); expect(st()).toBe("Props 1 box, 1 packed, 1 item"); });
+  it("props none", () => { render(<PhotoboothPropsRow boxes={[]} />); expect(st()).toBe("Props none listed"); });
+  it("hours", () => { render(<PhotoboothHoursRow used={3} booked={4} />); expect(st()).toBe("Hours 3 of 4 used"); });
+  it("hours past", () => { render(<PhotoboothHoursRow used={5} booked={4} />); expect(st()).toBe("Hours 5 used, 1 past the 4 booked"); });
+  it("shots", () => { render(<PhotoboothShotsRow hours={[{ id: "a", label: "19:00", shots: 18 }, { id: "b", label: "20:00", shots: 46 }]} />); expect(st()).toBe("Shots 64 over 2 hours, busiest 20:00"); });
+  it("shots one", () => { render(<PhotoboothShotsRow hours={[{ id: "a", label: "19:00", shots: 18 }]} />); expect(st()).toBe("Shots 18 over 1 hour, busiest 19:00"); });
+  it("shots none", () => { render(<PhotoboothShotsRow hours={[]} />); expect(st()).toBe("Shots none yet"); });
+  it("selftest", () => { render(<PhotoboothSelftestRow checks={[{ id: "a", label: "Lens", pass: true }, { id: "b", label: "Wi-Fi", pass: false }]} />); expect(st()).toBe("Selftest 1 of 2 passed"); });
+  it("selftest none", () => { render(<PhotoboothSelftestRow checks={[]} />); expect(st()).toBe("Selftest none run"); });
+  it("layout", () => { render(<PhotoboothLayoutRow rows={4} columns={1} />); expect(st()).toBe("Layout 4 frames in 4 rows and 1 column"); });
+  it("layout grid", () => { render(<PhotoboothLayoutRow rows={2} columns={2} />); expect(st()).toBe("Layout 4 frames in 2 rows and 2 columns"); });
+  it("layout one", () => { render(<PhotoboothLayoutRow rows={1} columns={1} />); expect(st()).toBe("Layout 1 frame in 1 row and 1 column"); });
+  it("guestbook", () => { render(<PhotoboothGuestbookRow filled={38} pages={60} />); expect(st()).toBe("Guestbook 38 of 60 pages filled"); });
+  it("card", () => { render(<PhotoboothCardRow used={48} total={128} />); expect(st()).toBe("Card 48 of 128 GB used, 80 GB free"); });
+  it("card full", () => { render(<PhotoboothCardRow used={130} total={128} />); expect(st()).toBe("Card 130 of 128 GB used, 0 GB free"); });
+  it("scuffs", () => { render(<PhotoboothScuffsRow units={[{ id: "a", label: "B1", marks: 2 }, { id: "b", label: "B2", marks: 0 }, { id: "c", label: "B3", marks: 1 }]} />); expect(st()).toBe("Scuffs 3 marks on 2 of 3 units"); });
+  it("scuffs none", () => { render(<PhotoboothScuffsRow units={[]} />); expect(st()).toBe("Scuffs none returned"); });
+  it("pairing", () => { render(<PhotoboothPairingRow tablets={[{ id: "a", label: "T1", linked: true }, { id: "b", label: "T2", linked: false }]} />); expect(st()).toBe("Pairing 1 of 2 linked"); });
+  it("pairing none", () => { render(<PhotoboothPairingRow tablets={[]} />); expect(st()).toBe("Pairing none listed"); });
+  it("bays", () => { render(<PhotoboothBaysRow bays={[{ id: "a", label: "A1", state: "full" }, { id: "b", label: "A2", state: "empty" }, { id: "c", label: "A3", state: "reserved" }]} />); expect(st()).toBe("Bays 3, 1 full, 1 empty, 1 reserved"); });
+  it("bays none", () => { render(<PhotoboothBaysRow bays={[]} />); expect(st()).toBe("Bays none listed"); });
+  it("merges className last and forwards ref", () => { const r = React.createRef<HTMLDivElement>(); const { container } = render(<PhotoboothCardRow ref={r} used={1} total={2} className="mt-9" />); expect(r.current).toBe(container.firstChild); expect((container.firstChild as HTMLElement).className.split(" ").pop()).toBe("mt-9"); });
+});

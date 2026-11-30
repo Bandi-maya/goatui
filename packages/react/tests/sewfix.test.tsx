@@ -1,0 +1,42 @@
+import * as React from "react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { SewfixStitchRow } from "../src/components/sewfix-stitch-row";
+import { SewfixTensionRow } from "../src/components/sewfix-tension-row";
+import { SewfixBobbinRow } from "../src/components/sewfix-bobbin-row";
+import { SewfixNeedleRow } from "../src/components/sewfix-needle-row";
+import { SewfixOilRow } from "../src/components/sewfix-oil-row";
+import { SewfixSpeedRow } from "../src/components/sewfix-speed-row";
+import { SewfixBeltRow } from "../src/components/sewfix-belt-row";
+import { SewfixFeetRow } from "../src/components/sewfix-feet-row";
+import { SewfixTestRow } from "../src/components/sewfix-test-row";
+import { SewfixPartsRow } from "../src/components/sewfix-parts-row";
+import { SewfixQueueRow } from "../src/components/sewfix-queue-row";
+import { SewfixPickupRow } from "../src/components/sewfix-pickup-row";
+
+const st = () => screen.getByRole("status").textContent;
+
+describe("Sewfix family", () => {
+  it("Stitch", () => { render(<SewfixStitchRow lengthMm={2.5} maxMm={5} />); expect(st()).toBe("Stitch 2.5 mm of 5 mm longest, 50%"); });
+  it("Tension", () => { render(<SewfixTensionRow value={4} low={3} high={5} />); expect(st()).toBe("Tension 4, inside the 3 to 5 range"); });
+  it("Tension above", () => { render(<SewfixTensionRow value={7} low={3} high={5} />); expect(st()).toBe("Tension 7, 2 above the 3 to 5 range"); });
+  it("Tension below", () => { render(<SewfixTensionRow value={1} low={3} high={5} />); expect(st()).toBe("Tension 1, 2 below the 3 to 5 range"); });
+  it("Bobbin", () => { render(<SewfixBobbinRow leftM={18} fullM={50} />); expect(st()).toBe("Bobbin 18 m of 50 m, 36% left"); });
+  it("Needle", () => { render(<SewfixNeedleRow hours={6} limitHours={8} />); expect(st()).toBe("Needle 6 h of 8 h, 2 h left"); });
+  it("Needle over", () => { render(<SewfixNeedleRow hours={9} limitHours={8} />); expect(st()).toBe("Needle 9 h, 1 h over the 8 h limit"); });
+  it("Oil", () => { render(<SewfixOilRow days={20} intervalDays={30} />); expect(st()).toBe("Oiled 20 of 30 days ago, 10 left"); });
+  it("Oil over", () => { render(<SewfixOilRow days={35} intervalDays={30} />); expect(st()).toBe("Oiled 35 days ago, 5 over the 30 day interval"); });
+  it("Speed", () => { render(<SewfixSpeedRow spm={600} maxSpm={1000} />); expect(st()).toBe("Speed 600 of 1000 stitches a minute, 60%"); });
+  it("Belt", () => { render(<SewfixBeltRow value={8} low={6} high={10} />); expect(st()).toBe("Belt slack 8 mm, inside the 6 mm to 10 mm range"); });
+  it("Belt above", () => { render(<SewfixBeltRow value={12} low={6} high={10} />); expect(st()).toBe("Belt slack 12 mm, 2 mm above the 6 mm to 10 mm range"); });
+  it("Feet", () => { render(<SewfixFeetRow have={4} listed={6} />); expect(st()).toBe("Feet 4 of 6 in the kit, 2 missing"); });
+  it("Feet full", () => { render(<SewfixFeetRow have={6} listed={6} />); expect(st()).toBe("All 6 feet in the kit"); });
+  it("Test", () => { render(<SewfixTestRow seams={[{ id: "a", label: "Straight seam", passed: true }, { id: "b", label: "Zigzag seam", passed: false }, { id: "c", label: "Buttonhole", passed: true }]} />); expect(st()).toBe("1 of 3 test seams failed"); });
+  it("Test pass", () => { render(<SewfixTestRow seams={[{ id: "a", label: "Straight seam", passed: true }]} />); expect(st()).toBe("All 1 test seam passed"); });
+  it("Parts", () => { render(<SewfixPartsRow labour={25} lines={[{ id: "a", label: "Needle pack", price: 4, qty: 2 }, { id: "b", label: "Belt", price: 10, qty: 1 }]} />); expect(st()).toBe("2 lines, 3 parts, parts $18.00, labour $25.00, total $43.00"); });
+  it("Queue", () => { render(<SewfixQueueRow ahead={3} inQueue={7} />); expect(st()).toBe("3 machines ahead of yours, 7 in the queue"); });
+  it("Queue one", () => { render(<SewfixQueueRow ahead={1} inQueue={7} />); expect(st()).toBe("1 machine ahead of yours, 7 in the queue"); });
+  it("Queue next", () => { render(<SewfixQueueRow ahead={0} inQueue={7} />); expect(st()).toBe("Yours is next, 7 in the queue"); });
+  it("Pickup", () => { render(<SewfixPickupRow held={4} limitDays={14} />); expect(st()).toBe("Held 4 of 14 days, 10 left"); });
+  it("Pickup over", () => { render(<SewfixPickupRow held={16} limitDays={14} />); expect(st()).toBe("Held 16 days, 2 over the 14 day limit"); });
+});

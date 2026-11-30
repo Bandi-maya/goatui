@@ -1,0 +1,40 @@
+import * as React from "react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { FungifarmVarietyRow } from "../src/components/fungifarm-variety-row";
+import { FungifarmBlocksRow } from "../src/components/fungifarm-blocks-row";
+import { FungifarmFlushRow } from "../src/components/fungifarm-flush-row";
+import { FungifarmGradeRow } from "../src/components/fungifarm-grade-row";
+import { FungifarmDriedRow } from "../src/components/fungifarm-dried-row";
+import { FungifarmKitpackRow } from "../src/components/fungifarm-kitpack-row";
+import { FungifarmSpentRow } from "../src/components/fungifarm-spent-row";
+import { FungifarmColdRow } from "../src/components/fungifarm-cold-row";
+import { FungifarmMistRow } from "../src/components/fungifarm-mist-row";
+import { FungifarmCupsRow } from "../src/components/fungifarm-cups-row";
+import { FungifarmCardsRow } from "../src/components/fungifarm-cards-row";
+import { FungifarmClusterRow } from "../src/components/fungifarm-cluster-row";
+
+const st = () => screen.getByRole("status").textContent;
+
+describe("Fungifarm family", () => {
+  it("variety", () => { render(<FungifarmVarietyRow varieties={[{ id: "a", label: "Oyster", punnets: 8 }, { id: "b", label: "Shiitake", punnets: 6 }, { id: "c", label: "Lions mane", punnets: 0 }]} />); expect(st()).toBe("Variety 3 listed, 14 punnets, 1 sold out"); });
+  it("variety one", () => { render(<FungifarmVarietyRow varieties={[{ id: "a", label: "Oyster", punnets: 1 }]} />); expect(st()).toBe("Variety 1 listed, 1 punnet, 0 sold out"); });
+  it("blocks", () => { render(<FungifarmBlocksRow stages={[{ id: "a", label: "Colonising", count: 10 }, { id: "b", label: "Fruiting", count: 9 }]} />); expect(st()).toBe("Blocks 19 total, Colonising 10, Fruiting 9"); });
+  it("flush", () => { render(<FungifarmFlushRow flush={2} flushes={3} />); expect(st()).toBe("Flush 2 of 3"); });
+  it("flush done", () => { render(<FungifarmFlushRow flush={4} flushes={3} />); expect(st()).toBe("Flush all 3 done"); });
+  it("grade", () => { render(<FungifarmGradeRow grades={[{ id: "a", label: "Small", punnets: 6 }, { id: "b", label: "Large", punnets: 4 }]} />); expect(st()).toBe("Grade Small 6, Large 4, 10 punnets"); });
+  it("dried", () => { render(<FungifarmDriedRow packs={[{ id: "a", label: "25 g", count: 7 }, { id: "b", label: "50 g", count: 1 }]} />); expect(st()).toBe("Dried 8 bags, 25 g 7, 50 g 1"); });
+  it("kitpack", () => { render(<FungifarmKitpackRow packs={[{ id: "a", label: "Oyster kit", sold: 5, stock: 8 }, { id: "b", label: "Log", sold: 4, stock: 6 }]} />); expect(st()).toBe("Kitpack 9 sold, 14 in stock"); });
+  it("spent", () => { render(<FungifarmSpentRow collected={5} blocks={8} />); expect(st()).toBe("Spent 5 of 8 blocks collected, 3 waiting"); });
+  it("spent all", () => { render(<FungifarmSpentRow collected={9} blocks={8} />); expect(st()).toBe("Spent all 8 blocks collected"); });
+  it("cold", () => { render(<FungifarmColdRow used={6} shelves={10} />); expect(st()).toBe("Cold room 6 of 10 shelves used"); });
+  it("mist", () => { render(<FungifarmMistRow done={6} planned={8} />); expect(st()).toBe("Mist 6 of 8 cycles done"); });
+  it("mist all", () => { render(<FungifarmMistRow done={8} planned={8} />); expect(st()).toBe("Mist all 8 cycles done"); });
+  it("cups", () => { render(<FungifarmCupsRow poured={7} cups={12} />); expect(st()).toBe("Cups 7 poured, 5 left"); });
+  it("cups none", () => { render(<FungifarmCupsRow poured={12} cups={12} />); expect(st()).toBe("Cups none left"); });
+  it("cards", () => { render(<FungifarmCardsRow given={40} printed={60} />); expect(st()).toBe("Cards 40 given, 20 left"); });
+  it("cards none", () => { render(<FungifarmCardsRow given={60} printed={60} />); expect(st()).toBe("Cards none left"); });
+  it("cluster", () => { render(<FungifarmClusterRow picks={[{ id: "a", label: "Oyster", clusters: 8 }, { id: "b", label: "Shiitake", clusters: 5 }]} />); expect(st()).toBe("Cluster Oyster 8, Shiitake 5, 13 picked"); });
+  it("merges className last and forwards ref", () => { const r = React.createRef<HTMLDivElement>(); const { container } = render(<FungifarmMistRow ref={r} done={1} planned={2} className="mt-9" />); expect(r.current).toBe(container.firstChild); expect((container.firstChild as HTMLElement).className.split(" ").pop()).toBe("mt-9"); });
+  it("forwards props to the root", () => { const { container } = render(<FungifarmColdRow used={1} shelves={2} data-x="y" />); expect((container.firstChild as HTMLElement).getAttribute("data-x")).toBe("y"); });
+});

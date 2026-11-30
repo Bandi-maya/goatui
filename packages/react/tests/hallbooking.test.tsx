@@ -1,0 +1,40 @@
+import * as React from "react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { HallbookingWindowRow } from "../src/components/hallbooking-window-row";
+import { HallbookingGuestsRow } from "../src/components/hallbooking-guests-row";
+import { HallbookingChairsRow } from "../src/components/hallbooking-chairs-row";
+import { HallbookingTablesRow } from "../src/components/hallbooking-tables-row";
+import { HallbookingSetupRow } from "../src/components/hallbooking-setup-row";
+import { HallbookingFeeRow } from "../src/components/hallbooking-fee-row";
+import { HallbookingDepositRow } from "../src/components/hallbooking-deposit-row";
+import { HallbookingKeysRow } from "../src/components/hallbooking-keys-row";
+import { HallbookingCurfewRow } from "../src/components/hallbooking-curfew-row";
+import { HallbookingTidyRow } from "../src/components/hallbooking-tidy-row";
+import { HallbookingWeekRow } from "../src/components/hallbooking-week-row";
+import { HallbookingHoldRow } from "../src/components/hallbooking-hold-row";
+
+const st = () => screen.getByRole("status").textContent;
+
+describe("Hallbooking family", () => {
+  it("window Booked 18:00 to 22:30,", () => { render(<HallbookingWindowRow openMin={480} closeMin={1380} startMin={1080} endMin={1350} />); expect(st()).toBe("Booked 18:00 to 22:30, 4 h 30 min, inside hall hours 08:00 to 23:00"); });
+  it("window Booked 18:00 to 23:30,", () => { render(<HallbookingWindowRow openMin={480} closeMin={1380} startMin={1080} endMin={1410} />); expect(st()).toBe("Booked 18:00 to 23:30, 5 h 30 min, 30 min past the 23:00 close"); });
+  it("window Booked 07:00 to 10:00,", () => { render(<HallbookingWindowRow openMin={480} closeMin={1380} startMin={420} endMin={600} />); expect(st()).toBe("Booked 07:00 to 10:00, 3 h, 1 h before the 08:00 open"); });
+  it("guests Guests 80 of 100, 20 p", () => { render(<HallbookingGuestsRow guests={80} capacity={100} />); expect(st()).toBe("Guests 80 of 100, 20 places left"); });
+  it("guests Guests 120, 20 over th", () => { render(<HallbookingGuestsRow guests={120} capacity={100} />); expect(st()).toBe("Guests 120, 20 over the 100 capacity"); });
+  it("chairs Set 60 of 80 chairs, 7", () => { render(<HallbookingChairsRow set={60} needed={80} />); expect(st()).toBe("Set 60 of 80 chairs, 75%"); });
+  it("tables Trestle 6, Round 2, 8 ", () => { render(<HallbookingTablesRow kinds={[{ id: "a", label: "Trestle", count: 6 }, { id: "b", label: "Round", count: 2 }]} />); expect(st()).toBe("Trestle 6, Round 2, 8 tables"); });
+  it("setup Layout Cabaret, 2 of 3", () => { render(<HallbookingSetupRow layouts={["Theatre", "Cabaret", "Boardroom"]} chosen={1} />); expect(st()).toBe("Layout Cabaret, 2 of 3"); });
+  it("fee Hire 4 h at $20.00, ex", () => { render(<HallbookingFeeRow rate={20} hours={4} extras={[{ id: "a", label: "Urn", price: 7.5, qty: 2 }]} />); expect(st()).toBe("Hire 4 h at $20.00, extras $15.00, total $95.00"); });
+  it("deposit Deposit $50.00 of $100", () => { render(<HallbookingDepositRow paid={50} asked={100} />); expect(st()).toBe("Deposit $50.00 of $100.00 paid, $50.00 due"); });
+  it("deposit Deposit $100.00 paid", () => { render(<HallbookingDepositRow paid={100} asked={100} />); expect(st()).toBe("Deposit $100.00 paid"); });
+  it("keys Keys 2 of 3 out, 1 in", () => { render(<HallbookingKeysRow out={2} keys={3} />); expect(st()).toBe("Keys 2 of 3 out, 1 in"); });
+  it("keys Keys 3 of 3 out, none ", () => { render(<HallbookingKeysRow out={3} keys={3} />); expect(st()).toBe("Keys 3 of 3 out, none in"); });
+  it("curfew Finish 22:30, curfew 2", () => { render(<HallbookingCurfewRow finishMin={1350} curfewMin={1380} />); expect(st()).toBe("Finish 22:30, curfew 23:00, 30 min before"); });
+  it("curfew Finish 23:20, curfew 2", () => { render(<HallbookingCurfewRow finishMin={1400} curfewMin={1380} />); expect(st()).toBe("Finish 23:20, curfew 23:00, 20 min past"); });
+  it("tidy 1 of 2 tasks done", () => { render(<HallbookingTidyRow tasks={[{ id: "a", label: "Floor", done: true }, { id: "b", label: "Bins", done: false }]} />); expect(st()).toBe("1 of 2 tasks done"); });
+  it("tidy All 1 task done", () => { render(<HallbookingTidyRow tasks={[{ id: "a", label: "Floor", done: true }]} />); expect(st()).toBe("All 1 task done"); });
+  it("week Booked 4 of 7 days, 3 ", () => { render(<HallbookingWeekRow booked={[true, false, true, true, false, true, false]} />); expect(st()).toBe("Booked 4 of 7 days, 3 free"); });
+  it("hold Hold 2 of 7 days left", () => { render(<HallbookingHoldRow daysLeft={2} holdDays={7} />); expect(st()).toBe("Hold 2 of 7 days left"); });
+  it("hold Hold lapsed 1 day ago", () => { render(<HallbookingHoldRow daysLeft={-1} holdDays={7} />); expect(st()).toBe("Hold lapsed 1 day ago"); });
+});

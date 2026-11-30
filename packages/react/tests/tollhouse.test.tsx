@@ -1,0 +1,43 @@
+import * as React from "react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { TollhouseClassesRow } from "../src/components/tollhouse-classes-row";
+import { TollhouseTallyRow } from "../src/components/tollhouse-tally-row";
+import { TollhouseLedgerRow } from "../src/components/tollhouse-ledger-row";
+import { TollhouseRoundsRow } from "../src/components/tollhouse-rounds-row";
+import { TollhouseLampsRow } from "../src/components/tollhouse-lamps-row";
+import { TollhousePlanksRow } from "../src/components/tollhouse-planks-row";
+import { TollhouseTokensRow } from "../src/components/tollhouse-tokens-row";
+import { TollhouseHooksRow } from "../src/components/tollhouse-hooks-row";
+import { TollhouseNoticesRow } from "../src/components/tollhouse-notices-row";
+import { TollhouseBagsRow } from "../src/components/tollhouse-bags-row";
+import { TollhouseClosuresRow } from "../src/components/tollhouse-closures-row";
+import { TollhouseLimitsRow } from "../src/components/tollhouse-limits-row";
+
+const st = () => screen.getByRole("status").textContent;
+
+describe("Tollhouse family", () => {
+  it("classes", () => { render(<TollhouseClassesRow classes={[{ id: "a", label: "Cars", vehicles: 24 }, { id: "b", label: "Carts", vehicles: 5 }]} />); expect(st()).toBe("Classes 2, 29 vehicles, most Cars"); });
+  it("classes one", () => { render(<TollhouseClassesRow classes={[{ id: "a", label: "Cars", vehicles: 1 }]} />); expect(st()).toBe("Classes 1, 1 vehicle, most Cars"); });
+  it("classes none", () => { render(<TollhouseClassesRow classes={[]} />); expect(st()).toBe("Classes none counted"); });
+  it("tally", () => { render(<TollhouseTallyRow crossings={17} />); expect(st()).toBe("Tally 17 crossings"); });
+  it("tally one", () => { render(<TollhouseTallyRow crossings={1} />); expect(st()).toBe("Tally 1 crossing"); });
+  it("tally zero", () => { render(<TollhouseTallyRow crossings={0} />); expect(st()).toBe("Tally 0 crossings"); });
+  it("ledger", () => { render(<TollhouseLedgerRow written={12} lines={20} />); expect(st()).toBe("Ledger 12 of 20 lines written"); });
+  it("rounds", () => { render(<TollhouseRoundsRow done={3} planned={5} />); expect(st()).toBe("Rounds 3 of 5 done"); });
+  it("rounds one", () => { render(<TollhouseRoundsRow done={0} planned={1} />); expect(st()).toBe("Rounds 0 of 1 done"); });
+  it("lamps", () => { render(<TollhouseLampsRow lit={5} lamps={6} />); expect(st()).toBe("Lamps 5 of 6 lit"); });
+  it("planks", () => { render(<TollhousePlanksRow replaced={8} planks={30} />); expect(st()).toBe("Planks 8 of 30 replaced"); });
+  it("tokens", () => { render(<TollhouseTokensRow kinds={[{ id: "a", label: "Brass", tokens: 30 }, { id: "b", label: "Tin", tokens: 20 }]} />); expect(st()).toBe("Tokens 2 kinds, 50 tokens, most Brass"); });
+  it("tokens one", () => { render(<TollhouseTokensRow kinds={[{ id: "a", label: "Brass", tokens: 1 }]} />); expect(st()).toBe("Tokens 1 kind, 1 token, most Brass"); });
+  it("tokens none", () => { render(<TollhouseTokensRow kinds={[]} />); expect(st()).toBe("Tokens none in stock"); });
+  it("hooks", () => { render(<TollhouseHooksRow used={4} hooks={6} />); expect(st()).toBe("Hooks 4 of 6 in use"); });
+  it("notices", () => { render(<TollhouseNoticesRow kinds={[{ id: "a", label: "Weight", notices: 3 }, { id: "b", label: "Hours", notices: 2 }]} />); expect(st()).toBe("Notices 2 kinds, 5 notices, most Weight"); });
+  it("notices one", () => { render(<TollhouseNoticesRow kinds={[{ id: "a", label: "Weight", notices: 1 }]} />); expect(st()).toBe("Notices 1 kind, 1 notice, most Weight"); });
+  it("notices none", () => { render(<TollhouseNoticesRow kinds={[]} />); expect(st()).toBe("Notices none posted"); });
+  it("bags", () => { render(<TollhouseBagsRow banked={3} counted={5} />); expect(st()).toBe("Bags 3 of 5 banked"); });
+  it("closures", () => { render(<TollhouseClosuresRow closures={[{ id: "a", label: "Repairs", day: "3 May" }, { id: "b", label: "Flood check", day: "19 Jun" }]} />); expect(st()).toBe("Closures 2 listed, next Repairs 3 May"); });
+  it("closures none", () => { render(<TollhouseClosuresRow closures={[]} />); expect(st()).toBe("Closures none listed"); });
+  it("limits", () => { render(<TollhouseLimitsRow tonnes={7.5} height={3.2} width={2.4} />); expect(st()).toBe("Limits 7.5 t, 3.2 m high, 2.4 m wide"); });
+  it("merges className last and forwards ref", () => { const r = React.createRef<HTMLDivElement>(); const { container } = render(<TollhouseBagsRow ref={r} banked={1} counted={2} className="mt-9" />); expect(r.current).toBe(container.firstChild); expect((container.firstChild as HTMLElement).className.split(" ").pop()).toBe("mt-9"); });
+});

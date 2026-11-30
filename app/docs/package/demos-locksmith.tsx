@@ -1,0 +1,22 @@
+"use client";
+
+import * as React from "react";
+import {
+  AlarmSystemStatusRow, CalloutDispatchRow, CalloutQuoteRow, CameraInstallRow, FollowUpVisitRow, KeyCuttingOrderRow,
+  LockSpecRow, LockWarrantyRow, LockoutVerificationRow, ResidenceProofCheckRow, SecuritySurveySlotRow, TechnicianEtaTile,
+} from "@goatui/react";
+
+export const LOCKSMITH_DEMOS: Record<string, () => React.ReactElement> = {
+  "callout-dispatch-row": () => <div className="flex w-full max-w-md flex-col gap-2"><CalloutDispatchRow job="J-7712" issue="Locked out, front door" address="14 Alder Lane" priority="emergency" status="new" onDispatch={() => {}} /><CalloutDispatchRow job="J-7709" issue="Broken key in cylinder" address="2 Mill Court" priority="standard" status="dispatched" /><CalloutDispatchRow job="J-7701" issue="Replace back door lock" address="9 Quay Road" priority="standard" status="done" /></div>,
+  "technician-eta-tile": () => <div className="flex flex-wrap gap-3"><TechnicianEtaTile technician="Sam T." vehicle="white van" minutes={18} /><TechnicianEtaTile technician="Priya N." minutes={12} lateMin={10} /><TechnicianEtaTile technician="Leo B." minutes={0} /></div>,
+  "lock-spec-row": () => <div className="flex w-full max-w-md flex-col gap-2"><LockSpecRow door="Front door" lockType="Euro cylinder" model="Brand X 5-pin" size="35/45 mm" rating="Rating as on the product label" /><LockSpecRow door="Back door" lockType="Mortice deadlock" size="63 mm backset" /></div>,
+  "key-cutting-order-row": () => <div className="flex w-full max-w-md flex-col gap-2"><KeyCuttingOrderRow keyType="Cylinder key" copies={3} price={4.5} currency="$" state="queued" onMarkCut={() => {}} /><KeyCuttingOrderRow keyType="Padlock key" copies={1} price={3} currency="$" state="cut" /><KeyCuttingOrderRow keyType="Mailbox key" copies={2} price={3} currency="$" state="collected" /></div>,
+  "callout-quote-row": () => <CalloutQuoteRow calloutFee={45} labour={60} parts={28.5} currency="$" />,
+  "security-survey-slot-row": () => <div className="flex w-full max-w-md flex-col gap-2"><SecuritySurveySlotRow time="Tue 10:00" surveyor="Dana W." minutes={45} property="3 bed house" booked={false} onBook={() => {}} /><SecuritySurveySlotRow time="Tue 11:00" surveyor="Dana W." minutes={45} booked /></div>,
+  "alarm-system-status-row": () => <div className="flex w-full max-w-md flex-col gap-2"><AlarmSystemStatusRow system="Hall panel" state="armed" zones={6} lastEvent="Armed 22:10" /><AlarmSystemStatusRow system="Garage panel" state="disarmed" zones={2} /><AlarmSystemStatusRow system="Side gate sensor" state="fault" lastEvent="Low battery reported" /><AlarmSystemStatusRow system="Hall panel" state="triggered" zones={6} lastEvent="Zone 3 at 03:12" /></div>,
+  "camera-install-row": () => <div className="flex w-full max-w-md flex-col gap-2"><CameraInstallRow location="Rear garden" model="Model C2 dome" state="planned" onAdvance={() => {}} /><CameraInstallRow location="Driveway" model="Model C4 bullet" state="installed" onAdvance={() => {}} /><CameraInstallRow location="Front door" model="Model C1 doorbell" state="tested" /></div>,
+  "residence-proof-check-row": () => <div className="flex w-full max-w-md flex-col gap-2"><ResidenceProofCheckRow customer="Maya R." needed={2} defaultSeen={["a"]} documents={[{ id: "a", name: "Utility bill" }, { id: "b", name: "Tenancy agreement" }, { id: "c", name: "Bank letter" }]} /></div>,
+  "lockout-verification-row": () => <div className="flex w-full max-w-md flex-col gap-2"><LockoutVerificationRow job="J-7712" onConfirm={() => {}} steps={[{ label: "Photo ID seen", result: "done" }, { label: "Name matches the booking", result: "done" }, { label: "Address matches the booking", result: "pending" }, { label: "Landlord letter", result: "skipped" }]} /></div>,
+  "lock-warranty-row": () => <div className="flex w-full max-w-md flex-col gap-2"><LockWarrantyRow lock="Front door cylinder" fittedOn="3 Feb" months={12} daysLeft={214} onClaim={() => {}} /><LockWarrantyRow lock="Back door lock" fittedOn="9 Oct" months={12} daysLeft={12} onClaim={() => {}} /><LockWarrantyRow lock="Shed padlock" fittedOn="1 Mar last year" months={12} daysLeft={-3} /></div>,
+  "followup-visit-row": () => <div className="flex w-full max-w-md flex-col gap-2"><FollowUpVisitRow reason="Check new door closer" date="Fri 12 Sep" technician="Sam T." daysUntil={5} onReschedule={() => {}} /><FollowUpVisitRow reason="Re-key patio door" date="Tue 9 Sep" daysUntil={0} /><FollowUpVisitRow reason="Alarm sensor fix" date="Mon 1 Sep" daysUntil={-2} /></div>,
+};

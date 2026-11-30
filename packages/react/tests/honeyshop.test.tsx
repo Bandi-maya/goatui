@@ -1,0 +1,40 @@
+import * as React from "react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { HoneyshopVarietiesRow } from "../src/components/honeyshop-varieties-row";
+import { HoneyshopRefillsRow } from "../src/components/honeyshop-refills-row";
+import { HoneyshopCombsRow } from "../src/components/honeyshop-combs-row";
+import { HoneyshopWaxbarsRow } from "../src/components/honeyshop-waxbars-row";
+import { HoneyshopGiftboxesRow } from "../src/components/honeyshop-giftboxes-row";
+import { HoneyshopSpoonsRow } from "../src/components/honeyshop-spoons-row";
+import { HoneyshopCrystalRow } from "../src/components/honeyshop-crystal-row";
+import { HoneyshopLidsRow } from "../src/components/honeyshop-lids-row";
+import { HoneyshopSecondsRow } from "../src/components/honeyshop-seconds-row";
+import { HoneyshopStrainRow } from "../src/components/honeyshop-strain-row";
+import { HoneyshopMeadRow } from "../src/components/honeyshop-mead-row";
+import { HoneyshopToursRow } from "../src/components/honeyshop-tours-row";
+
+const st = () => screen.getByRole("status").textContent;
+
+describe("Honeyshop family", () => {
+  it("varieties", () => { render(<HoneyshopVarietiesRow varieties={[{ id: "a", label: "Heather", jars: 9 }, { id: "b", label: "Clover", jars: 7 }]} />); expect(st()).toBe("Varieties 2, 16 jars, most Heather"); });
+  it("varieties one", () => { render(<HoneyshopVarietiesRow varieties={[{ id: "a", label: "Heather", jars: 1 }]} />); expect(st()).toBe("Varieties 1, 1 jar, most Heather"); });
+  it("varieties none", () => { render(<HoneyshopVarietiesRow varieties={[]} />); expect(st()).toBe("Varieties none in stock"); });
+  it("refills", () => { render(<HoneyshopRefillsRow level={12} capacity={20} />); expect(st()).toBe("Refills 12 of 20 litres left"); });
+  it("combs", () => { render(<HoneyshopCombsRow cut={12} boxed={8} />); expect(st()).toBe("Combs 12 cut, 8 boxed"); });
+  it("waxbars", () => { render(<HoneyshopWaxbarsRow weights={[{ id: "a", label: "50 g", bars: 6 }, { id: "b", label: "100 g", bars: 8 }]} />); expect(st()).toBe("Waxbars 2 weights, 14 bars, most 100 g"); });
+  it("waxbars none", () => { render(<HoneyshopWaxbarsRow weights={[]} />); expect(st()).toBe("Waxbars none in stock"); });
+  it("giftboxes", () => { render(<HoneyshopGiftboxesRow packed={5} ordered={8} />); expect(st()).toBe("Giftboxes 5 of 8 packed"); });
+  it("spoons", () => { render(<HoneyshopSpoonsRow used={12} />); expect(st()).toBe("Spoons 12 used today"); });
+  it("spoons zero", () => { render(<HoneyshopSpoonsRow used={0} />); expect(st()).toBe("Spoons 0 used today"); });
+  it("crystal", () => { render(<HoneyshopCrystalRow runny={9} set={5} />); expect(st()).toBe("Crystal 9 runny, 5 set"); });
+  it("lids", () => { render(<HoneyshopLidsRow sizes={[{ id: "a", label: "43 mm", count: 120 }, { id: "b", label: "82 mm", count: 0 }]} />); expect(st()).toBe("Lids 1 of 2 sizes in stock"); });
+  it("lids none", () => { render(<HoneyshopLidsRow sizes={[]} />); expect(st()).toBe("Lids none listed"); });
+  it("seconds", () => { render(<HoneyshopSecondsRow first={18} seconds={3} />); expect(st()).toBe("Seconds 18 first, 3 seconds, 14 percent"); });
+  it("seconds zero", () => { render(<HoneyshopSecondsRow first={0} seconds={0} />); expect(st()).toBe("Seconds 0 first, 0 seconds, 0 percent"); });
+  it("strain", () => { render(<HoneyshopStrainRow strained={8} settled={5} jarred={3} />); expect(st()).toBe("Strain 8 strained, 5 settled, 3 jarred"); });
+  it("mead", () => { render(<HoneyshopMeadRow young={6} ageing={9} ready={4} />); expect(st()).toBe("Mead 6 young, 9 ageing, 4 ready"); });
+  it("tours", () => { render(<HoneyshopToursRow slots={[{ id: "a", label: "10 am", booked: 4, places: 6 }, { id: "b", label: "2 pm", booked: 3, places: 6 }]} />); expect(st()).toBe("Tours 2 slots, 7 of 12 places booked"); });
+  it("tours none", () => { render(<HoneyshopToursRow slots={[]} />); expect(st()).toBe("Tours none listed"); });
+  it("merges className last and forwards ref", () => { const r = React.createRef<HTMLDivElement>(); const { container } = render(<HoneyshopCombsRow ref={r} cut={1} boxed={2} className="mt-9" />); expect(r.current).toBe(container.firstChild); expect((container.firstChild as HTMLElement).className.split(" ").pop()).toBe("mt-9"); });
+});

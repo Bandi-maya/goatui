@@ -1,0 +1,13 @@
+// Desktop app patterns. Append to the END of packages/react/src/index.ts
+export { AppWindowFrame, type AppWindowFrameProps } from "./components/app-window-frame";
+export { CollapsibleRail, type CollapsibleRailProps, type RailItem } from "./components/collapsible-rail";
+export { InspectorPanel, type InspectorPanelProps, type InspectorSection } from "./components/inspector-panel";
+export { DocTabStrip, type DocTabStripProps, type DocTab } from "./components/doc-tab-strip";
+export { AppStatusBar, type AppStatusBarProps, type StatusItem } from "./components/app-status-bar";
+export { DragSplitView, type DragSplitViewProps } from "./components/drag-split-view";
+export { GroupedToolbar, type GroupedToolbarProps, type ToolbarGroup, type ToolbarButton } from "./components/grouped-toolbar";
+export { PathBar, type PathBarProps, type PathSegment } from "./components/path-bar";
+export { ContextInfoPanel, type ContextInfoPanelProps, type ContextSection } from "./components/context-info-panel";
+export { AppCommandBar, type AppCommandBarProps, type CommandBarItem } from "./components/app-command-bar";
+export { NotificationTray, type NotificationTrayProps, type TrayNotification } from "./components/notification-tray";
+export { PrefsSidebar, type PrefsSidebarProps, type PrefsPane } from "./components/prefs-sidebar";

@@ -1,0 +1,44 @@
+import * as React from "react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { TypewriterrepairRibbonRow } from "../src/components/typewriterrepair-ribbon-row";
+import { TypewriterrepairTypebarsRow } from "../src/components/typewriterrepair-typebars-row";
+import { TypewriterrepairMarginsRow } from "../src/components/typewriterrepair-margins-row";
+import { TypewriterrepairSpacingRow } from "../src/components/typewriterrepair-spacing-row";
+import { TypewriterrepairPitchRow } from "../src/components/typewriterrepair-pitch-row";
+import { TypewriterrepairEraRow } from "../src/components/typewriterrepair-era-row";
+import { TypewriterrepairSkewRow } from "../src/components/typewriterrepair-skew-row";
+import { TypewriterrepairBaselineRow } from "../src/components/typewriterrepair-baseline-row";
+import { TypewriterrepairKitRow } from "../src/components/typewriterrepair-kit-row";
+import { TypewriterrepairSpoolsRow } from "../src/components/typewriterrepair-spools-row";
+import { TypewriterrepairConditionRow } from "../src/components/typewriterrepair-condition-row";
+import { TypewriterrepairDonorsRow } from "../src/components/typewriterrepair-donors-row";
+
+const st = () => screen.getByRole("status").textContent;
+
+describe("Typewriterrepair family", () => {
+  it("ribbon", () => { render(<TypewriterrepairRibbonRow colour="black" inked={60} />); expect(st()).toBe("Ribbon black, 60 percent inked"); });
+  it("ribbon clamps", () => { render(<TypewriterrepairRibbonRow colour="red" inked={140} />); expect(st()).toBe("Ribbon red, 100 percent inked"); });
+  it("typebars", () => { render(<TypewriterrepairTypebarsRow rows={[{ id: "a", label: "Top", free: 12, total: 12 }, { id: "b", label: "Low", free: 10, total: 11 }]} />); expect(st()).toBe("Typebars 22 of 23 free"); });
+  it("typebars none", () => { render(<TypewriterrepairTypebarsRow rows={[]} />); expect(st()).toBe("Typebars none checked"); });
+  it("margins", () => { render(<TypewriterrepairMarginsRow left={10} right={70} />); expect(st()).toBe("Margins 10 to 70 of 80 columns, 60 wide"); });
+  it("margins width", () => { render(<TypewriterrepairMarginsRow left={5} right={60} width={65} />); expect(st()).toBe("Margins 5 to 60 of 65 columns, 55 wide"); });
+  it("spacing", () => { render(<TypewriterrepairSpacingRow spacing={1.5} />); expect(st()).toBe("Spacing 1.5 lines"); });
+  it("spacing one", () => { render(<TypewriterrepairSpacingRow spacing={1} />); expect(st()).toBe("Spacing 1 line"); });
+  it("pitch", () => { render(<TypewriterrepairPitchRow cpi={12} />); expect(st()).toBe("Pitch 12 characters per inch, 72 across 6 inches"); });
+  it("pitch one inch", () => { render(<TypewriterrepairPitchRow cpi={10} inches={1} />); expect(st()).toBe("Pitch 10 characters per inch, 10 across 1 inch"); });
+  it("era", () => { render(<TypewriterrepairEraRow year={1952} />); expect(st()).toBe("Era made 1952, line 1900 to 1980"); });
+  it("skew", () => { render(<TypewriterrepairSkewRow degrees={1.5} limit={2} />); expect(st()).toBe("Skew 1.5 degrees, within the 2 limit"); });
+  it("skew past", () => { render(<TypewriterrepairSkewRow degrees={3} limit={2} />); expect(st()).toBe("Skew 3 degrees, past the 2 limit"); });
+  it("baseline", () => { render(<TypewriterrepairBaselineRow letters={[{ id: "a", label: "a", offset: 0 }, { id: "b", label: "e", offset: 0.6 }, { id: "c", label: "t", offset: -0.4 }]} />); expect(st()).toBe("Baseline 3 letters, 2 off, largest 0.6 mm"); });
+  it("baseline none", () => { render(<TypewriterrepairBaselineRow letters={[]} />); expect(st()).toBe("Baseline none typed"); });
+  it("kit", () => { render(<TypewriterrepairKitRow items={[{ id: "a", label: "Case", present: true }, { id: "b", label: "Manual", present: false }]} />); expect(st()).toBe("Kit 1 of 2 present"); });
+  it("kit none", () => { render(<TypewriterrepairKitRow items={[]} />); expect(st()).toBe("Kit none listed"); });
+  it("spools", () => { render(<TypewriterrepairSpoolsRow types={[{ id: "a", label: "Black", count: 8 }, { id: "b", label: "Red", count: 4 }]} />); expect(st()).toBe("Spools 2 types, 12 in stock, most Black"); });
+  it("spools none", () => { render(<TypewriterrepairSpoolsRow types={[]} />); expect(st()).toBe("Spools none in stock"); });
+  it("condition", () => { render(<TypewriterrepairConditionRow areas={[{ id: "a", label: "Body", state: "good" }, { id: "b", label: "Keys", state: "fair" }, { id: "c", label: "Case", state: "poor" }]} />); expect(st()).toBe("Condition 3 areas, 1 good, 1 fair, 1 poor"); });
+  it("condition none", () => { render(<TypewriterrepairConditionRow areas={[]} />); expect(st()).toBe("Condition none listed"); });
+  it("donors", () => { render(<TypewriterrepairDonorsRow machines={3} taken={12} left={5} />); expect(st()).toBe("Donors 3 machines, 12 parts taken, 5 left"); });
+  it("donors one", () => { render(<TypewriterrepairDonorsRow machines={1} taken={0} left={4} />); expect(st()).toBe("Donors 1 machine, 0 parts taken, 4 left"); });
+  it("merges className last and forwards ref", () => { const r = React.createRef<HTMLDivElement>(); const { container } = render(<TypewriterrepairEraRow ref={r} year={1950} className="mt-9" />); expect(r.current).toBe(container.firstChild); expect((container.firstChild as HTMLElement).className.split(" ").pop()).toBe("mt-9"); });
+});

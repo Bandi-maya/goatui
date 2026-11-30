@@ -1,0 +1,41 @@
+import * as React from "react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { SalvageyardBricksRow } from "../src/components/salvageyard-bricks-row";
+import { SalvageyardBeamsRow } from "../src/components/salvageyard-beams-row";
+import { SalvageyardSashesRow } from "../src/components/salvageyard-sashes-row";
+import { SalvageyardTilesRow } from "../src/components/salvageyard-tiles-row";
+import { SalvageyardTapsRow } from "../src/components/salvageyard-taps-row";
+import { SalvageyardBaysRow } from "../src/components/salvageyard-bays-row";
+import { SalvageyardTaggedRow } from "../src/components/salvageyard-tagged-row";
+import { SalvageyardScalesRow } from "../src/components/salvageyard-scales-row";
+import { SalvageyardTradeRow } from "../src/components/salvageyard-trade-row";
+import { SalvageyardAgeRow } from "../src/components/salvageyard-age-row";
+import { SalvageyardSaleRow } from "../src/components/salvageyard-sale-row";
+import { SalvageyardCratesRow } from "../src/components/salvageyard-crates-row";
+
+const st = () => screen.getByRole("status").textContent;
+
+describe("Salvageyard family", () => {
+  it("bricks", () => { render(<SalvageyardBricksRow types={[{ id: "a", label: "Red", pallets: 3 }, { id: "b", label: "Grey", pallets: 1 }]} />); expect(st()).toBe("Bricks 4 pallets, Red 3, Grey 1"); });
+  it("bricks one", () => { render(<SalvageyardBricksRow types={[{ id: "a", label: "Red", pallets: 1 }]} />); expect(st()).toBe("Bricks 1 pallet, Red 1"); });
+  it("beams", () => { render(<SalvageyardBeamsRow beams={[{ id: "a", label: "Oak", metres: 4.8 }, { id: "b", label: "Pine", metres: 3.2 }]} />); expect(st()).toBe("Beams 2 listed, longest Oak 4.8 m"); });
+  it("beams none", () => { render(<SalvageyardBeamsRow beams={[]} />); expect(st()).toBe("Beams none listed"); });
+  it("sashes", () => { render(<SalvageyardSashesRow sashes={[{ id: "a", label: "A", state: "free" }, { id: "b", label: "B", state: "held" }, { id: "c", label: "C", state: "sold" }]} />); expect(st()).toBe("Sashes 3 listed, 1 free, 1 held, 1 sold"); });
+  it("tiles", () => { render(<SalvageyardTilesRow boxes={4} perBox={1.5} />); expect(st()).toBe("Tiles 4 boxes, 6.0 m2 in all"); });
+  it("tiles one", () => { render(<SalvageyardTilesRow boxes={1} perBox={1.5} />); expect(st()).toBe("Tiles 1 box, 1.5 m2 in all"); });
+  it("taps", () => { render(<SalvageyardTapsRow pairs={[{ id: "a", label: "A", matched: true }, { id: "b", label: "B", matched: false }]} />); expect(st()).toBe("Taps 1 of 2 pairs matched, 1 odd"); });
+  it("bays", () => { render(<SalvageyardBaysRow used={7} bays={12} />); expect(st()).toBe("Bays 7 of 12 used"); });
+  it("tagged", () => { render(<SalvageyardTaggedRow tagged={38} items={52} />); expect(st()).toBe("Tagged 38 of 52 items, 14 not tagged"); });
+  it("tagged all", () => { render(<SalvageyardTaggedRow tagged={52} items={52} />); expect(st()).toBe("Tagged all 52 items"); });
+  it("scales", () => { render(<SalvageyardScalesRow gross={1200} tare={400} />); expect(st()).toBe("Scales gross 1200 kg, tare 400 kg, net 800 kg"); });
+  it("scales unit", () => { render(<SalvageyardScalesRow gross={10} tare={4} unit="t" />); expect(st()).toBe("Scales gross 10 t, tare 4 t, net 6 t"); });
+  it("scales under", () => { render(<SalvageyardScalesRow gross={100} tare={400} />); expect(st()).toBe("Scales tare above gross by 300 kg"); });
+  it("trade", () => { render(<SalvageyardTradeRow trade={7} retail={12} />); expect(st()).toBe("Trade 7 trade, 12 retail, 19 sales"); });
+  it("age", () => { render(<SalvageyardAgeRow bands={[{ id: "a", label: "Old", count: 4 }, { id: "b", label: "New", count: 1 }]} />); expect(st()).toBe("Age Old 4, New 1, 5 items"); });
+  it("sale", () => { render(<SalvageyardSaleRow day={3} days={7} />); expect(st()).toBe("Sale day 3 of 7"); });
+  it("sale ended", () => { render(<SalvageyardSaleRow day={8} days={7} />); expect(st()).toBe("Sale ended after 7 days"); });
+  it("crates", () => { render(<SalvageyardCratesRow packed={3} needed={5} />); expect(st()).toBe("Crates 3 of 5 packed, 2 to pack"); });
+  it("crates all", () => { render(<SalvageyardCratesRow packed={5} needed={5} />); expect(st()).toBe("Crates all 5 packed"); });
+  it("merges className last and forwards ref", () => { const r = React.createRef<HTMLDivElement>(); const { container } = render(<SalvageyardBaysRow ref={r} used={1} bays={2} className="mt-9" />); expect(r.current).toBe(container.firstChild); expect((container.firstChild as HTMLElement).className.split(" ").pop()).toBe("mt-9"); });
+});

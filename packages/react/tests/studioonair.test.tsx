@@ -1,0 +1,40 @@
+import * as React from "react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { StudioonairMicsRow } from "../src/components/studioonair-mics-row";
+import { StudioonairCallersRow } from "../src/components/studioonair-callers-row";
+import { StudioonairJinglesRow } from "../src/components/studioonair-jingles-row";
+import { StudioonairRundownRow } from "../src/components/studioonair-rundown-row";
+import { StudioonairSponsorsRow } from "../src/components/studioonair-sponsors-row";
+import { StudioonairTextsRow } from "../src/components/studioonair-texts-row";
+import { StudioonairGuestsRow } from "../src/components/studioonair-guests-row";
+import { StudioonairLogsheetRow } from "../src/components/studioonair-logsheet-row";
+import { StudioonairBulletinRow } from "../src/components/studioonair-bulletin-row";
+import { StudioonairLinksRow } from "../src/components/studioonair-links-row";
+import { StudioonairAudienceRow } from "../src/components/studioonair-audience-row";
+import { StudioonairHandoverRow } from "../src/components/studioonair-handover-row";
+
+const st = () => screen.getByRole("status").textContent;
+
+describe("Studioonair family", () => {
+  it("mics", () => { render(<StudioonairMicsRow mics={[{ id: "a", label: "Host", muted: false }, { id: "b", label: "Phone", muted: true }]} />); expect(st()).toBe("Mics 2 channels, 1 live, 1 muted"); });
+  it("mics one", () => { render(<StudioonairMicsRow mics={[{ id: "a", label: "Host", muted: false }]} />); expect(st()).toBe("Mics 1 channel, 1 live, 0 muted"); });
+  it("callers", () => { render(<StudioonairCallersRow callers={[{ id: "a", label: "Ravi" }, { id: "b", label: "Meena" }]} />); expect(st()).toBe("Callers 2 on hold, next Ravi"); });
+  it("callers none", () => { render(<StudioonairCallersRow callers={[]} />); expect(st()).toBe("Callers none on hold"); });
+  it("jingles", () => { render(<StudioonairJinglesRow pads={[{ id: "a", label: "A", played: true }, { id: "b", label: "B", played: false }]} />); expect(st()).toBe("Jingles 1 of 2 played"); });
+  it("jingles all", () => { render(<StudioonairJinglesRow pads={[{ id: "a", label: "A", played: true }]} />); expect(st()).toBe("Jingles all 1 played"); });
+  it("rundown", () => { render(<StudioonairRundownRow segments={[{ id: "a", label: "Open", minutes: 6 }, { id: "b", label: "Interview", minutes: 15 }]} live="b" />); expect(st()).toBe("Rundown 2 segments, 21 min, live Interview"); });
+  it("rundown none", () => { render(<StudioonairRundownRow segments={[{ id: "a", label: "Open", minutes: 6 }]} />); expect(st()).toBe("Rundown 1 segment, 6 min, none live"); });
+  it("sponsors", () => { render(<StudioonairSponsorsRow sponsors={[{ id: "a", label: "A", aired: 3, owed: 4 }, { id: "b", label: "B", aired: 9, owed: 8 }]} />); expect(st()).toBe("Sponsors 2 listed, 11 of 12 spots aired"); });
+  it("texts", () => { render(<StudioonairTextsRow fresh={3} read={6} />); expect(st()).toBe("Texts 9 received, 6 read, 3 new"); });
+  it("guests", () => { render(<StudioonairGuestsRow guests={[{ id: "a", label: "Asha", arrived: true }, { id: "b", label: "Ben", arrived: false }]} />); expect(st()).toBe("Guests 1 of 2 arrived"); });
+  it("logsheet", () => { render(<StudioonairLogsheetRow filed={14} due={20} />); expect(st()).toBe("Logsheet 14 of 20 entries filed"); });
+  it("logsheet all", () => { render(<StudioonairLogsheetRow filed={20} due={20} />); expect(st()).toBe("Logsheet all 20 entries filed"); });
+  it("bulletin", () => { render(<StudioonairBulletinRow items={[{ id: "a", label: "A", seconds: 90 }, { id: "b", label: "B", seconds: 70 }]} />); expect(st()).toBe("Bulletin 2 items, 2:40 read time"); });
+  it("links", () => { render(<StudioonairLinksRow links={[{ id: "a", label: "A", up: true }, { id: "b", label: "B", up: false }]} />); expect(st()).toBe("Links 1 of 2 up, 1 down"); });
+  it("audience", () => { render(<StudioonairAudienceRow channels={[{ id: "a", label: "FM", listeners: 120 }, { id: "b", label: "Online", listeners: 85 }]} />); expect(st()).toBe("Audience FM 120, Online 85, 205 listening"); });
+  it("handover", () => { render(<StudioonairHandoverRow outgoing="Sam" incoming="Priya" minutes={12} />); expect(st()).toBe("Handover Sam to Priya in 12 min"); });
+  it("handover now", () => { render(<StudioonairHandoverRow outgoing="Sam" incoming="Priya" minutes={0} />); expect(st()).toBe("Handover Sam to Priya now"); });
+  it("merges className last and forwards ref", () => { const r = React.createRef<HTMLDivElement>(); const { container } = render(<StudioonairTextsRow ref={r} fresh={1} read={2} className="mt-9" />); expect(r.current).toBe(container.firstChild); expect((container.firstChild as HTMLElement).className.split(" ").pop()).toBe("mt-9"); });
+  it("forwards props to the root", () => { const { container } = render(<StudioonairLogsheetRow filed={1} due={2} data-x="y" />); expect((container.firstChild as HTMLElement).getAttribute("data-x")).toBe("y"); });
+});

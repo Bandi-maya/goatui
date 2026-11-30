@@ -1,0 +1,43 @@
+import * as React from "react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { PickuphatchReadyRow } from "../src/components/pickuphatch-ready-row";
+import { PickuphatchWaitRow } from "../src/components/pickuphatch-wait-row";
+import { PickuphatchHeldRow } from "../src/components/pickuphatch-held-row";
+import { PickuphatchTicketRow } from "../src/components/pickuphatch-ticket-row";
+import { PickuphatchBagRow } from "../src/components/pickuphatch-bag-row";
+import { PickuphatchFillRow } from "../src/components/pickuphatch-fill-row";
+import { PickuphatchCopayRow } from "../src/components/pickuphatch-copay-row";
+import { PickuphatchTempRow } from "../src/components/pickuphatch-temp-row";
+import { PickuphatchStockRow } from "../src/components/pickuphatch-stock-row";
+import { PickuphatchHoursRow } from "../src/components/pickuphatch-hours-row";
+import { PickuphatchLanesRow } from "../src/components/pickuphatch-lanes-row";
+import { PickuphatchVerifyRow } from "../src/components/pickuphatch-verify-row";
+
+const st = () => screen.getByRole("status").textContent;
+
+describe("Pickuphatch family", () => {
+  it("ready Ready 14 of 20 orders,", () => { render(<PickuphatchReadyRow ready={14} orders={20} />); expect(st()).toBe("Ready 14 of 20 orders, 70%"); });
+  it("ready Ready 20 of 20 orders,", () => { render(<PickuphatchReadyRow ready={20} orders={20} />); expect(st()).toBe("Ready 20 of 20 orders, 100%"); });
+  it("wait Waited 8 of 15 min, 7 ", () => { render(<PickuphatchWaitRow waited={8} quotedMin={15} />); expect(st()).toBe("Waited 8 of 15 min, 7 left"); });
+  it("wait Waited 20 min, 5 over ", () => { render(<PickuphatchWaitRow waited={20} quotedMin={15} />); expect(st()).toBe("Waited 20 min, 5 over the 15 min quote"); });
+  it("held Held 3 of 7 days, 4 le", () => { render(<PickuphatchHeldRow days={3} holdDays={7} />); expect(st()).toBe("Held 3 of 7 days, 4 left"); });
+  it("held Held 9 days, 2 over th", () => { render(<PickuphatchHeldRow days={9} holdDays={7} />); expect(st()).toBe("Held 9 days, 2 over the 7 day limit"); });
+  it("ticket Serving 41, ticket 44,", () => { render(<PickuphatchTicketRow serving={41} mine={44} />); expect(st()).toBe("Serving 41, ticket 44, 3 ahead"); });
+  it("ticket Serving 44, ticket 44,", () => { render(<PickuphatchTicketRow serving={44} mine={44} />); expect(st()).toBe("Serving 44, ticket 44, your turn"); });
+  it("ticket Serving 46, ticket 44,", () => { render(<PickuphatchTicketRow serving={46} mine={44} />); expect(st()).toBe("Serving 46, ticket 44, passed by 2"); });
+  it("bag 1 of 2 items packed", () => { render(<PickuphatchBagRow items={[{ id: "a", label: "Bag A", packed: true }, { id: "b", label: "Bag B", packed: false }]} />); expect(st()).toBe("1 of 2 items packed"); });
+  it("fill Filled 28 of 30 units,", () => { render(<PickuphatchFillRow filled={28} ordered={30} />); expect(st()).toBe("Filled 28 of 30 units, 2 to go"); });
+  it("fill Filled 30 of 30 units", () => { render(<PickuphatchFillRow filled={30} ordered={30} />); expect(st()).toBe("Filled 30 of 30 units"); });
+  it("copay 2 lines, total $45.00,", () => { render(<PickuphatchCopayRow lines={[{ id: "a", label: "Item A", price: 12, qty: 3 }, { id: "b", label: "Item B", price: 4.5, qty: 2 }]} covered={30} />); expect(st()).toBe("2 lines, total $45.00, covered $30.00, to pay $15.00"); });
+  it("temp Fridge 4.5 C, inside t", () => { render(<PickuphatchTempRow value={4.5} low={2} high={8} />); expect(st()).toBe("Fridge 4.5 C, inside the 2 C to 8 C range"); });
+  it("temp Fridge 9 C, 1 C above ", () => { render(<PickuphatchTempRow value={9} low={2} high={8} />); expect(st()).toBe("Fridge 9 C, 1 C above the 2 C to 8 C range"); });
+  it("stock Stock 12 packs, 3 abov", () => { render(<PickuphatchStockRow packs={12} lineAt={9} />); expect(st()).toBe("Stock 12 packs, 3 above the 9 pack line"); });
+  it("stock Stock 6 packs, 3 below", () => { render(<PickuphatchStockRow packs={6} lineAt={9} />); expect(st()).toBe("Stock 6 packs, 3 below the 9 pack line"); });
+  it("hours Open 09:00 to 17:30, 2", () => { render(<PickuphatchHoursRow openMin={540} closeMin={1050} nowMin={890} />); expect(st()).toBe("Open 09:00 to 17:30, 2 h 40 min left"); });
+  it("hours Open 09:00 to 17:30, o", () => { render(<PickuphatchHoursRow openMin={540} closeMin={1050} nowMin={500} />); expect(st()).toBe("Open 09:00 to 17:30, opens in 40 min"); });
+  it("hours Open 09:00 to 17:30, c", () => { render(<PickuphatchHoursRow openMin={540} closeMin={1050} nowMin={1065} />); expect(st()).toBe("Open 09:00 to 17:30, closed 15 min ago"); });
+  it("lanes Hatches 2 of 3 open", () => { render(<PickuphatchLanesRow open={2} hatches={3} />); expect(st()).toBe("Hatches 2 of 3 open"); });
+  it("lanes All 3 hatches open", () => { render(<PickuphatchLanesRow open={3} hatches={3} />); expect(st()).toBe("All 3 hatches open"); });
+  it("verify 1 of 3 steps done", () => { render(<PickuphatchVerifyRow steps={[{ id: "a", label: "Name read", done: true }, { id: "b", label: "Bag matched", done: false }, { id: "c", label: "Handed over", done: false }]} />); expect(st()).toBe("1 of 3 steps done"); });
+});

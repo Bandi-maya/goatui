@@ -2,6 +2,11 @@
 
 # dependencies
 /node_modules
+/packages/*/node_modules
+
+# library build output
+/packages/*/dist
+/packages/react/*.tgz
 /.pnp
 .pnp.*
 .yarn/*

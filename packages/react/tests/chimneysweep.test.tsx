@@ -1,0 +1,55 @@
+import * as React from "react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { ChimneysweepFluesRow } from "../src/components/chimneysweep-flues-row";
+import { ChimneysweepCallsRow } from "../src/components/chimneysweep-calls-row";
+import { ChimneysweepSacksRow } from "../src/components/chimneysweep-sacks-row";
+import { ChimneysweepRodsRow } from "../src/components/chimneysweep-rods-row";
+import { ChimneysweepSheetsRow } from "../src/components/chimneysweep-sheets-row";
+import { ChimneysweepKitRow } from "../src/components/chimneysweep-kit-row";
+import { ChimneysweepBrushesRow } from "../src/components/chimneysweep-brushes-row";
+import { ChimneysweepFuelsRow } from "../src/components/chimneysweep-fuels-row";
+import { ChimneysweepCowlsRow } from "../src/components/chimneysweep-cowls-row";
+import { ChimneysweepLinersRow } from "../src/components/chimneysweep-liners-row";
+import { ChimneysweepDaysRow } from "../src/components/chimneysweep-days-row";
+import { ChimneysweepAreasRow } from "../src/components/chimneysweep-areas-row";
+
+const st = () => screen.getByRole("status").textContent;
+
+describe("Chimneysweep family", () => {
+  it("brushes", () => { render(<ChimneysweepBrushesRow heads={[{ id: "a", mm: 150, heads: 4 }, { id: "b", mm: 300, heads: 2 }]} />); expect(st()).toBe("Brushes 2 sizes, 6 heads, widest 300 mm"); });
+  it("brushes one", () => { render(<ChimneysweepBrushesRow heads={[{ id: "a", mm: 150, heads: 1 }]} />); expect(st()).toBe("Brushes 1 size, 1 head, widest 150 mm"); });
+  it("brushes none", () => { render(<ChimneysweepBrushesRow heads={[]} />); expect(st()).toBe("Brushes none in stock"); });
+  it("fuels", () => { render(<ChimneysweepFuelsRow fuels={[{ id: "a", label: "Wood", calls: 7 }, { id: "b", label: "Coal", calls: 4 }]} />); expect(st()).toBe("Fuels 2 fuels, 11 calls, most Wood"); });
+  it("fuels one", () => { render(<ChimneysweepFuelsRow fuels={[{ id: "a", label: "Wood", calls: 1 }]} />); expect(st()).toBe("Fuels 1 fuel, 1 call, most Wood"); });
+  it("fuels none", () => { render(<ChimneysweepFuelsRow fuels={[]} />); expect(st()).toBe("Fuels none booked"); });
+  it("cowls", () => { render(<ChimneysweepCowlsRow types={[{ id: "a", label: "Round", cowls: 5 }, { id: "b", label: "Flat", cowls: 4 }]} />); expect(st()).toBe("Cowls 2 types, 9 cowls, most Round"); });
+  it("cowls one", () => { render(<ChimneysweepCowlsRow types={[{ id: "a", label: "Round", cowls: 1 }]} />); expect(st()).toBe("Cowls 1 type, 1 cowl, most Round"); });
+  it("cowls none", () => { render(<ChimneysweepCowlsRow types={[]} />); expect(st()).toBe("Cowls none in stock"); });
+  it("liners", () => { render(<ChimneysweepLinersRow diameters={[{ id: "a", mm: 125, liners: 3 }, { id: "b", mm: 200, liners: 2 }]} />); expect(st()).toBe("Liners 2 diameters, 5 liners, widest 200 mm"); });
+  it("liners one", () => { render(<ChimneysweepLinersRow diameters={[{ id: "a", mm: 125, liners: 1 }]} />); expect(st()).toBe("Liners 1 diameter, 1 liner, widest 125 mm"); });
+  it("liners none", () => { render(<ChimneysweepLinersRow diameters={[]} />); expect(st()).toBe("Liners none in stock"); });
+  it("days", () => { render(<ChimneysweepDaysRow days={[{ id: "a", label: "Tue", calls: 6 }, { id: "b", label: "Thu", calls: 9 }]} />); expect(st()).toBe("Days 2 days, 15 calls, busiest Thu"); });
+  it("days one", () => { render(<ChimneysweepDaysRow days={[{ id: "a", label: "Tue", calls: 1 }]} />); expect(st()).toBe("Days 1 day, 1 call, busiest Tue"); });
+  it("days none", () => { render(<ChimneysweepDaysRow days={[]} />); expect(st()).toBe("Days no calls"); });
+  it("areas", () => { render(<ChimneysweepAreasRow areas={[{ id: "a", label: "Mill Lane", calls: 5 }, { id: "b", label: "Hill End", calls: 3 }]} />); expect(st()).toBe("Areas 2 areas, 8 calls, most Mill Lane"); });
+  it("areas one", () => { render(<ChimneysweepAreasRow areas={[{ id: "a", label: "Mill Lane", calls: 1 }]} />); expect(st()).toBe("Areas 1 area, 1 call, most Mill Lane"); });
+  it("areas none", () => { render(<ChimneysweepAreasRow areas={[]} />); expect(st()).toBe("Areas none booked"); });
+  it("flues", () => { render(<ChimneysweepFluesRow swept={4} booked={6} />); expect(st()).toBe("Flues 4 of 6 flues swept"); });
+  it("flues edge", () => { render(<ChimneysweepFluesRow swept={0} booked={6} />); expect(st()).toBe("Flues 0 of 6 flues swept"); });
+  it("calls", () => { render(<ChimneysweepCallsRow done={4} calls={7} />); expect(st()).toBe("Calls 4 of 7 calls done"); });
+  it("calls edge", () => { render(<ChimneysweepCallsRow done={7} calls={7} />); expect(st()).toBe("Calls 7 of 7 calls done"); });
+  it("sacks", () => { render(<ChimneysweepSacksRow full={3} sacks={5} />); expect(st()).toBe("Sacks 3 of 5 sacks full"); });
+  it("sacks edge", () => { render(<ChimneysweepSacksRow full={0} sacks={5} />); expect(st()).toBe("Sacks 0 of 5 sacks full"); });
+  it("rods", () => { render(<ChimneysweepRodsRow joined={4} rods={6} />); expect(st()).toBe("Rods 4 of 6 rods joined"); });
+  it("rods edge", () => { render(<ChimneysweepRodsRow joined={6} rods={6} />); expect(st()).toBe("Rods 6 of 6 rods joined"); });
+  it("sheets", () => { render(<ChimneysweepSheetsRow laid={3} sheets={4} />); expect(st()).toBe("Sheets 3 of 4 sheets laid"); });
+  it("sheets edge", () => { render(<ChimneysweepSheetsRow laid={0} sheets={0} />); expect(st()).toBe("Sheets 0 of 0 sheets laid"); });
+  it("kit", () => { render(<ChimneysweepKitRow packed={5} items={8} />); expect(st()).toBe("Kit 5 of 8 items packed"); });
+  it("kit edge", () => { render(<ChimneysweepKitRow packed={8} items={8} />); expect(st()).toBe("Kit 8 of 8 items packed"); });
+  it("forwards ref and className", () => {
+    const ref = React.createRef<HTMLDivElement>();
+    render(<ChimneysweepFluesRow ref={ref} className="extra" swept={1} booked={2} />);
+    expect(ref.current?.className).toContain("extra");
+  });
+});

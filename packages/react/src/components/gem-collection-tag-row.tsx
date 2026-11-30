@@ -1,0 +1,28 @@
+"use client";
+
+import * as React from "react";
+import { cn } from "../lib/utils";
+import type { LoaderBaseProps } from "../lib/loader-utils";
+
+type Base = Omit<LoaderBaseProps, "children" | "onChange" | "title" | "onSelect">;
+
+export interface GemCollectionTagRowProps extends Base {
+  /** Tag text, as given. */
+  tag: string;
+  /** Whether tagged. */
+  tagged: boolean;
+}
+
+/** Collection tag row. Says Tagged or Not tagged. */
+export const GemCollectionTagRow = React.forwardRef<HTMLDivElement, GemCollectionTagRowProps>(({ tag, tagged, className, label, ...props }, ref) => {
+  return (
+    <div ref={ref} className={cn("box-border flex w-full max-w-lg items-center gap-3 rounded-xl border border-border bg-card px-3 py-2.5", className)} {...props}>
+      <div className="w-0 min-w-0 flex-1">
+        <p className="m-0 text-xs text-muted-foreground">{label ?? "Collection tag"}</p>
+        <p className="m-0 break-words text-sm font-semibold text-foreground">{tag}</p>
+      </div>
+      <span className={cn("inline-flex h-6 shrink-0 items-center rounded-full px-2 text-xs font-semibold text-foreground tabular-nums", tagged ? "bg-success/15" : "bg-muted")}>{tagged ? "Tagged" : "Not tagged"}</span>
+    </div>
+  );
+});
+GemCollectionTagRow.displayName = "GemCollectionTagRow";
