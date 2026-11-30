@@ -25,7 +25,7 @@ const plans = [
   { id: "pro", name: "Pro", monthly: 19, yearly: 15, features: ["Unlimited projects"] },
   { id: "team", name: "Team", monthly: 49, yearly: 39, features: ["SSO"] },
 ];
-const columns = [{ title: "Product", links: [{ label: "Docs", href: "/docs" }, { label: "Pricing", href: "/p" }] }, { title: "Company", links: [{ label: "About", href: "/a" }] }];
+const columns = [{ heading: "Product", links: [{ label: "Docs", href: "/docs" }, { label: "Pricing", href: "/p" }] }, { heading: "Company", links: [{ label: "About", href: "/a" }] }];
 const links = [{ label: "Docs", href: "/docs" }, { label: "About", href: "/a" }];
 
 describe("SeatPricing", () => {
@@ -144,7 +144,7 @@ describe("CompareTable", () => {
 
 describe("footers", () => {
   it("WordmarkFooter labels the wordmark once and keeps the link columns", () => {
-    render(<WordmarkFooter wordmark="GOAT UI" columns={columns} />);
+    render(<WordmarkFooter aria-label="Footer" wordmark="GOAT UI" columns={columns} />);
     expect(screen.getByRole("img", { name: "GOAT UI" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Docs" })).toHaveAttribute("href", "/docs");
   });

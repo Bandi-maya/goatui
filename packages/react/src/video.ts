@@ -4,7 +4,7 @@ export { VideoSeekPreview, type VideoSeekPreviewProps } from "./components/video
 export { VideoQualityMenu, type VideoQualityMenuProps, type VideoQualityOption } from "./components/video-quality-menu";
 export { VideoSubtitlePicker, type VideoSubtitlePickerProps, type SubtitleTrack } from "./components/video-subtitle-picker";
 export { VideoEpisodeCard, type VideoEpisodeCardProps } from "./components/video-episode-card";
-export { ContinueWatchingRow, type ContinueWatchingRowProps, type ContinueWatchingItem } from "./components/continue-watching-row";
+export { ContinueWatchingRow, type ContinueWatchingRowProps } from "./components/continue-watching-row";
 export { StreamLiveBadge, type StreamLiveBadgeProps } from "./components/stream-live-badge";
 export { StreamChatOverlay, type StreamChatOverlayProps, type StreamChatMessage } from "./components/stream-chat-overlay";
 export { VideoPipFrame, type VideoPipFrameProps, type PipCorner } from "./components/video-pip-frame";

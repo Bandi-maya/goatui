@@ -31,7 +31,7 @@ describe("Newsletter", () => {
   });
   it("NewsletterInlineForm captures an email", () => {
     const onSubscribe = vi.fn();
-    render(<NewsletterInlineForm onSubscribe={onSubscribe} />);
+    render(<NewsletterInlineForm aria-label="Newsletter" onSubscribe={onSubscribe} />);
     fireEvent.change(screen.getByPlaceholderText("you@example.com"), { target: { value: "c@d.com" } });
     fireEvent.click(screen.getByRole("button", { name: "Subscribe" }));
     expect(onSubscribe).toHaveBeenCalledWith("c@d.com");

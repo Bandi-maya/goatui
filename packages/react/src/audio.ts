@@ -2,7 +2,7 @@
 export { PodcastEpisodeRow, type PodcastEpisodeRowProps } from "./components/podcast-episode-row";
 export { AudioMiniPlayer, type AudioMiniPlayerProps } from "./components/audio-mini-player";
 export { WaveformScrubber, type WaveformScrubberProps } from "./components/waveform-scrubber";
-export { PlaybackSpeedMenu, PLAYBACK_SPEEDS, type PlaybackSpeedMenuProps } from "./components/playback-speed-menu";
+export { PlaybackSpeedMenu, type PlaybackSpeedMenuProps } from "./components/playback-speed-menu";
 export { EpisodeChapterList, type EpisodeChapterListProps, type EpisodeChapter } from "./components/episode-chapter-list";
 export { SleepTimerMenu, type SleepTimerMenuProps, type SleepTimerValue } from "./components/sleep-timer-menu";
 export { PodcastShowHeader, type PodcastShowHeaderProps } from "./components/podcast-show-header";

@@ -5,7 +5,7 @@ import {
   SearchBar, CommandSearchInput, FacetedFilterSidebar, FilterChipsBar, SavedViewsBar,
   SortMenu, ActiveFilterSummary, ResultList, RecentSearches,
   CodeBlock, TabbedCodeBlock, Callout, ApiPropsTable, Kbd, ShortcutList,
-  ChangelogEntry, ChangelogEntryList, TableOfContents, DocsPageHeader,
+  ChangelogEntry, TableOfContents, DocsPageHeader,
 } from "../src";
 
 describe("SearchBar", () => {

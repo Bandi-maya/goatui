@@ -26,7 +26,7 @@ describe("education family", () => {
     expect(screen.getByText("Algebra")).toBeTruthy();
   });
   it("CertificateCard shows recipient", () => {
-    render(<CertificateCard recipient="Asha" course="Algebra" issuer="GoatU" date="Nov 2026" />);
+    render(<CertificateCard aria-label="Certificate" recipient="Asha" course="Algebra" issued="Nov 2026" />);
     expect(screen.getByText("Asha")).toBeTruthy();
   });
   it("ExerciseChecklist toggles", () => {

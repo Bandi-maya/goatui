@@ -19,7 +19,7 @@ export const DND_DOCS: ComponentDoc[] = [
     slug: "sortable-list",
     name: "SortableList",
     description: "Reorderable list. Drag the handle (the list reorders live), or focus the handle, press Space to lift, use the arrows, Space to drop, Escape to cancel. Move up and Move down buttons work without a pointer. Turn on selectable to move several rows together. A live region says what happened.",
-    usage: "import { SortableList, SortableItem } from \"@goatui/react\";\n\n<SortableList label=\"Tasks\" items={items} onReorder={setItems} selectable />",
+    usage: "import { SortableList } from \"@goatui/react\";\n\n<SortableList label=\"Tasks\" items={items} onReorder={setItems} selectable />",
     propsTitle: "SortableList",
     props: [
       { name: "items", type: "SortableItem[]", default: "-", description: "id, label and optional content per row." },
@@ -115,7 +115,7 @@ export const DND_DOCS: ComponentDoc[] = [
     slug: "sortable-tree",
     name: "SortableTree",
     description: "Reorder tree nodes. Handle keys: Space lifts, up and down move among siblings, right indents under the sibling above, left outdents, Space drops, Escape cancels. The buttons do the same. No pointer dragging.",
-    usage: "import { SortableTree, TreeNode } from \"@goatui/react\";\n\n<SortableTree label=\"Outline\" nodes={nodes} onChange={setNodes} />",
+    usage: "import { SortableTree } from \"@goatui/react\";\n\n<SortableTree label=\"Outline\" nodes={nodes} onChange={setNodes} />",
     propsTitle: "SortableTree",
     props: [
       { name: "nodes", type: "TreeNode[]", default: "-", description: "id, label and optional children." },
@@ -140,7 +140,7 @@ export const DND_DOCS: ComponentDoc[] = [
     slug: "resizable-table",
     name: "ResizableTable",
     description: "Table whose column edges can be dragged or moved with the arrow keys. Each edge is a focusable separator. Widths clamp to each column's min and max. Home and End jump to the limits.",
-    usage: "import { ResizableTable, ResizableColumn } from \"@goatui/react\";\n\n<ResizableTable caption=\"People\" columns={cols} rows={rows} getRowId={(r) => r.id} />",
+    usage: "import { ResizableTable } from \"@goatui/react\";\n\n<ResizableTable caption=\"People\" columns={cols} rows={rows} getRowId={(r) => r.id} />",
     propsTitle: "ResizableTable",
     props: [
       { name: "columns", type: "ResizableColumn<R>[]", default: "-", description: "id, header, label, width, minWidth, maxWidth, cell." },
@@ -156,7 +156,7 @@ export const DND_DOCS: ComponentDoc[] = [
     slug: "snap-grid-editor",
     name: "SnapGridEditor",
     description: "Layout editor on a grid. Drag an item and it snaps to cells. Arrow keys move one cell, Shift plus arrows resize. Moves stay inside the grid and refuse overlaps unless allowed. A live region reports the new place.",
-    usage: "import { SnapGridEditor, GridItem } from \"@goatui/react\";\n\n<SnapGridEditor label=\"Dashboard\" cols={6} rows={4} items={items} onChange={setItems} />",
+    usage: "import { SnapGridEditor } from \"@goatui/react\";\n\n<SnapGridEditor label=\"Dashboard\" cols={6} rows={4} items={items} onChange={setItems} />",
     propsTitle: "SnapGridEditor",
     props: [
       { name: "items", type: "GridItem[]", default: "-", description: "id, label, x, y, w, h in cells." },
